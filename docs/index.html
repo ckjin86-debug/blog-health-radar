@@ -216,6 +216,7 @@
   var data = null;
   var selection = [];        // 선택된 제보 후보 url
   var onlyMissing = false;
+  var showAllCandidates = false;
 
   function esc(s){
     return String(s==null?"":s).replace(/[&<>"']/g,function(c){
@@ -267,16 +268,33 @@
 
   /* ---------------- 제보 후보 ---------------- */
   function candidates(){
-    var list = (data.report_candidates || []).slice();
-    return list;
+    return (data.report_candidates || []).slice();
+  }
+  // 블로그를 골고루: 채널별 가장 오래된 글부터 번갈아 놓는다.
+  function orderedCandidates(){
+    var groups = {};
+    candidates().forEach(function(c){
+      (groups[c.channel_id] = groups[c.channel_id] || []).push(c);
+    });
+    var keys = Object.keys(groups).sort(function(a,b){
+      return groups[b][0].age_hours - groups[a][0].age_hours;
+    });
+    var out = [], i = 0, more = true;
+    while(more){
+      more = false;
+      keys.forEach(function(k){
+        if(groups[k][i]){ out.push(groups[k][i]); more = true; }
+      });
+      i++;
+    }
+    return out;
   }
   function autoSelect(list){
     var max = (data.rules && data.rules.report_max_items) || 3;
-    var picked = list.slice(0, max);       // 가장 오래된 순(오래 방치될수록 급함)
-    selection = picked.map(function(c){ return c.url; });
+    selection = list.slice(0, max).map(function(c){ return c.url; });
   }
   function reportMessage(){
-    var picked = candidates().filter(function(c){ return selection.indexOf(c.url) !== -1; });
+    var picked = orderedCandidates().filter(function(c){ return selection.indexOf(c.url) !== -1; });
     var lines = ["안녕하세요. 네이버 블로그 검색 노출 관련 문의드립니다.", ""];
     lines.push("아래 글들이 발행 후 48시간이 지나도 네이버 블로그 검색 결과에 노출되지 않아 확인을 요청드립니다.");
     lines.push("");
@@ -290,7 +308,7 @@
   }
 
   function renderReport(){
-    var list = candidates();
+    var list = orderedCandidates();
     var max = (data.rules && data.rules.report_max_items) || 3;
     var box = document.getElementById("reportbox");
     if(!box) return;
@@ -301,7 +319,8 @@
         '<div class="none">지금은 제보할 글이 없습니다 — 48시간 넘은 미노출 글이 생기면 여기에 자동으로 올라옵니다. ✅</div>';
       return;
     }
-    var items = list.map(function(c){
+    var shown = showAllCandidates ? list : list.slice(0, Math.max(max, 3));
+    var items = shown.map(function(c){
       var on = selection.indexOf(c.url) !== -1;
       return '<li class="' + (on ? "sel" : "") + '" data-url="' + esc(c.url) + '">' +
         '<input type="checkbox" ' + (on ? "checked" : "") + ' data-url="' + esc(c.url) + '" aria-label="' + esc(c.title) + ' 선택">' +
@@ -320,7 +339,15 @@
         '<button id="copyMsg">📝 제보 문구 복사</button>' +
         '<button id="openForm">📩 네이버 검색 노출 제보 폼 열기</button>' +
       '</div>' +
-      '<p class="hint">체크박스로 원하는 1~' + max + '건을 직접 고를 수 있습니다. 기본값은 가장 오래 방치된 순서입니다.</p>';
+      '<p class="hint">체크박스로 원하는 1~' + max + '건을 직접 고를 수 있습니다. 기본값은 블로그별로 가장 오래된 글부터입니다.' +
+        (list.length > shown.length ? ' <button class="ghost" id="moreCand" style="padding:2px 8px;font-size:11.5px">전체 ' + list.length + '건 보기</button>' : '') +
+        (showAllCandidates ? ' <button class="ghost" id="lessCand" style="padding:2px 8px;font-size:11.5px">접기</button>' : '') +
+      '</p>';
+
+    var more = document.getElementById("moreCand");
+    if(more) more.addEventListener("click", function(){ showAllCandidates = true; renderReport(); });
+    var less = document.getElementById("lessCand");
+    if(less) less.addEventListener("click", function(){ showAllCandidates = false; renderReport(); });
 
     box.querySelectorAll('input[type=checkbox]').forEach(function(cb){
       cb.addEventListener("change", function(){
@@ -342,8 +369,8 @@
     });
     document.getElementById("copyUrls").addEventListener("click", function(){
       if(!selection.length){ toast("복사할 글을 먼저 골라주세요"); return; }
-      var text = candidates().filter(function(c){ return selection.indexOf(c.url) !== -1; })
-                             .map(function(c){ return c.url; }).join("\n");
+      var text = orderedCandidates().filter(function(c){ return selection.indexOf(c.url) !== -1; })
+                                     .map(function(c){ return c.url; }).join("\n");
       copyText(text).then(function(ok){
         toast(ok ? "URL " + selection.length + "건을 복사했습니다" : "복사 실패 — 길게 눌러 직접 복사해 주세요");
       });
@@ -368,6 +395,7 @@
     var target = ch.daily_target || 0;
     var quota = ch.quota_label || "";
     var countVal = ch.count_today + '<em> / ' + (quota || (target + "편")) + '</em>';
+    if(target === 0) countVal = ch.count_today + '<em>편</em>';
     var exposureVal = ex.checked
       ? (ex.exposed + "<em>/" + ex.checked + "</em>" + (pending ? ' <em>+' + pending + '⏳</em>' : ""))
       : '<span style="font-size:12px;color:var(--tx3)">—</span>';
@@ -392,7 +420,7 @@
         '<span class="badge ' + statusClass(st) + '">' + STATUS[st].icon + " " + STATUS[st].label + '</span>' +
       '</div>' +
       '<div class="nums">' +
-        '<div><div class="lab">오늘 발행 / 권장</div><div class="val">' + countVal + '</div></div>' +
+        '<div><div class="lab">' + (target === 0 ? '오늘 발행' : '오늘 발행 / 권장') + '</div><div class="val">' + countVal + '</div></div>' +
         '<div><div class="lab">최근 노출</div><div class="val ' + expClass + '">' + exposureVal + '</div></div>' +
         '<div><div class="lab">마지막 발행</div><div class="val" style="font-size:13.5px">' +
           (ch.posts && ch.posts.length ? relTime(ch.posts[0].age_hours) : "—") + '</div></div>' +
@@ -473,7 +501,7 @@
       .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(json){
         data = json;
-        autoSelect(candidates());
+        autoSelect(orderedCandidates());
         render();
       })
       .catch(function(e){
