@@ -53,6 +53,12 @@
   button.primary{background:#1d4ed8;border-color:#2563eb;color:#fff;font-weight:700}
   button.primary:hover{background:#2563eb}
   button.ghost{background:transparent}
+  a.btn{
+    display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--tx);
+    background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:7px 12px;
+    cursor:pointer;text-decoration:none
+  }
+  a.btn:hover{background:var(--card2);border-color:#3d5170}
 
   /* summary */
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:16px}
@@ -217,6 +223,7 @@
   var selection = [];        // 선택된 제보 후보 url
   var onlyMissing = false;
   var showAllCandidates = false;
+  var INQUIRY_FALLBACK = "https://help.naver.com/inquiry/input.help?categoryNo=5228&serviceNo=5626&lang=ko";
 
   function esc(s){
     return String(s==null?"":s).replace(/[&<>"']/g,function(c){
@@ -337,7 +344,7 @@
       '<div class="rep-actions">' +
         '<button class="primary" id="copyUrls">📋 제보용 URL ' + selection.length + '건 복사</button>' +
         '<button id="copyMsg">📝 제보 문구 복사</button>' +
-        '<button id="openForm">📩 네이버 검색 노출 제보 폼 열기</button>' +
+        '<a class="btn" id="openForm" href="' + esc(data.inquiry_url || INQUIRY_FALLBACK) + '" target="_blank" rel="noopener">📩 네이버 검색 노출 제보 폼 열기</a>' +
       '</div>' +
       '<p class="hint">체크박스로 원하는 1~' + max + '건을 직접 고를 수 있습니다. 기본값은 블로그별로 가장 오래된 글부터입니다.' +
         (list.length > shown.length ? ' <button class="ghost" id="moreCand" style="padding:2px 8px;font-size:11.5px">전체 ' + list.length + '건 보기</button>' : '') +
@@ -380,9 +387,6 @@
       copyText(reportMessage()).then(function(ok){
         toast(ok ? "제보 문구를 복사했습니다" : "복사 실패 — 길게 눌러 직접 복사해 주세요");
       });
-    });
-    document.getElementById("openForm").addEventListener("click", function(){
-      window.open(data.inquiry_url || "https://help.naver.com/inquiry/input.help?categoryNo=5228&serviceNo=5626&lang=ko", "_blank", "noopener");
     });
   }
 
