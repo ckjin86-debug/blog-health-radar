@@ -1,0 +1,61 @@
+{
+  "note": "네이버 검색 노출 제보 접수 이력. report_window_days 안에 제보한 글은 '바로 제보' 자동 추천에서 빠지고 대시보드에 '제보 완료 (대기 중)'으로 표시된다. 제보 후 7일이 지나도 여전히 미노출이면 다시 후보로 올라온다.",
+  "report_window_days": 7,
+  "inquiry_url": "https://help.naver.com/inquiry/input.help?categoryNo=5228&serviceNo=5626&lang=ko",
+  "items": [
+    {
+      "blog_id": "within718",
+      "log_no": "224494293359",
+      "url": "https://blog.naver.com/within718/224494293359",
+      "title": "세탁기 배수 안됨·겨울 동파 예방, 서비스 부르기 전 확인할 순서",
+      "published_text": "2026-11-27 10:58",
+      "reported_at": "2026-11-29T10:57:00+09:00",
+      "memo": "네이버 고객센터 검색 노출 제보 접수(게시물URL 1번 칸)"
+    },
+    {
+      "blog_id": "within718",
+      "log_no": "224493635504",
+      "url": "https://blog.naver.com/within718/224493635504",
+      "title": "데스커 3단 슬림서랍, 책상 옆 수납은 폭보다 동선이 먼저였습니다",
+      "published_text": "2026-11-26 21:08",
+      "reported_at": "2026-11-29T10:57:00+09:00",
+      "memo": "네이버 고객센터 검색 노출 제보 접수(게시물URL 2번 칸)"
+    },
+    {
+      "blog_id": "within718",
+      "log_no": "224492076976",
+      "url": "https://blog.naver.com/within718/224492076976",
+      "title": "바디럽 퓨어썸 필터 샤워기, '36,800원이면 끝?' 필터 3개입부터 따져봤습니다",
+      "published_text": "2026-11-25 21:35",
+      "reported_at": "2026-11-29T10:57:00+09:00",
+      "memo": "네이버 고객센터 검색 노출 제보 접수(게시물URL 3번 칸)"
+    },
+    {
+      "blog_id": "leejian-",
+      "log_no": "224494294852",
+      "url": "https://blog.naver.com/leejian-/224494294852",
+      "title": "거실 간접조명 색온도·위치 비교, 같은 방이 달라지는 기준",
+      "published_text": "2026-11-27 10:59",
+      "reported_at": "2026-11-29T11:06:00+09:00",
+      "memo": "네이버 고객센터 검색 노출 제보 접수(게시물URL 1번 칸)"
+    },
+    {
+      "blog_id": "leejian-",
+      "log_no": "224493393872",
+      "url": "https://blog.naver.com/leejian-/224493393872",
+      "title": "퇴직 후 연말정산, 환급받을 돈은 '결정세액'부터",
+      "published_text": "2026-11-26 17:50",
+      "reported_at": "2026-11-29T11:06:00+09:00",
+      "memo": "네이버 고객센터 검색 노출 제보 접수(게시물URL 2번 칸)"
+    },
+    {
+      "blog_id": "leejian-",
+      "log_no": "224492542527",
+      "url": "https://blog.naver.com/leejian-/224492542527",
+      "title": "소파 테이블 원형 사각형, 같은 폭인데 동선이 달라지는 이유",
+      "published_text": "2026-11-26 08:16",
+      "reported_at": "2026-11-29T11:06:00+09:00",
+      "memo": "네이버 고객센터 검색 노출 제보 접수(게시물URL 3번 칸)"
+    }
+  ]
+}

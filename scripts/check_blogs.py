@@ -159,6 +159,79 @@ def naver_log_no(link: str) -> str:
     return m.group(1) if m else ""
 
 
+# ---------------------------------------------------------------- 제보 이력
+
+def parse_iso(value) -> datetime | None:
+    """'2026-11-29T10:57:00+09:00' / '2026-11-29' 같은 문자열을 KST datetime 으로."""
+    if not value:
+        return None
+    text = str(value).strip().replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=KST)
+    return dt.astimezone(KST)
+
+
+def load_reported(path: str) -> dict:
+    """제보 완료 이력(config/reported.json)을 log_no·url 로 찾을 수 있게 읽는다.
+    파일이 없으면 빈 이력으로 동작한다(제보 기능 자체는 그대로)."""
+    empty = {"window_days": 7, "by_log_no": {}, "by_url": {}, "items": []}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    except FileNotFoundError:
+        return empty
+    except Exception as err:
+        log(f"제보 이력({path})을 읽지 못했습니다: {err}")
+        return empty
+
+    by_log_no: dict[str, dict] = {}
+    by_url: dict[str, dict] = {}
+    items: list[dict] = []
+    for raw in cfg.get("items", []):
+        if not isinstance(raw, dict) or not raw.get("url"):
+            continue
+        rec = dict(raw)
+        rec["log_no"] = str(raw.get("log_no") or naver_log_no(rec["url"]) or "")
+        rec["reported_dt"] = parse_iso(raw.get("reported_at"))
+        items.append(rec)
+        if rec["log_no"]:
+            by_log_no[rec["log_no"]] = rec
+        by_url[rec["url"]] = rec
+
+    try:
+        window = int(cfg.get("report_window_days", 7))
+    except (TypeError, ValueError):
+        window = 7
+    return {"window_days": max(window, 0), "by_log_no": by_log_no, "by_url": by_url, "items": items}
+
+
+def is_reported_waiting(rec: dict | None, now: datetime, window_days: int) -> bool:
+    """제보한 지 window_days 이내면 True — 그동안은 다시 제보 대상으로 올리지 않는다."""
+    if not rec or not rec.get("reported_dt"):
+        return False
+    return now - rec["reported_dt"] <= timedelta(days=window_days)
+
+
+def annotate_reported(posts: list[dict], reported: dict, now: datetime) -> None:
+    """각 글에 제보 이력(reported_at)과 '제보 후 대기 중' 여부를 붙인다."""
+    window_days = reported["window_days"]
+    for post in posts:
+        rec = reported["by_log_no"].get(post.get("log_no") or "") or reported["by_url"].get(post.get("url") or "")
+        if not rec:
+            post["reported_at"] = None
+            post["reported_text"] = None
+            post["reported_waiting"] = False
+            continue
+        when = rec.get("reported_dt")
+        post["reported_at"] = iso(when) if when else str(rec.get("reported_at") or "")
+        post["reported_text"] = when.strftime("%m/%d %H:%M") if when else ""
+        post["reported_waiting"] = is_reported_waiting(rec, now, window_days)
+
+
 # ---------------------------------------------------------------- 노출 확인
 
 
@@ -296,7 +369,9 @@ def load_previous(path: str) -> dict:
     return known
 
 
-def collect_naver(cfg: dict, now: datetime, do_search: bool, prev: dict | None = None) -> tuple[list[dict], dict]:
+def collect_naver(
+    cfg: dict, now: datetime, do_search: bool, prev: dict | None = None, reported: dict | None = None
+) -> tuple[list[dict], dict]:
     limit = cfg.get("recent_limit", 10)
     pending_h = cfg.get("pending_hours", 24)
     search_cfg = cfg.get("search", {})
@@ -322,6 +397,7 @@ def collect_naver(cfg: dict, now: datetime, do_search: bool, prev: dict | None =
             "count_today": 0,
             "count_yesterday": 0,
             "exposure": {"checked": 0, "exposed": 0, "missing": 0, "ratio": None},
+            "reported_waiting": 0,
             "last_published_at": None,
             "days_since_last": None,
             "status": "unknown",
@@ -363,6 +439,11 @@ def collect_naver(cfg: dict, now: datetime, do_search: bool, prev: dict | None =
             entry["last_published_at"] = entry["posts"][0]["published_at"]
             entry["days_since_last"] = round(entry["posts"][0]["age_hours"] / 24, 1)
 
+        # 제보 완료 이력(config/reported.json) — 이미 제보한 글은 다시 추천하지 않는다.
+        if reported:
+            annotate_reported(entry["posts"], reported, now)
+        entry["reported_waiting"] = sum(1 for p in entry["posts"] if p.get("reported_waiting"))
+
         # 24시간이 지난 글만 검색 노출을 확인한다(그 전 글은 ⏳).
         if do_search:
             for post in entry["posts"]:
@@ -395,6 +476,8 @@ def collect_naver(cfg: dict, now: datetime, do_search: bool, prev: dict | None =
         }
         blocked = bool(entry["posts"]) and not checked and any(p["state"] == "unknown" for p in entry["posts"])
         entry["status"], entry["status_reason"] = status_of_channel(ch, entry["posts"], entry["count_today"], blocked)
+        if entry["reported_waiting"]:
+            entry["status_reason"] += f" — 제보 {entry['reported_waiting']}건 처리 대기"
         log(
             f"[{blog_id}] {entry['status']:6s} 오늘 {entry['count_today']}편 · "
             f"노출 {entry['exposure']['exposed']}/{entry['exposure']['checked']} · {entry['status_reason']}"
@@ -459,10 +542,13 @@ def collect_blogspot(cfg: dict, now: datetime) -> list[dict]:
     return channels
 
 
-def build_report_candidates(naver_channels: list[dict], min_hours: int) -> list[dict]:
+def build_report_candidates(naver_channels: list[dict], min_hours: int, window_days: int = 7) -> list[dict]:
+    """48시간 넘게 미노출인 글 중, 최근 window_days 안에 제보하지 않은 것만 올린다."""
     candidates = []
     for ch in naver_channels:
         for post in ch["posts"]:
+            if post.get("reported_waiting"):
+                continue
             if post["state"] == "missing" and post["age_hours"] >= min_hours:
                 candidates.append(
                     {
@@ -481,6 +567,41 @@ def build_report_candidates(naver_channels: list[dict], min_hours: int) -> list[
     return candidates
 
 
+def build_reported_recent(reported: dict, naver_channels: list[dict], now: datetime) -> list[dict]:
+    """제보 후 window_days 이내인 글 목록(대시보드 '제보 완료 · 대기 중' 영역)."""
+    posts: dict[str, dict] = {}
+    channel_names: dict[str, str] = {}
+    for ch in naver_channels:
+        channel_names[ch["id"]] = ch["name"]
+        for post in ch["posts"]:
+            posts[post.get("log_no") or ""] = post
+            posts[post.get("url") or ""] = post
+
+    recent = []
+    for rec in reported["items"]:
+        if not is_reported_waiting(rec, now, reported["window_days"]):
+            continue
+        post = posts.get(rec["log_no"]) or posts.get(rec["url"]) or {}
+        when: datetime | None = rec.get("reported_dt")
+        recent.append(
+            {
+                "blog_id": rec.get("blog_id", ""),
+                "channel_name": channel_names.get(rec.get("blog_id", ""), rec.get("blog_id", "")),
+                "log_no": rec["log_no"],
+                "url": rec["url"],
+                "title": post.get("title") or rec.get("title") or "",
+                "published_text": post.get("published_text") or rec.get("published_text") or "",
+                "reported_at": iso(when) if when else str(rec.get("reported_at") or ""),
+                "reported_text": when.strftime("%m/%d %H:%M") if when else "",
+                "days_ago": round((now - when).total_seconds() / 86400, 1) if when else None,
+                "in_rss": bool(post),
+                "state": post.get("state") or "missing",
+            }
+        )
+    recent.sort(key=lambda r: r["reported_at"], reverse=True)
+    return recent
+
+
 def main() -> int:
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     parser = argparse.ArgumentParser(description="블로그 헬스 레이더 수집기")
@@ -489,6 +610,11 @@ def main() -> int:
     parser.add_argument("--no-search", action="store_true", help="네이버 검색 노출 확인을 건너뛴다(빠른 점검용)")
     parser.add_argument("--only", default="", help="쉼표로 구분한 채널 id만 점검")
     parser.add_argument("--no-carry-over", action="store_true", help="차단 시 직전 판정을 이어 쓰지 않는다")
+    parser.add_argument(
+        "--reported",
+        default=os.path.join(here, "config", "reported.json"),
+        help="제보 완료 이력 파일(기본 config/reported.json)",
+    )
     args = parser.parse_args()
 
     with open(args.config, encoding="utf-8") as fh:
@@ -503,13 +629,17 @@ def main() -> int:
     log(f"■ 점검 시작 {iso(now)} (KST)")
 
     prev = load_previous(args.out) if not args.no_carry_over else {}
+    reported = load_reported(args.reported)
+    if reported["items"]:
+        log(f"■ 제보 이력 {len(reported['items'])}건 (최근 {reported['window_days']}일 제외 기준)")
     naver_channels, search_results = collect_naver(
-        cfg["naver"], now, do_search=not args.no_search, prev=prev
+        cfg["naver"], now, do_search=not args.no_search, prev=prev, reported=reported
     )
     blogspot_channels = collect_blogspot(cfg["blogspot"], now)
 
     min_hours = cfg["naver"].get("report_min_hours", 48)
-    report_candidates = build_report_candidates(naver_channels, min_hours)
+    report_candidates = build_report_candidates(naver_channels, min_hours, reported["window_days"])
+    reported_recent = build_reported_recent(reported, naver_channels, now)
 
     all_channels = naver_channels + blogspot_channels
     counts = {"green": 0, "yellow": 0, "orange": 0, "red": 0, "unknown": 0}
@@ -543,6 +673,7 @@ def main() -> int:
             "pending_hours": cfg["naver"].get("pending_hours", 24),
             "report_min_hours": min_hours,
             "report_max_items": 3,
+            "report_window_days": reported["window_days"],
         },
         "summary": {
             "channels_total": len(all_channels),
@@ -557,10 +688,12 @@ def main() -> int:
             "today_posts_total": sum(c["count_today"] for c in all_channels),
             "yesterday_posts_total": sum(c["count_yesterday"] for c in all_channels),
             "report_candidates": len(report_candidates),
+            "reported_waiting": len(reported_recent),
         },
         "naver_channels": naver_channels,
         "blogspot_channels": blogspot_channels,
         "report_candidates": report_candidates,
+        "reported_recent": reported_recent,
         "inquiry_url": "https://help.naver.com/inquiry/input.help?categoryNo=5228&serviceNo=5626&lang=ko",
     }
 
@@ -573,6 +706,7 @@ def main() -> int:
         "■ 완료 — 상태 "
         + " ".join(f"{k}:{v}" for k, v in counts.items())
         + f" · 오늘 발행 {data['summary']['today_posts_total']}편 · 제보 후보 {len(report_candidates)}건"
+        + f" · 제보 후 대기 {len(reported_recent)}건"
     )
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -591,7 +725,7 @@ def write_step_summary(path: str, data: dict) -> None:
         f"- 오늘 발행: **{s['today_posts_total']}편** (네이버 {s['today_posts_naver']} · 블로그스팟 {s['today_posts_blogspot']})",
         f"- 상태: 정상 {s['green']} · 주의 {s['yellow']} · 부분누락 {s['orange']} · 통누락/중단 {s['red']} · 확인불가 {s['unknown']}",
         f"- 검색 확인: 요청 {data['naver_search']['requested']}건 / 노출 {data['naver_search']['exposed']} / 미노출 {data['naver_search']['missing']} / 실패 {data['naver_search']['unknown']}",
-        f"- 48시간 초과 미노출(제보 후보): **{s['report_candidates']}건**",
+        f"- 48시간 초과 미노출(제보 후보): **{s['report_candidates']}건** (제보 후 대기 {s.get('reported_waiting', 0)}건은 제외)",
         "",
         "| 채널 | 상태 | 오늘/권장 | 최근 노출 | 비고 |",
         "| --- | --- | --- | --- | --- |",
@@ -612,6 +746,10 @@ def write_step_summary(path: str, data: dict) -> None:
         lines += ["", "### 📩 제보 후보", ""]
         for c in data["report_candidates"][:10]:
             lines.append(f"- [{c['channel_name']}] {c['title']} — {c['url']} ({c['age_days']}일 경과)")
+    if data.get("reported_recent"):
+        lines += ["", "### ✅ 제보 완료 · 처리 대기", ""]
+        for r in data["reported_recent"][:10]:
+            lines.append(f"- [{r['channel_name']}] {r['title']} — {r['url']} ({r['reported_text']} 제보)")
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
