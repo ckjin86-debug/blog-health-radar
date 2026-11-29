@@ -1,0 +1,91 @@
+{
+  "timezone": "Asia/Seoul",
+  "naver": {
+    "recent_limit": 10,
+    "pending_hours": 24,
+    "report_min_hours": 48,
+    "search": {
+      "min_delay_sec": 0.5,
+      "max_delay_sec": 0.8,
+      "max_retries": 1
+    },
+    "channels": [
+      {
+        "id": "day_of_mylife",
+        "name": "DAY",
+        "theme": "여행",
+        "daily_target": 1,
+        "daily_max": 2,
+        "quota_label": "하루 1~2편"
+      },
+      {
+        "id": "in2man",
+        "name": "IN2MAN",
+        "theme": "취향 · 향수 · 주류",
+        "daily_target": 1,
+        "daily_max": 2,
+        "quota_label": "하루 1~2편"
+      },
+      {
+        "id": "bbinvest_",
+        "name": "BB",
+        "theme": "투자 · 공시",
+        "daily_target": 1,
+        "daily_max": 1,
+        "quota_label": "하루 1편"
+      },
+      {
+        "id": "ckjin86",
+        "name": "CK",
+        "theme": "가전 비교",
+        "daily_target": 1,
+        "daily_max": 1,
+        "quota_label": "하루 1편"
+      },
+      {
+        "id": "within718",
+        "name": "WITH",
+        "theme": "생활",
+        "daily_target": 0,
+        "daily_max": 0,
+        "quota_label": "회복 전까지 0편",
+        "rest": true
+      },
+      {
+        "id": "leejian-",
+        "name": "LKJ",
+        "theme": "인생 · 리빙",
+        "daily_target": 0,
+        "daily_max": 0,
+        "quota_label": "회복 전까지 0편",
+        "rest": true
+      }
+    ]
+  },
+  "blogspot": {
+    "recent_limit": 10,
+    "channels": [
+      {
+        "id": "www.kkomccom.com",
+        "name": "꼼꼼",
+        "theme": "공시 · 투자 해설",
+        "daily_target": 1,
+        "quota_label": "하루 1편"
+      },
+      {
+        "id": "life.kkomccom.com",
+        "name": "꼼꼼 라이프",
+        "theme": "리빙 · 생활",
+        "daily_target": 1,
+        "quota_label": "하루 1편"
+      },
+      {
+        "id": "en.kkomccom.com",
+        "name": "K-Market Brief",
+        "theme": "영문 · 한국 시장",
+        "daily_target": 1,
+        "quota_label": "하루 1편"
+      }
+    ]
+  }
+}

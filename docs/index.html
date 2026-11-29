@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1117" />
+<title>🚦 블로그 헬스 레이더</title>
+<style>
+  :root{
+    --bg:#0b0f14; --bg2:#111823; --card:#151d29; --card2:#1b2534;
+    --line:#243044; --line2:#2e3d55;
+    --tx:#e8eef7; --tx2:#9fb0c7; --tx3:#6d7f96;
+    --green:#34d399; --green-bg:rgba(52,211,153,.12);
+    --yellow:#fbbf24; --yellow-bg:rgba(251,191,36,.13);
+    --orange:#fb923c; --orange-bg:rgba(251,146,60,.14);
+    --red:#f87171; --red-bg:rgba(248,113,113,.14);
+    --gray:#7d8ea6; --gray-bg:rgba(125,142,166,.14);
+    --accent:#60a5fa;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -200px,#16233a 0%,var(--bg) 60%) no-repeat, var(--bg);
+    color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.5; font-size:15px; letter-spacing:-.01em;
+    padding:0 0 env(safe-area-inset-bottom);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 60px}
+
+  /* header */
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+  .title{display:flex;gap:12px;align-items:center}
+  .title h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.03em}
+  .title p{margin:2px 0 0;color:var(--tx2);font-size:12.5px}
+  .lamp{font-size:26px;line-height:1;filter:drop-shadow(0 0 12px rgba(96,165,250,.45))}
+  .stamp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .chip{
+    display:inline-flex;gap:6px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 11px;font-size:12px;color:var(--tx2);white-space:nowrap
+  }
+  .chip b{color:var(--tx);font-weight:700}
+  .chip.stale{border-color:#7c4a12;background:#2a1c0a;color:#fbbf24}
+  button{
+    font-family:inherit;font-size:12.5px;color:var(--tx);background:var(--card);
+    border:1px solid var(--line2);border-radius:10px;padding:7px 12px;cursor:pointer;
+    transition:background .15s,border-color .15s,transform .05s;
+  }
+  button:hover{background:var(--card2);border-color:#3d5170}
+  button:active{transform:translateY(1px)}
+  button.primary{background:#1d4ed8;border-color:#2563eb;color:#fff;font-weight:700}
+  button.primary:hover{background:#2563eb}
+  button.ghost{background:transparent}
+
+  /* summary */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+  .stat .k{font-size:11px;color:var(--tx3);margin-bottom:3px}
+  .stat .v{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .stat .v small{font-size:11.5px;font-weight:600;color:var(--tx3);margin-left:2px}
+  .stat.ok .v{color:var(--green)} .stat.warn .v{color:var(--yellow)}
+  .stat.bad .v{color:var(--red)} .stat.mid .v{color:var(--orange)}
+  .stat.na .v{color:var(--gray)}
+
+  /* report box */
+  .report{
+    background:linear-gradient(180deg,rgba(251,146,60,.10),rgba(251,146,60,.03));
+    border:1px solid rgba(251,146,60,.42);border-radius:16px;padding:14px;margin-bottom:20px
+  }
+  .report h2{margin:0 0 3px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px}
+  .report .sub{font-size:12px;color:#d8b48a;margin:0 0 11px}
+  .report .none{color:var(--tx2);font-size:13px;padding:8px 0}
+  .rep-list{list-style:none;margin:0 0 11px;padding:0;display:flex;flex-direction:column;gap:7px}
+  .rep-list li{
+    display:flex;gap:9px;align-items:flex-start;background:rgba(0,0,0,.22);
+    border:1px solid rgba(251,146,60,.22);border-radius:11px;padding:9px 10px
+  }
+  .rep-list li.sel{border-color:rgba(251,146,60,.6);background:rgba(251,146,60,.09)}
+  .rep-list input{margin:3px 0 0;width:16px;height:16px;accent-color:#fb923c;flex:0 0 auto}
+  .rep-list .meta{min-width:0;flex:1}
+  .rep-list .tag{font-size:10.5px;color:#f6c79a;background:rgba(251,146,60,.16);border-radius:6px;padding:1px 6px;margin-right:5px}
+  .rep-list .t{font-size:13px;font-weight:600;display:block;line-height:1.35;
+    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .rep-list .u{font-size:11px;color:var(--tx3);word-break:break-all}
+  .rep-actions{display:flex;flex-wrap:wrap;gap:7px}
+  .hint{font-size:11.5px;color:var(--tx3);margin:9px 0 0}
+
+  /* sections */
+  .sec{display:flex;align-items:baseline;gap:9px;margin:6px 0 10px}
+  .sec h2{margin:0;font-size:15px;font-weight:800}
+  .sec .cap{font-size:12px;color:var(--tx3)}
+  .sec .spacer{flex:1}
+  .toggle{font-size:11.5px;padding:5px 10px}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .card.s-red{border-color:rgba(248,113,113,.45)}
+  .card.s-orange{border-color:rgba(251,146,60,.40)}
+  .card.s-yellow{border-color:rgba(251,191,36,.32)}
+  .ch{display:flex;align-items:center;gap:9px;padding:12px 13px 10px}
+  .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+  .s-green .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+  .s-yellow .dot{background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+  .s-orange .dot{background:var(--orange);box-shadow:0 0 10px var(--orange)}
+  .s-red .dot{background:var(--red);box-shadow:0 0 10px var(--red)}
+  .s-unknown .dot{background:var(--gray)}
+  .ch .names{min-width:0;flex:1}
+  .ch .n{font-weight:800;font-size:14.5px;letter-spacing:-.02em}
+  .ch .n span{font-weight:500;color:var(--tx3);font-size:11.5px;margin-left:5px}
+  .ch .theme{font-size:11.5px;color:var(--tx2);margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .badge.s-green{background:var(--green-bg);color:var(--green)}
+  .badge.s-yellow{background:var(--yellow-bg);color:var(--yellow)}
+  .badge.s-orange{background:var(--orange-bg);color:var(--orange)}
+  .badge.s-red{background:var(--red-bg);color:var(--red)}
+  .badge.s-unknown{background:var(--gray-bg);color:var(--gray)}
+
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .nums div{background:var(--card);padding:9px 10px}
+  .nums .lab{font-size:10.5px;color:var(--tx3)}
+  .nums .val{font-size:15.5px;font-weight:800;margin-top:1px;letter-spacing:-.02em}
+  .nums .val em{font-style:normal;color:var(--tx3);font-weight:600;font-size:11.5px}
+  .nums .val.hit{color:var(--green)} .nums .val.miss{color:var(--red)}
+  .reason{font-size:11.5px;color:var(--tx2);padding:9px 13px;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.012)}
+  .reason b{color:var(--tx)}
+
+  .posts{list-style:none;margin:0;padding:5px 0 7px;flex:1}
+  .posts li{display:flex;gap:7px;align-items:flex-start;padding:6px 13px;font-size:12.5px}
+  .posts li:hover{background:rgba(255,255,255,.03)}
+  .posts .ic{flex:0 0 15px;font-size:11.5px;line-height:1.5;text-align:center;opacity:.95}
+  .posts .body{min-width:0;flex:1}
+  .posts .pt{color:var(--tx);display:block;line-height:1.35;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .posts li.miss .pt{color:#ffd7d7}
+  .posts .pd{font-size:10.5px;color:var(--tx3);margin-top:1px}
+  .empty{font-size:12px;color:var(--tx3);padding:12px 13px}
+
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;color:var(--tx3);font-size:11.5px}
+  footer details{margin-bottom:8px}
+  footer summary{cursor:pointer;color:var(--tx2);font-size:12.5px;font-weight:600}
+  footer ul{margin:8px 0 0;padding-left:18px;line-height:1.7}
+  footer code{background:#0d141d;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:11px}
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#1d4ed8;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
+    transition:opacity .2s,transform .2s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5)
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .loading{padding:40px 0;text-align:center;color:var(--tx2);font-size:13px}
+  .errbox{background:var(--red-bg);border:1px solid rgba(248,113,113,.4);border-radius:14px;padding:14px;font-size:13px;color:#ffd7d7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title">
+      <div class="lamp">🚦</div>
+      <div>
+        <h1>블로그 헬스 레이더</h1>
+        <p>네이버 6 · 블로그스팟 3 — 발행량 · 검색 노출 · 제보 후보</p>
+      </div>
+    </div>
+    <div class="stamp">
+      <span class="chip" id="stamp">불러오는 중…</span>
+      <button id="reload" class="ghost" title="새로고침">↻ 새로고침</button>
+    </div>
+  </header>
+
+  <div id="app">
+    <div class="loading">데이터를 불러오는 중…</div>
+  </div>
+
+  <footer>
+    <details open>
+      <summary>판정 기준</summary>
+      <ul>
+        <li><b>🟢 정상</b> — 최근 글이 모두 네이버 블로그 검색에 노출되고, 오늘 권장 발행량을 채움</li>
+        <li><b>🟡 주의</b> — 발행은 이어지지만 오늘 권장량 미달</li>
+        <li><b>🟠 부분 누락</b> — 최근 글 일부가 네이버 검색에 안 잡힘</li>
+        <li><b>🔴 통누락 · 중단</b> — 최근 글이 전부 안 잡히거나, 2일 이상 발행이 끊김</li>
+        <li>글 올린 지 <b>24시간 미만</b>은 색인 대기로 보고 판정에서 제외(⏳). <b>48시간</b>이 지나도 안 잡히면 제보 후보로 올라갑니다.</li>
+        <li>블로그스팟 3곳은 발행 주기만 봅니다(네이버 검색 노출 점검 대상 아님).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>데이터 · 자동 점검</summary>
+      <ul>
+        <li>수집: 네이버 RSS(<code>rss.blog.naver.com/&lt;id&gt;.xml</code>), 블로그스팟 RSS(<code>/feeds/posts/default?alt=rss</code>)</li>
+        <li>노출 확인: <code>search.naver.com</code> 블로그 검색 결과 HTML에 글 번호(logNo)가 있는지 확인</li>
+        <li>원본 데이터: <a href="./data.json" target="_blank" rel="noopener"><code>data.json</code></a> · 저장소: <a id="repolink" href="https://github.com/ckjin86-debug/blog-health-radar" target="_blank" rel="noopener">ckjin86-debug/blog-health-radar</a></li>
+        <li>제보 폼: <a href="https://help.naver.com/inquiry/input.help?categoryNo=5228&amp;serviceNo=5626&amp;lang=ko" target="_blank" rel="noopener">네이버 검색 노출 문의</a></li>
+      </ul>
+    </details>
+    <p style="margin:12px 0 0">모든 시각은 한국 시간(KST) 기준입니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var STATUS = {
+    green:  {label:"정상",     icon:"🟢"},
+    yellow: {label:"주의",     icon:"🟡"},
+    orange: {label:"부분 누락", icon:"🟠"},
+    red:    {label:"통누락·중단", icon:"🔴"},
+    unknown:{label:"확인 불가", icon:"⚪"}
+  };
+  var data = null;
+  var selection = [];        // 선택된 제보 후보 url
+  var onlyMissing = false;
+
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function relTime(h){
+    if(h==null) return "";
+    if(h < 1) return Math.max(1,Math.round(h*60)) + "분 전";
+    if(h < 24) return Math.round(h) + "시간 전";
+    var d = h/24;
+    if(d < 10) return (Math.round(d*10)/10) + "일 전";
+    return Math.round(d) + "일 전";
+  }
+  function stampText(iso){
+    if(!iso) return "기록 없음";
+    var d = new Date(iso);
+    var days = ["일","월","화","수","목","금","토"];
+    var hh = String(d.getHours()).padStart(2,"0");
+    var mm = String(d.getMinutes()).padStart(2,"0");
+    return "마지막 점검 " + (d.getMonth()+1) + "/" + d.getDate() + "(" + days[d.getDay()] + ") " + hh + ":" + mm;
+  }
+  function ageHours(iso){ return (Date.now() - new Date(iso).getTime())/3600000; }
+
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(fallback);
+    }
+    return Promise.resolve(fallback());
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+  }
+
+  function statusClass(s){ return "s-" + (STATUS[s] ? s : "unknown"); }
+
+  /* ---------------- 제보 후보 ---------------- */
+  function candidates(){
+    var list = (data.report_candidates || []).slice();
+    return list;
+  }
+  function autoSelect(list){
+    var max = (data.rules && data.rules.report_max_items) || 3;
+    var picked = list.slice(0, max);       // 가장 오래된 순(오래 방치될수록 급함)
+    selection = picked.map(function(c){ return c.url; });
+  }
+  function reportMessage(){
+    var picked = candidates().filter(function(c){ return selection.indexOf(c.url) !== -1; });
+    var lines = ["안녕하세요. 네이버 블로그 검색 노출 관련 문의드립니다.", ""];
+    lines.push("아래 글들이 발행 후 48시간이 지나도 네이버 블로그 검색 결과에 노출되지 않아 확인을 요청드립니다.");
+    lines.push("");
+    picked.forEach(function(c,i){
+      lines.push((i+1) + ". " + c.title);
+      lines.push("   " + c.url + "  (" + c.channel_name + " · " + c.published_text + " 발행)");
+    });
+    lines.push("");
+    lines.push("각 글은 블로그에서 정상 확인되며, 검색에서만 조회되지 않습니다. 색인 상태 점검 부탁드립니다.");
+    return lines.join("\n");
+  }
+
+  function renderReport(){
+    var list = candidates();
+    var max = (data.rules && data.rules.report_max_items) || 3;
+    var box = document.getElementById("reportbox");
+    if(!box) return;
+    if(!list.length){
+      box.innerHTML =
+        '<h2>📮 바로 제보</h2>' +
+        '<p class="sub">48시간이 지나도 검색에 안 잡힌 글을 모아 네이버에 바로 알려주는 도구</p>' +
+        '<div class="none">지금은 제보할 글이 없습니다 — 48시간 넘은 미노출 글이 생기면 여기에 자동으로 올라옵니다. ✅</div>';
+      return;
+    }
+    var items = list.map(function(c){
+      var on = selection.indexOf(c.url) !== -1;
+      return '<li class="' + (on ? "sel" : "") + '" data-url="' + esc(c.url) + '">' +
+        '<input type="checkbox" ' + (on ? "checked" : "") + ' data-url="' + esc(c.url) + '" aria-label="' + esc(c.title) + ' 선택">' +
+        '<div class="meta">' +
+          '<span class="t"><span class="tag">' + esc(c.channel_name) + '</span>' + esc(c.title) + '</span>' +
+          '<span class="u">' + esc(c.url) + ' · ' + relTime(c.age_hours) + ' 경과</span>' +
+        '</div></li>';
+    }).join("");
+
+    box.innerHTML =
+      '<h2>📮 바로 제보</h2>' +
+      '<p class="sub">48시간이 지나도 검색에 안 잡힌 글 ' + list.length + '건 · 최대 ' + max + '건까지 골라 복사 → 네이버 문의 폼에 붙여넣기</p>' +
+      '<ul class="rep-list">' + items + '</ul>' +
+      '<div class="rep-actions">' +
+        '<button class="primary" id="copyUrls">📋 제보용 URL ' + selection.length + '건 복사</button>' +
+        '<button id="copyMsg">📝 제보 문구 복사</button>' +
+        '<button id="openForm">📩 네이버 검색 노출 제보 폼 열기</button>' +
+      '</div>' +
+      '<p class="hint">체크박스로 원하는 1~' + max + '건을 직접 고를 수 있습니다. 기본값은 가장 오래 방치된 순서입니다.</p>';
+
+    box.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+      cb.addEventListener("change", function(){
+        var url = cb.getAttribute("data-url");
+        if(cb.checked){
+          if(selection.length >= max){
+            cb.checked = false;
+            toast("최대 " + max + "건까지 고를 수 있습니다");
+            return;
+          }
+          selection.push(url);
+        } else {
+          selection = selection.filter(function(u){ return u !== url; });
+        }
+        cb.closest("li").classList.toggle("sel", cb.checked);
+        var btn = document.getElementById("copyUrls");
+        if(btn) btn.textContent = "📋 제보용 URL " + selection.length + "건 복사";
+      });
+    });
+    document.getElementById("copyUrls").addEventListener("click", function(){
+      if(!selection.length){ toast("복사할 글을 먼저 골라주세요"); return; }
+      var text = candidates().filter(function(c){ return selection.indexOf(c.url) !== -1; })
+                             .map(function(c){ return c.url; }).join("\n");
+      copyText(text).then(function(ok){
+        toast(ok ? "URL " + selection.length + "건을 복사했습니다" : "복사 실패 — 길게 눌러 직접 복사해 주세요");
+      });
+    });
+    document.getElementById("copyMsg").addEventListener("click", function(){
+      if(!selection.length){ toast("복사할 글을 먼저 골라주세요"); return; }
+      copyText(reportMessage()).then(function(ok){
+        toast(ok ? "제보 문구를 복사했습니다" : "복사 실패 — 길게 눌러 직접 복사해 주세요");
+      });
+    });
+    document.getElementById("openForm").addEventListener("click", function(){
+      window.open(data.inquiry_url || "https://help.naver.com/inquiry/input.help?categoryNo=5228&serviceNo=5626&lang=ko", "_blank", "noopener");
+    });
+  }
+
+  /* ---------------- 카드 ---------------- */
+  function naverCard(ch){
+    var st = STATUS[ch.status] ? ch.status : "unknown";
+    var ex = ch.exposure || {checked:0, exposed:0, missing:0};
+    var pending = (ch.posts || []).filter(function(p){ return p.state === "pending"; }).length;
+    var shown = (ch.posts || []).filter(function(p){ return !onlyMissing || p.state === "missing"; });
+    var target = ch.daily_target || 0;
+    var quota = ch.quota_label || "";
+    var countVal = ch.count_today + '<em> / ' + (quota || (target + "편")) + '</em>';
+    var exposureVal = ex.checked
+      ? (ex.exposed + "<em>/" + ex.checked + "</em>" + (pending ? ' <em>+' + pending + '⏳</em>' : ""))
+      : '<span style="font-size:12px;color:var(--tx3)">—</span>';
+    var expClass = ex.checked ? (ex.missing ? "miss" : "hit") : "";
+
+    var rows = shown.map(function(p){
+      var icon = p.state === "ok" ? "✅" : p.state === "missing" ? "❌" : p.state === "pending" ? "⏳" : "⚪";
+      return '<li class="' + (p.state === "missing" ? "miss" : "") + '">' +
+        '<span class="ic">' + icon + '</span>' +
+        '<span class="body"><a class="pt" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
+        '<span class="pd">' + esc(p.published_text.slice(5)) + ' · ' + relTime(p.age_hours) + '</span></span></li>';
+    }).join("");
+    if(!rows){
+      rows = '<li class="empty">' + (onlyMissing ? "미노출 글이 없습니다 ✅" : "최근 글을 읽지 못했습니다") + '</li>';
+    }
+
+    return '<article class="card ' + statusClass(st) + '">' +
+      '<div class="ch">' +
+        '<span class="dot"></span>' +
+        '<div class="names"><div class="n">' + esc(ch.name) + '<span>@' + esc(ch.id) + '</span></div>' +
+        '<div class="theme">' + esc(ch.theme) + (ch.feed_title ? " · " + esc(ch.feed_title) : "") + '</div></div>' +
+        '<span class="badge ' + statusClass(st) + '">' + STATUS[st].icon + " " + STATUS[st].label + '</span>' +
+      '</div>' +
+      '<div class="nums">' +
+        '<div><div class="lab">오늘 발행 / 권장</div><div class="val">' + countVal + '</div></div>' +
+        '<div><div class="lab">최근 노출</div><div class="val ' + expClass + '">' + exposureVal + '</div></div>' +
+        '<div><div class="lab">마지막 발행</div><div class="val" style="font-size:13.5px">' +
+          (ch.posts && ch.posts.length ? relTime(ch.posts[0].age_hours) : "—") + '</div></div>' +
+      '</div>' +
+      '<div class="reason">' + esc(ch.status_reason || "") + '</div>' +
+      '<ul class="posts">' + rows + '</ul>' +
+    '</article>';
+  }
+
+  function blogspotCard(ch){
+    var st = STATUS[ch.status] ? ch.status : "unknown";
+    var shown = (ch.posts || []).slice(0, 5);
+    var rows = shown.map(function(p){
+      return '<li>' +
+        '<span class="ic">✅</span>' +
+        '<span class="body"><a class="pt" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
+        '<span class="pd">' + esc(p.published_text.slice(5)) + ' · ' + relTime(p.age_hours) + '</span></span></li>';
+    }).join("") || '<li class="empty">최근 글을 읽지 못했습니다</li>';
+
+    return '<article class="card ' + statusClass(st) + '">' +
+      '<div class="ch">' +
+        '<span class="dot"></span>' +
+        '<div class="names"><div class="n">' + esc(ch.name) + '<span>' + esc(ch.id) + '</span></div>' +
+        '<div class="theme">' + esc(ch.theme) + '</div></div>' +
+        '<span class="badge ' + statusClass(st) + '">' + STATUS[st].icon + " " + STATUS[st].label + '</span>' +
+      '</div>' +
+      '<div class="nums">' +
+        '<div><div class="lab">오늘 발행</div><div class="val">' + ch.count_today + '<em>편</em></div></div>' +
+        '<div><div class="lab">어제</div><div class="val">' + ch.count_yesterday + '<em>편</em></div></div>' +
+        '<div><div class="lab">마지막 발행</div><div class="val" style="font-size:13.5px">' +
+          (ch.posts && ch.posts.length ? relTime(ch.posts[0].age_hours) : "—") + '</div></div>' +
+      '</div>' +
+      '<div class="reason">' + esc(ch.status_reason || "") + '</div>' +
+      '<ul class="posts">' + rows + '</ul>' +
+    '</article>';
+  }
+
+  function render(){
+    var s = data.summary || {};
+    var stamp = document.getElementById("stamp");
+    var ageH = ageHours(data.generated_at);
+    stamp.innerHTML = "<b>" + stampText(data.generated_at) + "</b>" + (ageH > 8 ? " · 오래됨" : "");
+    stamp.className = "chip" + (ageH > 8 ? " stale" : "");
+
+    var html = "";
+    html += '<div class="stats">' +
+      '<div class="stat ok"><div class="k">정상</div><div class="v">' + (s.green||0) + '<small>곳</small></div></div>' +
+      '<div class="stat warn"><div class="k">주의</div><div class="v">' + (s.yellow||0) + '<small>곳</small></div></div>' +
+      '<div class="stat mid"><div class="k">부분 누락</div><div class="v">' + (s.orange||0) + '<small>곳</small></div></div>' +
+      '<div class="stat bad"><div class="k">통누락·중단</div><div class="v">' + (s.red||0) + '<small>곳</small></div></div>' +
+      '<div class="stat"><div class="k">오늘 총 발행</div><div class="v">' + (s.today_posts_total||0) + '<small>편</small></div></div>' +
+      '</div>';
+
+    html += '<section class="report" id="reportbox"></section>';
+
+    if(data.naver_search && data.naver_search.blocked){
+      html += '<div class="errbox" style="margin-bottom:16px">⚠️ 이번 점검에서 네이버 검색 확인이 차단되었습니다(요청 ' +
+        data.naver_search.requested + '건 중 응답 없음 ' + data.naver_search.unknown + '건). 노출 여부는 다음 점검에서 다시 확인합니다.</div>';
+    }
+
+    html += '<div class="sec"><h2>네이버 블로그</h2><span class="cap">6곳 · 발행 + 검색 노출</span>' +
+      '<span class="spacer"></span><button class="toggle ghost" id="onlyMissing">' +
+      (onlyMissing ? "전체 글 보기" : "❌ 미노출만 보기") + '</button></div>';
+    html += '<div class="cards">' + (data.naver_channels||[]).map(naverCard).join("") + '</div>';
+
+    html += '<div class="sec" style="margin-top:22px"><h2>블로그스팟</h2><span class="cap">3곳 · 발행 주기</span></div>';
+    html += '<div class="cards">' + (data.blogspot_channels||[]).map(blogspotCard).join("") + '</div>';
+
+    document.getElementById("app").innerHTML = html;
+    renderReport();
+    var t = document.getElementById("onlyMissing");
+    if(t) t.addEventListener("click", function(){ onlyMissing = !onlyMissing; render(); });
+  }
+
+  function load(){
+    var url = "./data.json?t=" + Date.now();
+    fetch(url, {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(json){
+        data = json;
+        autoSelect(candidates());
+        render();
+      })
+      .catch(function(e){
+        document.getElementById("app").innerHTML =
+          '<div class="errbox">데이터를 불러오지 못했습니다 (' + esc(e.message) + ').<br>' +
+          '아직 첫 자동 점검이 돌지 않았을 수 있습니다. 잠시 후 <b>↻ 새로고침</b>을 눌러 주세요.</div>';
+      });
+  }
+
+  document.getElementById("reload").addEventListener("click", function(){ location.reload(); });
+  load();
+})();
+</script>
+</body>
+</html>

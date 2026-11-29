@@ -1,0 +1,1184 @@
+{
+ "schema": 1,
+ "generated_at": "2026-11-29T11:35:24+09:00",
+ "generated_at_utc": "2026-11-29T02:35:24+00:00",
+ "timezone": "Asia/Seoul",
+ "runner": {
+  "where": "local",
+  "workflow_run": "",
+  "repo": "ckjin86-debug/blog-health-radar",
+  "search_skipped": false
+ },
+ "naver_search": {
+  "enabled": true,
+  "requested": 44,
+  "exposed": 26,
+  "missing": 18,
+  "unknown": 0,
+  "blocked": false
+ },
+ "rules": {
+  "pending_hours": 24,
+  "report_min_hours": 48,
+  "report_max_items": 3
+ },
+ "summary": {
+  "channels_total": 9,
+  "green": 5,
+  "yellow": 0,
+  "orange": 2,
+  "red": 2,
+  "unknown": 0,
+  "problem_channels": 4,
+  "today_posts_naver": 6,
+  "today_posts_blogspot": 3,
+  "today_posts_total": 9,
+  "yesterday_posts_total": 25,
+  "report_candidates": 12
+ },
+ "naver_channels": [
+  {
+   "id": "day_of_mylife",
+   "name": "DAY",
+   "theme": "여행",
+   "quota_label": "하루 1~2편",
+   "daily_target": 1,
+   "daily_max": 2,
+   "rest": false,
+   "feed_title": "떠나고 싶은 날",
+   "blog_url": "https://blog.naver.com/day_of_mylife",
+   "rss_url": "https://rss.blog.naver.com/day_of_mylife.xml",
+   "posts": [
+    {
+     "title": "인천여행 차이나타운 vs 송월동 동화마을, 겨울엔 주차·실내가 가릅니다",
+     "url": "https://blog.naver.com/day_of_mylife/224496672568",
+     "log_no": "224496672568",
+     "published_at": "2026-11-29T10:09:21+09:00",
+     "published_text": "2026-11-29 10:09",
+     "age_hours": 1.4,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "2026 해운대 빛축제 첫날, 구남로·해수욕장 출발 순서가 다른 이유",
+     "url": "https://blog.naver.com/day_of_mylife/224496368960",
+     "log_no": "224496368960",
+     "published_at": "2026-11-28T23:39:47+09:00",
+     "published_text": "2026-11-28 23:39",
+     "age_hours": 11.9,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "정선여행 겨울 레일바이크 하루 3회, 5일장까지 안 꼬이는 동선",
+     "url": "https://blog.naver.com/day_of_mylife/224496082611",
+     "log_no": "224496082611",
+     "published_at": "2026-11-28T18:02:42+09:00",
+     "published_text": "2026-11-28 18:02",
+     "age_hours": 17.5,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "제천여행 겨울 당일치기, 의림지보다 케이블카 먼저 가야 하는 이유",
+     "url": "https://blog.naver.com/day_of_mylife/224495508963",
+     "log_no": "224495508963",
+     "published_at": "2026-11-28T08:21:08+09:00",
+     "published_text": "2026-11-28 08:21",
+     "age_hours": 27.2,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "제천여행 겨울 당일치기, 의림지보다 케이블카 먼저 가야 하는 이유"
+    },
+    {
+     "title": "해돋이명소 2026 연말 일출, 지역별 도착 시간과 동선 정리",
+     "url": "https://blog.naver.com/day_of_mylife/224494798651",
+     "log_no": "224494798651",
+     "published_at": "2026-11-27T17:00:29+09:00",
+     "published_text": "2026-11-27 17:00",
+     "age_hours": 42.5,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "해돋이명소 2026 연말 일출, 지역별 도착 시간과 동선 정리"
+    },
+    {
+     "title": "오사카 자유여행, 맛집 리스트보다 권역 동선부터 나눠야 하는 이유",
+     "url": "https://blog.naver.com/day_of_mylife/224494294116",
+     "log_no": "224494294116",
+     "published_at": "2026-11-27T10:58:39+09:00",
+     "published_text": "2026-11-27 10:58",
+     "age_hours": 48.6,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "오사카 자유여행, 맛집 리스트보다 권역 동선부터 나눠야 하는 이유"
+    },
+    {
+     "title": "강원도 스키장 5곳 비교, 당일치기와 1박은 갈 곳이 다릅니다",
+     "url": "https://blog.naver.com/day_of_mylife/224494086426",
+     "log_no": "224494086426",
+     "published_at": "2026-11-27T08:14:51+09:00",
+     "published_text": "2026-11-27 08:14",
+     "age_hours": 51.3,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "강원도 스키장 5곳 비교, 당일치기와 1박은 갈 곳이 다릅니다"
+    },
+    {
+     "title": "교토 청수사 입장시간, 아침 6시와 8시의 차이",
+     "url": "https://blog.naver.com/day_of_mylife/224492783330",
+     "log_no": "224492783330",
+     "published_at": "2026-11-26T11:10:57+09:00",
+     "published_text": "2026-11-26 11:10",
+     "age_hours": 72.4,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "교토 청수사 입장시간, 아침 6시와 8시의 차이"
+    },
+    {
+     "title": "교토 후시미이나리 가는 법, ‘이나리역’과 ‘후시미이나리역’의 차이",
+     "url": "https://blog.naver.com/day_of_mylife/224492541589",
+     "log_no": "224492541589",
+     "published_at": "2026-11-26T08:15:02+09:00",
+     "published_text": "2026-11-26 08:15",
+     "age_hours": 75.3,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "교토 후시미이나리 가는 법, ‘이나리역’과 ‘후시미이나리역’의 차이"
+    },
+    {
+     "title": "국립중앙박물관 어린이박물관 예약, 12월부터 달라지는 ‘20분’ 규칙",
+     "url": "https://blog.naver.com/day_of_mylife/224491177444",
+     "log_no": "224491177444",
+     "published_at": "2026-11-25T11:02:45+09:00",
+     "published_text": "2026-11-25 11:02",
+     "age_hours": 96.5,
+     "state": "missing",
+     "exposed": false
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 3,
+   "exposure": {
+    "checked": 7,
+    "exposed": 6,
+    "missing": 1,
+    "ratio": 0.857
+   },
+   "last_published_at": "2026-11-29T10:09:21+09:00",
+   "days_since_last": 0.1,
+   "status": "orange",
+   "status_reason": "최근 7건 중 1건 검색 미노출 — 1건은 일시적일 수 있어 다음 점검에서 재확인",
+   "error": null
+  },
+  {
+   "id": "in2man",
+   "name": "IN2MAN",
+   "theme": "취향 · 향수 · 주류",
+   "quota_label": "하루 1~2편",
+   "daily_target": 1,
+   "daily_max": 2,
+   "rest": false,
+   "feed_title": "AFTER NOTE",
+   "blog_url": "https://blog.naver.com/in2man",
+   "rss_url": "https://rss.blog.naver.com/in2man.xml",
+   "posts": [
+    {
+     "title": "카발란 솔리스트 비노바리끄 vs 올로로소, '같은 도수'로 비교한다면?",
+     "url": "https://blog.naver.com/in2man/224496671124",
+     "log_no": "224496671124",
+     "published_at": "2026-11-29T10:07:45+09:00",
+     "published_text": "2026-11-29 10:07",
+     "age_hours": 1.4,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "아메리칸솔루션 그랜드마스터 고양이모래 12.6kg, ‘33,200원보다 먼저 볼 것’",
+     "url": "https://blog.naver.com/in2man/224496340473",
+     "log_no": "224496340473",
+     "published_at": "2026-11-28T23:09:38+09:00",
+     "published_text": "2026-11-28 23:09",
+     "age_hours": 12.4,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "세일러 만년필, 첫 한 자루 기준",
+     "url": "https://blog.naver.com/in2man/224496083640",
+     "log_no": "224496083640",
+     "published_at": "2026-11-28T18:03:56+09:00",
+     "published_text": "2026-11-28 18:03",
+     "age_hours": 17.5,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "40대 남자 향수, 고를 때 기준 5가지: 실패 없는 구매 판단 가이드",
+     "url": "https://blog.naver.com/in2man/224495507927",
+     "log_no": "224495507927",
+     "published_at": "2026-11-28T08:19:39+09:00",
+     "published_text": "2026-11-28 08:19",
+     "age_hours": 27.2,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "40대 남자 향수"
+    },
+    {
+     "title": "벤딕트 로버 캠핑웨건, ‘짐은 넉넉한데 보관은?’ 베이직패키지 119,000원",
+     "url": "https://blog.naver.com/in2man/224495291626",
+     "log_no": "224495291626",
+     "published_at": "2026-11-28T01:18:48+09:00",
+     "published_text": "2026-11-28 01:18",
+     "age_hours": 34.2,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "벤딕트 로버 캠핑웨건, ‘짐은 넉넉한데 보관은?’ 베이직패키지 119,000원"
+    },
+    {
+     "title": "콤마 로브 LOV01-2106 벽걸이 공기청정기, ‘바닥만 비우면 끝?’ 249,000원에 따져본 것",
+     "url": "https://blog.naver.com/in2man/224495122644",
+     "log_no": "224495122644",
+     "published_at": "2026-11-27T22:06:42+09:00",
+     "published_text": "2026-11-27 22:06",
+     "age_hours": 37.4,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "콤마 로브 LOV01-2106 벽걸이 공기청정기"
+    },
+    {
+     "title": "발렌타인17년 가격·맛 구조·대안, 사기 전 따질 4가지",
+     "url": "https://blog.naver.com/in2man/224494797160",
+     "log_no": "224494797160",
+     "published_at": "2026-11-27T16:59:21+09:00",
+     "published_text": "2026-11-27 16:59",
+     "age_hours": 42.5,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "발렌타인17년 가격·맛 구조·대안, 사기 전 따질 4가지"
+    },
+    {
+     "title": "딥티크 오르페옹 vs 탐다오, 겨울 첫 우디 향수 고르는 기준",
+     "url": "https://blog.naver.com/in2man/224494291302",
+     "log_no": "224494291302",
+     "published_at": "2026-11-27T10:56:59+09:00",
+     "published_text": "2026-11-27 10:56",
+     "age_hours": 48.6,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "딥티크 오르페옹 vs 탐다오, 겨울 첫 우디 향수 고르는 기준"
+    },
+    {
+     "title": "킬리안 엔젤스 쉐어 파라디, 큰 병이 꼭 이득은 아닌 이유",
+     "url": "https://blog.naver.com/in2man/224494085532",
+     "log_no": "224494085532",
+     "published_at": "2026-11-27T08:13:47+09:00",
+     "published_text": "2026-11-27 08:13",
+     "age_hours": 51.3,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "킬리안 엔젤스 쉐어 파라디, 큰 병이 꼭 이득은 아닌 이유"
+    },
+    {
+     "title": "제스파 뉴 레그라이너 컴팩트, 강도보다 자세가 먼저였습니다",
+     "url": "https://blog.naver.com/in2man/224493636346",
+     "log_no": "224493636346",
+     "published_at": "2026-11-26T21:09:05+09:00",
+     "published_text": "2026-11-26 21:09",
+     "age_hours": 62.4,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "제스파 뉴 레그라이너 컴팩트, 강도보다 자세가 먼저였습니다"
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 4,
+   "exposure": {
+    "checked": 7,
+    "exposed": 7,
+    "missing": 0,
+    "ratio": 1.0
+   },
+   "last_published_at": "2026-11-29T10:07:45+09:00",
+   "days_since_last": 0.1,
+   "status": "green",
+   "status_reason": "최근 7건 모두 검색 노출",
+   "error": null
+  },
+  {
+   "id": "bbinvest_",
+   "name": "BB",
+   "theme": "투자 · 공시",
+   "quota_label": "하루 1편",
+   "daily_target": 1,
+   "daily_max": 1,
+   "rest": false,
+   "feed_title": "향기로운 돈 이야기",
+   "blog_url": "https://blog.naver.com/bbinvest_",
+   "rss_url": "https://rss.blog.naver.com/bbinvest_.xml",
+   "posts": [
+    {
+     "title": "한국가스공사 3분기 실적, 해외 LNG 벌고 국내 미수금 쌓인 구조",
+     "url": "https://blog.naver.com/bbinvest_/224496671490",
+     "log_no": "224496671490",
+     "published_at": "2026-11-29T10:08:06+09:00",
+     "published_text": "2026-11-29 10:08",
+     "age_hours": 1.4,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "증여받은 땅, '2년' 기준 하나로 양도세 감면 되찾았다 — 조세심판원 결정",
+     "url": "https://blog.naver.com/bbinvest_/224496334126",
+     "log_no": "224496334126",
+     "published_at": "2026-11-28T23:02:51+09:00",
+     "published_text": "2026-11-28 23:02",
+     "age_hours": 12.5,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "해외주식 양도소득세 250만원 공제, 12월 29일과 30일의 차이",
+     "url": "https://blog.naver.com/bbinvest_/224496083169",
+     "log_no": "224496083169",
+     "published_at": "2026-11-28T18:03:23+09:00",
+     "published_text": "2026-11-28 18:03",
+     "age_hours": 17.5,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "LS전선주가 보고 LS 사기 전, 2,363억 공시에서 놓치는 3가지",
+     "url": "https://blog.naver.com/bbinvest_/224495508393",
+     "log_no": "224495508393",
+     "published_at": "2026-11-28T08:20:20+09:00",
+     "published_text": "2026-11-28 08:20",
+     "age_hours": 27.2,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "LS전선주가 보고 LS 사기 전, 2,363억 공시에서 놓치는 3가지"
+    },
+    {
+     "title": "고배당주 확인 기준, AJ네트웍스 분기배당 시가배당률과 기준일",
+     "url": "https://blog.naver.com/bbinvest_/224494797523",
+     "log_no": "224494797523",
+     "published_at": "2026-11-27T16:59:37+09:00",
+     "published_text": "2026-11-27 16:59",
+     "age_hours": 42.5,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "고배당주 확인 기준, AJ네트웍스 분기배당 시가배당률과 기준일"
+    },
+    {
+     "title": "전입신고 111일 걸렸는데 취득세 감면은 지켰다 — 조세심판원 결정",
+     "url": "https://blog.naver.com/bbinvest_/224494292429",
+     "log_no": "224494292429",
+     "published_at": "2026-11-27T10:57:39+09:00",
+     "published_text": "2026-11-27 10:57",
+     "age_hours": 48.6,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "전입신고 111일 걸렸는데 취득세 감면은 지켰다 — 조세심판원 결정"
+    },
+    {
+     "title": "제일기획 배당락일 2026, 자사주 소각과 매수 마감일 구분",
+     "url": "https://blog.naver.com/bbinvest_/224494084777",
+     "log_no": "224494084777",
+     "published_at": "2026-11-27T08:12:57+09:00",
+     "published_text": "2026-11-27 08:12",
+     "age_hours": 51.3,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "제일기획 배당락일 2026, 자사주 소각과 매수 마감일 구분"
+    },
+    {
+     "title": "상속주택 종부세 부과처분, 신고기한 전 등기로 뒤집혔다 — 조세심판원 결정",
+     "url": "https://blog.naver.com/bbinvest_/224493391537",
+     "log_no": "224493391537",
+     "published_at": "2026-11-26T17:49:19+09:00",
+     "published_text": "2026-11-26 17:49",
+     "age_hours": 65.7,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "상속주택 종부세 부과처분"
+    },
+    {
+     "title": "삼성E&A 세종 수주 7,103억, '19조'까지 얼마나 남았나",
+     "url": "https://blog.naver.com/bbinvest_/224492781925",
+     "log_no": "224492781925",
+     "published_at": "2026-11-26T11:10:04+09:00",
+     "published_text": "2026-11-26 11:10",
+     "age_hours": 72.4,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "삼성E&A 세종 수주 7,103억, '19조'까지 얼마나 남았나"
+    },
+    {
+     "title": "HD현대중공업 10월 매출 55.7% 증가, '합병 효과'부터 봐야 합니다",
+     "url": "https://blog.naver.com/bbinvest_/224492539482",
+     "log_no": "224492539482",
+     "published_at": "2026-11-26T08:12:56+09:00",
+     "published_text": "2026-11-26 08:12",
+     "age_hours": 75.3,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "HD현대중공업 10월 매출 55.7% 증가, '합병 효과'부터 봐야 합니다"
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 3,
+   "exposure": {
+    "checked": 7,
+    "exposed": 7,
+    "missing": 0,
+    "ratio": 1.0
+   },
+   "last_published_at": "2026-11-29T10:08:06+09:00",
+   "days_since_last": 0.1,
+   "status": "green",
+   "status_reason": "최근 7건 모두 검색 노출",
+   "error": null
+  },
+  {
+   "id": "ckjin86",
+   "name": "CK",
+   "theme": "가전 비교",
+   "quota_label": "하루 1편",
+   "daily_target": 1,
+   "daily_max": 1,
+   "rest": false,
+   "feed_title": "차이의 기준",
+   "blog_url": "https://blog.naver.com/ckjin86",
+   "rss_url": "https://rss.blog.naver.com/ckjin86.xml",
+   "posts": [
+    {
+     "title": "네스프레소 에센자 미니 C30 vs 픽시 C61, 폭 말고 볼 2가지",
+     "url": "https://blog.naver.com/ckjin86/224496670727",
+     "log_no": "224496670727",
+     "published_at": "2026-11-29T10:07:20+09:00",
+     "published_text": "2026-11-29 10:07",
+     "age_hours": 1.4,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "청소기순위 삼성 제트 400W vs LG A9S, 스테이션이 가른다",
+     "url": "https://blog.naver.com/ckjin86/224496360954",
+     "log_no": "224496360954",
+     "published_at": "2026-11-28T23:31:10+09:00",
+     "published_text": "2026-11-28 23:31",
+     "age_hours": 12.0,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "공기청정기 추천, 삼성 인피니트 vs LG 알파UP 필터비·평수 반전",
+     "url": "https://blog.naver.com/ckjin86/224496083421",
+     "log_no": "224496083421",
+     "published_at": "2026-11-28T18:03:40+09:00",
+     "published_text": "2026-11-28 18:03",
+     "age_hours": 17.5,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "건조기추천 20kg, 삼성 3등급 vs LG 1등급 가격·깊이 갈림길",
+     "url": "https://blog.naver.com/ckjin86/224495508134",
+     "log_no": "224495508134",
+     "published_at": "2026-11-28T08:19:58+09:00",
+     "published_text": "2026-11-28 08:19",
+     "age_hours": 27.2,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "건조기추천 20kg"
+    },
+    {
+     "title": "식기세척기 6인용 비교, LG vs 삼성 설치 조건 3가지가 갈랐다",
+     "url": "https://blog.naver.com/ckjin86/224494796690",
+     "log_no": "224494796690",
+     "published_at": "2026-11-27T16:58:58+09:00",
+     "published_text": "2026-11-27 16:58",
+     "age_hours": 42.6,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "세탁기건조기세트 삼성 AI콤보 vs LG 워시콤보, 건조 5kg 차이",
+     "url": "https://blog.naver.com/ckjin86/224494291782",
+     "log_no": "224494291782",
+     "published_at": "2026-11-27T10:57:16+09:00",
+     "published_text": "2026-11-27 10:57",
+     "age_hours": 48.6,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "세탁기건조기세트 삼성 AI콤보 vs LG 워시콤보"
+    },
+    {
+     "title": "물걸레로봇청소기 로보킹 vs 스팀 울트라, 관리제냐 100℃ 스팀이냐",
+     "url": "https://blog.naver.com/ckjin86/224494085047",
+     "log_no": "224494085047",
+     "published_at": "2026-11-27T08:13:16+09:00",
+     "published_text": "2026-11-27 08:13",
+     "age_hours": 51.3,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "물걸레로봇청소기 로보킹 vs 스팀 울트라, 관리제냐 100℃ 스팀이냐"
+    },
+    {
+     "title": "로지텍 무선 키보드 MX Keys S vs MX Keys Mini, ‘13.4cm 차이’가 생각보다 중요한 이유",
+     "url": "https://blog.naver.com/ckjin86/224492780713",
+     "log_no": "224492780713",
+     "published_at": "2026-11-26T11:09:17+09:00",
+     "published_text": "2026-11-26 11:09",
+     "age_hours": 72.4,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "로지텍 무선 키보드 MX Keys S vs MX Keys Mini"
+    },
+    {
+     "title": "삼성 갤럭시 워치9 40mm vs 44mm, 배터리보다 화면이다",
+     "url": "https://blog.naver.com/ckjin86/224492539849",
+     "log_no": "224492539849",
+     "published_at": "2026-11-26T08:13:17+09:00",
+     "published_text": "2026-11-26 08:13",
+     "age_hours": 75.3,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "삼성 갤럭시 워치9 40mm vs 44mm, 배터리보다 화면이다"
+    },
+    {
+     "title": "DJI 액션캠 오즈모 액션6 vs 액션5 프로, ‘4K 수평 고정’에서 갈린다",
+     "url": "https://blog.naver.com/ckjin86/224491175361",
+     "log_no": "224491175361",
+     "published_at": "2026-11-25T11:01:29+09:00",
+     "published_text": "2026-11-25 11:01",
+     "age_hours": 96.5,
+     "state": "ok",
+     "exposed": true,
+     "matched_query": "DJI 액션캠 오즈모 액션6 vs 액션5 프로"
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 3,
+   "exposure": {
+    "checked": 7,
+    "exposed": 6,
+    "missing": 1,
+    "ratio": 0.857
+   },
+   "last_published_at": "2026-11-29T10:07:20+09:00",
+   "days_since_last": 0.1,
+   "status": "orange",
+   "status_reason": "최근 7건 중 1건 검색 미노출 — 1건은 일시적일 수 있어 다음 점검에서 재확인",
+   "error": null
+  },
+  {
+   "id": "within718",
+   "name": "WITH",
+   "theme": "생활",
+   "quota_label": "회복 전까지 0편",
+   "daily_target": 0,
+   "daily_max": 0,
+   "rest": true,
+   "feed_title": "이모저모",
+   "blog_url": "https://blog.naver.com/within718",
+   "rss_url": "https://rss.blog.naver.com/within718.xml",
+   "posts": [
+    {
+     "title": "린나이 보일러 에러코드, 먼저 볼 점검 순서와 A/S 기준",
+     "url": "https://blog.naver.com/within718/224496672006",
+     "log_no": "224496672006",
+     "published_at": "2026-11-29T10:08:41+09:00",
+     "published_text": "2026-11-29 10:08",
+     "age_hours": 1.4,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "실리콘 곰팡이 제거, 락스 바르기 전 먼저 확인할 순서",
+     "url": "https://blog.naver.com/within718/224496082297",
+     "log_no": "224496082297",
+     "published_at": "2026-11-28T18:02:18+09:00",
+     "published_text": "2026-11-28 18:02",
+     "age_hours": 17.5,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "화장실 하수구 냄새 제거, 트랩 사기 전 확인할 4단계 순서",
+     "url": "https://blog.naver.com/within718/224495509771",
+     "log_no": "224495509771",
+     "published_at": "2026-11-28T08:22:14+09:00",
+     "published_text": "2026-11-28 08:22",
+     "age_hours": 27.2,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "가습기 분무 안됨, 케어팟 X50V에서 '바람만 나올 때' 확인할 것",
+     "url": "https://blog.naver.com/within718/224494798131",
+     "log_no": "224494798131",
+     "published_at": "2026-11-27T17:00:05+09:00",
+     "published_text": "2026-11-27 17:00",
+     "age_hours": 42.5,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "세탁기 배수 안됨·겨울 동파 예방, 서비스 부르기 전 확인할 순서",
+     "url": "https://blog.naver.com/within718/224494293359",
+     "log_no": "224494293359",
+     "published_at": "2026-11-27T10:58:12+09:00",
+     "published_text": "2026-11-27 10:58",
+     "age_hours": 48.6,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "전기장판 온도조절기 고장, '불이 들어와도' 사용을 멈춰야 할 때",
+     "url": "https://blog.naver.com/within718/224494086093",
+     "log_no": "224494086093",
+     "published_at": "2026-11-27T08:14:27+09:00",
+     "published_text": "2026-11-27 08:14",
+     "age_hours": 51.3,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "로봇청소기 충전 복귀 안됨, '직접 올려서' 충전부터 확인하세요",
+     "url": "https://blog.naver.com/within718/224493392758",
+     "log_no": "224493392758",
+     "published_at": "2026-11-26T17:50:12+09:00",
+     "published_text": "2026-11-26 17:50",
+     "age_hours": 65.7,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "창틀 배수구 물고임, ‘결로일까 빗물일까’ 날씨부터 보세요",
+     "url": "https://blog.naver.com/within718/224492782693",
+     "log_no": "224492782693",
+     "published_at": "2026-11-26T11:10:33+09:00",
+     "published_text": "2026-11-26 11:10",
+     "age_hours": 72.4,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "가스레인지 불 붙었다 꺼짐, ‘건전지’보다 먼저 볼 곳",
+     "url": "https://blog.naver.com/within718/224492541159",
+     "log_no": "224492541159",
+     "published_at": "2026-11-26T08:14:35+09:00",
+     "published_text": "2026-11-26 08:14",
+     "age_hours": 75.3,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "냉장고 문 닫았는데 경고음, ‘패킹’보다 먼저 볼 곳",
+     "url": "https://blog.naver.com/within718/224491778311",
+     "log_no": "224491778311",
+     "published_at": "2026-11-25T17:28:36+09:00",
+     "published_text": "2026-11-25 17:28",
+     "age_hours": 90.1,
+     "state": "missing",
+     "exposed": false
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 2,
+   "exposure": {
+    "checked": 8,
+    "exposed": 0,
+    "missing": 8,
+    "ratio": 0.0
+   },
+   "last_published_at": "2026-11-29T10:08:41+09:00",
+   "days_since_last": 0.1,
+   "status": "red",
+   "status_reason": "최근 8건 전부 검색 미노출(통누락)",
+   "error": null
+  },
+  {
+   "id": "leejian-",
+   "name": "LKJ",
+   "theme": "인생 · 리빙",
+   "quota_label": "회복 전까지 0편",
+   "daily_target": 0,
+   "daily_max": 0,
+   "rest": true,
+   "feed_title": "맛집 / 요리 / 취미 / 여행",
+   "blog_url": "https://blog.naver.com/leejian-",
+   "rss_url": "https://rss.blog.naver.com/leejian-.xml",
+   "posts": [
+    {
+     "title": "말을 비워내는 사람의 특징 4가지",
+     "url": "https://blog.naver.com/leejian-/224496672985",
+     "log_no": "224496672985",
+     "published_at": "2026-11-29T10:09:46+09:00",
+     "published_text": "2026-11-29 10:09",
+     "age_hours": 1.4,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "붙이는 벽지, 거실 한쪽 벽만 바꿔도 될 집 vs 도배가 나은 집",
+     "url": "https://blog.naver.com/leejian-/224496082962",
+     "log_no": "224496082962",
+     "published_at": "2026-11-28T18:03:09+09:00",
+     "published_text": "2026-11-28 18:03",
+     "age_hours": 17.5,
+     "state": "pending",
+     "exposed": null
+    },
+    {
+     "title": "마곡 맛집 데이트, 분위기 좋은 뇨끼 전문점 마가렛 Marguerite",
+     "url": "https://blog.naver.com/leejian-/224495609200",
+     "log_no": "224495609200",
+     "published_at": "2026-11-28T10:11:56+09:00",
+     "published_text": "2026-11-28 10:11",
+     "age_hours": 25.3,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "퇴직금 지급기한 14일, 합의 연장 전 확인할 3가지와 신고 순서",
+     "url": "https://blog.naver.com/leejian-/224495509458",
+     "log_no": "224495509458",
+     "published_at": "2026-11-28T08:21:48+09:00",
+     "published_text": "2026-11-28 08:21",
+     "age_hours": 27.2,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "정년퇴직 실업급여 수급 조건, 2026년 금액과 만 65세 기준",
+     "url": "https://blog.naver.com/leejian-/224494799236",
+     "log_no": "224494799236",
+     "published_at": "2026-11-27T17:00:56+09:00",
+     "published_text": "2026-11-27 17:00",
+     "age_hours": 42.5,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "거실 간접조명 색온도·위치 비교, 같은 방이 달라지는 기준",
+     "url": "https://blog.naver.com/leejian-/224494294852",
+     "log_no": "224494294852",
+     "published_at": "2026-11-27T10:59:04+09:00",
+     "published_text": "2026-11-27 10:59",
+     "age_hours": 48.6,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "자존감이 단단한 사람의 특징 4가지",
+     "url": "https://blog.naver.com/leejian-/224494087098",
+     "log_no": "224494087098",
+     "published_at": "2026-11-27T08:15:37+09:00",
+     "published_text": "2026-11-27 08:15",
+     "age_hours": 51.3,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "퇴직 후 연말정산, 환급받을 돈은 '결정세액'부터",
+     "url": "https://blog.naver.com/leejian-/224493393872",
+     "log_no": "224493393872",
+     "published_at": "2026-11-26T17:50:56+09:00",
+     "published_text": "2026-11-26 17:50",
+     "age_hours": 65.7,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "힘들어도 유쾌하게 버티는 사람의 특징 5가지",
+     "url": "https://blog.naver.com/leejian-/224492784278",
+     "log_no": "224492784278",
+     "published_at": "2026-11-26T11:11:33+09:00",
+     "published_text": "2026-11-26 11:11",
+     "age_hours": 72.3,
+     "state": "missing",
+     "exposed": false
+    },
+    {
+     "title": "소파 테이블 원형 사각형, 같은 폭인데 동선이 달라지는 이유",
+     "url": "https://blog.naver.com/leejian-/224492542527",
+     "log_no": "224492542527",
+     "published_at": "2026-11-26T08:16:02+09:00",
+     "published_text": "2026-11-26 08:16",
+     "age_hours": 75.3,
+     "state": "missing",
+     "exposed": false
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 3,
+   "exposure": {
+    "checked": 8,
+    "exposed": 0,
+    "missing": 8,
+    "ratio": 0.0
+   },
+   "last_published_at": "2026-11-29T10:09:46+09:00",
+   "days_since_last": 0.1,
+   "status": "red",
+   "status_reason": "최근 8건 전부 검색 미노출(통누락)",
+   "error": null
+  }
+ ],
+ "blogspot_channels": [
+  {
+   "id": "www.kkomccom.com",
+   "name": "꼼꼼",
+   "theme": "공시 · 투자 해설",
+   "quota_label": "하루 1편",
+   "daily_target": 1,
+   "blog_url": "https://www.kkomccom.com/",
+   "feed_url": "https://www.kkomccom.com/feeds/posts/default?alt=rss",
+   "feed_title": "꼼꼼",
+   "posts": [
+    {
+     "title": "12월 28일 매수 마감, 12월 배당은 코스피200 54개뿐 — 2026 결산배당 달력",
+     "url": "https://www.kkomccom.com/2026/11/2026-year-end-dividend-december-28-deadline.html",
+     "published_at": "2026-11-29T10:14:19+09:00",
+     "published_text": "2026-11-29 10:14",
+     "age_hours": 1.3
+    },
+    {
+     "title": "LS전선 2,363억 공시, LS 사기 전 체크할 3가지",
+     "url": "https://www.kkomccom.com/2026/11/ls-cable-2363-disclosure-checks.html",
+     "published_at": "2026-11-28T15:35:34+09:00",
+     "published_text": "2026-11-28 15:35",
+     "age_hours": 19.9
+    },
+    {
+     "title": "생애최초 취득세 감면, 전입신고 111일 늦어도 유지",
+     "url": "https://www.kkomccom.com/2026/11/first-home-tax-relief-111-days.html",
+     "published_at": "2026-11-27T14:28:09+09:00",
+     "published_text": "2026-11-27 14:28",
+     "age_hours": 45.1
+    },
+    {
+     "title": "삼성E&A 세종 7,103억 수주, 19조까지 1.9조 남았다",
+     "url": "https://www.kkomccom.com/2026/11/samsung-ena-sejong-order-7103.html",
+     "published_at": "2026-11-26T13:39:03+09:00",
+     "published_text": "2026-11-26 13:39",
+     "age_hours": 69.9
+    },
+    {
+     "title": "대형 변압기 수출 31% 증가, 소형은 39% 감소",
+     "url": "https://www.kkomccom.com/2026/11/large-transformer-export-up-31.html",
+     "published_at": "2026-11-25T17:16:40+09:00",
+     "published_text": "2026-11-25 17:16",
+     "age_hours": 90.3
+    },
+    {
+     "title": "SK바이오팜 오파칼림, 임상 보류 속 12월 3일 거래 종결",
+     "url": "https://www.kkomccom.com/2026/11/skbiopharm-opakalim-hold.html",
+     "published_at": "2026-11-24T22:14:28+09:00",
+     "published_text": "2026-11-24 22:14",
+     "age_hours": 109.3
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 1,
+   "last_published_at": "2026-11-29T10:14:19+09:00",
+   "days_since_last": 0.1,
+   "status": "green",
+   "status_reason": "오늘 1편 발행",
+   "error": null
+  },
+  {
+   "id": "life.kkomccom.com",
+   "name": "꼼꼼 라이프",
+   "theme": "리빙 · 생활",
+   "quota_label": "하루 1편",
+   "daily_target": 1,
+   "blog_url": "https://life.kkomccom.com/",
+   "feed_url": "https://life.kkomccom.com/feeds/posts/default?alt=rss",
+   "feed_title": "꼼꼼 라이프",
+   "posts": [
+    {
+     "title": "성에엔 뜨거운 물 금지, 김서림엔 A/C — 겨울 앞유리 3분 정리법과 방법별 비용",
+     "url": "https://life.kkomccom.com/2026/11/winter-windshield-frost-fog-3-minute-guide.html",
+     "published_at": "2026-11-29T10:14:34+09:00",
+     "published_text": "2026-11-29 10:14",
+     "age_hours": 1.3
+    },
+    {
+     "title": "AI 비서 피클(Pickle) 한 달 실사용 후기 — 챗봇과 뭐가 다를까",
+     "url": "https://life.kkomccom.com/2026/11/pickle-ai-assistant-review-invite.html",
+     "published_at": "2026-11-28T20:28:54+09:00",
+     "published_text": "2026-11-28 20:28",
+     "age_hours": 15.1
+    },
+    {
+     "title": "니트는 30℃, 건조기는 75℃ — 한 치수 작아지는 걸 막는 울·패딩 세탁 기준",
+     "url": "https://life.kkomccom.com/2026/11/winter-knit-down-laundry-dryer-shrinkage.html",
+     "published_at": "2026-11-28T15:36:23+09:00",
+     "published_text": "2026-11-28 15:36",
+     "age_hours": 19.9
+    },
+    {
+     "title": "영하 10도 밤, 계량기 동파 30초 점검 — 보온재·물 흘리기·해동 기준과 4만원 청구서",
+     "url": "https://life.kkomccom.com/2026/11/winter-water-meter-freeze-prevention-33-seconds.html",
+     "published_at": "2026-11-28T08:28:29+09:00",
+     "published_text": "2026-11-28 08:28",
+     "age_hours": 27.1
+    },
+    {
+     "title": "영하 10도면 배터리는 절반 — 겨울철 시동 전 점검 5가지와 예열·공기압 기준",
+     "url": "https://life.kkomccom.com/2026/11/winter-car-battery-warmup-tire-pressure.html",
+     "published_at": "2026-11-27T13:05:20+09:00",
+     "published_text": "2026-11-27 13:05",
+     "age_hours": 46.4
+    },
+    {
+     "title": "뮤즈(Muse) AI 실사용 후기 — 크롬 확장으로 웹 작업 맡기고, 한국에서 가입하는 4단계",
+     "url": "https://life.kkomccom.com/2026/11/muse-ai-review-vpn-signup-invite-code.html",
+     "published_at": "2026-11-26T23:41:44+09:00",
+     "published_text": "2026-11-26 23:41",
+     "age_hours": 59.8
+    },
+    {
+     "title": "보일러 외출모드 vs 1~2도 낮추기 — 겨울 난방비, 어느 쪽이 유리할까",
+     "url": "https://life.kkomccom.com/2026/11/boiler-away-mode-vs-lower-temperature.html",
+     "published_at": "2026-11-26T16:27:02+09:00",
+     "published_text": "2026-11-26 16:27",
+     "age_hours": 67.1
+    },
+    {
+     "title": "가습기 물때·세균, 언제 어떻게 씻어야 할까 — 부품별 세척 주기와 놓는 위치",
+     "url": "https://life.kkomccom.com/2026/11/humidifier-cleaning-and-placement.html",
+     "published_at": "2026-11-26T11:34:51+09:00",
+     "published_text": "2026-11-26 11:34",
+     "age_hours": 72.0
+    },
+    {
+     "title": "겨울철 창문 결로와 곰팡이, 환기·단열 4단계로 잡는 법",
+     "url": "https://life.kkomccom.com/2026/11/winter-condensation-mold-4steps.html",
+     "published_at": "2026-11-25T10:27:01+09:00",
+     "published_text": "2026-11-25 10:27",
+     "age_hours": 97.1
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 3,
+   "last_published_at": "2026-11-29T10:14:34+09:00",
+   "days_since_last": 0.1,
+   "status": "green",
+   "status_reason": "오늘 1편 발행",
+   "error": null
+  },
+  {
+   "id": "en.kkomccom.com",
+   "name": "K-Market Brief",
+   "theme": "영문 · 한국 시장",
+   "quota_label": "하루 1편",
+   "daily_target": 1,
+   "blog_url": "https://en.kkomccom.com/",
+   "feed_url": "https://en.kkomccom.com/feeds/posts/default?alt=rss",
+   "feed_title": "K-Market Brief",
+   "posts": [
+    {
+     "title": "The World Orders 58% of Its LNG Carriers in Korea. Korean Shipyard Stocks Are Down 50%.",
+     "url": "https://en.kkomccom.com/2026/11/korea-shipyards-lng-carrier-orders-valuation-2026.html",
+     "published_at": "2026-11-29T10:14:46+09:00",
+     "published_text": "2026-11-29 10:14",
+     "age_hours": 1.3
+    },
+    {
+     "title": "Hanwha Aerospace Earned More Than Rheinmetall This Year. It Trades at Half the Book.",
+     "url": "https://en.kkomccom.com/2026/11/hanwha-aerospace-vs-rheinmetall-q3-2026-valuation.html",
+     "published_at": "2026-11-28T20:29:09+09:00",
+     "published_text": "2026-11-28 20:29",
+     "age_hours": 15.1
+    },
+    {
+     "title": "KB Financial Returns 55% of Earnings at 0.84x Book. MUFG Returns 51% at 1.66x.",
+     "url": "https://en.kkomccom.com/2026/11/kb-financial-084x-book-55-payout-vs-mufg-smfg-mizuho.html",
+     "published_at": "2026-11-28T15:36:50+09:00",
+     "published_text": "2026-11-28 15:36",
+     "age_hours": 19.9
+    },
+    {
+     "title": "Celltrion's Biosimilar Sales Now Match Amgen's. The Valuation Doesn't.",
+     "url": "https://en.kkomccom.com/2026/11/celltrion-biosimilar-sales-amgen-q3-2026-valuation.html",
+     "published_at": "2026-11-28T08:28:44+09:00",
+     "published_text": "2026-11-28 08:28",
+     "age_hours": 27.1
+    },
+    {
+     "title": "Hyundai and Kia Trade at 0.6x Book. Toyota Trades at 1.2x. What the Q3 Filings Say",
+     "url": "https://en.kkomccom.com/2026/11/hyundai-kia-toyota-q3-2026-valuation-tariffs.html",
+     "published_at": "2026-11-27T13:05:34+09:00",
+     "published_text": "2026-11-27 13:05",
+     "age_hours": 46.4
+    },
+    {
+     "title": "Samsung and SK Hynix: Record Q3 Profits, Half the Price",
+     "url": "https://en.kkomccom.com/2026/11/samsung-sk-hynix-record-profits-memory-discount.html",
+     "published_at": "2026-11-26T16:26:47+09:00",
+     "published_text": "2026-11-26 16:26",
+     "age_hours": 67.1
+    },
+    {
+     "title": "How to Read Korea's DART Filings: 5 Key Disclosures Every Foreign Investor Should Watch",
+     "url": "https://en.kkomccom.com/2026/11/dart-filings-5-disclosures-foreign-investors.html",
+     "published_at": "2026-11-26T11:35:07+09:00",
+     "published_text": "2026-11-26 11:35",
+     "age_hours": 72.0
+    },
+    {
+     "title": "SK Biopharmaceuticals to Close $400M Opakalim Deal on Dec 3 — Despite an FDA Partial Clinical Hold",
+     "url": "https://en.kkomccom.com/2026/11/sk-biopharmaceuticals-opakalim-deal-dec3.html",
+     "published_at": "2026-11-25T11:31:33+09:00",
+     "published_text": "2026-11-25 11:31",
+     "age_hours": 96.0
+    }
+   ],
+   "count_today": 1,
+   "count_yesterday": 3,
+   "last_published_at": "2026-11-29T10:14:46+09:00",
+   "days_since_last": 0.1,
+   "status": "green",
+   "status_reason": "오늘 1편 발행",
+   "error": null
+  }
+ ],
+ "report_candidates": [
+  {
+   "channel_id": "day_of_mylife",
+   "channel_name": "DAY",
+   "blog_url": "https://blog.naver.com/day_of_mylife",
+   "title": "국립중앙박물관 어린이박물관 예약, 12월부터 달라지는 ‘20분’ 규칙",
+   "url": "https://blog.naver.com/day_of_mylife/224491177444",
+   "published_at": "2026-11-25T11:02:45+09:00",
+   "published_text": "2026-11-25 11:02",
+   "age_hours": 96.5,
+   "age_days": 4.0
+  },
+  {
+   "channel_id": "within718",
+   "channel_name": "WITH",
+   "blog_url": "https://blog.naver.com/within718",
+   "title": "냉장고 문 닫았는데 경고음, ‘패킹’보다 먼저 볼 곳",
+   "url": "https://blog.naver.com/within718/224491778311",
+   "published_at": "2026-11-25T17:28:36+09:00",
+   "published_text": "2026-11-25 17:28",
+   "age_hours": 90.1,
+   "age_days": 3.8
+  },
+  {
+   "channel_id": "within718",
+   "channel_name": "WITH",
+   "blog_url": "https://blog.naver.com/within718",
+   "title": "가스레인지 불 붙었다 꺼짐, ‘건전지’보다 먼저 볼 곳",
+   "url": "https://blog.naver.com/within718/224492541159",
+   "published_at": "2026-11-26T08:14:35+09:00",
+   "published_text": "2026-11-26 08:14",
+   "age_hours": 75.3,
+   "age_days": 3.1
+  },
+  {
+   "channel_id": "leejian-",
+   "channel_name": "LKJ",
+   "blog_url": "https://blog.naver.com/leejian-",
+   "title": "소파 테이블 원형 사각형, 같은 폭인데 동선이 달라지는 이유",
+   "url": "https://blog.naver.com/leejian-/224492542527",
+   "published_at": "2026-11-26T08:16:02+09:00",
+   "published_text": "2026-11-26 08:16",
+   "age_hours": 75.3,
+   "age_days": 3.1
+  },
+  {
+   "channel_id": "within718",
+   "channel_name": "WITH",
+   "blog_url": "https://blog.naver.com/within718",
+   "title": "창틀 배수구 물고임, ‘결로일까 빗물일까’ 날씨부터 보세요",
+   "url": "https://blog.naver.com/within718/224492782693",
+   "published_at": "2026-11-26T11:10:33+09:00",
+   "published_text": "2026-11-26 11:10",
+   "age_hours": 72.4,
+   "age_days": 3.0
+  },
+  {
+   "channel_id": "leejian-",
+   "channel_name": "LKJ",
+   "blog_url": "https://blog.naver.com/leejian-",
+   "title": "힘들어도 유쾌하게 버티는 사람의 특징 5가지",
+   "url": "https://blog.naver.com/leejian-/224492784278",
+   "published_at": "2026-11-26T11:11:33+09:00",
+   "published_text": "2026-11-26 11:11",
+   "age_hours": 72.3,
+   "age_days": 3.0
+  },
+  {
+   "channel_id": "within718",
+   "channel_name": "WITH",
+   "blog_url": "https://blog.naver.com/within718",
+   "title": "로봇청소기 충전 복귀 안됨, '직접 올려서' 충전부터 확인하세요",
+   "url": "https://blog.naver.com/within718/224493392758",
+   "published_at": "2026-11-26T17:50:12+09:00",
+   "published_text": "2026-11-26 17:50",
+   "age_hours": 65.7,
+   "age_days": 2.7
+  },
+  {
+   "channel_id": "leejian-",
+   "channel_name": "LKJ",
+   "blog_url": "https://blog.naver.com/leejian-",
+   "title": "퇴직 후 연말정산, 환급받을 돈은 '결정세액'부터",
+   "url": "https://blog.naver.com/leejian-/224493393872",
+   "published_at": "2026-11-26T17:50:56+09:00",
+   "published_text": "2026-11-26 17:50",
+   "age_hours": 65.7,
+   "age_days": 2.7
+  },
+  {
+   "channel_id": "within718",
+   "channel_name": "WITH",
+   "blog_url": "https://blog.naver.com/within718",
+   "title": "전기장판 온도조절기 고장, '불이 들어와도' 사용을 멈춰야 할 때",
+   "url": "https://blog.naver.com/within718/224494086093",
+   "published_at": "2026-11-27T08:14:27+09:00",
+   "published_text": "2026-11-27 08:14",
+   "age_hours": 51.3,
+   "age_days": 2.1
+  },
+  {
+   "channel_id": "leejian-",
+   "channel_name": "LKJ",
+   "blog_url": "https://blog.naver.com/leejian-",
+   "title": "자존감이 단단한 사람의 특징 4가지",
+   "url": "https://blog.naver.com/leejian-/224494087098",
+   "published_at": "2026-11-27T08:15:37+09:00",
+   "published_text": "2026-11-27 08:15",
+   "age_hours": 51.3,
+   "age_days": 2.1
+  },
+  {
+   "channel_id": "within718",
+   "channel_name": "WITH",
+   "blog_url": "https://blog.naver.com/within718",
+   "title": "세탁기 배수 안됨·겨울 동파 예방, 서비스 부르기 전 확인할 순서",
+   "url": "https://blog.naver.com/within718/224494293359",
+   "published_at": "2026-11-27T10:58:12+09:00",
+   "published_text": "2026-11-27 10:58",
+   "age_hours": 48.6,
+   "age_days": 2.0
+  },
+  {
+   "channel_id": "leejian-",
+   "channel_name": "LKJ",
+   "blog_url": "https://blog.naver.com/leejian-",
+   "title": "거실 간접조명 색온도·위치 비교, 같은 방이 달라지는 기준",
+   "url": "https://blog.naver.com/leejian-/224494294852",
+   "published_at": "2026-11-27T10:59:04+09:00",
+   "published_text": "2026-11-27 10:59",
+   "age_hours": 48.6,
+   "age_days": 2.0
+  }
+ ],
+ "inquiry_url": "https://help.naver.com/inquiry/input.help?categoryNo=5228&serviceNo=5626&lang=ko"
+}
