@@ -1,0 +1,331 @@
+{
+  "schema": 3,
+  "version": 1,
+  "updatedAt": "2026-11-30T03:40:00Z",
+  "effectiveFrom": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "reportIssue": 1,
+  "trustedLogins": [
+    "ckjin86-debug"
+  ],
+  "owners": {
+    "pickle": {
+      "name": "피클",
+      "rule": "투자·취향·여행·이지안. 수치의 의미, 공식 제품 외형, 여행 일정·비용을 검증한다."
+    },
+    "muse": {
+      "name": "뮤즈",
+      "rule": "변신연구소 주력. 동일 공간의 구조와 카메라 시점을 유지하고 실제 시공과 AI 연출을 구분한다."
+    },
+    "instinct": {
+      "name": "인스팅트 직접",
+      "rule": "직접 제작. 이미지 생성 가능. 공식 자료·차트·캡처·AI 이미지를 적절히 활용한다."
+    },
+    "gemini": {
+      "name": "인스팅트 → 제미나이",
+      "rule": "인스팅트가 주제·자료·게시처를 지시하고 검수한다. Gemini가 영상 제작. 지시와 완성 및 검수는 별개다."
+    },
+    "keyring": {
+      "name": "키링",
+      "rule": "여행·취향·이지안. 비교와 선택 기준, 공식 레퍼런스 준수."
+    }
+  },
+  "blogs": {
+    "bb": {
+      "name": "향기로운 돈 이야기",
+      "url": "https://blog.naver.com/bbinvest_"
+    },
+    "life": {
+      "name": "꼼꼼 라이프",
+      "url": "https://life.kkomccom.com"
+    },
+    "compare": {
+      "name": "차이의 기준",
+      "url": "https://blog.naver.com/ckjin86"
+    },
+    "interior": {
+      "name": "이모저모",
+      "url": "https://blog.naver.com/within718"
+    },
+    "travel": {
+      "name": "떠나고 싶은 날",
+      "url": "https://blog.naver.com/day_of_mylife"
+    },
+    "after": {
+      "name": "AFTER NOTE",
+      "url": "https://blog.naver.com/in2man"
+    },
+    "jian": {
+      "name": "이지안",
+      "url": "https://blog.naver.com/leejian-"
+    }
+  },
+  "channels": [
+    {
+      "id": "bb",
+      "name": "BB 투자분석",
+      "short": "BB",
+      "defaultSource": "bb",
+      "sources": [
+        "bb"
+      ],
+      "youtube": "https://www.youtube.com/@invest_bb",
+      "clip": "https://clip.naver.com/@bbinvest_",
+      "clipName": "BB 투자분석",
+      "rule": "기업·산업·증시·공시·수주·실적. 공식 IR·공시·통계 우선, 사실·추정·해석 구분, 투자 수익 보장 금지."
+    },
+    {
+      "id": "daily",
+      "name": "하루의 발견",
+      "short": "하루",
+      "defaultSource": "life",
+      "sources": [
+        "life",
+        "compare",
+        "interior"
+      ],
+      "youtube": "https://www.youtube.com/@harugijun",
+      "clip": "https://clip.naver.com/@scentfin",
+      "clipName": "꼼꼼 라이프",
+      "rule": "생활 문제 해결·제품 비교·구매 판단·집꾸미기 실용 정보. 꼼꼼 라이프와 차이의 기준 모두 하루의 발견 유튜브 및 꼼꼼 라이프 클립 게시. 이모저모 소재는 변신연구소와 중복 금지. 모델명·가격 기준일·사양·안전 확인."
+    },
+    {
+      "id": "transform",
+      "name": "변신연구소",
+      "short": "변신",
+      "defaultSource": "interior",
+      "sources": [
+        "interior"
+      ],
+      "youtube": "https://www.youtube.com/@byeonsin-lab",
+      "clip": "https://clip.naver.com/@thenwasright",
+      "clipName": "하루의 발견(이모저모)",
+      "rule": "공간 비포·애프터·가구 배치·수납·조명. 동일한 공간과 시점 유지. AI 연출을 실제 시공으로 표현하지 않는다."
+    },
+    {
+      "id": "travel",
+      "name": "떠나고 싶은 날",
+      "short": "여행",
+      "defaultSource": "travel",
+      "sources": [
+        "travel"
+      ],
+      "youtube": "https://www.youtube.com/@day-of-mylife-travel",
+      "clip": "https://clip.naver.com/@day_of_mylife",
+      "clipName": "떠나고 싶은 날",
+      "rule": "국내외 여행지·숙소·축제·레저. 일정·비용·교통·예약·동선 검증, 실제 장소 레퍼런스 확인."
+    },
+    {
+      "id": "after",
+      "name": "AFTER NOTE",
+      "short": "AFTER",
+      "defaultSource": "after",
+      "sources": [
+        "after"
+      ],
+      "youtube": "https://www.youtube.com/@afternote-in2man",
+      "clip": "https://clip.naver.com/@in2man",
+      "clipName": "AFTER NOTE",
+      "rule": "향수·차·홍차·와인·위스키. 공식 제품 외형, 선택 기준과 비교, 실제 경험 발명 금지. 주류 성인 대상 정보."
+    },
+    {
+      "id": "jian",
+      "name": "이지안",
+      "short": "이지안",
+      "defaultSource": "jian",
+      "sources": [
+        "jian"
+      ],
+      "youtube": null,
+      "clip": "https://clip.naver.com/@leejian-",
+      "clipName": "이지안",
+      "rule": "클립 전용. 인간관계·사람의 특징·말과 행동·일과 돈·새로운 시작·일상과 삶의 변화. 구체적 상황의 공감형 스토리텔링, 타인 심리 단정 금지."
+    }
+  ],
+  "weekly": [
+    {
+      "bb": {
+        "owner": "instinct",
+        "source": "bb"
+      },
+      "daily": {
+        "owner": "gemini",
+        "source": "life"
+      },
+      "transform": {
+        "owner": "muse",
+        "source": "interior"
+      },
+      "travel": {
+        "owner": "pickle",
+        "source": "travel"
+      },
+      "after": {
+        "owner": "pickle",
+        "source": "after"
+      },
+      "jian": {
+        "owner": "pickle",
+        "source": "jian"
+      }
+    },
+    {
+      "bb": {
+        "owner": "pickle",
+        "source": "bb"
+      },
+      "daily": {
+        "owner": "muse",
+        "source": "compare"
+      },
+      "transform": {
+        "owner": "muse",
+        "source": "interior"
+      },
+      "travel": {
+        "owner": "keyring",
+        "source": "travel"
+      },
+      "after": {
+        "owner": "pickle",
+        "source": "after"
+      },
+      "jian": {
+        "owner": "gemini",
+        "source": "jian"
+      }
+    },
+    {
+      "bb": {
+        "owner": "instinct",
+        "source": "bb"
+      },
+      "daily": {
+        "owner": "gemini",
+        "source": "compare"
+      },
+      "transform": {
+        "owner": "muse",
+        "source": "interior"
+      },
+      "travel": {
+        "owner": "gemini",
+        "source": "travel"
+      },
+      "after": {
+        "owner": "keyring",
+        "source": "after"
+      },
+      "jian": {
+        "owner": "muse",
+        "source": "jian"
+      }
+    },
+    {
+      "bb": {
+        "owner": "pickle",
+        "source": "bb"
+      },
+      "daily": {
+        "owner": "muse",
+        "source": "life"
+      },
+      "transform": {
+        "owner": "muse",
+        "source": "interior"
+      },
+      "travel": {
+        "owner": "gemini",
+        "source": "travel"
+      },
+      "after": {
+        "owner": "pickle",
+        "source": "after"
+      },
+      "jian": {
+        "owner": "pickle",
+        "source": "jian"
+      }
+    },
+    {
+      "bb": {
+        "owner": "instinct",
+        "source": "bb"
+      },
+      "daily": {
+        "owner": "gemini",
+        "source": "life"
+      },
+      "transform": {
+        "owner": "muse",
+        "source": "interior"
+      },
+      "travel": {
+        "owner": "pickle",
+        "source": "travel"
+      },
+      "after": {
+        "owner": "pickle",
+        "source": "after"
+      },
+      "jian": {
+        "owner": "gemini",
+        "source": "jian"
+      }
+    },
+    {
+      "bb": {
+        "owner": "pickle",
+        "source": "bb"
+      },
+      "daily": {
+        "owner": "muse",
+        "source": "compare"
+      },
+      "transform": {
+        "owner": "muse",
+        "source": "interior"
+      },
+      "travel": {
+        "owner": "keyring",
+        "source": "travel"
+      },
+      "after": {
+        "owner": "keyring",
+        "source": "after"
+      },
+      "jian": {
+        "owner": "keyring",
+        "source": "jian"
+      }
+    },
+    {
+      "bb": {
+        "owner": "instinct",
+        "source": "bb"
+      },
+      "daily": {
+        "owner": "gemini",
+        "source": "life"
+      },
+      "transform": {
+        "owner": "muse",
+        "source": "interior"
+      },
+      "travel": {
+        "owner": "gemini",
+        "source": "travel"
+      },
+      "after": {
+        "owner": "pickle",
+        "source": "after"
+      },
+      "jian": {
+        "owner": "muse",
+        "source": "jian"
+      }
+    }
+  ],
+  "overrides": {},
+  "common": "기존 제작 프롬프트와 검수 절차 유지. 한국 시간 오늘의 최신 배정을 확인하고 기존 게시물·예정 주제와 중복 방지. 블로그 소재를 독립적인 영상으로 재구성. 최신 공식 자료·출처 검증. 실제 체험을 발명하지 않고 AI 연출과 실제 자료 구분. 플랫폼별 제목·후킹·설명 최적화. 관련 글의 정확한 URL과 근거, 제목·내레이션·화면 구성·영상 결과·검수 상태를 제출. 저작권·플랫폼 정책 준수. 지시만으로 제작 완료 처리 금지. 게시 URL은 실제 게시 후 기록. 팔리 제외. 관리자가 바꾼 배정이 이전 전달문보다 우선한다."
+}
