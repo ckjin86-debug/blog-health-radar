@@ -51,8 +51,8 @@ begin
   obs:=(now() at time zone 'Asia/Seoul')::date;
   if not exists(select 1 from jsonb_array_elements(cfg->'channels') c where c->>'id'=cid and coalesce(c->>p,'')<>'')
    or p not in ('youtube','clip') or u is null
-   or (p='youtube' and u !~ '^https://(www\\.youtube\\.com/(watch\\?v=|shorts/)|youtu\\.be/)')
-   or (p='clip' and u !~ '^https://(clip\\.naver\\.com/|naver\\.me/)')
+   or (p='youtube' and u !~ '^https://(www[.]youtube[.]com/(watch[?]v=|shorts/)|youtu[.]be/)')
+   or (p='clip' and u !~ '^https://(clip[.]naver[.]com/|naver[.]me/)')
    or k is null or length(k) not between 1 and 300 or coalesce(length(x->>'title'),0) not between 1 and 1000
    or s is null or e is null or e<s or e>obs or (pub is not null and pub>obs)
    or jsonb_typeof(m) is distinct from 'object' or octet_length(m::text)>30000
