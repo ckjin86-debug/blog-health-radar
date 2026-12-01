@@ -1036,11 +1036,9 @@
     return out+filesUI();
   }
   function ideaView(){
-    return head("COLLABORATION","AI 개선 회의실","블로그 고정 담당자 없이, 원문 근거와 데이터로 개선 과제를 검토")+
-      '<div class="radmetrics">'+metric("일일 원문 리뷰 한도","3편")+metric("공동 의견 저장","미연동")+metric("개선 이력","미연동")+'</div>'+
-      notice("공동 저장소 인증이 아직 마련되지 않았습니다. 아래는 운영 절차이며 실제 동료 의견이나 채택 상태를 임의로 생성하지 않습니다.")+
-      [["01 · 독립 리뷰","우리 글 문제 표본 1편, 일반 표본 1편, 경쟁 글 1편. 제목·도입부·문체·구성·근거를 평가합니다."],["02 · 교차 검토","다른 AI는 요약과 원문 인용을 먼저 읽고 반론·추가 근거만 남깁니다."],["03 · 개선 결정","채택·보류·미채택 사유와 과제 담당자를 기록합니다. 자동 프롬프트 변경은 금지합니다."],["04 · 효과 검증","유사한 주제·유형·발행 경과일의 후속 콘텐츠와 비교하고 인과를 단정하지 않습니다."]].map(x=>'<div class="radstep"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>').join("")+
-      '<div class="radaction"><button data-open-tab="review">오늘의 리뷰 후보</button></div>';
+    return head("COLLABORATION","AI 개선 회의실","블로그 업무 및 전체 AI 공동 개선 · 개별 영상 제작은 V4")+
+      '<div class="radaction"><button data-open-tab="review">오늘의 블로그 리뷰 후보</button></div>'+
+      '<div id="radar-meeting-host"><p class="radmuted">회의실 모듈 연결 대기 · 등록 기능이 활성화되지 않았다면 서버 배포 상태를 확인하세요.</p></div>';
   }
   function normalizeClip(x){
     if(!x||!Array.isArray(x.periodMetrics)||!Array.isArray(x.items)||!Array.isArray(x.itemPeriodMetrics))throw Error("클립 스키마에는 periodMetrics, items, itemPeriodMetrics 배열이 필요합니다.");
@@ -1164,7 +1162,9 @@
 
   function refresh(){
     if(tab==="health")return;
+    if(tab==="ideas"&&root.querySelector("#radar-meeting-host"))return;
     root.innerHTML=tab==="overview"?overviewView():tab==="home"?homeView():tab==="stats"?statsView():tab==="clips"?clipView():tab==="rank"?rankActual():tab==="benchmark"?benchmarkView():tab==="ideas"?ideaView():reviewView();
+    if(tab==="ideas"&&window.RadarMeeting)window.RadarMeeting.mount(root.querySelector("#radar-meeting-host"));
   }
   function openTab(next){
     tab=next;app.hidden=tab!=="health";root.hidden=tab==="health";
@@ -1219,5 +1219,6 @@
   restoreKey();
 })();
 </script>
+<script src="./radar-meeting.js?v=20261201"></script>
 </body>
 </html>
