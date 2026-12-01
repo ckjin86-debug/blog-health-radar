@@ -233,6 +233,35 @@
   .radpane details{margin:10px 0}.radpane summary{cursor:pointer;color:var(--tx2);font-size:13px}
   .radpane button:focus-visible,.radnav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   @media(max-width:600px){.radpane{padding:12px}.radmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  /* Analytics dashboard: no remote fonts, libraries or telemetry. */
+  .radnav{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;scrollbar-width:thin}
+  .radnav button{flex:0 0 auto;padding:10px 15px;font-weight:650}
+  .radpane{padding:20px;background:linear-gradient(155deg,var(--card) 0%,var(--bg2) 100%)}
+  .radhero{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+  .radhero h2{font-size:24px;margin:0 0 4px}.radeyebrow{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:.14em;margin-bottom:5px}
+  .radhero p{margin:0;color:var(--tx2);font-size:13px}
+  .radsources{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:14px 0}
+  .radsource{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;color:var(--tx2)}
+  .radsource b{display:block;font-size:13px;color:var(--tx);margin-bottom:5px}
+  .raddot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gray);margin-right:6px}.raddot.ok{background:var(--green)}
+  .radgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+  .radpanel{padding:14px;border:1px solid var(--line);background:var(--bg2);border-radius:12px;min-width:0}
+  .radpanel h3{margin:0 0 5px;font-size:15px}.radpanel .radmuted{margin:0 0 12px}
+  .radmetrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+  .radmetric{padding:13px;border-radius:11px;position:relative}
+  .radmetric strong{font-size:25px;line-height:1.35;margin-top:5px}
+  .radbars{display:grid;gap:11px;margin:12px 0}
+  .radbar{display:grid;gap:5px}.radbarlabel{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:12px}.radbarlabel span{overflow-wrap:anywhere}.radbarlabel b{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .radtrack{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.radfill{display:block;height:100%;border-radius:8px;background:var(--accent)}.radfill.teal{background:var(--green)}.radfill.purple{background:#a78bfa}
+  .radchart{width:100%;height:auto;display:block;margin:10px 0;overflow:visible}.radchart text{fill:var(--tx2);font-size:10px;font-family:inherit}.radchart .grid{stroke:var(--line2);stroke-width:1}
+  .radtag{display:inline-block;border:1px solid var(--line2);padding:3px 7px;border-radius:20px;color:var(--tx2);font-size:11px}
+  .radaction{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+  .radpane button{font:inherit;font-size:12px;color:var(--tx);background:var(--card2);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;cursor:pointer}.radpane button:disabled{opacity:.4;cursor:default}
+  .radempty{padding:24px 12px;text-align:center;border:1px dashed var(--line2);border-radius:10px;color:var(--tx2);font-size:13px}
+  .radpane .radtable{min-width:420px}.radtable th{font-size:11px}.radtable td{line-height:1.55}
+  .radstep{padding:12px;border-left:3px solid var(--line2);margin:8px 0;background:var(--bg2);border-radius:0 8px 8px 0}.radstep b{font-size:13px}.radstep p{margin:5px 0 0;font-size:12px;color:var(--tx2)}
+  @media(max-width:680px){.radgrid2{grid-template-columns:1fr}.radpane{padding:13px}.radhero h2{font-size:20px}.radmetric strong{font-size:22px}.radmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.radnav button{padding:9px 10px}.radsource{padding:9px}}
 </style>
 </head>
 <body>
@@ -253,10 +282,14 @@
 
 
   <nav class="radnav" id="radnav" aria-label="헬스 레이더 메뉴" role="tablist">
-    <button type="button" role="tab" aria-selected="true" aria-controls="app" data-radtab="health">운영 현황</button>
+    <button type="button" role="tab" aria-selected="true" aria-controls="radextra" data-radtab="overview">종합 대시보드</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="app" data-radtab="health">운영 현황</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="home">홈판 분석</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="stats">내부 통계 · 연결</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="review">AI 리뷰 후보</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="stats">블로그 내부 통계</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="clips">클립 성과</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="rank">검색 순위</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="review">콘텐츠 리뷰</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="ideas">AI 개선 회의실</button>
   </nav>
   <section id="radextra" class="radpane" hidden aria-live="polite"></section>
   <div id="app">
@@ -747,13 +780,14 @@
   const ownIds=["bbinvest_","in2man","within718","leejian-","ckjin86","day_of_mylife"];
   const ownNames={bbinvest_:"향기로운 돈 이야기",in2man:"AFTER NOTE",within718:"이모저모","leejian-":"이지안",ckjin86:"차이의 기준",day_of_mylife:"떠나고 싶은 날"};
   const panels=["추천","경제","카","테크","지식","건강"];
-  let tab="health",home=null,homeState="idle",health=null,healthState="idle",stats=null,statsError="",panel="전체",filter="all",mode="latest",watch=[],blogId="bbinvest_",limit=30,selectedPost="";
+  let tab="overview",home=null,homeState="idle",health=null,healthState="idle",stats=null,statsError="",panel="전체",filter="all",mode="latest",watch=["ranto28","메르","xuenxu","슈엔슈 (재테크의 여왕)","슈엔슈","coolio24","juliam","bestrod","향수를 든 남자","multizzang2","소꿀","62nironm","그래니하우스","bigtiger001","60story","yyddpp0501","글방아실","itexpert","아전","smallview","어디갓츄","yomo__","츄츄","anndam","마리안"],blogId="bbinvest_",limit=30,selectedPost="";
+  let clips=null,rankData=null,clipProfile="전체",clipType="전체",clipPeriod="",clipListLimit=20,privateError="",ideas=[];
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function arr(v){return Array.isArray(v)?v:[]}
   function obj(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
-  function num(v){return typeof v==="number"&&Number.isFinite(v)?v:null}
-  function fmt(v){return num(v)===null?"—":v.toLocaleString("ko-KR")}
-  function pct(v){return num(v)===null?"—":v.toLocaleString("ko-KR",{maximumFractionDigits:2})+"%"}
+  function num(v){if(typeof v==="number"&&Number.isFinite(v))return v;if(typeof v==="string"&&/^-?\d+(?:\.\d+)?%?$/.test(v.trim().replace(/,/g,"")))return Number(v.trim().replace(/[,%]/g,""));return null}
+  function fmt(v){const n=num(v);return n===null?"—":n.toLocaleString("ko-KR")}
+  function pct(v){const n=num(v);return n===null?"—":n.toLocaleString("ko-KR",{maximumFractionDigits:2})+"%"}
   function instant(v){const t=Date.parse(v);return Number.isFinite(t)?t:null}
   function stamp(v){const t=instant(v);return t===null?"기준 시각 없음":new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(t)}
   function day(v){
@@ -831,7 +865,7 @@
     out+='<div class="radfilters"><button type="button" data-reload-home>홈판 데이터 다시 읽기</button></div>';
     if(homeState!=="ready")out+=notice("Muse가 docs/home-panel.json을 생성하면 자동으로 표시됩니다. 기존 헬스 점검과는 독립적으로 작동합니다.");
     out+='<div class="radmetrics">'+metric("관측 레코드",home?fmt(all.length):"—")+metric("고유 글",home?fmt(groups.length):"—")+metric("우리 글 식별",home?fmt(groups.filter(g=>g.blogId).length):"—")+metric("와치리스트 식별",home&&watch.length?fmt(groups.filter(g=>g.watch).length):"—")+'</div>';
-    out+='<details><summary>벤치마킹 와치리스트 설정 (현재 화면에만 적용)</summary><p class="radmuted">블로그명 또는 ID를 줄마다 입력. 공식 12개 목록은 아직 전달되지 않았습니다. 유사 이름을 추정하지 않습니다.</p><textarea id="radwatch" aria-label="와치리스트">'+esc(watch.join("\n"))+'</textarea><div class="radfilters"><button type="button" data-save-watch>적용</button></div></details>';
+    out+='<details><summary>벤치마킹 와치리스트 설정 (현재 화면에만 적용)</summary><p class="radmuted">블로그명 또는 ID를 줄마다 입력. Muse 제공 12개 목록이 기본 적용됩니다. ID 또는 이름 정확 일치만 사용합니다.</p><textarea id="radwatch" aria-label="와치리스트">'+esc(watch.join("\n"))+'</textarea><div class="radfilters"><button type="button" data-save-watch>적용</button></div></details>';
     out+=controls();
     const rows=groups.filter(g=>filter==="all"||(filter==="mine"&&g.blogId)||(filter==="watch"&&g.watch)).map(g=>{
       const matches=(mode==="latest"?g.latest:g.items).filter(i=>panel==="전체"||category(i)===panel);
@@ -859,6 +893,7 @@
     out+='<h3>홈판 외부 관측 ↔ 내부 일별 조회수</h3>';
     const daily=arr(b.dailyTimeseries).length?arr(b.dailyTimeseries):arr(ext.dailyTimeseries7d);
     const observed=new Map();groups.forEach(g=>g.days.forEach(d=>{if(!observed.has(d))observed.set(d,new Set());observed.get(d).add(key(g.items[0]))}));
+    out+='<div class="radgrid2">'+block("일별 조회수 추이","파란 선: 조회수 · 초록 점선: 홈판 관측일",lineChart(daily,new Set(observed.keys())))+block("유입 채널 비중","수집된 집계 기간 기준",bars(channels.map(x=>({label:x.channel,value:x.sharePercent})),true,"teal"))+'</div>';
     const overlap=daily.filter(x=>observed.has(day(x.date))&&num(x.pageViews)!==null).sort((a,b)=>day(b.date).localeCompare(day(a.date)));
     out+=table(["공통 관측 날짜(KST)","홈판 관측 고유 글","내부 일 조회수"],overlap.map(x=>row([esc(day(x.date)),fmt(observed.get(day(x.date)).size),fmt(x.pageViews)])),"같은 날짜의 실제 관측 및 조회수 기록이 없습니다. 비교 불가이며 유입 0을 뜻하지 않습니다.");
     out+='<h3>글 번호(logNo) 정확 매칭</h3>';
@@ -874,6 +909,7 @@
     if(chosen){out+='<h3>'+esc(chosen.p.title||"글 상세")+'</h3>'+table(["날짜","홈판 관측","조회수","순위"],arr(chosen.p.dailyBreakdown).map(x=>row([esc(day(x.date)),chosen.g.days.has(day(x.date))?"관측됨":"관측 기록 없음",fmt(x.views),fmt(x.rank)])));}
     out+='<h3>유입 채널</h3>'+table(["채널","비중"],channels.map(x=>row([esc(x.channel),pct(x.sharePercent)])));
     out+='<h3>검색어 상위 20개</h3>'+table(["유입 검색어","횟수","비중"],arr(b.searchQueries).slice().sort((a,b)=>(num(b.count)??-1)-(num(a.count)??-1)).slice(0,20).map(x=>row([esc(x.query),fmt(x.count),pct(x.sharePercent)])));
+    out+='<h3>조회수 상위 글 · 비교 차트</h3>'+bars(posts.slice().sort((a,b)=>(num(b.totalViews)??-1)-(num(a.totalViews)??-1)).slice(0,8).map(p=>({label:p.title||p.naverPostId,value:p.totalViews})),false);
     out+='<h3>글별 조회 상위 20편</h3>'+table(["글","조회수","최고 조회"],posts.slice().sort((a,b)=>(num(b.totalViews)??-1)-(num(a.totalViews)??-1)).slice(0,20).map(p=>row([link(p.uri,p.title),fmt(p.totalViews),fmt(p.peakViews)])));
     out+='<details><summary>최근 일별 통계 (최대 43일)</summary>'+table(["일자","조회수","공감","댓글"],daily.slice().sort((a,b)=>day(b.date).localeCompare(day(a.date))).slice(0,43).map(x=>row([esc(day(x.date)),fmt(x.pageViews),fmt(x.likes),fmt(x.comments)])))+'</details>';
     return out+'<p class="radmuted">— 는 데이터 없음입니다. 상관관계 또는 인과관계는 이 화면에서 자동 판정하지 않습니다.</p>';
@@ -893,9 +929,148 @@
     const c=reviewCandidates();
     return '<h2>AI 리뷰 후보</h2><p class="radmuted">전체 기본 점검 → 하루 최대 3편 후보 → 주 평가자 원문 리뷰 → 동료 요약 검토. 고정 블로그 담당자 없음.</p>'+notice("아래는 메타데이터로 선별한 검토 후보입니다. 본문을 수집하거나 AI 평가를 자동 실행하지 않습니다. 내부 조회수·검색어·수익은 복사 패킷에 포함되지 않습니다.")+table(["유형","글","블로그"],c.map(p=>row([esc(p.reason),link(p.url,p.title),esc(p.blog)])),"후보를 만들 데이터가 없습니다.")+'<div class="radfilters"><button type="button" data-copy-review'+(!c.length?" disabled":"")+'>AI 검수용 후보 복사</button></div><p id="radcopy" role="status" class="radmuted"></p><h3>공동 리뷰 기준</h3><p>제목·후킹, 도입부, 구성, 저자 문체, 정보 근거, 독창성, 독자 질문 해결, 이미지 활용을 확인합니다. 원문 근거와 수정 예시를 작성하고, 기존 의견에 없는 추가 근거만 제안합니다.</p>'+notice("공동 의견 저장·실행 상태·중복 리뷰 방지는 아직 연결되지 않았습니다. 별도 인증된 공유 저장소가 필요합니다.");
   }
+
+  function head(k,title,sub){return '<div class="radhero"><div><div class="radeyebrow">'+esc(k)+'</div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div></div>'}
+  function block(title,sub,content){return '<div class="radpanel"><h3>'+esc(title)+'</h3><p class="radmuted">'+esc(sub)+'</p>'+content+'</div>'}
+  function empty(t){return '<div class="radempty">'+esc(t)+'</div>'}
+  function bars(items,percent,color){
+    const list=items.map(x=>({label:x.label,value:num(x.value)})).filter(x=>x.value!==null&&x.value>=0);
+    if(!list.length)return empty("수집된 수치가 없습니다.");
+    const max=percent?100:Math.max(1,...list.map(x=>x.value));
+    return '<div class="radbars">'+list.map(x=>'<div class="radbar"><div class="radbarlabel"><span>'+esc(x.label)+'</span><b>'+esc(percent?pct(x.value):fmt(x.value))+'</b></div><div class="radtrack"><span class="radfill '+(color||"")+'" style="width:'+Math.max(0,Math.min(100,x.value/max*100)).toFixed(2)+'%"></span></div></div>').join("")+'</div>';
+  }
+  function lineChart(points,marks){
+    const byDate=new Map();points.forEach(p=>{if(day(p.date))byDate.set(day(p.date),num(p.pageViews))});
+    const d=Array.from(byDate.entries()).sort((a,b)=>a[0].localeCompare(b[0])).slice(-43);
+    const vals=d.map(x=>x[1]).filter(v=>v!==null&&v>=0);
+    if(!vals.length)return empty("일별 조회수 데이터 없음");
+    const W=530,H=190,L=54,R=13,T=12,B=28,span=W-L-R,hh=H-T-B,max=Math.max(1,...vals);
+    const x=i=>L+(d.length===1?span/2:i*span/(d.length-1));
+    const y=v=>T+hh*(1-v/max);
+    let svg='<svg class="radchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="일별 조회수 추이. 표시된 점은 실제 수집값이며 빈 값은 연결하지 않습니다.">';
+    for(let i=0;i<=4;i++){let v=max*i/4,yy=y(v);svg+='<line class="grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text x="'+(L-5)+'" y="'+(yy+3)+'" text-anchor="end">'+esc(fmt(Math.round(v)))+'</text>'}
+    let prev=null;
+    d.forEach(([date,v],i)=>{
+      if(marks?.has(date))svg+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#34d399" opacity=".65" stroke-dasharray="3 4"/>';
+      if(v===null||v<0){prev=null;return}
+      if(prev&&Date.parse(date)-Date.parse(prev.date)===86400000)svg+='<line x1="'+x(prev.i)+'" y1="'+y(prev.v)+'" x2="'+x(i)+'" y2="'+y(v)+'" stroke="#60a5fa" stroke-width="2.5"/>';
+      svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="#60a5fa"><title>'+esc(date+" "+fmt(v))+'</title></circle>';prev={i,v,date};
+    });
+    const labels=new Set([0,Math.floor((d.length-1)/2),d.length-1]);labels.forEach(i=>svg+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(d[i][0].slice(5))+'</text>');
+    return svg+'</svg>';
+  }
+  function source(name,ready,desc){return '<div class="radsource"><b><span class="raddot '+(ready?"ok":"")+'"></span>'+esc(name)+'</b>'+esc(desc)+'</div>'}
+  function statDay(b){return day(b?.extendedStats?.yesterday?.date||b?.extendedStats?.yesterday?.basisDate||b?.collectedDate||"")}
+  function yesterdayDate(b){const d=statDay(b);if(d)return d;const all=arr(b?.extendedStats?.dailyTimeseries7d).map(x=>day(x.date)).filter(Boolean).sort();return all[all.length-1]||""}
+  function statBars(){
+    const blogs=getBlogs(),dates=blogs.map(yesterdayDate).filter(Boolean),unique=new Set(dates);
+    if(!blogs.length)return empty("비공개 내부 통계 파일을 불러오면 표시됩니다.");
+    if(unique.size>1)return empty("블로그별 기준일이 달라 비교를 보류합니다. 내부 통계 탭에서 개별 확인하세요.");
+    const common=dates[0]||"";
+    return '<p class="radmuted">'+esc(common?"기준일 "+common:"기준일 미제공 · 비교 보류")+'</p>'+(common?bars(blogs.filter(b=>yesterdayDate(b)===common).map(b=>({label:ownNames[b.blogId]||b.blogId,value:b.extendedStats?.yesterday?.pageViews})),false,"teal"):empty("동일 기준일 확인 필요"));
+  }
+  function filesUI(){
+    return '<div class="radpanel"><h3>비공개 데이터 연결</h3><p class="radmuted">Muse가 변환한 JSON을 선택하세요. 기존 로그인/권한 영역은 변경하지 않으며 이 화면은 파일을 서버로 전송하지 않습니다. 새로고침하면 연결이 해제됩니다.</p><div class="radaction"><input id="radprivate" type="file" multiple accept=".json,application/json" aria-label="비공개 통계 JSON 파일 선택"><button data-open-tab="stats" type="button">내부 통계</button><button data-clear-all type="button">연결 해제</button></div>'+(privateError?notice(privateError):"")+'<p class="radmuted">지원: 블로그 v2, 클립 v1, 검색 순위 v1 또는 이들을 포함한 통합 패키지. 실제 Muse 전달 스키마와 인증 URL 확인 후 자동 연동 가능합니다.</p></div>';
+  }
+  function overviewView(){
+    const h=health?.summary||{},groups=homeRows();
+    let out=head("BLOG HEALTH RADAR / 02","통합 운영 대시보드","발행 건강 상태부터 콘텐츠 성과와 개선 후보까지");
+    out+='<div class="radsources">'+source("운영 점검",healthState==="ready",health?stamp(health.generated_at):"데이터 대기")+source("홈판 외부 관측",homeState==="ready",dataState())+source("블로그 내부 통계",!!stats,stats?stamp(stats.generatedAt):"비공개 파일 대기")+source("클립 성과",!!clips,clips?stamp(clips.generatedAt):"비공개 파일 대기")+'</div>';
+    out+='<div class="radmetrics">'+metric("오늘 발행",fmt(h.today_posts_total))+metric("정상 채널",fmt(h.green))+metric("주의·누락·중단",health&&[h.yellow,h.orange,h.red].every(v=>num(v)!==null)?fmt(num(h.yellow)+num(h.orange)+num(h.red)):"—")+metric("홈판 관측 고유 글",home?fmt(groups.length):"—")+metric("우리 글 식별",home?fmt(groups.filter(g=>g.blogId).length):"—")+'</div>';
+    out+='<div class="radgrid2">'+block("블로그 상태","자동 점검 · 기존 판정 기준",bars([{label:"정상",value:h.green},{label:"주의",value:h.yellow},{label:"부분 누락",value:h.orange},{label:"통누락·중단",value:h.red}],false,"teal")+'<div class="radaction"><button data-open-tab="health">운영 상세 보기</button></div>')+block("패널별 고유 글","최근 수집 구간 · 외부 관측",home?bars(panels.map(p=>({label:p,value:groups.filter(g=>g.cats.has(p)).length})),false):empty("home-panel.json 연동 대기"))+'</div>';
+    out+='<div class="radgrid2">'+block("블로그별 일 조회수","동일 기준일 데이터만 비교",statBars())+block("클립 프로필별 조회수","동일 기간 · 동영상 유형 · 수집된 프로필만",clipOverviewBars())+'</div>';
+    out+=filesUI();
+    const c=reviewCandidates();out+='<h3>오늘의 콘텐츠 개선 후보</h3>'+table(["선정 이유","글"],c.map(p=>row([esc(p.reason),link(p.url,p.title)])))+'<div class="radaction"><button data-open-tab="review">리뷰 후보 자세히 보기</button><button data-open-tab="ideas">개선 회의실</button></div>';
+    return out;
+  }
+  function clipTypeName(v){const x=String(v||"");return /동영상|video/i.test(x)?"동영상":/카드|card|이미지/i.test(x)?"카드뉴스":/프로필|profile/i.test(x)?"프로필":x||"미분류"}
+  function clipRows(){return arr(clips?.periodMetrics)}
+  function periodKey(p){return day(p.periodStart)+"~"+day(p.periodEnd)}
+  function periods(){return Array.from(new Set(clipRows().map(periodKey).filter(x=>/^\d{4}-\d{2}-\d{2}~\d{4}-\d{2}-\d{2}$/.test(x)))).sort().reverse()}
+  function latestPer(rows,keyfn){
+    const m=new Map();rows.forEach(r=>{const k=keyfn(r);if(!k)return;const old=m.get(k);if(!old||String(r.collectedDate||r.observedAt||"")>=String(old.collectedDate||old.observedAt||""))m.set(k,r)});return Array.from(m.values());
+  }
+  function clipOverviewBars(){
+    const p=periods()[0];if(!p)return empty("클립 기간 통계 파일 연결 대기");
+    const rows=latestPer(clipRows().filter(r=>periodKey(r)===p&&clipTypeName(r.type)==="동영상"),r=>String(r.profile||""));
+    return '<p class="radmuted">'+esc(p)+'</p>'+bars(rows.map(r=>({label:r.profile,value:r.views})),false,"purple");
+  }
+  function clipView(){
+    let out=head("CLIP PERFORMANCE","네이버 클립 성과","동영상과 카드뉴스는 분리해서, 같은 기간의 지표만 비교");
+    if(!clips)return out+filesUI()+empty("클립 통계 연결 대기. 아직 실제 변환 파일이 연결되지 않았습니다.");
+    const ps=periods();if(!ps.includes(clipPeriod))clipPeriod=ps[0]||"";
+    const profiles=Array.from(new Set([...clipRows(),...arr(clips.items),...arr(clips.itemPeriodMetrics)].map(r=>r.profile).filter(Boolean))).sort();
+    if(clipProfile!=="전체"&&!profiles.includes(clipProfile))clipProfile="전체";
+    const opt=(id,values,selected)=>'<select id="'+id+'" aria-label="'+id+'">'+values.map(v=>'<option value="'+esc(v)+'"'+(v===selected?' selected':'')+'>'+esc(v)+'</option>').join("")+'</select>';
+    out+='<p class="radmuted">마지막 수집 '+esc(stamp(clips.generatedAt))+' · 조회 기간과 누적 값은 구분</p><div class="radaction">'+opt("radclipprofile",["전체",...profiles],clipProfile)+opt("radcliptype",["전체","동영상","카드뉴스"],clipType)+opt("radclipperiod",ps,clipPeriod)+'</div>';
+    const profileOK=r=>clipProfile==="전체"||r.profile===clipProfile;
+    const typeOK=r=>clipType==="전체"||clipTypeName(r.type)===clipType;
+    const periodRows=latestPer(clipRows().filter(r=>profileOK(r)&&periodKey(r)===clipPeriod),r=>r.profile+"|"+clipTypeName(r.type));
+    const metrics=periodRows.filter(r=>clipTypeName(r.type)!=="프로필"&&typeOK(r));
+    const profileMetrics=periodRows.filter(r=>clipTypeName(r.type)==="프로필");
+    const sum=field=>metrics.length&&metrics.every(r=>num(r[field])!==null)?metrics.reduce((a,r)=>a+num(r[field]),0):null;
+    out+='<div class="radmetrics">'+metric("기간 조회수 합계",fmt(sum("views")))+metric("조회수 제공 행",fmt(metrics.filter(r=>num(r.views)!==null).length))+metric("기간 프로필 수",fmt(new Set(metrics.map(r=>r.profile)).size))+metric("누적 팔로워",clipProfile!=="전체"&&profileMetrics.length===1?fmt(profileMetrics[0].followers):"—")+'</div>';
+    out+='<p class="radmuted">순 시청자는 유형·프로필 간 중복 가능성이 있어 합산하지 않습니다. 누락 수치는 0으로 처리하지 않으며 총합은 선택된 수집 행에 한정됩니다.</p>';
+    out+='<div class="radgrid2">'+block("동영상·카드뉴스 조회수","동일 기간 · 프로필/유형별",bars(metrics.map(r=>({label:r.profile+" · "+clipTypeName(r.type),value:r.views})),false,"purple"))+block("프로필 누적 팔로워","수집일 당시 값 · 기간 합계 아님",bars(profileMetrics.map(r=>({label:r.profile,value:r.followers})),false,"teal"))+'</div>';
+    out+='<h3>기간별 세부 지표</h3>'+table(["프로필 / 유형","조회수","순 시청자","팔로우 기여","노출 / 클릭","CTR"],metrics.map(r=>row([esc(r.profile+" · "+clipTypeName(r.type)),fmt(r.views),fmt(r.uniqueViewers),fmt(r.followContribution),fmt(r.impressions)+" / "+fmt(r.clicks),pct(r.ctrPercent)])));
+    out+='<h3>프로필 지표</h3>'+table(["프로필","프로필 조회수","누적 팔로워"],profileMetrics.map(r=>row([esc(r.profile),fmt(r.profileViews),fmt(r.followers)])));
+    const items=arr(clips.items).filter(r=>profileOK(r)&&typeOK(r));
+    const byId=new Map();items.forEach(r=>{if(r.clipId)byId.set(r.profile+"|"+r.clipId,r)});
+    const periodItems=latestPer(arr(clips.itemPeriodMetrics).filter(r=>profileOK(r)&&typeOK(r)&&periodKey(r)===clipPeriod),r=>r.clipId?r.profile+"|"+r.clipId+"|"+clipTypeName(r.type):"").sort((a,b)=>(num(b.views)??-1)-(num(a.views)??-1));
+    out+='<h3>기간 인기 클립</h3>'+bars(periodItems.slice(0,10).map(r=>({label:byId.get(r.profile+"|"+r.clipId)?.title||r.clipId,value:r.views})),false,"purple");
+    out+=table(["클립 / 프로필","기간 조회수","순위"],periodItems.slice(0,20).map(r=>row([esc(byId.get(r.profile+"|"+r.clipId)?.title||r.clipId)+'<small>'+esc(r.profile)+'</small>',fmt(r.views),fmt(r.rank)])));
+    const sorted=items.slice().sort((a,b)=>(num(b.totalViews)??-1)-(num(a.totalViews)??-1));
+    out+='<h3>전체 클립 목록 · '+fmt(items.length)+'건</h3>'+table(["제목 / 프로필","발행일","누적 조회","누적 좋아요"],sorted.slice(0,clipListLimit).map(r=>row([esc(r.title||r.clipId||"제목 없음")+'<small>'+esc(r.profile+" · "+clipTypeName(r.type))+'</small>',esc(day(r.publishedAt)||"—"),fmt(r.totalViews),fmt(r.totalLikes)])));
+    if(sorted.length>clipListLimit)out+='<div class="radaction"><button data-more-clips>더 보기</button></div>';
+    return out+filesUI();
+  }
+  function rankView(){
+    let out=head("SEARCH VISIBILITY","검색 순위 추적","키워드·글 번호·측정일 기준으로 확인");
+    if(!rankData)return out+empty("Muse 검색 순위 핸드오프 연동 대기. 기존 운영 현황의 노출 판정은 계속 작동합니다.")+filesUI();
+    const rows=arr(rankData.measurements).slice().sort((a,b)=>String(b.observedAt||"").localeCompare(String(a.observedAt||"")));
+    const latest=latestPer(rows,r=>[r.blogId,r.logNo||r.url,r.query,r.surface].join("|"));
+    out+='<p class="radmuted">수집 '+esc(stamp(rankData.generatedAt))+' · 최신 측정값 기준 · 검색면별 순위는 별개</p><div class="radmetrics">'+metric("측정 기록",fmt(rows.length))+metric("최신 측정 대상",fmt(latest.length))+metric("순위 수치 확인",fmt(latest.filter(r=>num(r.rank)!==null&&num(r.rank)>0).length))+'</div>';
+    out+=table(["키워드 / 글","검색면","순위","측정 시각"],latest.slice(0,100).map(r=>row([esc(r.query||"—")+'<small>'+link(r.url,r.title||r.logNo)+'</small>',esc(r.surface||"—"),num(r.rank)>0?fmt(r.rank):esc(r.status||"미확인"),esc(stamp(r.observedAt))])));
+    return out+filesUI();
+  }
+  function ideaView(){
+    return head("COLLABORATION","AI 개선 회의실","블로그 고정 담당자 없이, 원문 근거와 데이터로 개선 과제를 검토")+
+      '<div class="radmetrics">'+metric("일일 원문 리뷰 한도","3편")+metric("공동 의견 저장","미연동")+metric("개선 이력","미연동")+'</div>'+
+      notice("공동 저장소 인증이 아직 마련되지 않았습니다. 아래는 운영 절차이며 실제 동료 의견이나 채택 상태를 임의로 생성하지 않습니다.")+
+      [["01 · 독립 리뷰","우리 글 문제 표본 1편, 일반 표본 1편, 경쟁 글 1편. 제목·도입부·문체·구성·근거를 평가합니다."],["02 · 교차 검토","다른 AI는 요약과 원문 인용을 먼저 읽고 반론·추가 근거만 남깁니다."],["03 · 개선 결정","채택·보류·미채택 사유와 과제 담당자를 기록합니다. 자동 프롬프트 변경은 금지합니다."],["04 · 효과 검증","유사한 주제·유형·발행 경과일의 후속 콘텐츠와 비교하고 인과를 단정하지 않습니다."]].map(x=>'<div class="radstep"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>').join("")+
+      '<div class="radaction"><button data-open-tab="review">오늘의 리뷰 후보</button></div>';
+  }
+  function normalizeClip(x){
+    if(!x||!Array.isArray(x.periodMetrics)||!Array.isArray(x.items)||!Array.isArray(x.itemPeriodMetrics))throw Error("클립 스키마에는 periodMetrics, items, itemPeriodMetrics 배열이 필요합니다.");
+    if(![x.periodMetrics,x.items,x.itemPeriodMetrics].every(list=>list.every(r=>r&&typeof r==="object")))throw Error("클립 행 형식 오류");
+    return x;
+  }
+  function acceptPrivate(x){
+    if(!x||typeof x!=="object")throw Error("JSON 객체 필요");
+    const pending={};
+    function setStats(v){if(v.schemaVersion!=="bb_content_analytics_handoff.v2"||!Array.isArray(v.blogs)||!v.blogs.every(b=>b&&ownIds.includes(b.blogId)))throw Error("블로그 v2 스키마 불일치");pending.stats=v}
+    function setClip(v){pending.clips=normalizeClip(v)}
+    function setRank(v){if(!Array.isArray(v.measurements)||!v.measurements.every(r=>r&&typeof r==="object"))throw Error("검색 순위 measurements 배열 불일치");pending.rankData=v}
+    if(x.schemaVersion==="bb_content_analytics_handoff.v2")setStats(x);
+    if(x.schemaVersion==="bb_clip_analytics_handoff.v1"||Array.isArray(x.periodMetrics))setClip(x);
+    if(x.schemaVersion==="bb_search_rank_handoff.v1"||Array.isArray(x.measurements))setRank(x);
+    if(x.blogAnalytics)setStats(x.blogAnalytics);
+    if(x.clipAnalytics)setClip(x.clipAnalytics);
+    if(x.searchRank)setRank(x.searchRank);
+    if(!Object.keys(pending).length)throw Error("지원 스키마 미확인. Muse 최종 필드 계약 필요");
+    if(pending.stats){stats=pending.stats;statsError="";selectedPost=""}if(pending.clips){clips=pending.clips;clipPeriod=""}if(pending.rankData)rankData=pending.rankData;
+  }
+  async function importFiles(files){
+    const errors=[];
+    for(const f of Array.from(files||[])){
+      try{if(f.size>20*1024*1024)throw Error("20MB 이하 파일 필요");acceptPrivate(JSON.parse(await f.text()))}catch(e){errors.push(f.name+": "+String(e.message).slice(0,150))}
+    }
+    privateError=errors.join(" / ");refresh();
+  }
+
   function refresh(){
     if(tab==="health")return;
-    root.innerHTML=tab==="home"?homeView():tab==="stats"?statsView():reviewView();
+    root.innerHTML=tab==="overview"?overviewView():tab==="home"?homeView():tab==="stats"?statsView():tab==="clips"?clipView():tab==="rank"?rankView():tab==="ideas"?ideaView():reviewView();
   }
   function openTab(next){
     tab=next;app.hidden=tab!=="health";root.hidden=tab==="health";
@@ -905,6 +1080,9 @@
   tabs.addEventListener("click",e=>{const b=e.target.closest("[data-radtab]");if(b)openTab(b.dataset.radtab)});
   root.addEventListener("click",async e=>{
     const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.openTab){openTab(b.dataset.openTab);return}
+    if(b.hasAttribute("data-clear-all")){stats=null;clips=null;rankData=null;selectedPost="";privateError="";statsError="";refresh();return}
+    if(b.hasAttribute("data-more-clips")){clipListLimit+=20;refresh();return}
     if(b.hasAttribute("data-reload-home")){loadHome(true);return}
     if(b.dataset.panel){panel=b.dataset.panel;limit=30}
     else if(b.dataset.mode){mode=b.dataset.mode;limit=30}
@@ -922,6 +1100,10 @@
     refresh();
   });
   root.addEventListener("change",async e=>{
+    if(e.target.id==="radprivate"){await importFiles(e.target.files);return}
+    if(e.target.id==="radclipprofile"){clipProfile=e.target.value;clipListLimit=20;refresh();return}
+    if(e.target.id==="radcliptype"){clipType=e.target.value;clipListLimit=20;refresh();return}
+    if(e.target.id==="radclipperiod"){clipPeriod=e.target.value;refresh();return}
     if(e.target.id==="radblog"){blogId=e.target.value;selectedPost="";refresh();return}
     if(e.target.id!=="radfile")return;
     const f=e.target.files?.[0];if(!f)return;
@@ -933,6 +1115,7 @@
     }catch(e){statsError="파일을 읽지 못했습니다: "+String(e.message).slice(0,180)}
     refresh();
   });
+  openTab("overview");
 })();
 </script>
 </body>
