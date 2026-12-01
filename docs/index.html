@@ -205,6 +205,34 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .loading{padding:40px 0;text-align:center;color:var(--tx2);font-size:13px}
   .errbox{background:var(--red-bg);border:1px solid rgba(248,113,113,.4);border-radius:14px;padding:14px;font-size:13px;color:#ffd7d7}
+
+  /* Read-only analytics tabs; independent of existing health renderer. */
+  [hidden]{display:none!important}
+  .radnav{display:flex;gap:7px;overflow-x:auto;margin:0 0 16px;padding:2px 0 5px}
+  .radnav button,.radfilters button{white-space:nowrap;border:1px solid var(--line2);background:var(--card);color:var(--tx2);border-radius:9px;padding:9px 12px;cursor:pointer;font:inherit;font-size:13px}
+  .radnav button[aria-selected="true"],.radfilters button[aria-pressed="true"]{border-color:var(--accent);color:var(--tx);background:rgba(96,165,250,.12)}
+  .radpane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px;min-width:0}
+  .radpane h2,.radpane h3{margin:0 0 8px;letter-spacing:-.02em}
+  .radpane h2{font-size:19px}.radpane h3{font-size:15px;margin-top:18px}
+  .radmuted{color:var(--tx2);font-size:12px;line-height:1.6;margin:6px 0}
+  .radnote{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:11px;margin:10px 0;font-size:13px}
+  .radmetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+  .radmetric{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}
+  .radmetric span{display:block;font-size:12px;color:var(--tx2)}
+  .radmetric strong{display:block;font-size:21px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .radfilters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .radscroll{overflow-x:auto}
+  .radtable{border-collapse:collapse;width:100%;font-size:13px;min-width:470px}
+  .radtable th,.radtable td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  .radtable th{color:var(--tx2);font-weight:600;white-space:nowrap}
+  .radtable td a{color:var(--accent);overflow-wrap:anywhere}
+  .radtable td small{display:block;color:var(--tx2);margin-top:4px}
+  .radmine{background:rgba(52,211,153,.08)}.radwatch{background:rgba(96,165,250,.08)}
+  .radpane input,.radpane select,.radpane textarea{max-width:100%;background:var(--bg2);color:var(--tx);border:1px solid var(--line2);border-radius:8px;padding:8px;font:inherit;font-size:13px}
+  .radpane textarea{width:100%;min-height:70px;resize:vertical}
+  .radpane details{margin:10px 0}.radpane summary{cursor:pointer;color:var(--tx2);font-size:13px}
+  .radpane button:focus-visible,.radnav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(max-width:600px){.radpane{padding:12px}.radmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -223,6 +251,14 @@
     </div>
   </header>
 
+
+  <nav class="radnav" id="radnav" aria-label="헬스 레이더 메뉴" role="tablist">
+    <button type="button" role="tab" aria-selected="true" aria-controls="app" data-radtab="health">운영 현황</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="home">홈판 분석</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="stats">내부 통계 · 연결</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="review">AI 리뷰 후보</button>
+  </nav>
+  <section id="radextra" class="radpane" hidden aria-live="polite"></section>
   <div id="app">
     <div class="loading">데이터를 불러오는 중…</div>
   </div>
@@ -700,6 +736,203 @@
 
   document.getElementById("reload").addEventListener("click", function(){ location.reload(); });
   load();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  const root=document.getElementById("radextra"), app=document.getElementById("app");
+  const tabs=document.getElementById("radnav");
+  const ownIds=["bbinvest_","in2man","within718","leejian-","ckjin86","day_of_mylife"];
+  const ownNames={bbinvest_:"향기로운 돈 이야기",in2man:"AFTER NOTE",within718:"이모저모","leejian-":"이지안",ckjin86:"차이의 기준",day_of_mylife:"떠나고 싶은 날"};
+  const panels=["추천","경제","카","테크","지식","건강"];
+  let tab="health",home=null,homeState="idle",health=null,healthState="idle",stats=null,statsError="",panel="전체",filter="all",mode="latest",watch=[],blogId="bbinvest_",limit=30,selectedPost="";
+  function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function arr(v){return Array.isArray(v)?v:[]}
+  function obj(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
+  function num(v){return typeof v==="number"&&Number.isFinite(v)?v:null}
+  function fmt(v){return num(v)===null?"—":v.toLocaleString("ko-KR")}
+  function pct(v){return num(v)===null?"—":v.toLocaleString("ko-KR",{maximumFractionDigits:2})+"%"}
+  function instant(v){const t=Date.parse(v);return Number.isFinite(t)?t:null}
+  function stamp(v){const t=instant(v);return t===null?"기준 시각 없음":new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(t)}
+  function day(v){
+    if(typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+    const t=instant(v);if(t===null)return "";
+    const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(t);
+    return ["year","month","day"].map(k=>p.find(x=>x.type===k)?.value||"").join("-");
+  }
+  function naverURL(v){try{const u=new URL(v);return u.protocol==="https:"&&["blog.naver.com","m.blog.naver.com"].includes(u.hostname)?u:null}catch(e){return null}}
+  function logNo(v){
+    const u=naverURL(v);if(!u)return "";
+    const q=u.searchParams.get("logNo");if(q&&/^\d+$/.test(q))return q;
+    const m=u.pathname.match(/^\/[^/]+\/(\d+)\/?$/);return m?m[1]:"";
+  }
+  function validId(v){return /^\d+$/.test(String(v??""))?String(v):""}
+  function slug(v){const u=naverURL(v);return u?(u.searchParams.get("blogId")||u.pathname.split("/")[1]||"").toLowerCase():""}
+  function link(v,title){const u=naverURL(v);return u?'<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(title||v)+'</a>':esc(title||v||"제목 없음")}
+  function metric(k,v){return '<div class="radmetric"><span>'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>'}
+  function table(headers,rows,empty){
+    if(!rows.length)return '<p class="radmuted">'+esc(empty||"표시할 데이터가 없습니다.")+'</p>';
+    return '<div class="radscroll"><table class="radtable"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';
+  }
+  function row(c,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'>'+c.map(x=>'<td>'+x+'</td>').join("")+'</tr>'}
+  function notice(s){return '<div class="radnote">'+esc(s)+'</div>'}
+  function getBlogs(){return arr(stats?.blogs)}
+  function healthChannels(){return arr(health?.naver_channels)}
+  function postIndex(){
+    const map=new Map();
+    function put(id,b,p,source){if(!id||!ownIds.includes(b))return;const old=map.get(id);if(old&&old.blogId!==b){map.set(id,{conflict:true});return}if(old?.conflict)return;if(!old||source==="stats")map.set(id,{blogId:b,post:p,source})}
+    healthChannels().forEach(c=>arr(c.posts).forEach(p=>put(validId(p.log_no)||logNo(p.url),c.id,p,"health")));
+    getBlogs().forEach(b=>arr(b.allPosts).forEach(p=>put(validId(p.naverPostId)||logNo(p.uri),b.blogId,p,"stats")));
+    return map;
+  }
+  function category(i){return panels.includes(i.category)?i.category:String(i.category||i.section||"기타")}
+  function snapshot(i){return category(i)+"|"+String(i.snapshotId||i.observedAt||"unknown")}
+  function key(i){return logNo(i.url)||String(i.url||"")||[i.author,i.title].join("|")}
+  function homeRows(){
+    const index=postIndex(), groups=new Map(), latest=new Map();
+    arr(home?.items).filter(i=>i&&typeof i==="object").forEach(i=>{
+      const cat=category(i),t=instant(i.observedAt),s=snapshot(i);
+      if(t!==null&&(!latest.has(cat)||t>latest.get(cat).time))latest.set(cat,{time:t,id:s});
+      const k=key(i);if(!k)return;
+      if(!groups.has(k))groups.set(k,{items:[],snaps:new Set(),cats:new Set(),days:new Set()});
+      const g=groups.get(k);g.items.push(i);g.snaps.add(s);g.cats.add(cat);if(day(i.observedAt))g.days.add(day(i.observedAt));
+    });
+    return Array.from(groups.values()).map(g=>{
+      g.items.sort((a,b)=>(instant(b.observedAt)??-1)-(instant(a.observedAt)??-1));
+      const i=g.items[0], hit=index.get(logNo(i.url)), sl=slug(i.url);
+      g.blogId=hit&&!hit.conflict?hit.blogId:!hit&&ownIds.includes(sl)?sl:"";
+      g.match=hit&&!hit.conflict?hit.source:!hit&&ownIds.includes(sl)?"slug":"";
+      g.watch=!g.blogId&&g.items.some(x=>watch.includes(String(x.author||"").trim().toLowerCase())||watch.includes(slug(x.url)));
+      g.latest=g.items.filter(x=>latest.get(category(x))?.id===snapshot(x));
+      return g;
+    });
+  }
+  function dataState(){return homeState==="loading"?"홈판 데이터를 불러오는 중":homeState==="ready"?"마지막 수집 "+stamp(home.generatedAt):homeState==="missing"?"home-panel.json 아직 미연동":homeState==="error"?"홈판 파일 읽기 실패 또는 스키마 오류":"홈판 데이터 대기"}
+  async function loadHome(force){
+    if(!force&&homeState!=="idle")return;
+    homeState="loading";refresh();
+    try{const r=await fetch("./home-panel.json",{cache:"no-store"});if(r.status===404){home=null;homeState="missing"}else{if(!r.ok)throw Error("HTTP");const x=await r.json();if(!x||!Array.isArray(x.items))throw Error("schema");home=x;homeState="ready"}}
+    catch(e){home=null;homeState="error"}refresh();
+  }
+  async function loadHealth(){
+    if(healthState!=="idle")return;healthState="loading";
+    try{const r=await fetch("./data.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP");const x=await r.json();if(!Array.isArray(x.naver_channels))throw Error("schema");health=x;healthState="ready"}catch(e){healthState="error"}refresh();
+  }
+  function controls(){
+    return '<div class="radfilters">'+["전체",...panels].map(x=>'<button type="button" data-panel="'+esc(x)+'" aria-pressed="'+(x===panel)+'">'+esc(x)+'</button>').join("")+'</div>'+
+    '<div class="radfilters">'+[["latest","최신 패널"],["repeat","기간 내 반복 등장"]].map(x=>'<button type="button" data-mode="'+x[0]+'" aria-pressed="'+(mode===x[0])+'">'+x[1]+'</button>').join("")+
+    [["all","전체"],["mine","우리 글"],["watch","와치리스트"]].map(x=>'<button type="button" data-filter="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>').join("")+'</div>';
+  }
+  function homeView(){
+    const groups=homeRows(),all=arr(home?.items);
+    let out='<h2>네이버 홈판 분석</h2><p class="radmuted">'+esc(dataState())+' · 수집 구간 '+esc(home?.windowDays??7)+'일 · 외부 관측, 클릭수 아님</p>';
+    out+='<div class="radfilters"><button type="button" data-reload-home>홈판 데이터 다시 읽기</button></div>';
+    if(homeState!=="ready")out+=notice("Muse가 docs/home-panel.json을 생성하면 자동으로 표시됩니다. 기존 헬스 점검과는 독립적으로 작동합니다.");
+    out+='<div class="radmetrics">'+metric("관측 레코드",home?fmt(all.length):"—")+metric("고유 글",home?fmt(groups.length):"—")+metric("우리 글 식별",home?fmt(groups.filter(g=>g.blogId).length):"—")+metric("와치리스트 식별",home&&watch.length?fmt(groups.filter(g=>g.watch).length):"—")+'</div>';
+    out+='<details><summary>벤치마킹 와치리스트 설정 (현재 화면에만 적용)</summary><p class="radmuted">블로그명 또는 ID를 줄마다 입력. 공식 12개 목록은 아직 전달되지 않았습니다. 유사 이름을 추정하지 않습니다.</p><textarea id="radwatch" aria-label="와치리스트">'+esc(watch.join("\n"))+'</textarea><div class="radfilters"><button type="button" data-save-watch>적용</button></div></details>';
+    out+=controls();
+    const rows=groups.filter(g=>filter==="all"||(filter==="mine"&&g.blogId)||(filter==="watch"&&g.watch)).map(g=>{
+      const matches=(mode==="latest"?g.latest:g.items).filter(i=>panel==="전체"||category(i)===panel);
+      if(!matches.length)return null;
+      const i=matches[0],count=new Set(g.items.filter(x=>panel==="전체"||category(x)===panel).map(snapshot)).size;
+      return {g,i,count,rank:num(i.rank)??num(i.slot)??999};
+    }).filter(Boolean).sort((a,b)=>mode==="repeat"?b.count-a.count||a.rank-b.rank:category(a.i).localeCompare(category(b.i),"ko")||a.rank-b.rank);
+    out+=table(["패널 / 순서","제목 / 블로그","관측 스냅샷","마지막 관측"],rows.slice(0,limit).map(({g,i,count})=>row([esc(category(i))+" / "+esc(i.rank??i.slot??"—"),link(i.url,i.title)+'<small>'+esc(i.author||"작성자 미확인")+(g.blogId?" · 우리 글"+(g.match==="slug"?" (ID 일치)":""):g.watch?" · 벤치마킹":"")+'</small>',fmt(count),esc(stamp(i.observedAt))],g.blogId?"radmine":g.watch?"radwatch":"")),"해당 조건에 맞는 관측 기록이 없습니다.");
+    if(rows.length>limit)out+='<div class="radfilters"><button type="button" data-more>더 보기 ('+Math.min(limit,rows.length)+' / '+rows.length+')</button></div>';
+    return out+'<p class="radmuted">최신 목록은 패널별 마지막 관측 스냅샷입니다. 반복 횟수는 패널별 고유 스냅샷 수이며, 미관측이 미노출을 의미하지는 않습니다.</p>';
+  }
+  function statsView(){
+    let out='<h2>내부 통계 · 홈판 연결</h2><p class="radmuted">홈판: '+esc(dataState())+'<br>내부 통계: '+esc(stats?stamp(stats.generatedAt):"파일 미선택")+'</p>';
+    out+=notice("비공개 Drive 원본은 공개 저장소에 올리지 않습니다. 다운로드한 v2 JSON을 이 화면에서 선택하세요. 파일은 브라우저 메모리에서만 처리되며 업로드·자동 저장하지 않습니다. 새로고침하면 지워집니다.");
+    out+='<div class="radfilters"><input id="radfile" type="file" accept=".json,application/json" aria-label="내부 통계 JSON 선택"><button type="button" data-clear-stats>내부 통계 지우기</button></div>';
+    if(statsError)out+=notice(statsError);
+    if(!stats)return out;
+    const blogs=getBlogs(),b=blogs.find(x=>x.blogId===blogId)||blogs[0];if(!b)return out+notice("블로그 데이터 없음");
+    blogId=b.blogId;
+    out+='<label for="radblog">블로그 선택 </label><select id="radblog">'+blogs.map(x=>'<option value="'+esc(x.blogId)+'"'+(blogId===x.blogId?' selected':'')+'>'+esc(ownNames[x.blogId]||x.blogId)+'</option>').join("")+'</select>';
+    const ext=obj(b.extendedStats),s=obj(b.summary),y=obj(ext.yesterday),channels=arr(obj(ext.referral).byChannel);
+    const h=channels.find(x=>x.channel==="네이버 메인_모바일_홈판"),groups=homeRows().filter(g=>g.blogId===blogId);
+    out+='<div class="radmetrics">'+metric("기간 총 조회수",fmt(s.totalPageViews))+metric("어제 순방문자",fmt(y.uniqueVisitors))+metric("어제 평균 체류(초)",fmt(y.avgTimeSec))+metric("홈판 유입 비중",pct(h?.sharePercent))+metric("홈판 관측 글",home?fmt(groups.length):"—")+metric("글별 통계 수",fmt(arr(b.allPosts).length))+'</div>';
+    out+='<p class="radmuted">내부 유입 비중은 수집 당시 집계 기간 전체의 수치입니다. 외부 7일 관측과 집계 기간이 같다고 가정하지 않으며 글별 클릭수로 환산하지 않습니다.</p>';
+    out+='<h3>홈판 외부 관측 ↔ 내부 일별 조회수</h3>';
+    const daily=arr(b.dailyTimeseries).length?arr(b.dailyTimeseries):arr(ext.dailyTimeseries7d);
+    const observed=new Map();groups.forEach(g=>g.days.forEach(d=>{if(!observed.has(d))observed.set(d,new Set());observed.get(d).add(key(g.items[0]))}));
+    const overlap=daily.filter(x=>observed.has(day(x.date))&&num(x.pageViews)!==null).sort((a,b)=>day(b.date).localeCompare(day(a.date)));
+    out+=table(["공통 관측 날짜(KST)","홈판 관측 고유 글","내부 일 조회수"],overlap.map(x=>row([esc(day(x.date)),fmt(observed.get(day(x.date)).size),fmt(x.pageViews)])),"같은 날짜의 실제 관측 및 조회수 기록이 없습니다. 비교 불가이며 유입 0을 뜻하지 않습니다.");
+    out+='<h3>글 번호(logNo) 정확 매칭</h3>';
+    const posts=arr(b.allPosts),idmap=new Map(posts.map(p=>[validId(p.naverPostId)||logNo(p.uri),p]).filter(x=>x[0]));
+    const matched=groups.map(g=>({g,p:idmap.get(logNo(g.items[0].url))})).filter(x=>x.p);
+    out+=table(["글","홈판 스냅샷","기간 조회수 / 피크","겹치는 관측일"],matched.slice(0,30).map(({g,p})=>{
+      const days=arr(p.dailyBreakdown).filter(x=>g.days.has(day(x.date))&&num(x.views)!==null);
+      const id=validId(p.naverPostId)||logNo(p.uri);
+      return row([link(p.uri||g.items[0].url,p.title||g.items[0].title)+'<small><button type="button" data-post="'+esc(id)+'">날짜별 보기</button></small>',fmt(g.snaps.size),fmt(p.totalViews)+" / "+fmt(p.peakViews)+'<small>'+esc(p.peakDate||"")+'</small>',fmt(days.length)]);
+    }),posts.length?"일치하는 글 번호 없음":"글별 통계가 수집되지 않은 블로그입니다.");
+    if(matched.length>30)out+='<p class="radmuted">정확 매칭 '+matched.length+'건 중 최근 그룹 순서 기준 최대 30건 표시.</p>';
+    const chosen=matched.find(x=>(validId(x.p.naverPostId)||logNo(x.p.uri))===selectedPost);
+    if(chosen){out+='<h3>'+esc(chosen.p.title||"글 상세")+'</h3>'+table(["날짜","홈판 관측","조회수","순위"],arr(chosen.p.dailyBreakdown).map(x=>row([esc(day(x.date)),chosen.g.days.has(day(x.date))?"관측됨":"관측 기록 없음",fmt(x.views),fmt(x.rank)])));}
+    out+='<h3>유입 채널</h3>'+table(["채널","비중"],channels.map(x=>row([esc(x.channel),pct(x.sharePercent)])));
+    out+='<h3>검색어 상위 20개</h3>'+table(["유입 검색어","횟수","비중"],arr(b.searchQueries).slice().sort((a,b)=>(num(b.count)??-1)-(num(a.count)??-1)).slice(0,20).map(x=>row([esc(x.query),fmt(x.count),pct(x.sharePercent)])));
+    out+='<h3>글별 조회 상위 20편</h3>'+table(["글","조회수","최고 조회"],posts.slice().sort((a,b)=>(num(b.totalViews)??-1)-(num(a.totalViews)??-1)).slice(0,20).map(p=>row([link(p.uri,p.title),fmt(p.totalViews),fmt(p.peakViews)])));
+    out+='<details><summary>최근 일별 통계 (최대 43일)</summary>'+table(["일자","조회수","공감","댓글"],daily.slice().sort((a,b)=>day(b.date).localeCompare(day(a.date))).slice(0,43).map(x=>row([esc(day(x.date)),fmt(x.pageViews),fmt(x.likes),fmt(x.comments)])))+'</details>';
+    return out+'<p class="radmuted">— 는 데이터 없음입니다. 상관관계 또는 인과관계는 이 화면에서 자동 판정하지 않습니다.</p>';
+  }
+  function reviewCandidates(){
+    const own=[];
+    healthChannels().forEach(b=>arr(b.posts).forEach(p=>{if(naverURL(p.url))own.push({title:p.title,url:p.url,blog:b.name||b.id,reason:p.state==="missing"?"검색 미노출 점검":"최근 발행 표본",t:instant(p.published_at)??-1,missing:p.state==="missing"})}));
+    own.sort((a,b)=>Number(b.missing)-Number(a.missing)||b.t-a.t);
+    const result=[],seen=new Set();function add(p){if(p&&p.url&&!seen.has(logNo(p.url)||p.url)){result.push(p);seen.add(logNo(p.url)||p.url)}}
+    add(own.find(p=>p.missing));add(own.find(p=>!p.missing)||own.find(p=>!seen.has(logNo(p.url)||p.url)));
+    const g=homeRows().filter(g=>!g.blogId&&naverURL(g.items[0].url)&&g.match!=="slug").sort((a,b)=>Number(b.watch)-Number(a.watch)||b.snaps.size-a.snaps.size)[0];
+    if(g)add({title:g.items[0].title,url:g.items[0].url,blog:g.items[0].author,reason:"홈판 반복 관측 벤치마킹"});
+    for(const p of own){if(result.length>=3)break;add(p)}
+    return result.slice(0,3);
+  }
+  function reviewView(){
+    const c=reviewCandidates();
+    return '<h2>AI 리뷰 후보</h2><p class="radmuted">전체 기본 점검 → 하루 최대 3편 후보 → 주 평가자 원문 리뷰 → 동료 요약 검토. 고정 블로그 담당자 없음.</p>'+notice("아래는 메타데이터로 선별한 검토 후보입니다. 본문을 수집하거나 AI 평가를 자동 실행하지 않습니다. 내부 조회수·검색어·수익은 복사 패킷에 포함되지 않습니다.")+table(["유형","글","블로그"],c.map(p=>row([esc(p.reason),link(p.url,p.title),esc(p.blog)])),"후보를 만들 데이터가 없습니다.")+'<div class="radfilters"><button type="button" data-copy-review'+(!c.length?" disabled":"")+'>AI 검수용 후보 복사</button></div><p id="radcopy" role="status" class="radmuted"></p><h3>공동 리뷰 기준</h3><p>제목·후킹, 도입부, 구성, 저자 문체, 정보 근거, 독창성, 독자 질문 해결, 이미지 활용을 확인합니다. 원문 근거와 수정 예시를 작성하고, 기존 의견에 없는 추가 근거만 제안합니다.</p>'+notice("공동 의견 저장·실행 상태·중복 리뷰 방지는 아직 연결되지 않았습니다. 별도 인증된 공유 저장소가 필요합니다.");
+  }
+  function refresh(){
+    if(tab==="health")return;
+    root.innerHTML=tab==="home"?homeView():tab==="stats"?statsView():reviewView();
+  }
+  function openTab(next){
+    tab=next;app.hidden=tab!=="health";root.hidden=tab==="health";
+    tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.radtab===tab)));
+    refresh();if(tab!=="health"){loadHome(false);loadHealth()}
+  }
+  tabs.addEventListener("click",e=>{const b=e.target.closest("[data-radtab]");if(b)openTab(b.dataset.radtab)});
+  root.addEventListener("click",async e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.hasAttribute("data-reload-home")){loadHome(true);return}
+    if(b.dataset.panel){panel=b.dataset.panel;limit=30}
+    else if(b.dataset.mode){mode=b.dataset.mode;limit=30}
+    else if(b.dataset.filter){filter=b.dataset.filter;limit=30}
+    else if(b.hasAttribute("data-more"))limit+=30;
+    else if(b.hasAttribute("data-save-watch"))watch=(root.querySelector("#radwatch")?.value||"").split(/[\n,]+/).map(s=>s.trim().toLowerCase()).filter(Boolean);
+    else if(b.hasAttribute("data-clear-stats")){stats=null;statsError="";selectedPost=""}
+    else if(b.dataset.post)selectedPost=b.dataset.post;
+    else if(b.hasAttribute("data-copy-review")){
+      const p=reviewCandidates();
+      const packet="블로그 콘텐츠 리뷰 후보 (원문 직접 확인, 하루 최대 3편)\n"+p.map((x,i)=>(i+1)+". "+x.title+"\n"+x.url+"\n선정 이유: "+x.reason).join("\n\n")+"\n\n제목, 문체, 구성, 도입부, 근거, 독창성을 평가하고 실제 원문 인용과 구체적 개선 예시를 남길 것. 확인 불가한 내용은 추정하지 말 것.";
+      try{await navigator.clipboard.writeText(packet);const n=root.querySelector("#radcopy");if(n)n.textContent="후보와 검수 지시를 복사했습니다."}
+      catch(e){const n=root.querySelector("#radcopy");if(n){const t=document.createElement("textarea");t.value=packet;t.readOnly=true;n.replaceChildren(t);t.select()}}return;
+    }else return;
+    refresh();
+  });
+  root.addEventListener("change",async e=>{
+    if(e.target.id==="radblog"){blogId=e.target.value;selectedPost="";refresh();return}
+    if(e.target.id!=="radfile")return;
+    const f=e.target.files?.[0];if(!f)return;
+    try{
+      if(f.size>15*1024*1024)throw Error("15MB 이하 JSON 파일을 선택하세요.");
+      const x=JSON.parse(await f.text());
+      if(!x||x.schemaVersion!=="bb_content_analytics_handoff.v2"||!Array.isArray(x.blogs)||!x.blogs.every(b=>b&&ownIds.includes(b.blogId)))throw Error("v2 내부 통계 스키마 또는 블로그 ID가 맞지 않습니다.");
+      stats=x;statsError="";selectedPost="";
+    }catch(e){statsError="파일을 읽지 못했습니다: "+String(e.message).slice(0,180)}
+    refresh();
+  });
 })();
 </script>
 </body>
