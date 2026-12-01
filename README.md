@@ -12,8 +12,8 @@
 | --- | --- | --- | --- |
 | DAY | `day_of_mylife` | 여행 | 하루 1~2편 |
 | IN2MAN | `in2man` | 취향 · 향수 · 주류 | 하루 1~2편 |
-| BB | `bbinvest_` | 투자 · 공시 | 하루 1편 |
-| CK | `ckjin86` | 가전 비교 | 하루 1편 |
+| BB | `bbinvest_` | 투자 · 공시 | 하루 2편 |
+| CK | `ckjin86` | 가전 비교 | 하루 2편 |
 | WITH | `within718` | 생활 | 회복 전까지 0편 |
 | LKJ | `leejian-` | 인생 · 리빙 | 회복 전까지 0편 |
 | 꼼꼼 | `www.kkomccom.com` | 공시 · 투자 해설 | 하루 1편 |

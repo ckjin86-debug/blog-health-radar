@@ -30,17 +30,17 @@
         "id": "bbinvest_",
         "name": "BB",
         "theme": "투자 · 공시",
-        "daily_target": 1,
-        "daily_max": 1,
-        "quota_label": "하루 1편"
+        "daily_target": 2,
+        "daily_max": 2,
+        "quota_label": "하루 2편"
       },
       {
         "id": "ckjin86",
         "name": "CK",
         "theme": "가전 비교",
-        "daily_target": 1,
-        "daily_max": 1,
-        "quota_label": "하루 1편"
+        "daily_target": 2,
+        "daily_max": 2,
+        "quota_label": "하루 2편"
       },
       {
         "id": "within718",
