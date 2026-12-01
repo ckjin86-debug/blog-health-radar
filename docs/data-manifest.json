@@ -1,17 +1,17 @@
 {
  "schemaVersion": "data_manifest.v1",
- "generatedAt": "2026-12-01T16:22:09.413890+09:00",
+ "generatedAt": "2026-12-01T16:22:38.015006+09:00",
  "files": {
   "docs/internal-stats.enc.json": {
    "encrypted": true,
    "alg": "AES-256-GCM",
    "source": "gpt_sheet",
-   "updatedAt": "2026-12-01T16:22:09.231663+09:00"
+   "updatedAt": "2026-12-01T16:22:37.871810+09:00"
   },
   "docs/clip-stats.json": {
    "encrypted": false,
    "source": "gpt_sheet",
-   "updatedAt": "2026-12-01T16:22:09.231663+09:00"
+   "updatedAt": "2026-12-01T16:22:37.871810+09:00"
   },
   "docs/home-panel.json": {
    "encrypted": false,
