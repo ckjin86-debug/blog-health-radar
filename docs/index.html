@@ -960,8 +960,8 @@
     return svg+'</svg>';
   }
   function source(name,ready,desc){return '<div class="radsource"><b><span class="raddot '+(ready?"ok":"")+'"></span>'+esc(name)+'</b>'+esc(desc)+'</div>'}
-  function statDay(b){return day(b?.extendedStats?.yesterday?.date||b?.extendedStats?.yesterday?.basisDate||b?.collectedDate||"")}
-  function yesterdayDate(b){const d=statDay(b);if(d)return d;const all=arr(b?.extendedStats?.dailyTimeseries7d).map(x=>day(x.date)).filter(Boolean).sort();return all[all.length-1]||""}
+  function statDay(b){return day(b?.extendedStats?.yesterday?.date||b?.extendedStats?.yesterday?.basisDate||b?.extendedStats?.yesterday?.referenceDate||"")}
+  function yesterdayDate(b){return statDay(b)}
   function statBars(){
     const blogs=getBlogs(),dates=blogs.map(yesterdayDate).filter(Boolean),unique=new Set(dates);
     if(!blogs.length)return empty("비공개 내부 통계 파일을 불러오면 표시됩니다.");
