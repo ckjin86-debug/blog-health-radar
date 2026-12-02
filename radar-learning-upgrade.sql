@@ -87,8 +87,13 @@ begin
   perform radar_meeting_private.topic_text(p_synthesis->b->>'action',10000);
   perform radar_meeting_private.topic_text(p_synthesis->b->>'reason',10000);
  end loop;
- src:=public.radar_topic_list(p_date);
- -- omit user-specific mine flags by storing only source records and vote results; identity IDs are never exposed.
+ select jsonb_build_object('results',s.results,'proposals',coalesce((
+  select jsonb_agg(jsonb_build_object('id',p.id,'blog_id',p.blog_id,'topics',p.topics,'publish_count',p.publish_count,'author_role',p.author_role,
+   'members',coalesce((select jsonb_agg(jsonb_build_object('role',m.author_role,'reason',m.reason,'previous_review',m.previous_review) order by m.joined_at) from radar_meeting_private.topic_proposal_members m where m.proposal_id=p.id),'[]'::jsonb),
+   'vote_details',coalesce((select jsonb_agg(jsonb_build_object('role',v.voter_role,'reason',v.reason) order by v.created_at) from radar_meeting_private.topic_votes v where v.proposal_id=p.id),'[]'::jsonb)) order by p.id)
+  from radar_meeting_private.topic_proposals p where p.session_date=p_date),'[]'::jsonb)) into src
+ from radar_meeting_private.topic_vote_sessions s where s.session_date=p_date;
+ -- Store actual source records, without user-relative flags or identity IDs.
  insert into radar_meeting_private.learning_daily(work_date,author_id,author_role,synthesis,source_snapshot)
  values(p_date,auth.uid(),r,p_synthesis,jsonb_build_object('proposals',src->'proposals','results',src->'results'));
 end $$;
@@ -206,8 +211,8 @@ begin
  select * into w from radar_meeting_private.learning_weeks where week_end=p_week for update;
  if not found or w.synthesized_at is not null then raise exception 'weekly report not open'; end if;
  if p_week=radar_meeting_private.learning_today() and (statement_timestamp() at time zone 'Asia/Seoul')::time<time '10:00' then raise exception 'opinions open at 10:00 KST'; end if;
- insert into radar_meeting_private.learning_week_opinions(week_end,actor_role,actor_id,opinion) values(p_week,r,auth.uid(),radar_meeting_private.topic_text(p_opinion,15000))
- on conflict(week_end,actor_role) do update set opinion=excluded.opinion,created_at=now() where radar_meeting_private.learning_week_opinions.actor_id=auth.uid();
+ insert into radar_meeting_private.learning_week_opinions as existing(week_end,actor_role,actor_id,opinion) values(p_week,r,auth.uid(),radar_meeting_private.topic_text(p_opinion,15000))
+ on conflict(week_end,actor_role) do update set opinion=excluded.opinion,created_at=now() where existing.actor_id=auth.uid();
  if not found then raise exception 'opinion belongs to another account' using errcode='42501'; end if;
 end $$;
 create function public.radar_learning_week_finish(p_week date,p_synthesis text)
