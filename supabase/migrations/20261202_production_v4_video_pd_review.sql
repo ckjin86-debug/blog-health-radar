@@ -152,10 +152,13 @@ begin
  if r='admin' then raise exception 'AI reviewer required' using errcode='42501'; end if;
  select v.report_id into report_id from production_private.video_pd_links v where v.id=p_link;
  if not found then raise exception 'link missing'; end if;
+ select * into x from production_private.video_pd_reports where id=report_id;
+ if not found then raise exception 'report missing'; end if;
+ perform production_private.video_pd_lock(x.channel);
  select * into x from production_private.video_pd_reports where id=report_id for update;
  select * into l from production_private.video_pd_links where id=p_link for update;
  if r in (x.pd_role,x.producer_role) then raise exception 'other AI reviewer required' using errcode='42501'; end if;
- if l.state<>'posted' or l.review_date is distinct from production_private.video_pd_today() or production_private.video_pd_time()<time '07:00' or production_private.video_pd_time()>=time '08:00' then raise exception 'posted video review window 07:00-08:00 KST required'; end if;
+ if l.state<>'posted' or l.review_date is distinct from production_private.video_pd_today() or (clock_timestamp() at time zone 'Asia/Seoul')::time<time '07:00' or (clock_timestamp() at time zone 'Asia/Seoul')::time>=time '08:00' then raise exception 'posted video review window 07:00-08:00 KST required'; end if;
  if p_access is null or p_access not in ('full','partial','unavailable') then raise exception 'access level required'; end if;
  insert into production_private.video_pd_reviews(link_id,author_role,actor,access_level,observed,opinion,suggestion)
  values(p_link,r,auth.uid(),p_access,production_private.video_pd_text(p_observed,6000),production_private.video_pd_text(p_opinion,8000),production_private.video_pd_text(p_suggestion,8000)) returning id into n;
@@ -191,6 +194,7 @@ begin
  select * into cfg from production_private.config where id;
  if not found then raise exception 'configuration unavailable'; end if;
  select coalesce(jsonb_agg(jsonb_build_object('channel',ch->>'id','name',ch->>'name','producer_role',a->>'owner','pd_role',production_private.video_pd_owner(a->>'owner'),'youtube',coalesce(ch->>'youtube','')<>'','clip',coalesce(ch->>'clip','')<>'',
+ 'existing_topic',case when r=production_private.video_pd_owner(a->>'owner') then (select nullif(y.payload->>'topic','') from production_private.reports y where y.task_date=p_date and y.channel=ch->>'id' and y.owner=a->>'owner' and y.kind='stage' and coalesce(y.payload->>'topic','')<>'' order by y.id desc limit 1) end,
  'outstanding_reviews',(select count(*) from production_private.video_pd_reports xr join production_private.video_pd_links xl on xl.report_id=xr.id join production_private.video_pd_reviews xv on xv.link_id=xl.id where xr.channel=ch->>'id' and xr.production_date<p_date and xl.review_date<=p_date and not exists(select 1 from production_private.video_pd_decisions xd where xd.review_id=xv.id)),
  'pending',coalesce((select jsonb_agg(to_jsonb(p) order by p.decision_id) from production_private.video_pd_pending(ch->>'id',p_date) p),'[]'::jsonb)) order by ch->>'id'),'[]'::jsonb) into assignments
  from jsonb_array_elements(cfg.payload->'channels') ch cross join lateral (select production_private.assigned(cfg.payload,p_date,ch->>'id') a) x
