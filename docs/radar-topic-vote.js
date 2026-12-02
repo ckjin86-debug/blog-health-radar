@@ -99,5 +99,23 @@ async function submit(s,f){
  }catch(e){s.message=String(e.message||e);const status=s.el.querySelector('[role="status"]');if(status)status.textContent=s.message;}
  finally{s.busy=false;s.el.inert=false;s.el.removeAttribute('aria-busy');}
 }
-window.RadarTopicVote={mount};
+let summaryEpoch=0;
+async function mountSummary(el){
+ if(!el||!el.isConnected)return;
+ const epoch=summaryEpoch;
+ if(!window.RadarAuth?.hasSession()){el.textContent='당일 확정 개수는 개선 회의실에서 V4 계정으로 로그인한 후 확인할 수 있습니다.';return}
+ el.textContent='당일 확정 개수 조회 중…';
+ try{
+  const d=await rpc('list',{p_date:today()});
+  if(epoch!==summaryEpoch||!el.isConnected||!window.RadarAuth.hasSession())return;
+  if(d.phase!=='finalized'){el.textContent='오늘 확정 전 · '+(phases[d.phase]||d.phase);return}
+  el.innerHTML='<p><b>총 '+Object.values(d.results).reduce((n,x)=>n+Number(x.current_count||0),0)+'편</b> · 서버 확정 목표</p><p>'+d.blogs.map(b=>esc(names[b]||b)+' '+esc(d.results[b]?.current_count??'—')+'편').join(' · ')+'</p>';
+ }catch(e){if(epoch===summaryEpoch&&el.isConnected)el.textContent='확정 목표 조회 불가 · 회의실에서 상태를 확인하세요.'}
+}
+function updateSummary(){summaryEpoch++;mountSummary(document.getElementById('radar-topic-today-summary'))}
+window.addEventListener('radar-auth-change',updateSummary);
+window.addEventListener('radar-topic-change',updateSummary);
+window.addEventListener('focus',updateSummary);
+window.addEventListener('load',updateSummary,{once:true});
+window.RadarTopicVote={mount,mountSummary};
 })();
