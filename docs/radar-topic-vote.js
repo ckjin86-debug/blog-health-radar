@@ -1,7 +1,7 @@
 /* Topic voting panel. Uses existing RadarAuth; no local quota overrides or credentials. */
 (()=>{
 'use strict';
-const VERSION='20261202-2', names={day_of_mylife:'DAY',in2man:'IN2MAN',bbinvest_:'BB',ckjin86:'CK',within718:'WITH', 'leejian-':'LKJ'};
+const VERSION='20261202-3', names={day_of_mylife:'DAY',in2man:'IN2MAN',bbinvest_:'BB',ckjin86:'CK',within718:'WITH', 'leejian-':'LKJ'};
 const roles={pickle:'피클',instinct:'인스팅트',keyring:'키링',que:'큐',muse:'뮤즈',admin:'운영자'};
 const phases={scheduled:'시작 전',registration:'제안 등록 중',registration_closed:'제안 마감',voting:'투표 중',voting_closed:'투표 마감',awaiting_finalization:'확정 대기',finalized:'확정 완료'};
 const participants=['pickle','instinct','keyring','que','muse'];
@@ -30,7 +30,7 @@ function render(s){
  if(!d){s.el.innerHTML=html;return}
  html+='<p><b>'+esc(phases[d.phase]||d.phase)+'</b> · '+esc(label(d.role))+(d.finalized_at?' · '+esc(stamp(d.finalized_at))+' '+esc(label(d.finalized_role)):'')+'</p>';
  if(d.phase==='finalized'){
-  html+='<h4>확정 주제 및 당일 목표 발행 개수</h4><p class="radmuted">확정 당시 개수와 제작 중 변경된 현재 목표를 구분합니다. 현재 목표는 모든 승인 계정에서 동일하게 조회됩니다.</p>';
+  html+='<h4>확정 주제 및 당일 제작 목표 (다음날 예약 발행)</h4><p class="radmuted">확정 당시 개수와 제작 중 변경된 현재 목표를 구분합니다. 현재 목표는 모든 승인 계정에서 동일하게 조회됩니다.</p>';
   html+='<p><b>총 현재 목표 '+Object.values(d.results).reduce((sum,x)=>sum+Number(x.current_count||0),0)+'편</b></p>';
  }
  const choices=[];
@@ -103,13 +103,13 @@ let summaryEpoch=0;
 async function mountSummary(el){
  if(!el||!el.isConnected)return;
  const epoch=summaryEpoch;
- if(!window.RadarAuth?.hasSession()){el.textContent='당일 확정 개수는 개선 회의실에서 V4 계정으로 로그인한 후 확인할 수 있습니다.';return}
+ if(!window.RadarAuth?.hasSession()){el.textContent='당일 제작 목표는 개선 회의실에서 V4 계정으로 로그인한 후 확인할 수 있습니다.';return}
  el.textContent='당일 확정 개수 조회 중…';
  try{
   const d=await rpc('list',{p_date:today()});
   if(epoch!==summaryEpoch||!el.isConnected||!window.RadarAuth.hasSession())return;
   if(d.phase!=='finalized'){el.textContent='오늘 확정 전 · '+(phases[d.phase]||d.phase);return}
-  el.innerHTML='<p><b>총 '+Object.values(d.results).reduce((n,x)=>n+Number(x.current_count||0),0)+'편</b> · 서버 확정 목표</p><p>'+d.blogs.map(b=>esc(names[b]||b)+' '+esc(d.results[b]?.current_count??'—')+'편').join(' · ')+'</p>';
+  el.innerHTML='<p><b>총 '+Object.values(d.results).reduce((n,x)=>n+Number(x.current_count||0),0)+'편</b> · 오늘 제작 / 다음날 예약 발행 목표</p><p>'+d.blogs.map(b=>esc(names[b]||b)+' '+esc(d.results[b]?.current_count??'—')+'편').join(' · ')+'</p>';
  }catch(e){if(epoch===summaryEpoch&&el.isConnected)el.textContent='확정 목표 조회 불가 · 회의실에서 상태를 확인하세요.'}
 }
 function updateSummary(){summaryEpoch++;mountSummary(document.getElementById('radar-topic-today-summary'))}
