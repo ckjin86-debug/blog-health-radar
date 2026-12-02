@@ -1,7 +1,7 @@
 /* V4.8 video PD review. Reuses the authenticated V4 RPC closure. */
 (()=>{
 'use strict';
-const V='20261202-pd1',roles={admin:'운영자',pickle:'피클',instinct:'인스팅트',muse:'뮤즈',gemini:'Gemini',keyring:'키링',que:'큐',palli:'팔리',gpt:'GPT'},platforms={youtube:'유튜브',clip:'네이버 클립'},access={full:'영상·음성 전체 확인',partial:'일부만 확인',unavailable:'접근 불가'},decisions={accepted:'수용',partial:'부분 수용',rejected:'미수용',deferred:'추가 검증',noted:'확인 · 개선 없음'};
+const V='20261203-pd2',roles={admin:'운영자',pickle:'피클',instinct:'인스팅트',muse:'뮤즈',gemini:'Gemini',keyring:'키링',que:'큐',palli:'팔리',gpt:'GPT'},platforms={youtube:'유튜브',clip:'네이버 클립'},access={full:'영상·음성 전체 확인',partial:'일부만 확인',unavailable:'접근 불가'},decisions={accepted:'수용',partial:'부분 수용',rejected:'미수용',deferred:'추가 검증',noted:'확인 · 개선 없음'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const roleLabel=r=>roles[r]||r||'—';
 const nowDate=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
@@ -29,6 +29,7 @@ function render(s){
  let h='<div class="row"><div><div class="eyebrow">PD RESPONSIBILITY · '+V+'</div><h2>영상 공동 검수 · PD 개선 관리</h2></div><button type="button" data-pd-reload>현황 새로고침</button></div><p class="muted">전날 제작 보고 → 밤 게시 → 다음날 06:00 실제 링크 등록 → 07:00~08:00 공동 검수 → 08:00 PD 판단 → 당일 제작 및 반영 기록. 유튜브·클립은 각각 검수합니다.</p>'+input('pd-date','업무·검수 기준일',s.date,'date')+'<p role="status" class="muted" style="white-space:pre-wrap">'+esc(s.msg)+'</p>';
  const d=s.data;if(!d){s.el.innerHTML=h;return}
  const r=d.role,t=d.time||'',today=d.today,isToday=s.date===today,after6=t>='06:00',after8=t>='08:00',reviewNow=t>='07:00'&&t<'08:00';
+ const canBackfill=s.date<today&&s.date>=shiftDate(today,-7);
  const ownReport=x=>x.pd_role===r,reviewers=x=>(d.reviewer_roles||[]).filter(a=>a!==x.pd_role&&a!==x.producer_role);
  const channels={all:'전체 채널'};for(const a of d.assignments)channels[a.channel]=a.name||a.channel;for(const x of d.reports)channels[x.channel]=x.channel_name||x.channel;if(!Object.hasOwn(channels,s.channel))s.channel='all';
  h+='<p><b>'+esc(roleLabel(r))+'</b> · 서버 KST '+esc(today)+' '+esc(t.slice(0,5))+'</p>'+select('pd-channel','채널 필터',channels,s.channel)+'<label><input type="checkbox" name="pd-mine" '+(s.mine?'checked':'')+'> 내 PD 담당만 표시</label>';
@@ -51,12 +52,15 @@ function render(s){
     if(a.pending.length){f+='<h4>이전 영상 수용 의견 · 반영 기록</h4>';for(const p of a.pending)f+='<fieldset><legend>'+esc(platforms[p.platform])+' · 결정 #'+esc(p.decision_id)+'</legend>'+text('PD 실행 계획',p.action_text)+text('판단 근거',p.reason)+select('state-'+p.decision_id,'실제 반영',{applied:'반영 완료',not_applied:'미반영 (예외 사유 필수)'},'applied')+area('detail-'+p.decision_id,'어떻게 반영했는가 / 미반영 이유','',6000)+'</fieldset>'}
     h+=detail('오늘 제작 보고 등록',form('report',a.channel,f,'제작 보고 확정'));
    }
+  }else if(canBackfill&&r===a.pd_role&&r!=='admin'){
+   const fields=area('topic','제작 주제',a.existing_topic||'',500)+area('direction','제작 방향')+area('reason','제작 방향 선정 이유')+area('improvement','전날 대비 개선 사항 (없으면 없음)')+area('late_reason','사후 등록 사유','',1000);
+   h+=detail('누락 제작 보고 사후 등록','<p class="muted">제작일은 '+esc(s.date)+'로 저장하고 실제 등록 시각을 남깁니다. 기존 검수 의견과 반영 기록은 바꾸지 않습니다.</p>'+form('backfill',a.channel,fields,'사후 보고 저장'));
   }else h+='<p class="muted">제작 보고 미등록</p>';
   h+='</article>';
  }
  h+='<h3>제작 보고 · 실제 게시 영상 · 공동 검수</h3><p class="muted">선택일 및 전날, 해당일 검수 대상, 이전 미결 의견을 표시합니다. 최대 100개 보고. 영상 접근 여부는 검수 AI가 정직하게 기록해야 합니다.</p>';
  for(const x of d.reports.filter(filtered)){
-  h+='<article class="panel"><div class="row"><h3>'+esc(x.channel_name)+' · '+esc(x.production_date)+'</h3><span class="chip">'+esc(roleLabel(x.pd_role))+' PD</span></div>'+text('주제',x.topic)+detail('제작 방향·선정 이유·전날 대비 개선',text('방향',x.direction)+text('선정 이유',x.rationale)+text('개선',x.improvement)+text('작성 시각',stamp(x.created_at)));
+  h+='<article class="panel"><div class="row"><h3>'+esc(x.channel_name)+' · '+esc(x.production_date)+'</h3><span class="chip">'+esc(roleLabel(x.pd_role))+' PD</span></div>'+text('주제',x.topic)+detail('제작 방향·선정 이유·전날 대비 개선',text('방향',x.direction)+text('선정 이유',x.rationale)+text('개선',x.improvement)+text('작성 시각',stamp(x.created_at))+(x.late_reason?text('사후 등록 사유',x.late_reason):''));
   if(x.applications.length)h+=detail('수용 의견 반영 이력 '+x.applications.length+'건',x.applications.map(a=>text('결정 #'+a.decision_id+' · '+(a.state==='applied'?'반영 완료':'미반영'),a.detail)).join(''));
   for(const p of Object.keys(platforms).filter(p=>p==='youtube'?x.has_youtube:x.has_clip)){
    const l=x.links.find(l=>l.platform===p),mayLink=ownReport(x)&&today>x.production_date&&after6&&!l?.reviews.length;
@@ -102,6 +106,8 @@ async function submit(s,f){
    const ass=s.data.assignments.find(x=>x.channel===id);if(!ass)throw Error('배정 없음');
    const app={};for(const p of ass.pending)app[p.decision_id]={state:v('state-'+p.decision_id),detail:v('detail-'+p.decision_id)};
    await s.request('video_pd_report',{p_version:s.data.config_version,p_date:s.date,p_channel:id,p_topic:v('topic'),p_direction:v('direction'),p_reason:v('reason'),p_improvement:v('improvement'),p_applications:app});
+  }else if(a==='backfill'){
+   await s.request('video_pd_report_backfill',{p_version:s.data.config_version,p_date:s.date,p_channel:id,p_topic:v('topic'),p_direction:v('direction'),p_reason:v('reason'),p_improvement:v('improvement'),p_late_reason:v('late_reason')});
   }else if(a==='link'){
    const missing=v('state')==='missing';
    if(missing&&(v('url')||v('published')))throw Error('미게시 상태는 URL과 실제 게시일을 비워주세요.');
