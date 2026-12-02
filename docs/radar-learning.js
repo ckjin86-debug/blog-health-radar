@@ -41,7 +41,7 @@ function render(s){
   let fields='';for(const b of blogIds)fields+='<fieldset><legend>'+esc(blogs[b])+'</legend>'+area(b+'-common','공통 의견 (없으면 없음과 근거)')+area(b+'-conflicts','상충·소수 의견 (없으면 없음)')+area(b+'-action','오늘 적용할 개선 또는 유지 결정')+area(b+'-reason','판단 근거 / 미참여·미측정 구분')+'</fieldset>';
   h+=detail('6개 블로그 의견 종합 등록',form('daily',fields,'','일일 종합 확정'));
  }else h+='<p class="radmuted">일일 종합 미등록 · 당일 주제 확정 후 인스팅트가 종합합니다.</p>';
- h+='<h4>개선 과제 관리</h4><p class="radmuted">조회 범위: 선택 날짜, 진행 중인 과제, 선택 주간 결정, 내 미확인 채택 과제 (최대 100건). 전역 통계가 아닙니다.</p><p>'+Object.entries(states).map(([k,v])=>esc(v)+' '+d.tasks.filter(t=>t.status===k).length+'건').join(' · ')+'</p>'+select('lrn-filter','상태 필터',{all:'전체',...states},s.filter);
+ h+='<h4>개선 과제 관리</h4><p class="radmuted">조회 범위: 선택 날짜, 진행 중인 과제, 선택 주간 결정, 내 미확인 채택 과제 (운영자·인스팅트는 팀 미확인 포함, 최대 100건). 전역 통계가 아닙니다.</p><p>'+Object.entries(states).map(([k,v])=>esc(v)+' '+d.tasks.filter(t=>t.status===k).length+'건').join(' · ')+'</p>'+select('lrn-filter','상태 필터',{all:'전체',...states},s.filter);
  if(can&&daily){
   h+=detail('새 개선 과제 등록',form('create',select('blog','적용 블로그',blogs,'all')+input('title','개선 제목')+select('kind','개선 유형',kinds,'experiment')+select('owner','실행 담당',Object.fromEntries(participants.map(x=>[x,roles[x]])),'instinct')+area('plan','변경 계획 및 원본 의견 요약')+area('baseline','기준선 / 비교군 (실측 전에는 미측정 명시)')+input('metric','검증 지표')+area('success','성공 기준 / 통제 조건')+select('days','관측 기간',{0:'0일 (즉시 수정)',7:'7일',14:'14일',30:'30일'},7)+input('posts','관련 기존 회의실 안건 ID (쉼표 구분, 선택)','','text',false)+input('predecessor','수정·재실험 원본 과제 ID (선택)','','number',false),'','개선 과제 등록'));
  }
@@ -119,5 +119,6 @@ async function submit(s,f){
  }catch(e){s.msg=String(e.message||e);const x=s.el.querySelector('[role="status"]');if(x)x.textContent=s.msg;}
  finally{s.busy=false;s.el.inert=false;}
 }
+window.addEventListener('radar-topic-change',()=>{if(active?.el.isConnected&&!active.busy&&active.date===date())load(active)});
 window.RadarLearning={mount};
 })();
