@@ -1131,6 +1131,7 @@
   function overviewView(){
     const h=health?.summary||{},groups=homeRows();
     let out=head("BLOG HEALTH RADAR / 02","통합 운영 대시보드","발행 건강 상태부터 콘텐츠 성과와 개선 후보까지");
+    out+='<section class="radpanel"><h3>오늘 확정 제작 목표 · 다음날 예약 발행 · 네이버 6개</h3><div id="radar-topic-today-summary" class="radmuted" aria-live="polite">확정 목표 연결 대기</div><button data-open-tab="ideas">주제 투표·개선 관리·개수 변경</button></section>';
     out+='<div class="radsources">'+source("운영 점검",healthState==="ready",health?stamp(health.generated_at):"데이터 대기")+source("홈판 외부 관측",homeState==="ready",syncTime("home-panel.json",home?.generatedAt))+source("블로그 내부 통계",!!stats,stats?"열림 · "+syncTime("internal-stats.enc.json"):"암호화 · "+syncTime("internal-stats.enc.json"))+source("클립 성과",!!clips,syncTime("clip-stats.json",clips?.generatedAt))+source("검색 순위",!!rankPosts,syncTime("search-rank.json",rankPosts?.generatedAt))+source("경쟁 블로그",!!benchmark,syncTime("benchmark.json",benchmark?.generatedAt))+'</div>';
     out+='<div class="radmetrics">'+metric("오늘 발행",fmt(h.today_posts_total))+metric("정상 채널",fmt(h.green))+metric("주의·누락·중단",health&&[h.yellow,h.orange,h.red].every(v=>num(v)!==null)?fmt(num(h.yellow)+num(h.orange)+num(h.red)):"—")+metric("홈판 관측 고유 글",home?fmt(groups.length):"—")+metric("우리 글 식별",home?fmt(groups.filter(g=>g.blogId).length):"—")+'</div>';
     out+='<div class="radgrid2">'+block("블로그 상태","자동 점검 · 기존 판정 기준",bars([{label:"정상",value:h.green},{label:"주의",value:h.yellow},{label:"부분 누락",value:h.orange},{label:"통누락·중단",value:h.red}],false,"teal")+'<div class="radaction"><button data-open-tab="health">운영 상세 보기</button></div>')+block("패널별 고유 글","최근 수집 구간 · 외부 관측",home?bars(panels.map(p=>({label:p,value:groups.filter(g=>g.cats.has(p)).length})),false):empty("home-panel.json 연동 대기"))+'</div>';
@@ -1376,6 +1377,7 @@
     if(tab==="ideas"&&root.querySelector("#radar-meeting-host"))return;
     root.innerHTML=tab==="overview"?overviewView():tab==="home"?homeView():tab==="stats"?statsView():tab==="clips"?clipView():tab==="rank"?rankActual():tab==="benchmark"?benchmarkView():tab==="ideas"?ideaView():reviewView();
     if(tab==="ideas"&&window.RadarMeeting)window.RadarMeeting.mount(root.querySelector("#radar-meeting-host"));
+    if(tab==="overview"&&window.RadarTopicVote)window.RadarTopicVote.mountSummary(root.querySelector("#radar-topic-today-summary"));
   }
   function openTab(next){
     tab=next;app.hidden=tab!=="health";root.hidden=tab==="health";
@@ -1430,6 +1432,8 @@
   restoreKey();
 })();
 </script>
-<script src="./radar-meeting.js?v=20261202-1"></script>
+<script src="./radar-topic-vote.js?v=20261202-3"></script>
+<script src="./radar-learning.js?v=20261202-3"></script>
+<script src="./radar-meeting.js?v=20261202-3"></script>
 </body>
 </html>
