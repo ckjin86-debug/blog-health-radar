@@ -739,16 +739,18 @@
     return {entries:entries,slots:slots,error:"",baseCount:slots.filter(function(x){return !x.optional}).length};
   }
   function publishingTime(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
-  function tomorrowPlan(){
-    var channels=(data.naver_channels||[]).map(function(x){return Object.assign({},x,{platform:"네이버"})}).concat((data.blogspot_channels||[]).map(function(x){return Object.assign({},x,{platform:"블로그스팟"})}));
+  function tomorrowPlan(platform){
+    var isBlogspot=platform==='blogspot';
+    var channels=(isBlogspot?(data.blogspot_channels||[]):(data.naver_channels||[])).map(function(x){return Object.assign({},x,{platform:isBlogspot?'블로그스팟':'네이버'})});
     return publishingPlan(channels,nextPublishingDate());
   }
   function publishingText(plan,date){
-    return date+" (KST) 발행 권장 시간표\n"+plan.slots.map(function(x){return publishingTime(x.minute)+" "+x.name+" ("+x.platform+") "+x.number+"편"+(x.optional?" [선택]":"")}).join("\n")+"\n발행 중단: "+plan.entries.filter(function(x){return !x.max}).map(function(x){return x.name}).join(", ")+"\n실제 예약 여부와 별개인 권장 계획입니다.";
+    return date+" (KST) "+(plan.entries[0]?.platform||"")+" 발행 권장 시간표\n"+plan.slots.map(function(x){return publishingTime(x.minute)+" "+x.name+" ("+x.platform+") "+x.number+"편"+(x.optional?" [선택]":"")}).join("\n")+"\n발행 중단: "+plan.entries.filter(function(x){return !x.max}).map(function(x){return x.name}).join(", ")+"\n실제 예약 여부와 별개인 권장 계획입니다.";
   }
-  function tomorrowSection(){
-    var date=nextPublishingDate(),plan=tomorrowPlan();
-    var head='<section class="guide publish-plan"><div class="gh"><h2>다음날 발행 시간표</h2><span class="pub-date">'+esc(date)+' · KST</span></div><p class="pub-muted">날짜별 자동 배정 · 전체 글 최소 60분 · 같은 블로그 최소 5시간 · 07:00~23:00</p>';
+  function tomorrowSection(platform){
+    var isBlogspot=platform==='blogspot',name=isBlogspot?'블로그스팟':'네이버';
+    var date=nextPublishingDate(),plan=tomorrowPlan(platform);
+    var head='<section class="guide publish-plan"><div class="gh"><h2>'+name+' · 다음날 발행 시간표</h2><span class="pub-date">'+esc(date)+' · KST</span></div><p class="pub-muted">날짜별 자동 배정 · 해당 플랫폼 내 최소 60분 · 같은 블로그 최소 5시간 · 07:00~23:00</p>';
     if(plan.error)return head+'<div class="errbox">'+esc(plan.error)+'</div></section>';
     var rows=plan.entries.map(function(x){
       var times=x.slots.map(function(t){return '<span class="pub-time'+(t.optional?' optional':'')+'">'+publishingTime(t.minute)+(t.optional?' <small>선택</small>':'')+'</span>'}).join(" ");
@@ -756,7 +758,7 @@
     }).join("");
     var timeline=plan.slots.map(function(x){return '<div class="pub-slot'+(x.optional?' optional':'')+'"><time>'+publishingTime(x.minute)+'</time><span>'+esc(x.name)+'</span><small>'+x.number+'편'+(x.optional?' · 선택':'')+'</small></div>'}).join("");
     var stale=ageHours(data.generated_at)>8?'<p class="pub-muted">주의: 최근 운영 데이터가 오래되었습니다. 권장 발행량 변경 여부를 확인하세요.</p>':'';
-    return head+'<div class="pub-top"><span>기본 <b>'+plan.baseCount+'편</b> · 추가 선택 <b>'+(plan.slots.length-plan.baseCount)+'편</b></span><button type="button" class="ghost" id="copyTomorrowPlan">시간표 복사</button></div><div class="pub-layout"><div class="pub-table-wrap"><table class="pub-table"><thead><tr><th>블로그</th><th>권장량</th><th>발행 시각</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="pub-timeline"><h3>시간순 발행</h3>'+timeline+'</div></div><p class="pub-muted">선택 슬롯은 DAY·IN2MAN처럼 추가 발행이 허용된 경우만 사용합니다. 미사용해도 다른 시간표는 그대로 유지됩니다. 동일 날짜·동일 권장량에서는 새로고침해도 시각이 바뀌지 않습니다. 실제 예약·게시를 실행하지 않는 운영 가이드입니다.</p>'+stale+'</section>';
+    return head+'<div class="pub-top"><span>기본 <b>'+plan.baseCount+'편</b> · 추가 선택 <b>'+(plan.slots.length-plan.baseCount)+'편</b></span><button type="button" class="ghost" id="copyTomorrowPlan-'+platform+'">시간표 복사</button></div><div class="pub-layout"><div class="pub-table-wrap"><table class="pub-table"><thead><tr><th>블로그</th><th>권장량</th><th>발행 시각</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="pub-timeline"><h3>시간순 발행</h3>'+timeline+'</div></div><p class="pub-muted">네이버와 블로그스팟은 별도 배정하며 서로 시간이 겹쳐도 됩니다. 선택 슬롯은 추가 발행 허용 채널에만 표시됩니다. 동일 날짜·동일 권장량에서는 새로고침해도 시각이 바뀌지 않습니다. 실제 예약·게시를 실행하지 않는 운영 가이드입니다.</p>'+stale+'</section>';
   }
 
   function guideSection(){
@@ -789,7 +791,8 @@
       '</div>';
 
     html += guideSection();
-    html += tomorrowSection();
+    html += tomorrowSection('naver');
+    html += tomorrowSection('blogspot');
 
     html += '<section class="report" id="reportbox"></section>';
 
@@ -808,7 +811,7 @@
 
     document.getElementById("app").innerHTML = html;
     renderReport();
-    var copyPlan=document.getElementById('copyTomorrowPlan');if(copyPlan)copyPlan.addEventListener('click',function(){var p=tomorrowPlan();if(!p.error)copyText(publishingText(p,nextPublishingDate())).then(function(ok){copyPlan.textContent=ok?'복사 완료':'복사 실패';});});
+    ['naver','blogspot'].forEach(function(platform){var copyPlan=document.getElementById('copyTomorrowPlan-'+platform);if(copyPlan)copyPlan.addEventListener('click',function(){var p=tomorrowPlan(platform);if(!p.error)copyText(publishingText(p,nextPublishingDate())).then(function(ok){copyPlan.textContent=ok?'복사 완료':'복사 실패';});});});
     var t = document.getElementById("onlyMissing");
     if(t) t.addEventListener("click", function(){ onlyMissing = !onlyMissing; render(); });
   }
