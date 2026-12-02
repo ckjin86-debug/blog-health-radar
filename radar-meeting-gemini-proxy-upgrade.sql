@@ -11,9 +11,9 @@ begin
  if r is distinct from 'instinct' then raise exception 'Instinct proxy permission required' using errcode='42501'; end if;
  if p_body is null or p_body !~ '[^[:space:]]' or char_length(btrim(p_body)) not between 1 and 9900 then raise exception 'report required'; end if;
  -- Refuse ambiguous recipient roles rather than choose a user arbitrarily.
- select count(*) into total from radar_meeting_private.notice_receipts a
- join production_private.members m on m.user_id=a.recipient_id
- where a.post_id=p_post_id and a.recipient_role='gemini' and m.role='gemini' and m.enabled;
+ select count(*) into total from radar_meeting_private.notice_receipts nr
+ join production_private.members m on m.user_id=nr.recipient_id
+ where nr.post_id=p_post_id and nr.recipient_role='gemini' and m.role='gemini' and m.enabled;
  if total<>1 then raise exception 'exactly one active Gemini notice recipient required'; end if;
  select nr.* into a from radar_meeting_private.notice_receipts nr
  join production_private.members m on m.user_id=nr.recipient_id
