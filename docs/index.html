@@ -770,6 +770,9 @@
     document.querySelector("#publishingSettings summary").focus();
   }
 
+  var publishingStart = 6 * 60 + 30;
+  var publishingEnd = 18 * 60 + 45;
+
   /* Next-day publishing plan: stable KST date seed; all slots include optional capacity. */
   function nextPublishingDate(now){
     var kst = new Date((now==null?Date.now():Number(now))+9*3600000);
@@ -786,19 +789,26 @@
     });
     var active=entries.filter(function(x){return x.max>0}).sort(function(a,b){return String(a.id).localeCompare(String(b.id))});
     for(var i=active.length-1;i>0;i--){var j=rnd(i+1),temp=active[i];active[i]=active[j];active[j]=temp;}
-    var sequence=[];
     var rounds=active.reduce(function(a,b){return Math.max(a,b.max)},0);
     var total=active.reduce(function(a,b){return a+b.max},0);
-    if(total>17)return {entries:entries,slots:[],error:"07:00~23:00 범위에서 전체 최소 60분을 확보할 수 없습니다. 발행량을 조정하세요."};
-    for(var r=1;r<=rounds;r++)active.forEach(function(x){if(x.max>=r)sequence.push({entry:x,number:r,optional:r>x.target})});
-    var last = new Map(), earliest = 420;
-    var slots = sequence.map(function(x,index){
-      if(index) earliest += 60;
-      if(last.has(x.entry.id)) earliest = Math.max(earliest,last.get(x.entry.id)+300);
-      last.set(x.entry.id,earliest);
-      return {id:x.entry.id,name:x.entry.name,platform:x.entry.platform,status:x.entry.status,minute:earliest,number:x.number,optional:x.optional};
-    });
-    var slack = 1380-earliest;
+    if(total > Math.floor((publishingEnd-publishingStart)/60)+1)return {entries:entries,slots:[],error:"06:30~18:45에는 60분 간격으로 최대 13편을 배정할 수 있습니다. 발행량을 조정하세요."};
+    function allocate(order){
+      var last = new Map(), minute = publishingStart, slots = [];
+      for(var number=1;number<=rounds;number++){
+        order.forEach(function(entry){
+          if(entry.max<number)return;
+          if(slots.length)minute += 60;
+          if(last.has(entry.id))minute = Math.max(minute,last.get(entry.id)+300);
+          last.set(entry.id,minute);
+          slots.push({id:entry.id,name:entry.name,platform:entry.platform,status:entry.status,minute:minute,number:number,optional:number>entry.target});
+        });
+      }
+      return slots;
+    }
+    var slots = allocate(active);
+    // Start repeat publishers earlier if the shuffled order spills past closing time.
+    if(slots.at(-1)?.minute > publishingEnd)slots = allocate(active.slice().sort(function(a,b){return b.max-a.max;}));
+    var slack = publishingEnd-(slots.at(-1)?.minute ?? publishingStart);
     if(slack<0)return {entries:entries,slots:[],error:"현재 발행량으로 전체 60분·동일 블로그 5시간 간격을 확보할 수 없습니다. 발행량을 조정하세요."};
     // Add only nondecreasing offsets so both minimum gaps remain valid.
     var startOffset = ((day%3+3)%3)*5+15*rnd(3);
@@ -827,7 +837,7 @@
   function tomorrowSection(platform,date,combinedPlan){
     var isBlogspot=platform==='blogspot',name=isBlogspot?'블로그스팟':'네이버';
     var plan=platformPlan(combinedPlan,name);
-    var head='<section class="guide publish-plan"><div class="gh"><h2>'+name+' · 다음날 발행 시간표</h2><span class="pub-date">'+esc(date)+' · KST</span></div><p class="pub-muted">날짜별 자동 배정 · 전체 블로그 최소 60분 · 같은 블로그 최소 5시간 · 07:00~23:00</p>';
+    var head='<section class="guide publish-plan"><div class="gh"><h2>'+name+' · 다음날 발행 시간표</h2><span class="pub-date">'+esc(date)+' · KST</span></div><p class="pub-muted">날짜별 자동 배정 · 전체 블로그 최소 60분 · 같은 블로그 최소 5시간 · 06:30~18:45</p>';
     if(plan.error)return head+'<div class="errbox">'+esc(plan.error)+'</div></section>';
     var rows=plan.entries.map(function(x){
       var times=x.slots.map(function(t){return '<span class="pub-time'+(t.optional?' optional':'')+'">'+publishingTime(t.minute)+(t.optional?' <small>선택</small>':'')+'</span>'}).join(" ");
