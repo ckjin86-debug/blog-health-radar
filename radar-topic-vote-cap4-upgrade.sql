@@ -2,7 +2,7 @@
 begin;
 alter table radar_meeting_private.topic_proposals drop constraint topic_proposals_publish_count_check;
 alter table radar_meeting_private.topic_proposals add constraint topic_proposals_publish_count_check check(publish_count between 1 and 4);
-create function public.radar_topic_propose(p_date date,p_blog text,p_topics text[],p_count integer,p_reason text,p_review text,p_join_id bigint default null)
+create or replace function public.radar_topic_propose(p_date date,p_blog text,p_topics text[],p_count integer,p_reason text,p_review text,p_join_id bigint default null)
 returns bigint language plpgsql security definer set search_path='' as $$
 declare r text:=radar_meeting_private.topic_actor(true); s radar_meeting_private.topic_vote_sessions; existing radar_meeting_private.topic_proposals%rowtype; mine radar_meeting_private.topic_proposal_members%rowtype; n bigint; k text; t text[];
 begin
@@ -44,7 +44,7 @@ begin
  on conflict(session_date,blog_id,author_role) do update set reason=excluded.reason,previous_review=excluded.previous_review;
  return n;
 end $$;
-create function public.radar_topic_quota(p_date date,p_blog text,p_count integer,p_reason text)
+create or replace function public.radar_topic_quota(p_date date,p_blog text,p_count integer,p_reason text)
 returns void language plpgsql security definer set search_path='' as $$
 declare r text:=radar_meeting_private.topic_actor(false); s radar_meeting_private.topic_vote_sessions; old_item jsonb; item jsonb;
 begin
