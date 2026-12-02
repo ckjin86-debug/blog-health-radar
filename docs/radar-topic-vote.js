@@ -13,7 +13,7 @@ const label=r=>roles[r]||r;
 const options=(a,selected)=>a.map(p=>'<option value="'+esc(p.id)+'" '+(String(p.id)===String(selected)?'selected':'')+'>'+esc(p.topics.join(' / '))+' · '+esc(p.votes)+'표 · '+esc(p.publish_count)+'편</option>').join('');
 const area=(name,title,value='',max=10000)=>'<label>'+esc(title)+'<textarea name="'+name+'" rows="3" required maxlength="'+max+'">'+esc(value)+'</textarea></label>';
 const btn=(s)=>'<button type="submit">'+esc(s)+'</button>';
-const countInput=(value,min=1)=>'<label>발행 개수<input name="count" type="number" min="'+min+'" max="2" step="1" value="'+esc(value)+'" required></label>';
+const countInput=(value,min=1)=>'<label>발행 개수<input name="count" type="number" min="'+min+'" max="4" step="1" value="'+esc(value)+'" required></label>';
 let selected='', active=null;
 function mount(el){
  if(!el||el===active?.el)return;
