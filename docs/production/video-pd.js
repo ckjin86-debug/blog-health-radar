@@ -47,7 +47,7 @@ function render(s){
    if(!after8)h+='<p class="muted">08:00 이후 제작 보고 등록 가능</p>';
    else if(a.outstanding_reviews>0)h+='<p class="err">이 채널의 이전 PD 판단 '+esc(a.outstanding_reviews)+'건이 남아 있습니다. 기존 담당 PD가 먼저 판단을 저장해야 합니다.</p>';
    else{
-    let f=area('topic','제작 주제','',500)+area('direction','제작 방향')+area('reason','제작 방향 선정 이유')+area('improvement','전날 대비 개선 사항 (없으면 없음)');
+    let f=area('topic','제작 주제',a.existing_topic||'',500)+area('direction','제작 방향')+area('reason','제작 방향 선정 이유')+area('improvement','전날 대비 개선 사항 (없으면 없음)');
     if(a.pending.length){f+='<h4>이전 영상 수용 의견 · 반영 기록</h4>';for(const p of a.pending)f+='<fieldset><legend>'+esc(platforms[p.platform])+' · 결정 #'+esc(p.decision_id)+'</legend>'+text('PD 실행 계획',p.action_text)+text('판단 근거',p.reason)+select('state-'+p.decision_id,'실제 반영',{applied:'반영 완료',not_applied:'미반영 (예외 사유 필수)'},'applied')+area('detail-'+p.decision_id,'어떻게 반영했는가 / 미반영 이유','',6000)+'</fieldset>'}
     h+=detail('오늘 제작 보고 등록',form('report',a.channel,f,'제작 보고 확정'));
    }
