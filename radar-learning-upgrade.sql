@@ -66,6 +66,12 @@ create index learning_tasks_status_idx on radar_meeting_private.learning_tasks(s
 create index learning_apps_task_idx on radar_meeting_private.learning_applications(task_id,planned_publication_date);
 create index learning_events_task_idx on radar_meeting_private.learning_events(task_id,id);
 create function radar_meeting_private.learning_today() returns date language sql stable set search_path='' as $$ select (statement_timestamp() at time zone 'Asia/Seoul')::date $$;
+create function radar_meeting_private.learning_text(p_text text,p_max integer) returns text
+language plpgsql immutable set search_path='' as $
+begin
+ if p_text is null or p_text !~ '[^[:space:]]' or char_length(p_text)>p_max then raise exception 'required text missing or too long'; end if;
+ return btrim(p_text);
+end $;
 create function radar_meeting_private.learning_event(p_id bigint,p_event text,p_from text,p_to text,p_detail text,p_role text)
 returns void language sql security definer set search_path='' as $$
  insert into radar_meeting_private.learning_events(task_id,event,from_status,to_status,detail,actor_id,actor_role) values(p_id,p_event,p_from,p_to,p_detail,auth.uid(),p_role)
@@ -82,10 +88,10 @@ begin
  if jsonb_typeof(p_synthesis) is distinct from 'object' or (select count(*) from jsonb_object_keys(p_synthesis))<>6 then raise exception 'six blog synthesis required'; end if;
  foreach b in array radar_meeting_private.topic_blogs() loop
   if jsonb_typeof(p_synthesis->b) is distinct from 'object' then raise exception 'missing blog synthesis %',b; end if;
-  perform radar_meeting_private.topic_text(p_synthesis->b->>'common',10000);
-  perform radar_meeting_private.topic_text(p_synthesis->b->>'conflicts',10000);
-  perform radar_meeting_private.topic_text(p_synthesis->b->>'action',10000);
-  perform radar_meeting_private.topic_text(p_synthesis->b->>'reason',10000);
+  perform radar_meeting_private.learning_text(p_synthesis->b->>'common',10000);
+  perform radar_meeting_private.learning_text(p_synthesis->b->>'conflicts',10000);
+  perform radar_meeting_private.learning_text(p_synthesis->b->>'action',10000);
+  perform radar_meeting_private.learning_text(p_synthesis->b->>'reason',10000);
  end loop;
  select jsonb_build_object('results',s.results,'proposals',coalesce((
   select jsonb_agg(jsonb_build_object('id',p.id,'blog_id',p.blog_id,'topics',p.topics,'publish_count',p.publish_count,'author_role',p.author_role,
@@ -112,7 +118,7 @@ begin
   if not found or prev.status<>'revised' or prev.blog_id<>p_blog then raise exception 'invalid revised predecessor'; end if;
  end if;
  insert into radar_meeting_private.learning_tasks(work_date,blog_id,title,kind,owner_role,author_id,author_role,change_plan,baseline,metric,success_rule,trial_days,source_posts,predecessor_id)
- values(p_date,p_blog,radar_meeting_private.topic_text(p_title,160),p_kind,p_owner,auth.uid(),r,radar_meeting_private.topic_text(p_plan,10000),radar_meeting_private.topic_text(p_baseline,5000),radar_meeting_private.topic_text(p_metric,2000),radar_meeting_private.topic_text(p_success,5000),p_days,coalesce(p_posts,'{}'),p_predecessor) returning id into n;
+ values(p_date,p_blog,radar_meeting_private.learning_text(p_title,160),p_kind,p_owner,auth.uid(),r,radar_meeting_private.learning_text(p_plan,10000),radar_meeting_private.learning_text(p_baseline,5000),radar_meeting_private.learning_text(p_metric,2000),radar_meeting_private.learning_text(p_success,5000),p_days,coalesce(p_posts,'{}'),p_predecessor) returning id into n;
  perform radar_meeting_private.learning_event(n,'create',null,'proposed',p_plan,r);
  return n;
 end $$;
@@ -123,7 +129,7 @@ declare r text:=radar_meeting_private.member_role(); t radar_meeting_private.lea
 begin
  select * into t from radar_meeting_private.learning_tasks where id=p_id for update;
  if not found then raise exception 'task not found'; end if;
- p_reason:=radar_meeting_private.topic_text(p_reason,15000);
+ p_reason:=radar_meeting_private.learning_text(p_reason,15000);
  next_status:=t.status;
  if p_action='start' and t.status='proposed' then
   if not ((t.kind='structural' and r='admin') or (t.kind='experiment' and r in ('instinct','admin')) or (t.kind='immediate' and r in (t.owner_role,'instinct','admin'))) then raise exception 'start/approval denied' using errcode='42501'; end if;
@@ -170,7 +176,7 @@ begin
  if p_blog is null or not(p_blog=any(radar_meeting_private.topic_blogs())) or (t.blog_id<>'all' and t.blog_id<>p_blog) then raise exception 'invalid blog'; end if;
  if p_url is not null and (char_length(p_url)>2000 or p_url !~ '^https?://[^[:space:]]+$') then raise exception 'invalid URL'; end if;
  insert into radar_meeting_private.learning_applications(task_id,production_date,planned_publication_date,blog_id,article_title,article_url,applied_detail,author_id,author_role)
- values(p_id,p_date,p_date+1,p_blog,radar_meeting_private.topic_text(p_title,300),p_url,radar_meeting_private.topic_text(p_detail,10000),auth.uid(),r) returning id into n;
+ values(p_id,p_date,p_date+1,p_blog,radar_meeting_private.learning_text(p_title,300),p_url,radar_meeting_private.learning_text(p_detail,10000),auth.uid(),r) returning id into n;
  perform radar_meeting_private.learning_event(p_id,'apply',t.status,t.status,p_blog||' / '||p_title||' / planned '||(p_date+1)::text,r); return n;
 end $$;
 -- Muse records observed publication or confirmed non-publication after the planned day is over.
@@ -189,7 +195,7 @@ begin
  else
   if p_actual_date<a.production_date or p_actual_date>radar_meeting_private.learning_today() or p_url is null or char_length(p_url)>2000 or p_url !~ '^https?://[^[:space:]]+$' then raise exception 'actual date/URL required'; end if;
  end if;
- p_reason:=radar_meeting_private.topic_text(p_reason,10000);
+ p_reason:=radar_meeting_private.learning_text(p_reason,10000);
  update radar_meeting_private.learning_applications set actual_publication_date=p_actual_date,actual_url=p_url,checked_at=now(),checked_by=auth.uid() where id=p_application;
  perform radar_meeting_private.learning_event(n,'publication_check',t.status,t.status,'#'||p_application||' / '||coalesce(p_actual_date::text,'not published')||' / '||p_reason,r);
 end $$;
@@ -202,7 +208,7 @@ begin
  if r<>'muse' then raise exception 'Muse required' using errcode='42501'; end if;
  if p_week is null or extract(isodow from p_week)<>7 or p_week>radar_meeting_private.learning_today() or (p_week=radar_meeting_private.learning_today() and (statement_timestamp() at time zone 'Asia/Seoul')::time<time '09:00') then raise exception 'Sunday 09:00 or later required'; end if;
  select jsonb_build_object('daily_dates',coalesce((select jsonb_agg(work_date order by work_date) from radar_meeting_private.learning_daily where work_date between p_week-6 and p_week),'[]'::jsonb),'tasks',coalesce((select jsonb_agg(jsonb_build_object('id',t.id,'title',t.title,'status',t.status,'outcome',t.outcome,'verification',t.verification) order by t.id) from radar_meeting_private.learning_tasks t where t.work_date<=p_week and (t.work_date>=p_week-6 or t.decided_at is null or (t.decided_at at time zone 'Asia/Seoul')::date>=p_week-6)),'[]'::jsonb)) into src;
- insert into radar_meeting_private.learning_weeks(week_end,report,report_snapshot,reporter_id) values(p_week,radar_meeting_private.topic_text(p_report,30000),src,auth.uid());
+ insert into radar_meeting_private.learning_weeks(week_end,report,report_snapshot,reporter_id) values(p_week,radar_meeting_private.learning_text(p_report,30000),src,auth.uid());
 end $$;
 create function public.radar_learning_week_opinion(p_week date,p_opinion text)
 returns void language plpgsql security definer set search_path='' as $$
@@ -211,7 +217,7 @@ begin
  select * into w from radar_meeting_private.learning_weeks where week_end=p_week for update;
  if not found or w.synthesized_at is not null then raise exception 'weekly report not open'; end if;
  if p_week=radar_meeting_private.learning_today() and (statement_timestamp() at time zone 'Asia/Seoul')::time<time '10:00' then raise exception 'opinions open at 10:00 KST'; end if;
- insert into radar_meeting_private.learning_week_opinions as existing(week_end,actor_role,actor_id,opinion) values(p_week,r,auth.uid(),radar_meeting_private.topic_text(p_opinion,15000))
+ insert into radar_meeting_private.learning_week_opinions as existing(week_end,actor_role,actor_id,opinion) values(p_week,r,auth.uid(),radar_meeting_private.learning_text(p_opinion,15000))
  on conflict(week_end,actor_role) do update set opinion=excluded.opinion,created_at=now() where existing.actor_id=auth.uid();
  if not found then raise exception 'opinion belongs to another account' using errcode='42501'; end if;
 end $$;
@@ -224,7 +230,7 @@ begin
  if not found or w.synthesized_at is not null then raise exception 'weekly report not open'; end if;
  if p_week=radar_meeting_private.learning_today() and (statement_timestamp() at time zone 'Asia/Seoul')::time<time '13:00' then raise exception 'weekly synthesis opens at 13:00 KST'; end if;
  select string_agg(x.role,', ' order by x.role) into missing from unnest(array['pickle','instinct','keyring','que','muse']) x(role) where not exists(select 1 from radar_meeting_private.learning_week_opinions o where o.week_end=p_week and o.actor_role=x.role);
- update radar_meeting_private.learning_weeks set synthesis=radar_meeting_private.topic_text(p_synthesis,25000)||E'\n미제출 역할: '||coalesce(missing,'없음'),synthesis_id=auth.uid(),synthesized_at=now() where week_end=p_week;
+ update radar_meeting_private.learning_weeks set synthesis=radar_meeting_private.learning_text(p_synthesis,25000)||E'\n미제출 역할: '||coalesce(missing,'없음'),synthesis_id=auth.uid(),synthesized_at=now() where week_end=p_week;
 end $$;
 create function public.radar_learning_ack(p_type text,p_key text,p_reflection text)
 returns void language plpgsql security definer set search_path='' as $$
@@ -235,7 +241,7 @@ begin
  elsif p_type='week' then
   if not exists(select 1 from radar_meeting_private.learning_weeks where week_end=p_key::date and synthesized_at is not null) or p_key is distinct from (p_key::date)::text then raise exception 'finished week required'; end if;
  else raise exception 'invalid receipt type'; end if;
- insert into radar_meeting_private.learning_receipts(item_type,item_key,actor_role,actor_id,reflection) values(p_type,p_key,r,auth.uid(),radar_meeting_private.topic_text(p_reflection,10000));
+ insert into radar_meeting_private.learning_receipts(item_type,item_key,actor_role,actor_id,reflection) values(p_type,p_key,r,auth.uid(),radar_meeting_private.learning_text(p_reflection,10000));
 end $$;
 
 -- Bounded, date-focused view plus active tasks and pending learning receipts. No account identifiers.
@@ -251,14 +257,14 @@ begin
  coalesce((select jsonb_agg(to_jsonb(a)-'author_id'-'checked_by' order by a.id) from radar_meeting_private.learning_applications a where a.task_id=t.id),'[]'::jsonb) applications,
  coalesce((select jsonb_agg(to_jsonb(e)-'actor_id' order by e.id) from radar_meeting_private.learning_events e where e.task_id=t.id),'[]'::jsonb) events,
  coalesce((select jsonb_agg(to_jsonb(a)-'actor_id' order by a.actor_role) from radar_meeting_private.learning_receipts a where a.item_type='task' and a.item_key=t.id::text),'[]'::jsonb) receipts
- from radar_meeting_private.learning_tasks t where t.work_date=p_date or t.status in ('proposed','active','verifying') or (t.decided_at at time zone 'Asia/Seoul')::date between p_week-6 and p_week or (t.status='adopted' and r in ('pickle','instinct','keyring','que','muse') and not exists(select 1 from radar_meeting_private.learning_receipts a where a.item_type='task' and a.item_key=t.id::text and a.actor_role=r))
+ from radar_meeting_private.learning_tasks t where t.work_date=p_date or t.status in ('proposed','active','verifying') or (t.decided_at at time zone 'Asia/Seoul')::date between p_week-6 and p_week or (t.status='adopted' and r in ('pickle','instinct','keyring','que','muse') and not exists(select 1 from radar_meeting_private.learning_receipts a where a.item_type='task' and a.item_key=t.id::text and a.actor_role=r)) or (t.status='adopted' and r in ('instinct','admin') and (select count(*) from radar_meeting_private.learning_receipts a where a.item_type='task' and a.item_key=t.id::text)<5)
  order by (t.status in ('proposed','active','verifying')) desc,t.id desc limit 100) q),'[]'::jsonb),
  'weekly',(select to_jsonb(w)-'reporter_id'-'synthesis_id' from radar_meeting_private.learning_weeks w where week_end=p_week),
  'opinions',coalesce((select jsonb_agg(to_jsonb(o)-'actor_id' order by o.actor_role) from radar_meeting_private.learning_week_opinions o where week_end=p_week),'[]'::jsonb),
  'week_receipts',coalesce((select jsonb_agg(to_jsonb(a)-'actor_id' order by a.actor_role) from radar_meeting_private.learning_receipts a where item_type='week' and item_key=p_week::text),'[]'::jsonb),
  'pending_weeks',coalesce((select jsonb_agg(w.week_end order by w.week_end desc) from radar_meeting_private.learning_weeks w where w.synthesized_at is not null and r in ('pickle','instinct','keyring','que','muse') and not exists(select 1 from radar_meeting_private.learning_receipts a where a.item_type='week' and a.item_key=w.week_end::text and a.actor_role=r)),'[]'::jsonb));
 end $$;
-revoke all on function radar_meeting_private.learning_today(),radar_meeting_private.learning_event(bigint,text,text,text,text,text) from public,anon,authenticated;
+revoke all on function radar_meeting_private.learning_today(),radar_meeting_private.learning_text(text,integer),radar_meeting_private.learning_event(bigint,text,text,text,text,text) from public,anon,authenticated;
 revoke all on function public.radar_learning_daily(date,jsonb),public.radar_learning_create(date,text,text,text,text,text,text,text,text,integer,bigint[],bigint),public.radar_learning_transition(bigint,text,text,text),public.radar_learning_apply(bigint,date,text,text,text,text),public.radar_learning_check(bigint,date,text,text),public.radar_learning_week_report(date,text),public.radar_learning_week_opinion(date,text),public.radar_learning_week_finish(date,text),public.radar_learning_ack(text,text,text),public.radar_learning_list(date,date) from public,anon,authenticated;
 grant execute on function public.radar_learning_daily(date,jsonb),public.radar_learning_create(date,text,text,text,text,text,text,text,text,integer,bigint[],bigint),public.radar_learning_transition(bigint,text,text,text),public.radar_learning_apply(bigint,date,text,text,text,text),public.radar_learning_check(bigint,date,text,text),public.radar_learning_week_report(date,text),public.radar_learning_week_opinion(date,text),public.radar_learning_week_finish(date,text),public.radar_learning_ack(text,text,text),public.radar_learning_list(date,date) to authenticated;
 commit;
