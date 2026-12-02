@@ -71,7 +71,7 @@ language plpgsql immutable set search_path='' as $
 begin
  if p_text is null or p_text !~ '[^[:space:]]' or char_length(p_text)>p_max then raise exception 'required text missing or too long'; end if;
  return btrim(p_text);
-end $;
+end $$;
 create function radar_meeting_private.learning_event(p_id bigint,p_event text,p_from text,p_to text,p_detail text,p_role text)
 returns void language sql security definer set search_path='' as $$
  insert into radar_meeting_private.learning_events(task_id,event,from_status,to_status,detail,actor_id,actor_role) values(p_id,p_event,p_from,p_to,p_detail,auth.uid(),p_role)
