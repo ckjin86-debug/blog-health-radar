@@ -67,7 +67,7 @@ create index learning_apps_task_idx on radar_meeting_private.learning_applicatio
 create index learning_events_task_idx on radar_meeting_private.learning_events(task_id,id);
 create function radar_meeting_private.learning_today() returns date language sql stable set search_path='' as $$ select (statement_timestamp() at time zone 'Asia/Seoul')::date $$;
 create function radar_meeting_private.learning_text(p_text text,p_max integer) returns text
-language plpgsql immutable set search_path='' as $
+language plpgsql immutable set search_path='' as $$
 begin
  if p_text is null or p_text !~ '[^[:space:]]' or char_length(p_text)>p_max then raise exception 'required text missing or too long'; end if;
  return btrim(p_text);
