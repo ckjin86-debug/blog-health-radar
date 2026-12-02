@@ -137,7 +137,7 @@ begin
  else raise exception 'invalid link state'; end if;
  select * into oldrow from production_private.video_pd_links where report_id=p_id and platform=p_platform for update;
  if oldrow.id is not null and exists(select 1 from production_private.video_pd_reviews where link_id=oldrow.id) then raise exception 'reviewed link is locked'; end if;
- if oldrow.id is not null and oldrow.state='posted' and p_state='posted' and oldrow.video_url=p_url and oldrow.published_date=p_published then rd:=oldrow.review_date; end if;
+ if oldrow.id is not null and oldrow.state='posted' and p_state='posted' and oldrow.video_url=p_url and oldrow.published_date=p_published and oldrow.review_date>=d then rd:=oldrow.review_date; end if;
  insert into production_private.video_pd_links(report_id,platform,state,video_url,published_date,review_date,note,actor)
  values(p_id,p_platform,p_state,p_url,p_published,rd,p_note,auth.uid())
  on conflict(report_id,platform) do update set state=excluded.state,video_url=excluded.video_url,published_date=excluded.published_date,review_date=excluded.review_date,note=excluded.note,actor=excluded.actor,created_at=now()
@@ -191,6 +191,7 @@ begin
  select * into cfg from production_private.config where id;
  if not found then raise exception 'configuration unavailable'; end if;
  select coalesce(jsonb_agg(jsonb_build_object('channel',ch->>'id','name',ch->>'name','producer_role',a->>'owner','pd_role',production_private.video_pd_owner(a->>'owner'),'youtube',coalesce(ch->>'youtube','')<>'','clip',coalesce(ch->>'clip','')<>'',
+ 'outstanding_reviews',(select count(*) from production_private.video_pd_reports xr join production_private.video_pd_links xl on xl.report_id=xr.id join production_private.video_pd_reviews xv on xv.link_id=xl.id where xr.channel=ch->>'id' and xr.production_date<p_date and xl.review_date<=p_date and not exists(select 1 from production_private.video_pd_decisions xd where xd.review_id=xv.id)),
  'pending',coalesce((select jsonb_agg(to_jsonb(p) order by p.decision_id) from production_private.video_pd_pending(ch->>'id',p_date) p),'[]'::jsonb)) order by ch->>'id'),'[]'::jsonb) into assignments
  from jsonb_array_elements(cfg.payload->'channels') ch cross join lateral (select production_private.assigned(cfg.payload,p_date,ch->>'id') a) x
  where a is not null and a->>'owner' is not null and not coalesce((a->>'skip')::boolean,false) and (coalesce(ch->>'youtube','')<>'' or coalesce(ch->>'clip','')<>'');
@@ -203,9 +204,9 @@ begin
  from production_private.video_pd_reports x
  where x.production_date between p_date-1 and p_date
  or exists(select 1 from production_private.video_pd_links l where l.report_id=x.id and l.review_date=p_date)
- or (p_date=d and x.pd_role=r and (exists(select 1 from production_private.video_pd_links l join production_private.video_pd_reviews v on v.link_id=l.id where l.report_id=x.id and not exists(select 1 from production_private.video_pd_decisions z where z.review_id=v.id)) or (x.production_date>=d-7 and (select count(*) from production_private.video_pd_links l where l.report_id=x.id)<(x.has_youtube::int+x.has_clip::int))))
+ or (p_date=d and (exists(select 1 from production_private.video_pd_links l join production_private.video_pd_reviews v on v.link_id=l.id where l.report_id=x.id and not exists(select 1 from production_private.video_pd_decisions z where z.review_id=v.id)) or (x.pd_role=r and x.production_date>=d-7 and ((select count(*) from production_private.video_pd_links l where l.report_id=x.id and l.state='posted')<(x.has_youtube::int+x.has_clip::int)))))
  order by x.production_date desc,x.id desc limit 100) q;
- return jsonb_build_object('role',r,'today',d,'time',production_private.video_pd_time(),'date',p_date,'config_version',cfg.version,'assignments',assignments,'reports',result);
+ return jsonb_build_object('role',r,'today',d,'time',production_private.video_pd_time(),'date',p_date,'config_version',cfg.version,'reviewer_roles',coalesce((select jsonb_agg(m.role order by m.role) from (select distinct role from production_private.members where enabled and role<>'admin') m),'[]'::jsonb),'assignments',assignments,'reports',result);
 end $$;
 revoke all on function production_private.video_pd_role(),production_private.video_pd_text(text,integer),production_private.video_pd_today(),production_private.video_pd_time(),production_private.video_pd_owner(text),production_private.video_pd_lock(text),production_private.video_pd_pending(text,date) from public,anon,authenticated;
 revoke all on function public.production_v4_video_pd_report(bigint,date,text,text,text,text,text,jsonb),public.production_v4_video_pd_link(bigint,text,text,text,date,text),public.production_v4_video_pd_review(bigint,text,text,text,text),public.production_v4_video_pd_decide(bigint,text,text,text),public.production_v4_video_pd_list(date) from public,anon,authenticated;
