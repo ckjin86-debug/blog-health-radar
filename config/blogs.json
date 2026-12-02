@@ -14,17 +14,17 @@
         "id": "day_of_mylife",
         "name": "DAY",
         "theme": "여행",
-        "daily_target": 1,
+        "daily_target": 2,
         "daily_max": 2,
-        "quota_label": "하루 1~2편"
+        "quota_label": "하루 2편"
       },
       {
         "id": "in2man",
         "name": "IN2MAN",
         "theme": "취향 · 향수 · 주류",
-        "daily_target": 1,
+        "daily_target": 2,
         "daily_max": 2,
-        "quota_label": "하루 1~2편"
+        "quota_label": "하루 2편"
       },
       {
         "id": "bbinvest_",
@@ -46,19 +46,19 @@
         "id": "within718",
         "name": "WITH",
         "theme": "생활",
-        "daily_target": 0,
-        "daily_max": 0,
-        "quota_label": "회복 전까지 0편",
-        "rest": true
+        "daily_target": 1,
+        "daily_max": 1,
+        "quota_label": "시범 · 하루 1편",
+        "rest": false
       },
       {
         "id": "leejian-",
         "name": "LKJ",
         "theme": "인생 · 리빙",
-        "daily_target": 0,
-        "daily_max": 0,
-        "quota_label": "회복 전까지 0편",
-        "rest": true
+        "daily_target": 1,
+        "daily_max": 1,
+        "quota_label": "시범 · 하루 1편",
+        "rest": false
       }
     ]
   },

@@ -263,6 +263,7 @@
   .radstep{padding:12px;border-left:3px solid var(--line2);margin:8px 0;background:var(--bg2);border-radius:0 8px 8px 0}.radstep b{font-size:13px}.radstep p{margin:5px 0 0;font-size:12px;color:var(--tx2)}
   @media(max-width:680px){.radgrid2{grid-template-columns:1fr}.radpane{padding:13px}.radhero h2{font-size:20px}.radmetric strong{font-size:22px}.radmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.radnav button{padding:9px 10px}.radsource{padding:9px}}
 
+  #publishingSettings summary{cursor:pointer;font-weight:700} #publishingSettings select{max-width:100%;padding:4px;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:5px} #publishingNotice:empty{display:none}
   .publish-plan .pub-date{font-size:12px;color:var(--accent);font-weight:700}.pub-muted{font-size:11.5px;color:var(--tx3);margin:5px 0 9px;line-height:1.6}.pub-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:12px;color:var(--tx2)}.pub-top b{color:var(--tx);font-weight:800}.pub-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.pub-table{width:100%;border-collapse:collapse;font-size:12px}.pub-table th,.pub-table td{padding:8px 5px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}.pub-table th{font-size:11px;color:var(--tx3);font-weight:600}.pub-table td>small{display:block;color:var(--tx3);font-size:10px;margin-top:2px}.pub-time{display:inline-flex;align-items:center;gap:3px;margin:2px 2px 2px 0;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);background:rgba(96,165,250,.09);border:1px solid var(--line);padding:3px 6px;border-radius:6px;white-space:nowrap}.pub-time.optional{border-style:dashed;color:var(--tx2);background:transparent}.pub-time small{font-size:9px;font-weight:500}.pub-rest{color:var(--tx3);font-size:11px}.pub-timeline{border:1px solid var(--line);border-radius:10px;padding:9px 10px}.pub-timeline h3{font-size:12px;color:var(--tx2);margin:0 0 5px}.pub-slot{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 3px;border-bottom:1px solid var(--line);font-size:12px}.pub-slot:last-child{border:0}.pub-slot time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}.pub-slot small{font-size:10px;color:var(--tx3)}.pub-slot.optional{opacity:.75}.pub-slot.optional time{color:var(--tx2)}@media(min-width:760px){.pub-layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
 
 </style>
@@ -698,10 +699,75 @@
     var dot = {free:"var(--green)", done:"var(--accent)", stop:"var(--gray)", over:"var(--orange)"}[g.key];
     return '<a class="grow" href="' + esc(ch.blog_url) + '" target="_blank" rel="noopener" title="' + esc(ch.name) + ' · ' + esc(ch.status_reason || "") + '">' +
       '<span class="gdot" style="background:' + dot + '"></span>' +
-      '<span class="gn">' + esc(ch.name) + '<em>@' + esc(ch.id) + '</em></span>' +
+      '<span class="gn">' + esc(ch.name) + '<em>@' + esc(ch.id) + (ch.publishingStatus === 'trial' ? ' · 시범' : '') + '</em></span>' +
       '<span class="gc">오늘 <b>' + g.n + '</b>편 <i>/ 권장 ' + esc(g.quota) + '</i></span>' +
       '<span class="gb gb-' + g.key + '">' + g.label + (g.note ? ' <b>' + g.note + '</b>' : '') + '</span>' +
       '</a>';
+  }
+
+  var publishingSettingsKey = "radar-publishing-settings-v1";
+  var publishingSettings = {};
+  try { publishingSettings = JSON.parse(localStorage.getItem(publishingSettingsKey) || "{}") || {}; } catch (e) {}
+  var publishingNotice = "";
+
+  function publishingChannels(platform, settings){
+    var isBlogspot = platform === "blogspot";
+    return (data[platform + "_channels"] || []).map(function(ch){
+      var custom = settings[platform + ":" + ch.id];
+      var status = ch.rest || Number(ch.daily_max ?? ch.daily_target) === 0 ? "stop" :
+        (ch.quota_label || "").startsWith("시범") ? "trial" : "active";
+      var resolved = Object.assign({}, ch, {platform:isBlogspot ? "블로그스팟" : "네이버", publishingStatus:status});
+      if(custom && ["active","trial","stop"].includes(custom.status) && [1,2].includes(custom.count)){
+        var count = custom.status === "stop" ? 0 : custom.count;
+        Object.assign(resolved, {rest:!count, daily_target:count, daily_max:count, publishingStatus:custom.status});
+      }
+      return resolved;
+    });
+  }
+
+  function publishingSettingsForm(){
+    var labels = {active:"운영",trial:"시범",stop:"중단"};
+    var fields = ["naver","blogspot"].map(function(platform){
+      var rows = publishingChannels(platform,publishingSettings).map(function(ch){
+        var key = platform + ":" + ch.id;
+        var count = publishingSettings[key]?.count || ch.daily_target || 1;
+        return '<tr><th scope="row">'+esc(ch.name)+'</th><td><select name="'+esc(key)+'-status" aria-label="'+esc(ch.name)+' 운영 상태">'+Object.keys(labels).map(function(status){
+          return '<option value="'+status+'"'+(status===ch.publishingStatus?' selected':'')+'>'+labels[status]+'</option>';
+        }).join("")+'</select></td><td><select name="'+esc(key)+'-count" aria-label="'+esc(ch.name)+' 하루 발행 편수">'+[1,2].map(function(n){
+          return '<option value="'+n+'"'+(n===count?' selected':'')+'>'+n+'편</option>';
+        }).join("")+'</select></td></tr>';
+      }).join("");
+      return '<div><div class="gsub">'+(platform==="naver"?"네이버":"블로그스팟")+'</div><table class="pub-table"><thead><tr><th>블로그</th><th>운영 상태</th><th>하루 발행</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    }).join("");
+    return '<section class="guide"><details id="publishingSettings"><summary>발행 설정 수정</summary><form id="publishingSettingsForm"><div class="pub-layout">'+fields+'</div><p class="pub-muted">중단 시 시간표에서 제외됩니다. 변경 사항은 이 브라우저에 저장됩니다.</p><button type="submit" class="ghost">발행 설정 저장</button></form></details><p id="publishingNotice" class="pub-muted" role="status">'+esc(publishingNotice)+'</p></section>';
+  }
+
+  function savePublishingSettings(event){
+    event.preventDefault();
+    var fields = new FormData(event.currentTarget);
+    var updated = Object.assign({}, publishingSettings);
+    ["naver","blogspot"].forEach(function(platform){
+      publishingChannels(platform,publishingSettings).forEach(function(ch){
+        var key = platform + ":" + ch.id;
+        var status = fields.get(key + "-status"), count = Number(fields.get(key + "-count"));
+        var originalCount = publishingSettings[key]?.count || ch.daily_target || 1;
+        if(status !== ch.publishingStatus || count !== originalCount) updated[key] = {status:status,count:count};
+      });
+    });
+    var plan = tomorrowPlan(nextPublishingDate(), updated);
+    if(plan.error){
+      document.getElementById("publishingNotice").textContent = plan.error;
+      return;
+    }
+    try { localStorage.setItem(publishingSettingsKey, JSON.stringify(updated)); }
+    catch (e) {
+      document.getElementById("publishingNotice").textContent = "브라우저에 설정을 저장할 수 없습니다.";
+      return;
+    }
+    publishingSettings = updated;
+    publishingNotice = "발행 설정을 저장했습니다.";
+    render();
+    document.querySelector("#publishingSettings summary").focus();
   }
 
   /* Next-day publishing plan: stable KST date seed; all slots include optional capacity. */
@@ -716,7 +782,7 @@
     function quota(n){n=Number(n);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;}
     var entries=channels.map(function(ch){
       var target=ch.rest?0:quota(ch.daily_target),max=ch.rest?0:quota(ch.daily_max==null?target:ch.daily_max);
-      return {id:ch.id,name:ch.name,platform:ch.platform,target:Math.min(target,max),max:max,slots:[]};
+      return {id:ch.id,name:ch.name,platform:ch.platform,status:ch.publishingStatus,target:Math.min(target,max),max:max,slots:[]};
     });
     var active=entries.filter(function(x){return x.max>0}).sort(function(a,b){return String(a.id).localeCompare(String(b.id))});
     for(var i=active.length-1;i>0;i--){var j=rnd(i+1),temp=active[i];active[i]=active[j];active[j]=temp;}
@@ -725,44 +791,55 @@
     var total=active.reduce(function(a,b){return a+b.max},0);
     if(total>17)return {entries:entries,slots:[],error:"07:00~23:00 범위에서 전체 최소 60분을 확보할 수 없습니다. 발행량을 조정하세요."};
     for(var r=1;r<=rounds;r++)active.forEach(function(x){if(x.max>=r)sequence.push({entry:x,number:r,optional:r>x.target})});
-    // The minute residue changes on consecutive KST dates, even if the order happens to repeat.
-    var start=420+((day%3+3)%3)*5+15*rnd(3);
-    var gap=total<=11?75:60, minute=start, last={},slots=[];
-    for(var q=0;q<sequence.length;q++){
-      var x=sequence[q];
-      if(q>0)minute+=gap+(total<=11?15*rnd(2):0);
-      if(last[x.entry.id]!=null)minute=Math.max(minute,last[x.entry.id]+300);
-      if(minute>1380){return {entries:entries.map(function(z){return Object.assign({},z,{slots:[]})}),slots:[],error:"현재 권장량을 23시까지 배치하면서 전체 60분·동일 블로그 5시간 간격을 모두 지킬 수 없습니다. 발행량을 조정하세요."};}
-      var slot={id:x.entry.id,name:x.entry.name,platform:x.entry.platform,minute:minute,number:x.number,optional:x.optional};
-      last[x.entry.id]=minute;x.entry.slots.push(slot);slots.push(slot);
-    }
+    var last = new Map(), earliest = 420;
+    var slots = sequence.map(function(x,index){
+      if(index) earliest += 60;
+      if(last.has(x.entry.id)) earliest = Math.max(earliest,last.get(x.entry.id)+300);
+      last.set(x.entry.id,earliest);
+      return {id:x.entry.id,name:x.entry.name,platform:x.entry.platform,status:x.entry.status,minute:earliest,number:x.number,optional:x.optional};
+    });
+    var slack = 1380-earliest;
+    if(slack<0)return {entries:entries,slots:[],error:"현재 발행량으로 전체 60분·동일 블로그 5시간 간격을 확보할 수 없습니다. 발행량을 조정하세요."};
+    // Add only nondecreasing offsets so both minimum gaps remain valid.
+    var startOffset = ((day%3+3)%3)*5+15*rnd(3);
+    var offset = Math.min(slack,startOffset);
+    var byId = new Map(entries.map(function(x){return [x.id,x];}));
+    slots.forEach(function(slot,index){
+      if(index) offset = Math.min(slack,offset+5*rnd(4));
+      slot.minute += offset;
+      byId.get(slot.id).slots.push(slot);
+    });
     return {entries:entries,slots:slots,error:"",baseCount:slots.filter(function(x){return !x.optional}).length};
   }
   function publishingTime(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
-  function tomorrowPlan(platform){
-    var isBlogspot=platform==='blogspot';
-    var channels=(isBlogspot?(data.blogspot_channels||[]):(data.naver_channels||[])).map(function(x){return Object.assign({},x,{platform:isBlogspot?'블로그스팟':'네이버'})});
-    return publishingPlan(channels,nextPublishingDate());
+  function tomorrowPlan(date, settings){
+    var chosen = settings || publishingSettings;
+    return publishingPlan(publishingChannels("naver",chosen).concat(publishingChannels("blogspot",chosen)),date);
+  }
+  function platformPlan(plan, platform){
+    var entries = plan.entries.filter(function(x){return x.platform === platform;});
+    var slots = plan.slots.filter(function(x){return x.platform === platform;});
+    return {entries:entries,slots:slots,error:plan.error,baseCount:slots.filter(function(x){return !x.optional;}).length};
   }
   function publishingText(plan,date){
-    return date+" (KST) "+(plan.entries[0]?.platform||"")+" 발행 권장 시간표\n"+plan.slots.map(function(x){return publishingTime(x.minute)+" "+x.name+" ("+x.platform+") "+x.number+"편"+(x.optional?" [선택]":"")}).join("\n")+"\n발행 중단: "+plan.entries.filter(function(x){return !x.max}).map(function(x){return x.name}).join(", ")+"\n실제 예약 여부와 별개인 권장 계획입니다.";
+    return date+" (KST) "+(plan.entries[0]?.platform||"")+" 발행 권장 시간표\n"+plan.slots.map(function(x){return publishingTime(x.minute)+" "+x.name+" ("+x.platform+") "+x.number+"편"+(x.status==="trial"?" [시범]":"")+(x.optional?" [선택]":"")}).join("\n")+"\n발행 중단: "+plan.entries.filter(function(x){return !x.max}).map(function(x){return x.name}).join(", ")+"\n실제 예약 여부와 별개인 권장 계획입니다.";
   }
-  function tomorrowSection(platform){
+  function tomorrowSection(platform,date,combinedPlan){
     var isBlogspot=platform==='blogspot',name=isBlogspot?'블로그스팟':'네이버';
-    var date=nextPublishingDate(),plan=tomorrowPlan(platform);
-    var head='<section class="guide publish-plan"><div class="gh"><h2>'+name+' · 다음날 발행 시간표</h2><span class="pub-date">'+esc(date)+' · KST</span></div><p class="pub-muted">날짜별 자동 배정 · 해당 플랫폼 내 최소 60분 · 같은 블로그 최소 5시간 · 07:00~23:00</p>';
+    var plan=platformPlan(combinedPlan,name);
+    var head='<section class="guide publish-plan"><div class="gh"><h2>'+name+' · 다음날 발행 시간표</h2><span class="pub-date">'+esc(date)+' · KST</span></div><p class="pub-muted">날짜별 자동 배정 · 전체 블로그 최소 60분 · 같은 블로그 최소 5시간 · 07:00~23:00</p>';
     if(plan.error)return head+'<div class="errbox">'+esc(plan.error)+'</div></section>';
     var rows=plan.entries.map(function(x){
       var times=x.slots.map(function(t){return '<span class="pub-time'+(t.optional?' optional':'')+'">'+publishingTime(t.minute)+(t.optional?' <small>선택</small>':'')+'</span>'}).join(" ");
-      return '<tr><td><strong>'+esc(x.name)+'</strong><small>'+esc(x.platform)+'</small></td><td>'+ (x.max?x.target+(x.max>x.target?"~"+x.max:"")+"편":"0편") +'</td><td>'+ (times||'<span class="pub-rest">발행 중단</span>')+'</td></tr>';
+      return '<tr><td><strong>'+esc(x.name)+'</strong><small>'+esc(x.platform)+(x.status==='trial'?' · 시범':'')+'</small></td><td>'+ (x.max?x.target+(x.max>x.target?"~"+x.max:"")+"편":"0편") +'</td><td>'+ (times||'<span class="pub-rest">발행 중단</span>')+'</td></tr>';
     }).join("");
     var timeline=plan.slots.map(function(x){return '<div class="pub-slot'+(x.optional?' optional':'')+'"><time>'+publishingTime(x.minute)+'</time><span>'+esc(x.name)+'</span><small>'+x.number+'편'+(x.optional?' · 선택':'')+'</small></div>'}).join("");
     var stale=ageHours(data.generated_at)>8?'<p class="pub-muted">주의: 최근 운영 데이터가 오래되었습니다. 권장 발행량 변경 여부를 확인하세요.</p>':'';
-    return head+'<div class="pub-top"><span>기본 <b>'+plan.baseCount+'편</b> · 추가 선택 <b>'+(plan.slots.length-plan.baseCount)+'편</b></span><button type="button" class="ghost" id="copyTomorrowPlan-'+platform+'">시간표 복사</button></div><div class="pub-layout"><div class="pub-table-wrap"><table class="pub-table"><thead><tr><th>블로그</th><th>권장량</th><th>발행 시각</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="pub-timeline"><h3>시간순 발행</h3>'+timeline+'</div></div><p class="pub-muted">네이버와 블로그스팟은 별도 배정하며 서로 시간이 겹쳐도 됩니다. 선택 슬롯은 추가 발행 허용 채널에만 표시됩니다. 동일 날짜·동일 권장량에서는 새로고침해도 시각이 바뀌지 않습니다. 실제 예약·게시를 실행하지 않는 운영 가이드입니다.</p>'+stale+'</section>';
+    return head+'<div class="pub-top"><span>기본 <b>'+plan.baseCount+'편</b> · 추가 선택 <b>'+(plan.slots.length-plan.baseCount)+'편</b></span><button type="button" class="ghost" id="copyTomorrowPlan-'+platform+'">시간표 복사</button></div><div class="pub-layout"><div class="pub-table-wrap"><table class="pub-table"><thead><tr><th>블로그</th><th>권장량</th><th>발행 시각</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="pub-timeline"><h3>시간순 발행</h3>'+timeline+'</div></div><p class="pub-muted">선택 슬롯은 추가 발행 허용 채널에만 표시됩니다. 동일 날짜·동일 권장량에서는 새로고침해도 시각이 바뀌지 않습니다. 실제 예약·게시를 실행하지 않는 운영 가이드입니다.</p>'+stale+'</section>';
   }
 
   function guideSection(){
-    var nv = data.naver_channels || [], bs = data.blogspot_channels || [];
+    var nv = publishingChannels("naver",publishingSettings), bs = publishingChannels("blogspot",publishingSettings);
     var cnt = {free:0, done:0, stop:0, over:0};
     nv.concat(bs).forEach(function(ch){ cnt[guideInfo(ch).key]++; });
     return '<section class="guide">' +
@@ -791,8 +868,10 @@
       '</div>';
 
     html += guideSection();
-    html += tomorrowSection('naver');
-    html += tomorrowSection('blogspot');
+    html += publishingSettingsForm();
+    var planDate = nextPublishingDate(), plan = tomorrowPlan(planDate);
+    html += tomorrowSection('naver',planDate,plan);
+    html += tomorrowSection('blogspot',planDate,plan);
 
     html += '<section class="report" id="reportbox"></section>';
 
@@ -811,7 +890,8 @@
 
     document.getElementById("app").innerHTML = html;
     renderReport();
-    ['naver','blogspot'].forEach(function(platform){var copyPlan=document.getElementById('copyTomorrowPlan-'+platform);if(copyPlan)copyPlan.addEventListener('click',function(){var p=tomorrowPlan(platform);if(!p.error)copyText(publishingText(p,nextPublishingDate())).then(function(ok){copyPlan.textContent=ok?'복사 완료':'복사 실패';});});});
+    document.getElementById('publishingSettingsForm').addEventListener('submit', savePublishingSettings);
+    ['naver','blogspot'].forEach(function(platform){var copyPlan=document.getElementById('copyTomorrowPlan-'+platform);if(copyPlan)copyPlan.addEventListener('click',function(){var p=platformPlan(plan,platform==='naver'?'네이버':'블로그스팟');if(!p.error)copyText(publishingText(p,planDate)).then(function(ok){copyPlan.textContent=ok?'복사 완료':'복사 실패';});});});
     var t = document.getElementById("onlyMissing");
     if(t) t.addEventListener("click", function(){ onlyMissing = !onlyMissing; render(); });
   }
