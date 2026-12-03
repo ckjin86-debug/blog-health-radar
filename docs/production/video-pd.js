@@ -1,7 +1,7 @@
 /* V4.8 video PD review. Reuses the authenticated V4 RPC closure. */
 (()=>{
 'use strict';
-const V='20261203-pd2',roles={admin:'운영자',pickle:'피클',instinct:'인스팅트',muse:'뮤즈',gemini:'Gemini',keyring:'키링',que:'큐',palli:'팔리',gpt:'GPT'},platforms={youtube:'유튜브',clip:'네이버 클립'},access={full:'영상·음성 전체 확인',partial:'일부만 확인',unavailable:'접근 불가'},decisions={accepted:'수용',partial:'부분 수용',rejected:'미수용',deferred:'추가 검증',noted:'확인 · 개선 없음'};
+const V='20261204-pd3',roles={admin:'운영자',pickle:'피클',instinct:'인스팅트',muse:'뮤즈',gemini:'Gemini',keyring:'키링',que:'큐',palli:'팔리',gpt:'GPT'},platforms={youtube:'유튜브',clip:'네이버 클립'},access={full:'영상·음성 전체 확인',partial:'일부만 확인',unavailable:'접근 불가'},decisions={accepted:'수용',partial:'부분 수용',rejected:'미수용',deferred:'추가 검증',noted:'확인 · 개선 없음'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const roleLabel=r=>roles[r]||r||'—';
 const nowDate=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
@@ -26,9 +26,9 @@ function mount(el,request,initial){
 }
 function render(s){
  if(active!==s||!s.el.isConnected)return;
- let h='<div class="row"><div><div class="eyebrow">PD RESPONSIBILITY · '+V+'</div><h2>영상 공동 검수 · PD 개선 관리</h2></div><button type="button" data-pd-reload>현황 새로고침</button></div><p class="muted">전날 제작 보고 → 밤 게시 → 다음날 06:00 실제 링크 등록 → 07:00~08:00 공동 검수 → 08:00 PD 판단 → 당일 제작 및 반영 기록. 유튜브·클립은 각각 검수합니다.</p>'+input('pd-date','업무·검수 기준일',s.date,'date')+'<p role="status" class="muted" style="white-space:pre-wrap">'+esc(s.msg)+'</p>';
+ let h='<div class="row"><div><div class="eyebrow">PD RESPONSIBILITY · '+V+'</div><h2>영상 공동 검수 · PD 개선 관리</h2></div><button type="button" data-pd-reload>현황 새로고침</button></div><p class="muted">전날 제작 보고 → 밤 게시 → 다음날 06:00 실제 링크 등록 → 07:00 공동 검수 시작 → 08:00 PD 판단 시작 → 당일 제작 및 반영 기록. 유튜브·클립은 각각 검수합니다. 08:00 이후에도 검수일 당일에는 저장할 수 있고 지연 등록으로 표시됩니다.</p>'+input('pd-date','업무·검수 기준일',s.date,'date')+'<p role="status" class="muted" style="white-space:pre-wrap">'+esc(s.msg)+'</p>';
  const d=s.data;if(!d){s.el.innerHTML=h;return}
- const r=d.role,t=d.time||'',today=d.today,isToday=s.date===today,after6=t>='06:00',after8=t>='08:00',reviewNow=t>='07:00'&&t<'08:00';
+ const r=d.role,t=d.time||'',today=d.today,isToday=s.date===today,after6=t>='06:00',after8=t>='08:00',reviewNow=t>='07:00';
  const canBackfill=s.date<today&&s.date>=shiftDate(today,-7);
  const ownReport=x=>x.pd_role===r,reviewers=x=>(d.reviewer_roles||[]).filter(a=>a!==x.pd_role&&a!==x.producer_role);
  const channels={all:'전체 채널'};for(const a of d.assignments)channels[a.channel]=a.name||a.channel;for(const x of d.reports)channels[x.channel]=x.channel_name||x.channel;if(!Object.hasOwn(channels,s.channel))s.channel='all';
@@ -77,7 +77,8 @@ function render(s){
     }
     for(const v of l.reviews){
      const last=v.decisions.at(-1);
-     h+='<article class="panel"><div class="row"><b>'+esc(roleLabel(v.author_role))+'</b><span class="chip">'+esc(access[v.access_level])+'</span></div>'+text('확인 범위',v.observed)+text('의견',v.opinion)+text('개선 제안',v.suggestion)+text('등록',stamp(v.created_at));
+     const late=Date.parse(v.created_at)>=Date.parse(l.review_date+'T08:00:00+09:00');
+     h+='<article class="panel"><div class="row"><b>'+esc(roleLabel(v.author_role))+'</b><span class="chip">'+esc(access[v.access_level])+'</span>'+(late?'<span class="chip">지연 등록</span>':'')+'</div>'+text('확인 범위',v.observed)+text('의견',v.opinion)+text('개선 제안',v.suggestion)+text('등록',stamp(v.created_at));
      if(last){h+=text('PD 판단 · '+decisions[last.decision],last.reason);if(last.action_text)h+=text('실행 계획',last.action_text);if(last.application)h+=text('다음 제작 '+(last.application.state==='applied'?'반영 완료':'미반영'),last.application.detail);}
      else h+='<p class="muted">PD 판단 대기</p>';
      if(ownReport(x)&&(today>l.review_date||(today===l.review_date&&after8))&&!last?.application)h+=detail(last?'PD 판단 추가 기록':'PD 판단 등록',form('decide',v.id,select('decision','판단',decisions,last?.decision||'noted')+area('reason','수용·미수용·검증 판단 이유',last?.reason||'')+area('action','수용·부분 수용 시 실행 계획 (필수)',last?.action_text||'',8000,false),'PD 판단 저장'));
