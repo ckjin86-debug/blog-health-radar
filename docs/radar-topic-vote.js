@@ -1,7 +1,7 @@
 /* Topic voting panel. Uses existing RadarAuth; no local quota overrides or credentials. */
 (()=>{
 'use strict';
-const VERSION='20261202-3', names={day_of_mylife:'DAY',in2man:'IN2MAN',bbinvest_:'BB',ckjin86:'CK',within718:'WITH', 'leejian-':'LKJ'};
+const VERSION='20261205-slots', names={day_of_mylife:'DAY',in2man:'IN2MAN',bbinvest_:'BB',ckjin86:'CK',within718:'WITH', 'leejian-':'LKJ'};
 const roles={pickle:'피클',instinct:'인스팅트',keyring:'키링',que:'큐',muse:'뮤즈',admin:'운영자'};
 const phases={scheduled:'시작 전',registration:'제안 등록 중',registration_closed:'제안 마감',voting:'투표 중',voting_closed:'투표 마감',awaiting_finalization:'확정 대기',finalized:'확정 완료'};
 const participants=['pickle','instinct','keyring','que','muse'];
@@ -28,6 +28,10 @@ function render(s){
  const d=s.data, can=d&&participants.includes(d.role), admin=d?.role==='admin', editor=admin||d?.role==='instinct', current=s.date===today();
  let html='<h3>주제 투표 · '+VERSION+'</h3><p class="radmuted">매일 KST 06:00–07:00 제안 · 08:00–08:50 투표 · 09:00 확정. 네이버 6개 블로그 전날 글 확인 후 데이터 근거를 등록하세요. 블로그스팟 제외.</p><label>세션 날짜<input type="date" name="tv-date" value="'+esc(s.date)+'"></label><button type="button" data-tv-reload>투표 현황 새로고침</button><p role="status" class="radmuted">'+esc(s.message)+'</p>';
  if(!d){s.el.innerHTML=html;return}
+ if(Array.isArray(d.slots)&&window.RadarTopicSlots){
+  s.el.innerHTML=html+window.RadarTopicSlots.render(d,current);
+  return;
+ }
  html+='<p><b>'+esc(phases[d.phase]||d.phase)+'</b> · '+esc(label(d.role))+(d.finalized_at?' · '+esc(stamp(d.finalized_at))+' '+esc(label(d.finalized_role)):'')+'</p>';
  if(d.phase==='finalized'){
   html+='<h4>확정 주제 및 당일 제작 목표 (다음날 예약 발행)</h4><p class="radmuted">확정 당시 개수와 제작 중 변경된 현재 목표를 구분합니다. 현재 목표는 모든 승인 계정에서 동일하게 조회됩니다.</p>';
@@ -85,11 +89,20 @@ async function load(s){
  render(s);
 }
 async function submit(s,f){
- if(s.busy||!f.dataset.tvAction||!s.data)return;
+ if(s.busy||(!f.dataset.tvAction&&!f.dataset.slotAction)||!s.data)return;
  const a=f.dataset.tvAction,d=new FormData(f),base={p_date:s.date,p_blog:f.dataset.blog},id=Number(f.dataset.proposal),reason=String(d.get('reason')||'').trim();
  s.busy=true;s.el.inert=true;s.el.setAttribute('aria-busy','true');
  try{
-  if(a==='propose'||a==='join')await rpc('propose',{...base,p_topics:a==='join'?null:[d.get('topic1'),d.get('topic2')].map(x=>String(x||'').trim()).filter(Boolean),p_count:a==='join'?null:Number(d.get('count')),p_reason:reason,p_review:String(d.get('review')||'').trim(),p_join_id:a==='join'?id:null});
+  if(f.dataset.slotAction){
+   const cmd=f.dataset.slotAction;
+   const input={topic:String(d.get('topic')||'').trim(),reason,review:String(d.get('review')||'').trim(),proposal_id:d.get('proposal')?Number(d.get('proposal')):null};
+   if(cmd==='finalize'){
+    input.choices={};
+    for(const item of s.data.slots){const k=item.blog_id+'|'+item.slot;input.choices[k]={proposal_id:d.get(k)?Number(d.get(k)):null,reason:String(d.get(k+':reason')||'').trim()};}
+   }
+   await rpc('slot_write',{p_date:s.date,p_action:cmd,p_blog:f.dataset.blog||null,p_slot:f.dataset.slot?Number(f.dataset.slot):null,p_data:input});
+  }
+  else if(a==='propose'||a==='join')await rpc('propose',{...base,p_topics:a==='join'?null:[d.get('topic1'),d.get('topic2')].map(x=>String(x||'').trim()).filter(Boolean),p_count:a==='join'?null:Number(d.get('count')),p_reason:reason,p_review:String(d.get('review')||'').trim(),p_join_id:a==='join'?id:null});
   else if(a==='vote')await rpc('vote',{...base,p_proposal:id,p_reason:reason});
   else if(a==='quota')await rpc('quota',{...base,p_count:Number(d.get('count')),p_reason:reason});
   else if(a==='override')await rpc('override',{...base,p_proposal:Number(d.get('proposal')),p_reason:reason});
