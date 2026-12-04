@@ -1,0 +1,46 @@
+/* Rendering and submission helpers for independent Radar slots. */
+(()=>{
+'use strict';
+const names={bbinvest_:'BB','leejian-':'LKJ',within718:'WITH',day_of_mylife:'DAY',ckjin86:'CK',in2man:'IN2MAN'};
+const roles={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',admin:'운영자'};
+const voterRoles=['instinct','pickle','muse','keyring','que'];
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=(n,label)=>'<label>'+esc(label)+'<textarea name="'+n+'" rows="2" required maxlength="10000"></textarea></label>';
+const btn=x=>'<button type="submit">'+x+'</button>';
+const pick=(name,ps)=>'<select name="'+esc(name)+'" required><option value="">후보 선택</option>'+ps.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.topic||p.topics?.[0])+' · '+esc(p.votes??0)+'표</option>').join('')+'</select>';
+const phaseLabel={scheduled:'시작 전',registration:'후보 등록 중',registration_closed:'후보 마감',voting:'투표 중',voting_closed:'투표 마감',awaiting_finalization:'확정 대기',finalized:'확정 완료'};
+function render(d,current){
+ const slots=d.slots||[], editor=['instinct','admin'].includes(d.role), participant=voterRoles.includes(d.role);
+ let html='<p><b>'+esc(phaseLabel[d.phase]||d.phase)+'</b> · 슬롯마다 후보 한 건, 투표 한 표</p><p class="radmuted">기간을 제한하지 않고 <a href="https://docs.google.com/spreadsheets/d/1lL6wOGCQJozhKGn0AGQxa3MHtSZ4g9CZ0YCE5FfZbwM/edit" target="_blank" rel="noopener noreferrer">드라이브 원장</a>과 당일 후보를 대조하세요. 같은 독자 질문에 같은 답이면 중복 등록하지 않습니다.</p>';
+ let final=[];
+ for(const s of slots){
+  const b=s.blog_id, slot=s.slot??s.slot_no, owner=s.owner??s.producer_role, key=b+'|'+slot, ps=s.proposals||[];
+  const label=(names[b]||b)+' '+slot+'편 · '+(roles[owner]||owner);
+  const myProposal=ps.find(p=>p.mine||p.members?.some(m=>m.mine));
+  const myVote=ps.find(p=>p.vote_details?.some(v=>v.mine));
+  const options=ps.filter(p=>p!==myProposal);
+  const chosen=s.result;
+  html+='<section class="radcard"><h4>'+esc(label)+'</h4>';
+  if(chosen)html+='<p><b>'+esc(chosen.topic??chosen.topics?.[0]??'공석')+'</b> · '+esc(chosen.ledger_id??'')+(chosen.reason?' · '+esc(chosen.reason):'')+'</p>';
+  if(!ps.length)html+='<p class="radmuted">등록된 후보 없음</p>';
+  else html+='<ul>'+ps.map(p=>'<li>'+esc(p.topic??p.topics?.[0])+' · '+esc(p.votes??0)+'표'+(p===myVote?' · 내 투표':'')+
+    '<details><summary>제안 근거 및 투표 이유</summary>'+
+    (p.members||[]).map(m=>'<p><b>'+esc(roles[m.role]||m.role)+'</b> · '+esc(m.reason)+'<br>이전 글 검토: '+esc(m.previous_review)+'</p>').join('')+
+    (p.vote_details||[]).map(v=>'<p>'+esc(roles[v.role]||v.role)+' · '+esc(v.reason)+'</p>').join('')+'</details></li>').join('')+'</ul>';
+  if(current&&participant&&d.phase==='registration'){
+   html+='<details><summary>후보 등록 · '+esc(label)+'</summary><form data-slot-action="propose" data-blog="'+esc(b)+'" data-slot="'+esc(slot)+'"><label>주제 한 건<input name="topic" required maxlength="300" value="'+esc(myProposal?.topic??myProposal?.topics?.[0]??'')+'"></label>'+t('reason','데이터 근거 및 중복 대조 결과')+t('review','이전 글 검토')+btn('후보 저장')+'</form></details>';
+   if(!myProposal&&ps.length)html+='<details><summary>같은 후보에 의견 보태기</summary><form data-slot-action="join" data-blog="'+esc(b)+'" data-slot="'+esc(slot)+'">'+pick('proposal',ps)+t('reason','데이터 근거 및 중복 대조 결과')+t('review','이전 글 검토')+btn('의견 저장')+'</form></details>';
+  }
+  if(current&&participant&&d.phase==='voting'&&!myVote&&options.length)html+='<form data-slot-action="vote" data-blog="'+esc(b)+'" data-slot="'+esc(slot)+'"><label>투표할 후보 '+pick('proposal',options)+'</label>'+t('reason','한 줄 투표 근거')+btn('이 슬롯에 투표')+'</form>';
+  if(current&&editor&&d.phase==='awaiting_finalization'){
+   const top=Math.max(0,...ps.map(p=>Number(p.votes||0)));
+   const best=ps.filter(p=>Number(p.votes||0)===top);
+   final.push('<fieldset><legend>'+esc(label)+'</legend><label>최다 득표 후보 <select name="'+esc(key)+'"><option value="">선택 안 함</option>'+best.map(p=>'<option value="'+esc(p.id)+'"'+(best.length===1?' selected':'')+'>'+esc(p.topic||p.topics?.[0])+' · '+esc(p.votes??0)+'표</option>').join('')+'</select></label><label>동률·0표·공석 사유<textarea name="'+esc(key+':reason')+'" rows="2"></textarea></label></fieldset>');
+  }
+  html+='</section>';
+ }
+ if(final.length)html+='<details><summary>편별 확정</summary><form data-slot-action="finalize">'+final.join('')+btn('확정 저장')+'</form></details>';
+ return html;
+}
+window.RadarTopicSlots={render};
+})();
