@@ -726,10 +726,21 @@
     });
   }
 
+  function scheduledChannels(platform, settings, date){
+    var channels=publishingChannels(platform,settings);
+    // Dec 5–7 KST production is planned for Dec 6–8 publication.
+    if(platform==="naver"&&date>="2026-12-06"&&date<="2026-12-08"){
+      return channels.map(function(ch){
+        if(!ch.rest&&!settings["naver:"+ch.id])return Object.assign({},ch,{daily_target:2,daily_max:2});
+        return ch;
+      });
+    }
+    return channels;
+  }
   function publishingSettingsForm(){
     var labels = {active:"운영",trial:"시범",stop:"중단"};
     var fields = ["naver","blogspot"].map(function(platform){
-      var rows = publishingChannels(platform,publishingSettings).map(function(ch){
+      var rows = scheduledChannels(platform,publishingSettings,nextPublishingDate()).map(function(ch){
         var key = platform + ":" + ch.id;
         var count = publishingSettings[key]?.count || ch.daily_target || 1;
         return '<tr><th scope="row">'+esc(ch.name)+'</th><td><select name="'+esc(key)+'-status" aria-label="'+esc(ch.name)+' 운영 상태">'+Object.keys(labels).map(function(status){
@@ -748,7 +759,7 @@
     var fields = new FormData(event.currentTarget);
     var updated = Object.assign({}, publishingSettings);
     ["naver","blogspot"].forEach(function(platform){
-      publishingChannels(platform,publishingSettings).forEach(function(ch){
+      scheduledChannels(platform,publishingSettings,nextPublishingDate()).forEach(function(ch){
         var key = platform + ":" + ch.id;
         var status = fields.get(key + "-status"), count = Number(fields.get(key + "-count"));
         var originalCount = publishingSettings[key]?.count || ch.daily_target || 1;
@@ -818,8 +829,7 @@
       if(index) offset = Math.min(slack,offset+5*rnd(4));
       slot.minute += offset;
     });
-    // Naver only accepts 10-minute marks. Work backward so earlier Blogspot
-    // slots move only when needed to preserve the 60-minute/5-hour gaps.
+    // Preserve minimum spacing when rounding Naver reservations to ten-minute marks.
     var nextByBlog = new Map();
     for(var k=slots.length-1;k>=0;k--){
       var slot=slots[k];
@@ -835,12 +845,21 @@
   function publishingTime(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
   function tomorrowPlan(date, settings){
     var chosen = settings || publishingSettings;
-    return publishingPlan(publishingChannels("naver",chosen).concat(publishingChannels("blogspot",chosen)),date);
-  }
-  function platformPlan(plan, platform){
-    var entries = plan.entries.filter(function(x){return x.platform === platform;});
-    var slots = plan.slots.filter(function(x){return x.platform === platform;});
-    return {entries:entries,slots:slots,error:plan.error,baseCount:slots.filter(function(x){return !x.optional;}).length};
+    if(date<"2026-12-06"){
+      var old=publishingPlan(publishingChannels("naver",chosen).concat(publishingChannels("blogspot",chosen)),date);
+      function existing(platform){
+        var entries=old.entries.filter(function(x){return x.platform===platform;});
+        var slots=old.slots.filter(function(x){return x.platform===platform;});
+        return {entries:entries,slots:slots,error:old.error,baseCount:slots.filter(function(x){return !x.optional;}).length};
+      }
+      return {naver:existing("네이버"),blogspot:existing("블로그스팟"),error:old.error};
+    }
+    var naverPlan=publishingPlan(scheduledChannels("naver",chosen,date),date);
+    var blogspotPlan=publishingPlan(publishingChannels("blogspot",chosen),date);
+    var errors=[];
+    if(naverPlan.error)errors.push("네이버: "+naverPlan.error);
+    if(blogspotPlan.error)errors.push("블로그스팟: "+blogspotPlan.error);
+    return {naver:naverPlan,blogspot:blogspotPlan,error:errors.join(" / ")};
   }
   function publishingText(plan,date){
     return date+" (KST) "+(plan.entries[0]?.platform||"")+" 발행 권장 시간표\n"+plan.slots.map(function(x){return publishingTime(x.minute)+" "+x.name+" ("+x.platform+") "+x.number+"편"+(x.status==="trial"?" [시범]":"")+(x.optional?" [선택]":"")}).join("\n")+"\n발행 중단: "+plan.entries.filter(function(x){return !x.max}).map(function(x){return x.name}).join(", ")+"\n실제 예약 여부와 별개인 권장 계획입니다.";
@@ -872,8 +891,8 @@
   }
   function tomorrowSection(platform,date,combinedPlan){
     var isBlogspot=platform==='blogspot',name=isBlogspot?'블로그스팟':'네이버';
-    var plan=platformPlan(combinedPlan,name);
-    var head='<section class="guide publish-plan"><div class="gh"><h2>'+name+' · 다음날 발행 시간표</h2><span class="pub-date">'+esc(date)+' · KST</span></div><p class="pub-muted">날짜별 자동 배정 · 전체 블로그 최소 60분 · 같은 블로그 최소 5시간 · '+(isBlogspot?'06:30~18:45':'06:30~18:40 · 10분 단위')+'</p>';
+    var plan=combinedPlan[platform];
+    var head='<section class="guide publish-plan"><div class="gh"><h2>'+name+' · 다음날 발행 시간표</h2><span class="pub-date">'+esc(date)+' · KST</span></div><p class="pub-muted">'+(date<"2026-12-06"?'날짜별 자동 배정 · 전체 블로그 최소 60분':'플랫폼별 독립 배정 · 같은 플랫폼 최소 60분')+' · 같은 블로그 최소 5시간 · '+(isBlogspot?'06:30~18:45':'06:30~18:40 · 10분 단위')+'</p>';
     if(plan.error)return head+'<div class="errbox">'+esc(plan.error)+'</div></section>';
     var rows=plan.entries.map(function(x){
       var times=x.slots.map(function(t){return '<span class="pub-time'+(t.optional?' optional':'')+'">'+publishingTime(t.minute)+(t.optional?' <small>선택</small>':'')+'</span>'}).join(" ");
@@ -951,7 +970,7 @@
     document.getElementById('publishingSettingsForm').addEventListener('submit', savePublishingSettings);
     var reservationChecklist=document.getElementById('naverReservationChecklist');
     if(reservationChecklist)reservationChecklist.addEventListener('change',function(event){saveReservation(event,planDate);});
-    ['naver','blogspot'].forEach(function(platform){var copyPlan=document.getElementById('copyTomorrowPlan-'+platform);if(copyPlan)copyPlan.addEventListener('click',function(){var p=platformPlan(plan,platform==='naver'?'네이버':'블로그스팟');if(!p.error)copyText(publishingText(p,planDate)).then(function(ok){copyPlan.textContent=ok?'복사 완료':'복사 실패';});});});
+    ['naver','blogspot'].forEach(function(platform){var copyPlan=document.getElementById('copyTomorrowPlan-'+platform);if(copyPlan)copyPlan.addEventListener('click',function(){var p=plan[platform];if(!p.error)copyText(publishingText(p,planDate)).then(function(ok){copyPlan.textContent=ok?'복사 완료':'복사 실패';});});});
     var t = document.getElementById("onlyMissing");
     if(t) t.addEventListener("click", function(){ onlyMissing = !onlyMissing; render(); });
   }
@@ -1395,19 +1414,42 @@
     const notes=arr(manifest.qa?.notes);
     return '<details class="radpanel"><summary>데이터 검수 상태 · '+esc(manifest.qa?.status||"미확인")+' ('+notes.length+'건)</summary><p class="radmuted">동기화 시각 '+esc(stamp(manifest.generatedAt))+'</p>'+notes.map(n=>'<p>'+esc(n)+'</p>').join("")+'</details>';
   }
+  function rankObservationStamp(value){
+    const n=num(value);
+    // A spreadsheet date serial represents wall time without a timezone.
+    if(n!==null&&n>=36526&&n<73416)return new Date(Date.UTC(1899,11,30)+Math.round(n*1440)*60000).toISOString().slice(0,16).replace("T"," ")+" (원본 표 시각)";
+    if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}T.+(?:Z|[+-]\d{2}:\d{2})$/.test(value)&&instant(value)!==null)return stamp(value);
+    return "";
+  }
+  function rankObservationState(r){
+    const o=r.latestObservation,position=num(o?.integratedSearch?.positionInSurface);
+    if(!validId(r.logNo)&&!logNo(r.postUrl))return {label:"미추적 · 글 미연결",position:null};
+    if(!o)return {label:"미측정",position:null};
+    if(position>0)return {label:"순위 확인",position};
+    const labels={TITLE_SEARCH_NOT_FOUND:"제목 미발견",QUERY_NOT_RANKED:"키워드 순위 밖",POST_NOT_FOUND:"미노출 (해당 검색면)",PENDING:"미측정"};
+    return {label:Object.hasOwn(labels,o.result)?labels[o.result]:"관측 결과 미확인",position:null};
+  }
   function rankActual(){
     let out=head("SEARCH VISIBILITY","검색 순위 추적","검색면 내 순위 · D+1/3/7/14/30 측정");
     if(!rankPosts)return out+empty(syncStatus("search-rank.json"));
     const all=arr(rankPosts.posts),m={bb:"bbinvest_",in2man:"in2man",with:"within718",lkj:"leejian-",ck:"ckjin86",day:"day_of_mylife"};
     const filtered=all.filter(r=>(rankFilter==="전체"||r.blog===rankFilter)&&(!rankText||[r.title,r.query,r.logNo].some(v=>String(v||"").toLowerCase().includes(rankText.toLowerCase()))));
-    const found=filtered.filter(r=>num(r.latestObservation?.integratedSearch?.positionInSurface)>0),top3=found.filter(r=>num(r.latestObservation.integratedSearch.positionInSurface)<=3);
-    out+='<p class="radmuted">갱신 '+esc(syncTime("search-rank.json",rankPosts.generatedAt))+' · 최신 관측 결과만 집계, 미측정은 순위 0이 아닙니다.</p>';
+    const classified=filtered.map(r=>({r,...rankObservationState(r)}));
+    const found=classified.filter(x=>x.position!==null),top3=found.filter(x=>x.position<=3);
+    out+='<p class="radmuted">원본 생성 '+esc(stamp(rankPosts.generatedAt))+' · 레이더 갱신 '+esc(syncTime("search-rank.json"))+'</p><p class="radmuted">미연결·미측정은 미노출이 아닙니다. 제목 미발견·미노출은 해당 관측 결과이며, 다른 검색면의 노출 여부를 뜻하지 않습니다.</p>';
     out+='<div class="radaction"><select id="radrankblog" aria-label="블로그 선택">'+["전체",...Object.keys(m)].map(v=>'<option value="'+esc(v)+'"'+(v===rankFilter?' selected':'')+'>'+esc(m[v]||v)+'</option>').join("")+'</select><input id="radranktext" placeholder="키워드·제목·글 번호 검색" value="'+esc(rankText)+'"><button data-rank-find>검색</button></div>';
-    out+='<div class="radmetrics">'+metric("추적 글",fmt(filtered.length))+metric("최신 순위 확인",fmt(found.length))+metric("최신 TOP3",fmt(top3.length))+metric("쿼리 비교 자료",fmt(arr(rankPosts.queryBenchmarks).length))+'</div>';
-    const counts={};filtered.forEach(r=>{const k=r.latestObservation?.result||"미측정";counts[k]=(counts[k]||0)+1});
-    out+=block("최신 측정 상태","현재 필터 기준",bars(Object.entries(counts).map(([label,value])=>({label,value})),false));
-    const ordered=filtered.slice().sort((a,b)=>String(b.publishedAt||"").localeCompare(String(a.publishedAt||"")));
-    out+=table(["키워드 / 글","최신 검색면 / 결과","D+1","D+3","D+7","D+14","D+30"],ordered.slice(0,rankLimit).map(r=>row([esc(r.query||"—")+'<small>'+link(r.postUrl,r.title||r.logNo)+' · '+esc(m[r.blog]||r.blog)+'</small>',esc(r.latestObservation?.integratedSearch?.surfaceName||"—")+'<small>'+esc(r.latestObservation?.result||"미측정")+'</small>',...["d1","d3","d7","d14","d30"].map(k=>fmt(r.ranking?.[k]))])));
+    out+='<div class="radmetrics">'+metric("목록 글",fmt(filtered.length))+metric("최신 순위 확인",fmt(found.length))+metric("최신 TOP3",fmt(top3.length))+metric("쿼리 비교 자료",fmt(arr(rankPosts.queryBenchmarks).length))+'</div>';
+    const counts=new Map();classified.forEach(({label})=>counts.set(label,(counts.get(label)||0)+1));
+    out+=block("최신 측정 상태","현재 필터 기준",bars(Array.from(counts,([label,value])=>({label,value})),false));
+    const ordered=classified.slice().sort((a,b)=>String(b.r.publishedAt||"").localeCompare(String(a.r.publishedAt||"")));
+    out+=table(["키워드 / 글","최신 검색면 / 결과","D+1","D+3","D+7","D+14","D+30"],ordered.slice(0,rankLimit).map(({r,label})=>{
+      const o=r.latestObservation,at=rankObservationStamp(o?.checkedAt??o?.observedAt);
+      return row([
+        esc(r.query||"—")+'<small>'+link(r.postUrl,r.title||r.logNo)+' · '+esc(m[r.blog]||r.blog)+'</small>',
+        esc(o?.integratedSearch?.surfaceName||"—")+'<small>'+esc(label)+(at?' · '+esc(at):'')+(r.status==="발행대기"?' · 원본 상태: 발행대기':'')+'</small>',
+        ...["d1","d3","d7","d14","d30"].map(k=>num(r.ranking?.[k])>0?fmt(r.ranking[k]):"—")
+      ]);
+    }));
     if(ordered.length>rankLimit)out+='<button data-more-rank>더 보기</button>';
     return out;
   }

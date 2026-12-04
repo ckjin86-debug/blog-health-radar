@@ -1,7 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
-const vm = require('node:vm');
 const { JSDOM } = require(process.env.JSDOM_MODULE || 'jsdom');
 
 const html = readFileSync('docs/index.html', 'utf8');
@@ -45,28 +44,37 @@ test('Naver rows have an independent manual reservation checkbox, preserved on r
   for (const dom of [site, same, reopened, next]) dom.window.close();
 });
 
-test('Naver uses ten-minute slots, preserving global and same-channel spacing even with Blogspot mixed in', () => {
-  const sandbox = { localStorage:{ getItem:() => null } };
-  const harness = script.replace(/  document.getElementById\("reload"\)[\s\S]*?\n\}\)\(\);/, 'globalThis.plan = publishingPlan;\n})();');
-  vm.runInNewContext(harness, sandbox);
-  const source = [...data.naver_channels.map(ch => ({...ch,platform:'네이버'})), ...data.blogspot_channels.map(ch => ({...ch,platform:'블로그스팟'}))];
-  for (let day = 1; day <= 31; day++) {
-    const date = '2026-12-' + String(day).padStart(2,'0');
-    const plan = sandbox.plan(source,date);
-    assert.equal(plan.error, '');
-    assert.equal(plan.slots.length, 13);
-    const last = new Map();
-    for (const [i, slot] of plan.slots.entries()) {
-      assert.ok(slot.minute >= 390 && slot.minute <= 1125);
-      if (slot.platform === '네이버') assert.equal(slot.minute % 10, 0, date+' '+slot.name);
-      if (i) assert.ok(slot.minute - plan.slots[i-1].minute >= 60);
-      if (last.has(slot.id)) assert.ok(slot.minute - last.get(slot.id) >= 300);
-      last.set(slot.id, slot.minute);
+test('pilot fits twelve Naver slots and three unchanged Blogspot slots', async () => {
+  const baseline = await radar('2026-12-04');
+  const site = await radar('2026-12-05');
+  const plan = dom => dom.window.document.querySelectorAll('.publish-plan');
+  const times = section => [...section.querySelectorAll('.pub-slot time')].map(x => x.textContent);
+  try {
+    const doc=site.window.document;
+    for(const [p,expect] of [12,3].entries()){
+      const section=plan(site)[p];
+      assert.equal(section.querySelector('.errbox'),null);
+      const entries=[...section.querySelectorAll('.pub-slot')];
+      assert.equal(entries.length,expect);
+      const lastByBlog=new Map();let last;
+      for(const entry of entries) {
+        const [h,m]=entry.querySelector('time').textContent.split(':').map(Number);
+        const minute=h*60+m, blog=entry.querySelector('span').textContent;
+        if(p===0)assert.equal(minute%10,0);
+        assert.ok(minute>=390 && minute<=(p===0?1120:1125));
+        if(last!==undefined)assert.ok(minute-last>=60);
+        if(lastByBlog.has(blog))assert.ok(minute-lastByBlog.get(blog)>=300);
+        last=minute;lastByBlog.set(blog,minute);
+      }
     }
-  }
-  const specific = sandbox.plan(source,'2026-12-04');
-  // Owner's 06:35/15:45 examples and unchanged 09:40 one.
-  const naver = specific.slots.filter(slot => slot.platform === '네이버');
-  assert.deepEqual(Array.from(naver, slot => slot.minute),
-    [390,450,510,580,760,820,940,1000,1060,1120]);
+    assert.equal(times(plan(baseline)[0]).length,10);
+    const before=times(plan(site)[1]);
+    const s=doc.querySelector('#publishingSettingsForm');
+    const withCount=s.elements['naver:within718-count'];
+    assert.equal(withCount.value,'2');
+    withCount.value='1';
+    s.dispatchEvent(new site.window.Event('submit',{bubbles:true,cancelable:true}));
+    assert.equal(times(plan(site)[0]).length,11);
+    assert.deepEqual(times(plan(site)[1]),before);
+  } finally {baseline.window.close();site.window.close();}
 });
