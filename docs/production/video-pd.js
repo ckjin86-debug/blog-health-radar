@@ -1,7 +1,7 @@
 /* V4.8 video PD review. Reuses the authenticated V4 RPC closure. */
 (()=>{
 'use strict';
-const V='20261205-pd4',roles={admin:'운영자',pickle:'피클',instinct:'인스팅트',muse:'뮤즈',gemini:'Gemini',keyring:'키링',que:'큐',palli:'팔리',gpt:'GPT'},platforms={youtube:'유튜브',clip:'네이버 클립'},access={full:'영상·음성 전체 확인',partial:'일부만 확인',unavailable:'접근 불가'},decisions={accepted:'수용',partial:'부분 수용',rejected:'미수용',deferred:'추가 검증',noted:'확인 · 개선 없음'};
+const V='20261205-pd5',roles={admin:'운영자',pickle:'피클',instinct:'인스팅트',muse:'뮤즈',gemini:'Gemini',keyring:'키링',que:'큐',palli:'팔리',gpt:'GPT'},platforms={youtube:'유튜브',clip:'네이버 클립'},access={full:'영상·음성 전체 확인',partial:'일부만 확인',unavailable:'접근 불가'},decisions={accepted:'수용',partial:'부분 수용',rejected:'미수용',deferred:'추가 검증',noted:'확인 · 개선 없음'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const roleLabel=r=>roles[r]||r||'—';
 const nowDate=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
@@ -17,6 +17,7 @@ const input=(n,l,v='',type='text',required=true)=>'<label>'+esc(l)+'<input name=
 const area=(n,l,v='',max=8000,required=true)=>'<label>'+esc(l)+'<textarea name="'+esc(n)+'" rows="3" maxlength="'+max+'" '+(required?'required':'')+'>'+esc(v)+'</textarea></label>';
 const form=(action,id,body,title='저장',platform='')=>'<form data-pd-action="'+action+'" data-id="'+esc(id)+'" data-platform="'+esc(platform)+'">'+body+'<button type="submit" class="primary">'+esc(title)+'</button></form>';
 const detail=(title,body)=>'<details><summary>'+esc(title)+'</summary>'+body+'</details>';
+const reflectionGuide=hasPending=>'<h4>전날 공동검수 의견 반영</h4><p class="muted">전날 받은 의견 중 조치가 필요한 항목을 확인하세요. 제작을 마친 뒤 들어온 의견은 이번 편에 반영했다고 적지 말고 다음 편에서 확인하세요.</p>'+(hasPending?'<p class="muted">아래 결정별 칸에 누가 어떤 의견을 냈는지 → 반영·부분 반영·미반영·확인 대기 → 실제 변경 또는 사유와 후속 편 → 확인 근거(렌더 시각·공개 링크 등)를 남기세요. 위 개선 사항에 같은 내용을 반복할 필요는 없습니다.</p>':'<p class="muted">아래에 연결된 수용 의견이 없습니다. 조치 대상이 실제로 없으면 위 개선 사항에 ‘대상 의견 없음’, 판단이나 확인이 남았으면 ‘확인 대기’와 이유를 적으세요.</p>');
 let active=null,chosen='',channelFilter='all',mineFilter=false;
 function mount(el,request,initial){
  if(!el||active?.el===el)return;
@@ -51,8 +52,8 @@ function render(s){
    if(!after8)h+='<p class="muted">08:00 이후 제작 보고 등록 가능</p>';
    else if(a.outstanding_reviews>0)h+='<p class="err">이 채널의 이전 PD 판단 '+esc(a.outstanding_reviews)+'건이 남아 있습니다. 기존 담당 PD가 먼저 판단을 저장해야 합니다.</p>';
    else{
-    let f=area('topic','제작 주제',a.existing_topic||'',500)+area('direction','제작 방향')+area('reason','제작 방향 선정 이유')+area('improvement','전날 대비 개선 사항 (없으면 없음)');
-    if(a.pending.length){f+='<h4>이전 영상 수용 의견 · 반영 기록</h4>';for(const p of a.pending)f+='<fieldset><legend>'+esc(platforms[p.platform])+' · 결정 #'+esc(p.decision_id)+'</legend>'+text('PD 실행 계획',p.action_text)+text('판단 근거',p.reason)+select('state-'+p.decision_id,'실제 반영',{applied:'반영 완료',not_applied:'미반영 (예외 사유 필수)'},'applied')+area('detail-'+p.decision_id,'어떻게 반영했는가 / 미반영 이유','',6000)+'</fieldset>'}
+    let f=area('topic','제작 주제',a.existing_topic||'',500)+area('direction','제작 방향')+area('reason','제작 방향 선정 이유')+area('improvement','전날 대비 개선 사항 (없으면 없음)')+reflectionGuide(a.pending.length>0);
+    if(a.pending.length){f+='<h4>이전 영상 수용 의견 · 반영 기록</h4>';for(const p of a.pending)f+='<fieldset><legend>'+esc(platforms[p.platform])+' · 결정 #'+esc(p.decision_id)+'</legend>'+text('PD 실행 계획',p.action_text)+text('판단 근거',p.reason)+select('state-'+p.decision_id,'실제 반영',{applied:'반영 완료',not_applied:'미반영 (예외 사유 필수)'},'applied')+area('detail-'+p.decision_id,'의견 작성자·요지 / 실제 변경 또는 사유 / 확인 근거','',6000)+'</fieldset>'}
     h+=detail('오늘 제작 보고 등록',form('report',a.channel,f,'제작 보고 확정'));
    }
   }else if(canBackfill&&r===a.pd_role&&r!=='admin'){
