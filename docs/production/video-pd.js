@@ -1,11 +1,13 @@
 /* V4.8 video PD review. Reuses the authenticated V4 RPC closure. */
 (()=>{
 'use strict';
-const V='20261204-pd3',roles={admin:'운영자',pickle:'피클',instinct:'인스팅트',muse:'뮤즈',gemini:'Gemini',keyring:'키링',que:'큐',palli:'팔리',gpt:'GPT'},platforms={youtube:'유튜브',clip:'네이버 클립'},access={full:'영상·음성 전체 확인',partial:'일부만 확인',unavailable:'접근 불가'},decisions={accepted:'수용',partial:'부분 수용',rejected:'미수용',deferred:'추가 검증',noted:'확인 · 개선 없음'};
+const V='20261205-pd4',roles={admin:'운영자',pickle:'피클',instinct:'인스팅트',muse:'뮤즈',gemini:'Gemini',keyring:'키링',que:'큐',palli:'팔리',gpt:'GPT'},platforms={youtube:'유튜브',clip:'네이버 클립'},access={full:'영상·음성 전체 확인',partial:'일부만 확인',unavailable:'접근 불가'},decisions={accepted:'수용',partial:'부분 수용',rejected:'미수용',deferred:'추가 검증',noted:'확인 · 개선 없음'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const roleLabel=r=>roles[r]||r||'—';
 const nowDate=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const shiftDate=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+// Match the Dec 5–7 KST trial in 20261207_production_v4_pd_review_pilot.sql.
+const decisionCheckpoint=d=>d>='2026-12-05'&&d<='2026-12-07'?'08:30':'08:00';
 const stamp=v=>v?new Date(v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false}):'';
 const text=(title,v)=>'<p class="wrap" style="white-space:pre-wrap"><b>'+esc(title)+'</b> '+esc(v)+'</p>';
 const link=(u,label)=>{try{const x=new URL(u);return x.protocol==='https:'?'<a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':''}catch(_){return ''}};
@@ -26,7 +28,8 @@ function mount(el,request,initial){
 }
 function render(s){
  if(active!==s||!s.el.isConnected)return;
- let h='<div class="row"><div><div class="eyebrow">PD RESPONSIBILITY · '+V+'</div><h2>영상 공동 검수 · PD 개선 관리</h2></div><button type="button" data-pd-reload>현황 새로고침</button></div><p class="muted">전날 제작 보고 → 밤 게시 → 다음날 06:00 실제 링크 등록 → 07:00 공동 검수 시작 → 08:00 PD 판단 시작 → 당일 제작 및 반영 기록. 유튜브·클립은 각각 검수합니다. 08:00 이후에도 검수일 당일에는 저장할 수 있고 지연 등록으로 표시됩니다.</p>'+input('pd-date','업무·검수 기준일',s.date,'date')+'<p role="status" class="muted" style="white-space:pre-wrap">'+esc(s.msg)+'</p>';
+ const checkpoint=decisionCheckpoint(s.date);
+ let h='<div class="row"><div><div class="eyebrow">PD RESPONSIBILITY · '+V+'</div><h2>영상 공동 검수 · PD 개선 관리</h2></div><button type="button" data-pd-reload>현황 새로고침</button></div><p class="muted">전날 제작 보고 → 밤 게시 → 다음날 06:00 실제 링크 등록 → 07:00 공동 검수 시작 → '+checkpoint+' PD 판단 시작 → 당일 제작 및 반영 기록. 유튜브·클립은 각각 등록합니다. '+checkpoint+'부터는 지연 등록으로 표시되지만 검수일 자정 전까지 계속 저장할 수 있습니다.</p>'+input('pd-date','업무·검수 기준일',s.date,'date')+'<p role="status" class="muted" style="white-space:pre-wrap">'+esc(s.msg)+'</p>';
  const d=s.data;if(!d){s.el.innerHTML=h;return}
  const r=d.role,t=d.time||'',today=d.today,isToday=s.date===today,after6=t>='06:00',after8=t>='08:00',reviewNow=t>='07:00';
  const canBackfill=s.date<today&&s.date>=shiftDate(today,-7);
@@ -65,8 +68,8 @@ function render(s){
   for(const p of Object.keys(platforms).filter(p=>p==='youtube'?x.has_youtube:x.has_clip)){
    const l=x.links.find(l=>l.platform===p),mayLink=ownReport(x)&&today>x.production_date&&after6&&!l?.reviews.length;
    h+='<section class="task"><h3>'+esc(platforms[p])+'</h3>';
-   if(l?.state==='posted')h+='<p>'+link(l.video_url,'실제 게시 영상 열기')+'</p>'+text('실제 발행일 / 검수일',l.published_date+' / '+l.review_date)+text('링크 확인·초기 성과',l.note);
-   else h+=text('게시 상태',l?.state==='missing'?'미게시 · '+l.note:'링크 미등록');
+   if(l?.state==='posted')h+=text('게시 상태','게시 확인 · 담당 PD 등록')+'<p>'+link(l.video_url,'실제 게시 영상 열기')+'</p>'+text('실제 발행일 / 검수일',l.published_date+' / '+l.review_date)+text('링크 확인·초기 성과',l.note);
+   else h+=text('게시 상태',l?.state==='missing'?'미게시 또는 확인 불가 · 담당 PD 보고: '+l.note:'링크 미등록 · 게시 여부 미확인');
    if(mayLink)h+=detail(l?'링크·게시 상태 변경':'실제 게시 링크 등록',form('link',x.id,select('state','게시 상태',{posted:'게시 확인',missing:'미게시·확인 불가'},l?.state||'posted')+input('url','실제 영상 URL (미게시이면 비움)',l?.video_url||'','url',false)+input('published','실제 게시일 (미게시이면 비움)',l?.published_date||'','date',false)+area('note','직접 접속 확인 내용 / 미게시 이유 / 초기 성과(선택)',l?.note||'',6000),'게시 확인 저장',p));
    if(l?.history?.length)h+=detail('게시 링크 변경 이력',l.history.map(e=>text(stamp(e.created_at)+' · '+roleLabel(e.actor_role),(e.old_value?.state||'신규')+' → '+e.new_value.state+' / '+(e.new_value.video_url||'미게시')+' / '+e.new_value.note)).join(''));
    if(l?.state==='posted'){
@@ -77,11 +80,12 @@ function render(s){
     }
     for(const v of l.reviews){
      const last=v.decisions.at(-1);
-     const late=Date.parse(v.created_at)>=Date.parse(l.review_date+'T08:00:00+09:00');
+     const starts=decisionCheckpoint(l.review_date);
+     const late=Date.parse(v.created_at)>=Date.parse(l.review_date+'T'+starts+':00+09:00');
      h+='<article class="panel"><div class="row"><b>'+esc(roleLabel(v.author_role))+'</b><span class="chip">'+esc(access[v.access_level])+'</span>'+(late?'<span class="chip">지연 등록</span>':'')+'</div>'+text('확인 범위',v.observed)+text('의견',v.opinion)+text('개선 제안',v.suggestion)+text('등록',stamp(v.created_at));
      if(last){h+=text('PD 판단 · '+decisions[last.decision],last.reason);if(last.action_text)h+=text('실행 계획',last.action_text);if(last.application)h+=text('다음 제작 '+(last.application.state==='applied'?'반영 완료':'미반영'),last.application.detail);}
      else h+='<p class="muted">PD 판단 대기</p>';
-     if(ownReport(x)&&(today>l.review_date||(today===l.review_date&&after8))&&!last?.application)h+=detail(last?'PD 판단 추가 기록':'PD 판단 등록',form('decide',v.id,select('decision','판단',decisions,last?.decision||'noted')+area('reason','수용·미수용·검증 판단 이유',last?.reason||'')+area('action','수용·부분 수용 시 실행 계획 (필수)',last?.action_text||'',8000,false),'PD 판단 저장'));
+     if(ownReport(x)&&(today>l.review_date||(today===l.review_date&&t>=starts))&&!last?.application)h+=detail(last?'PD 판단 추가 기록':'PD 판단 등록',form('decide',v.id,select('decision','판단',decisions,last?.decision||'noted')+area('reason','수용·미수용·검증 판단 이유',last?.reason||'')+area('action','수용·부분 수용 시 실행 계획 (필수)',last?.action_text||'',8000,false),'PD 판단 저장'));
      if(v.decisions.length>1)h+=detail('PD 판단 변경 이력',v.decisions.map(z=>text(stamp(z.created_at)+' · '+decisions[z.decision],z.reason+' / '+z.action_text)).join(''));
      h+='</article>';
     }
@@ -111,13 +115,18 @@ async function submit(s,f){
    await s.request('video_pd_report_backfill',{p_version:s.data.config_version,p_date:s.date,p_channel:id,p_topic:v('topic'),p_direction:v('direction'),p_reason:v('reason'),p_improvement:v('improvement'),p_late_reason:v('late_reason')});
   }else if(a==='link'){
    const missing=v('state')==='missing';
-   if(missing&&(v('url')||v('published')))throw Error('미게시 상태는 URL과 실제 게시일을 비워주세요.');
+   if(missing&&(v('url')||v('published')))throw Error('미게시·확인 불가 상태에서는 URL과 실제 게시일을 비워주세요.');
+   if(!missing){
+    const report=s.data.reports.find(x=>x.id===Number(id)),published=v('published');
+    if(!v('url')||!published)throw Error('실제 영상 URL과 게시일을 모두 입력해 주세요.');
+    if(report&&(published<report.production_date||published>s.data.today))throw Error('실제 게시일은 제작일 '+report.production_date+'부터 오늘 '+s.data.today+'까지 입력할 수 있습니다.');
+   }
    await s.request('video_pd_link',{p_id:Number(id),p_platform:f.dataset.platform,p_state:v('state'),p_url:v('url')||null,p_published:v('published')||null,p_note:v('note')});
   }else if(a==='review')await s.request('video_pd_review',{p_link:Number(id),p_access:v('access'),p_observed:v('observed'),p_opinion:v('opinion'),p_suggestion:v('suggestion')});
   else if(a==='decide')await s.request('video_pd_decide',{p_review:Number(id),p_decision:v('decision'),p_reason:v('reason'),p_action:v('action')});
   else return;
   await load(s);if(s.data){s.msg='저장 완료 · 현황 갱신';render(s);}
- }catch(e){s.msg=String(e.message||e);const x=s.el.querySelector('[role="status"]');if(x)x.textContent=s.msg;}
+ }catch(e){s.msg='저장 실패 · '+String(e.message||e);const x=s.el.querySelector('[role="status"]');if(x)x.textContent=s.msg;}
  finally{s.busy=false;s.el.inert=false;}
 }
 function reset(){active=null;chosen='';channelFilter='all';mineFilter=false;}
