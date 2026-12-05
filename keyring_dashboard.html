@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🤖 키링(Keyring) 업무 현황 & 토큰 모니터링 웹앱</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif} .bar{height:12px;border-radius:9999px;background:#e5e7eb;overflow:hidden}.bar>div{height:100%;background:linear-gradient(90deg,#6366f1,#22d3ee)}</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+<div class="max-w-6xl mx-auto p-6 space-y-6">
+<header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+<div>
+<h1 class="text-2xl font-extrabold">🤖 키링(Keyring) 업무 현황 &amp; 토큰 모니터링 웹앱</h1>
+<p id="clock" class="text-slate-400 mt-1">2026-12-05 토요일 · KST</p>
+</div>
+<button id="resetBtn" class="bg-rose-500 hover:bg-rose-400 text-white font-bold px-4 py-2 rounded-xl">🔄 세션/상태 초기화</button>
+</header>
+
+<section class="grid md:grid-cols-3 gap-4">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-5"><p class="text-slate-400 text-sm">전체 업무 진행률</p><p id="progressText" class="text-3xl font-bold mt-2">완료 3 / 잔여 2</p><div class="bar mt-3"><div id="progressBar" style="width:60%"></div></div><p id="progressPct" class="text-slate-400 text-sm mt-2">60%</p></div>
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-5"><p class="text-slate-400 text-sm">오늘 남은 예정 업무</p><p class="text-xl font-bold mt-2">18:00 BHR 개선 회의실 루틴</p><p class="text-slate-400 text-sm mt-2">BHR AI 개선 회의실 교차 검토 및 상호 학습</p></div>
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-5"><p class="text-slate-400 text-sm">예상 잔여 토큰 소모량 게이지</p><p id="tokenText" class="text-3xl font-bold mt-2">50k</p><div class="bar mt-3"><div id="tokenBar" style="width:50%"></div></div><p class="text-slate-400 text-sm mt-2">35k + 15k 예정</p></div>
+</section>
+
+<section class="grid lg:grid-cols-2 gap-4">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+<h2 class="font-bold text-lg mb-4">실시간 업무 타임라인 &amp; 인터랙티브 체크리스트</h2>
+<ul id="taskList" class="space-y-3"></ul>
+<div class="flex gap-2 mt-4">
+<input id="newTask" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2" placeholder="새 수기 요청을 입력하세요">
+<button id="addBtn" class="bg-indigo-500 hover:bg-indigo-400 px-4 py-2 rounded-xl font-bold">+ 새 요청 추가</button>
+</div>
+</div>
+
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+<h2 class="font-bold text-lg mb-4">토큰 소모 &amp; 컨텍스트 분석 패널</h2>
+<p class="text-slate-300 text-sm mb-3">기본 컨텍스트 <b>약 20k</b> + 작업별 소모량</p>
+<div id="chart" class="space-y-3"></div>
+<div class="mt-5 bg-slate-800 rounded-xl p-4 text-sm text-slate-300">
+<b class="text-white">초기화 안내</b><br>초기화(Reset) 시 메모리와 예약 스케줄은 보존된 채 대화 컨텍스트만 슬림화됩니다. localStorage가 초기화되고 토큰 수치는 즉시 기본값으로 리셋됩니다.
+</div>
+<p class="mt-4 text-sm text-slate-400">총 소모: <b id="totalToken" class="text-white">150k</b> · 기본 컨텍스트 포함 시 <b id="totalWithBase" class="text-white">170k</b></p>
+</div>
+</section>
+</div>
+
+<div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/70 p-4">
+<div class="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6">
+<h3 class="font-extrabold text-lg">컨텍스트 리셋 안내</h3>
+<p class="mt-2 text-sm text-slate-600">localStorage 초기화가 완료되었습니다. 대화 컨텍스트만 슬림화되고 메모리·예약 스케줄은 보존됩니다. 토큰 수치가 기본값으로 리셋되었습니다.</p>
+<button id="closeModal" class="mt-4 w-full bg-slate-900 text-white py-2 rounded-xl font-bold">확인</button>
+</div>
+</div>
+
+<script>
+const DEFAULT_TASKS=[
+ {time:"09:00",title:"구버전 숏츠 예약(572fba2a) 중복 정리",token:5,done:true,tag:"완료"},
+ {time:"10:21",title:"BHR 개선 회의실 미노출 교차 검증 안건 등록",token:35,done:true,tag:"완료"},
+ {time:"16:06",title:"12/5 숏츠 아침고요수목원 10씬 실사 30.7MB 패키지 조립 & V4 보고",token:60,done:true,tag:"완료"},
+ {time:"18:00",title:"BHR AI 개선 회의실 교차 검토 및 상호 학습",token:35,done:false,tag:"예정"},
+ {time:"수기",title:"30.7MB 숏츠 패키지 드라이브 인계 상태 확인",token:15,done:false,tag:"대기"}
+];
+let tasks; try{tasks=JSON.parse(localStorage.getItem("keyring_tasks")||"null")||structuredClone(DEFAULT_TASKS);}catch(e){tasks=structuredClone(DEFAULT_TASKS);}
+function save(){try{localStorage.setItem("keyring_tasks",JSON.stringify(tasks))}catch(e){}}
+function render(){
+ const list=document.getElementById("taskList"); list.innerHTML="";
+ tasks.forEach((t,i)=>{
+  const li=document.createElement("li");
+  li.className="flex items-center gap-3 bg-slate-800/70 border border-slate-700 rounded-xl p-3";
+  li.innerHTML=`<input type="checkbox" ${t.done?"checked":""} class="w-5 h-5 accent-indigo-500"><span class="text-xs bg-slate-700 px-2 py-1 rounded-full">${t.tag} · ${t.time}</span><span class="flex-1 ${t.done?"line-through text-slate-400":""}">${t.title}</span><span class="text-cyan-300 text-sm">약 ${t.token}k</span>`;
+  li.querySelector("input").addEventListener("change",e=>{tasks[i].done=e.target.checked; tasks[i].tag=e.target.checked?"완료":tasks[i].tag; save(); render();});
+  list.appendChild(li);
+ });
+ const done=tasks.filter(t=>t.done).length, remain=tasks.length-done, pct=tasks.length?Math.round(done/tasks.length*100):0;
+ document.getElementById("progressText").textContent=`완료 ${done} / 잔여 ${remain}`;
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("progressPct").textContent=pct+"%";
+ const remainToken=tasks.filter(t=>!t.done).reduce((a,b)=>a+b.token,0);
+ document.getElementById("tokenText").textContent=remainToken+"k";
+ document.getElementById("tokenBar").style.width=Math.min(100,remainToken)+"%";
+ const chart=document.getElementById("chart"); chart.innerHTML="";
+ const max=Math.max(60,...tasks.map(t=>t.token));
+ tasks.forEach(t=>{
+  const row=document.createElement("div");
+  row.innerHTML=`<div class="flex justify-between text-xs text-slate-400"><span>${t.time} ${t.title.slice(0,28)}…</span><span>${t.token}k</span></div><div class="bar mt-1"><div style="width:${t.token/max*100}%"></div></div>`;
+  chart.appendChild(row);
+ });
+ const total=tasks.reduce((a,b)=>a+b.token,0);
+ document.getElementById("totalToken").textContent=total+"k";
+ document.getElementById("totalWithBase").textContent=(total+20)+"k";
+}
+document.getElementById("addBtn").onclick=()=>{
+ const v=document.getElementById("newTask").value.trim(); if(!v)return;
+ tasks.push({time:"수기",title:v,token:10,done:false,tag:"대기"}); document.getElementById("newTask").value=""; save(); render();
+};
+document.getElementById("resetBtn").onclick=()=>{
+ try{localStorage.removeItem("keyring_tasks");}catch(e){} tasks=structuredClone(DEFAULT_TASKS); save(); render();
+ const m=document.getElementById("modal"); m.classList.remove("hidden"); m.classList.add("flex");
+};
+document.getElementById("closeModal").onclick=()=>{const m=document.getElementById("modal"); m.classList.add("hidden"); m.classList.remove("flex");};
+function tick(){const d=new Date(); document.getElementById("clock").textContent=`2026-12-05 토요일 · ${d.toLocaleTimeString("ko-KR")} KST`;}
+tick(); setInterval(tick,1000); render();
+</script>
+</body></html>
