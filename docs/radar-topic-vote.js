@@ -2,9 +2,9 @@
 (()=>{
 'use strict';
 const VERSION='20261205-slots', names={day_of_mylife:'DAY',in2man:'IN2MAN',bbinvest_:'BB',ckjin86:'CK',within718:'WITH', 'leejian-':'LKJ'};
-const roles={pickle:'피클',instinct:'인스팅트',keyring:'키링',que:'큐',muse:'뮤즈',admin:'운영자'};
+const roles={pickle:'피클',instinct:'인스팅트',keyring:'키링',que:'큐',muse:'뮤즈',riri:'리리',admin:'운영자'};
 const phases={scheduled:'시작 전',registration:'제안 등록 중',registration_closed:'제안 마감',voting:'투표 중',voting_closed:'투표 마감',awaiting_finalization:'확정 대기',finalized:'확정 완료'};
-const participants=['pickle','instinct','keyring','que','muse'];
+const participants=['pickle','instinct','keyring','que','muse','riri'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')};
 const stamp=v=>v?new Date(v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false}):'';
@@ -41,7 +41,7 @@ function render(s){
  for(const b of d.blogs){
   const ps=d.proposals.filter(p=>p.blog_id===b), mine=ps.find(p=>p.members?.some(m=>m.mine)), myMember=mine?.members.find(m=>m.mine), voted=ps.some(p=>p.vote_details.some(v=>v.mine||v.role===d.role)), result=d.results[b], top=ps.length?Math.max(...ps.map(p=>Number(p.votes))):-1, winners=ps.filter(p=>Number(p.votes)===top);
   choices.push({b,top,winners});
-  html+='<section class="radpanel"><h4>'+esc(names[b]||b)+'</h4><p class="rm-meta">제안 참여 '+ps.reduce((n,p)=>n+(p.members?.length||0),0)+'/5 · 투표 '+ps.reduce((n,p)=>n+Number(p.votes),0)+'/5</p>';
+  html+='<section class="radpanel"><h4>'+esc(names[b]||b)+'</h4><p class="rm-meta">제안 참여 '+ps.reduce((n,p)=>n+(p.members?.length||0),0)+'명 · 투표 '+ps.reduce((n,p)=>n+Number(p.votes),0)+'표</p>';
   if(result){
    html+='<p><b>확정 완료 · 현재 '+esc(result.current_count)+'편</b> (확정 당시 '+esc(result.confirmed_count)+'편)</p><p class="rm-pre">'+esc(result.topics.join('\n'))+'</p><p>확정 사유: '+esc(result.reason)+'</p>';
    if(current&&editor)html+='<details><summary>현재 목표 개수 수정</summary><form data-tv-action="quota" data-blog="'+esc(b)+'">'+countInput(result.current_count,0)+area('reason','변경 사유','',10000)+btn('개수 수정 및 이력 저장')+'</form></details>';
