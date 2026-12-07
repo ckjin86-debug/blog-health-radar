@@ -1,6 +1,6 @@
 {
  "schemaVersion": "data_manifest.v1",
- "generatedAt": "2026-12-07T14:32:55.270173+09:00",
+ "generatedAt": "2026-12-07T20:38:17.953881+09:00",
  "files": {
   "docs/internal-stats.enc.json": {
    "encrypted": true,
@@ -16,9 +16,9 @@
   "docs/home-panel.json": {
    "encrypted": false,
    "source": "home-panel",
-   "updatedAt": "2026-12-07T14:11:44.427566+09:00",
-   "count": 930,
-   "generatedAt": "2026-12-07T10:52:00+09:00"
+   "updatedAt": "2026-12-07T20:38:17.717638+09:00",
+   "count": 877,
+   "generatedAt": "2026-12-07T19:52:00+09:00"
   },
   "docs/search-rank.json": {
    "encrypted": false,
