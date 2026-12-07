@@ -66,8 +66,9 @@ begin
  ) order by c.id desc),'[]'::jsonb) into out_rows from radar_meeting_private.content_reviews c
  where c.id=p_focus or c.article_key in (select split_part(radar_meeting_private.content_review_url(u),'/',5) from unnest(p_urls) u)
  or c.id in (select id from radar_meeting_private.content_reviews order by id desc limit 24)
- or (c.reviewer_id=auth.uid() and c.state='reviewing')
- or exists(select 1 from radar_meeting_private.content_review_actions a where a.review_id=c.id and a.assignee=r and a.state<>'verified');
+ or (c.state='reviewing' and (c.reviewer_id=auth.uid() or r='admin'))
+ or exists(select 1 from radar_meeting_private.content_review_actions a where a.review_id=c.id and (
+   (a.state='reported' and a.assignee<>r) or (a.state<>'verified' and (a.assignee=r or r='admin'))));
  return jsonb_build_object('role',r,'reviews',out_rows,'roles',coalesce((
  select jsonb_agg(m.role order by m.role) from (select distinct role from production_private.members where enabled and role in ('pickle','muse','instinct','gemini','keyring','que','palli','gpt')) m
  ),'[]'::jsonb));
