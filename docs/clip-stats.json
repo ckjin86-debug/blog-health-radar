@@ -1,6 +1,6 @@
 {
  "schemaVersion": "clip_stats.v1",
- "generatedAt": "2026-12-07T14:11:43.941175+09:00",
+ "generatedAt": "2026-12-07T14:32:54.532929+09:00",
  "source": "gpt_sheet_collection",
  "periodMetrics": [
   {
@@ -849,7 +849,7 @@
    "duration": "0:39",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 117,
+   "totalViews": 118,
    "totalLikes": 1
   },
   {
@@ -954,7 +954,7 @@
    "duration": "1:14",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 116,
+   "totalViews": 117,
    "totalLikes": 0
   },
   {
@@ -999,7 +999,7 @@
    "duration": "1:19",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 249,
+   "totalViews": 250,
    "totalLikes": 1
   },
   {
@@ -4494,7 +4494,7 @@
    "duration": "2:53",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 131,
+   "totalViews": 133,
    "totalLikes": 0
   },
   {
@@ -4824,7 +4824,7 @@
    "duration": "1:08",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 62,
+   "totalViews": 68,
    "totalLikes": 0
   },
   {
@@ -7571,7 +7571,7 @@
    "periodEnd": "2026-12-06",
    "views": 27,
    "uniqueViewers": null,
-   "rank": 6,
+   "rank": 7,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7583,7 +7583,7 @@
    "periodEnd": "2026-12-06",
    "views": 27,
    "uniqueViewers": null,
-   "rank": 7,
+   "rank": 6,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7655,7 +7655,7 @@
    "periodEnd": "2026-12-06",
    "views": 11,
    "uniqueViewers": null,
-   "rank": 13,
+   "rank": 14,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7667,7 +7667,7 @@
    "periodEnd": "2026-12-06",
    "views": 11,
    "uniqueViewers": null,
-   "rank": 14,
+   "rank": 13,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7679,7 +7679,7 @@
    "periodEnd": "2026-12-06",
    "views": 10,
    "uniqueViewers": null,
-   "rank": 15,
+   "rank": 16,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7691,7 +7691,7 @@
    "periodEnd": "2026-12-06",
    "views": 10,
    "uniqueViewers": null,
-   "rank": 16,
+   "rank": 15,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7715,7 +7715,7 @@
    "periodEnd": "2026-12-06",
    "views": 7,
    "uniqueViewers": null,
-   "rank": 18,
+   "rank": 19,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7727,7 +7727,7 @@
    "periodEnd": "2026-12-06",
    "views": 7,
    "uniqueViewers": null,
-   "rank": 19,
+   "rank": 18,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7871,7 +7871,7 @@
    "periodEnd": "2026-12-06",
    "views": 13,
    "uniqueViewers": null,
-   "rank": 11,
+   "rank": 12,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7883,7 +7883,7 @@
    "periodEnd": "2026-12-06",
    "views": 13,
    "uniqueViewers": null,
-   "rank": 12,
+   "rank": 11,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7907,7 +7907,7 @@
    "periodEnd": "2026-12-06",
    "views": 12,
    "uniqueViewers": null,
-   "rank": 14,
+   "rank": 18,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7919,7 +7919,7 @@
    "periodEnd": "2026-12-06",
    "views": 12,
    "uniqueViewers": null,
-   "rank": 15,
+   "rank": 17,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7931,7 +7931,7 @@
    "periodEnd": "2026-12-06",
    "views": 12,
    "uniqueViewers": null,
-   "rank": 16,
+   "rank": 14,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7943,7 +7943,7 @@
    "periodEnd": "2026-12-06",
    "views": 12,
    "uniqueViewers": null,
-   "rank": 17,
+   "rank": 19,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7955,7 +7955,7 @@
    "periodEnd": "2026-12-06",
    "views": 12,
    "uniqueViewers": null,
-   "rank": 18,
+   "rank": 15,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -7967,7 +7967,7 @@
    "periodEnd": "2026-12-06",
    "views": 12,
    "uniqueViewers": null,
-   "rank": 19,
+   "rank": 16,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -8315,7 +8315,7 @@
    "periodEnd": "2026-12-06",
    "views": 1,
    "uniqueViewers": null,
-   "rank": 14,
+   "rank": 15,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -8327,7 +8327,7 @@
    "periodEnd": "2026-12-06",
    "views": 1,
    "uniqueViewers": null,
-   "rank": 15,
+   "rank": 16,
    "source": "동영상 분석 인기 순위"
   },
   {
@@ -8339,7 +8339,19 @@
    "periodEnd": "2026-12-06",
    "views": 1,
    "uniqueViewers": null,
-   "rank": 16,
+   "rank": 14,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-07",
+   "profile": "in2man",
+   "clipId": "C77B6E0F08E92715F891637D5AFA2849738F",
+   "type": "동영상",
+   "periodStart": "2026-11-30",
+   "periodEnd": "2026-12-06",
+   "views": 7,
+   "uniqueViewers": null,
+   "rank": 17,
    "source": "동영상 분석 인기 순위"
   }
  ]
