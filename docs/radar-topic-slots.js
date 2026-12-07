@@ -3,6 +3,12 @@
 'use strict';
 const names={bbinvest_:'BB','leejian-':'LKJ',within718:'WITH',day_of_mylife:'DAY',ckjin86:'CK',in2man:'IN2MAN'};
 const roles={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',riri:'리리',admin:'운영자'};
+const editorial={
+ bbinvest_: ['기업 분석: 한 기업의 공시·사업 변화가 실적이나 가치에 어떻게 이어지는지.', '한겹: 한 사안의 전제나 통념을 숫자·사례로 검증. 1편과 다른 독자 질문.'],
+ within718: ['생활 해결: 집에서 겪는 불편을 지금 있는 것으로 해결.', '실용 인테리어: 같은 공간·조건에서 배치나 소품 하나만 바꿔 비교. 적합한 후보가 없으면 생활 해결로 대체하거나 공석 사유를 남깁니다.'],
+ 'leejian-': ['인간관계: 독자가 겪는 장면과 바로 써볼 말.', '생활 제도: 대상·조건·신청 등 지금 할 일을 공식 근거로 설명.'],
+ in2man: ['IN2MAN 두 슬롯의 전체 후보 중 향수 또는 위스키 최소 1건. 채택 의무는 아닙니다.', 'IN2MAN 두 슬롯의 전체 후보 중 향수 또는 위스키 최소 1건. 어느 슬롯인지는 고정하지 않습니다.']
+};
 const voterRoles=['instinct','pickle','muse','keyring','que','riri'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(n,label)=>'<label>'+esc(label)+'<textarea name="'+n+'" rows="2" required maxlength="10000"></textarea></label>';
@@ -11,7 +17,7 @@ const pick=(name,ps)=>'<select name="'+esc(name)+'" required><option value="">�
 const phaseLabel={scheduled:'시작 전',registration:'후보 등록 중',registration_closed:'후보 마감',voting:'투표 중',voting_closed:'투표 마감',awaiting_finalization:'확정 대기',finalized:'확정 완료'};
 function render(d,current){
  const slots=d.slots||[], editor=['instinct','admin'].includes(d.role), participant=voterRoles.includes(d.role);
- let html='<p><b>'+esc(phaseLabel[d.phase]||d.phase)+'</b> · 슬롯마다 후보 한 건, 투표 한 표</p><p class="radmuted">기간을 제한하지 않고 <a href="https://docs.google.com/spreadsheets/d/1lL6wOGCQJozhKGn0AGQxa3MHtSZ4g9CZ0YCE5FfZbwM/edit" target="_blank" rel="noopener noreferrer">드라이브 원장</a>과 당일 후보를 대조하세요. 같은 독자 질문에 같은 답이면 중복 등록하지 않습니다.</p>';
+ let html='<p><b>'+esc(phaseLabel[d.phase]||d.phase)+'</b> · 각자 슬롯마다 주제 하나씩 등록하고 따로 투표 (두 주제를 한 칸에 묶지 않음)</p><p class="radmuted">기간을 제한하지 않고 <a href="https://docs.google.com/spreadsheets/d/1lL6wOGCQJozhKGn0AGQxa3MHtSZ4g9CZ0YCE5FfZbwM/edit" target="_blank" rel="noopener noreferrer">드라이브 원장</a>과 당일 후보를 대조하세요. 같은 독자 질문에 같은 답이면 중복 등록하지 않습니다.</p>';
  let final=[];
  for(const s of slots){
   const b=s.blog_id, slot=s.slot??s.slot_no, owner=s.owner??s.producer_role, key=b+'|'+slot, ps=s.proposals||[];
@@ -20,7 +26,8 @@ function render(d,current){
   const myVote=ps.find(p=>p.vote_details?.some(v=>v.mine));
   const options=ps.filter(p=>p!==myProposal);
   const chosen=s.result;
-  html+='<section class="radcard"><h4>'+esc(label)+'</h4>';
+  const guide=(d.date??'')>='2026-12-09' ? editorial[b]?.[slot-1] : null;
+  html+='<section class="radcard"><h4>'+esc(label)+'</h4>'+ (guide ? '<p class="radmuted">'+esc(guide)+'</p>' : '');
   if(chosen)html+='<p><b>'+esc(chosen.topic??chosen.topics?.[0]??'공석')+'</b> · '+esc(chosen.ledger_id??'')+(chosen.reason?' · '+esc(chosen.reason):'')+'</p>';
   if(!ps.length)html+='<p class="radmuted">등록된 후보 없음</p>';
   else html+='<ul>'+ps.map(p=>'<li>'+esc(p.topic??p.topics?.[0])+' · '+esc(p.votes??0)+'표'+(p===myVote?' · 내 투표':'')+
