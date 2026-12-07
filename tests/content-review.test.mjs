@@ -1,0 +1,85 @@
+// Run with npm install --no-save @electric-sql/pglite; node --test tests/content-review.test.mjs
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import test from 'node:test';
+import vm from 'node:vm';
+import {PGlite} from '@electric-sql/pglite';
+
+const sql=await readFile(new URL('../supabase/migrations/20261207_radar_content_review.sql',import.meta.url),'utf8');
+const js=await readFile(new URL('../docs/radar-content-review.js',import.meta.url),'utf8');
+const html=await readFile(new URL('../docs/index.html',import.meta.url),'utf8');
+const people={instinct:'00000000-0000-4000-8000-000000000001',que:'00000000-0000-4000-8000-000000000002',admin:'00000000-0000-4000-8000-000000000003',riri:'00000000-0000-4000-8000-000000000004',disabled:'00000000-0000-4000-8000-000000000005'};
+test('production-equivalent RPCs enforce dedup, review ownership, application tracking and privacy',async()=>{
+ const db=new PGlite();
+ try{
+  await db.exec(`create role anon; create role authenticated;
+  create schema auth; create schema radar_meeting_private; create schema production_private;
+  revoke all on schema radar_meeting_private from public,anon,authenticated;
+  create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid',true),'')::uuid $$;
+  create table production_private.members(user_id uuid primary key,role text not null,enabled boolean not null);
+  create function radar_meeting_private.member_role() returns text language plpgsql stable security definer set search_path='' as $$
+  declare r text; begin select role into r from production_private.members where user_id=auth.uid() and enabled;
+  if r is null then raise exception 'access denied' using errcode='42501'; end if; return r; end $$;
+  `);
+  for(const [role,id] of Object.entries(people))await db.query('insert into production_private.members values($1,$2,$3)',[id,role,role!=='disabled']);
+  await db.exec(sql);
+  const runAs=async role=>{await db.exec('reset role');await db.query("select set_config('test.uid',$1,false)",[people[role]||'']);await db.exec(role==='anon'?'set role anon':'set role authenticated')};
+  const list=async (urls=[],focus=null)=>(await db.query('select public.radar_content_review_list($1::text[],$2::bigint) as result',[urls,focus])).rows[0].result;
+  const write=async (act,data)=>(await db.query('select public.radar_content_review_write($1,$2::jsonb) as result',[act,JSON.stringify(data)])).rows[0].result;
+  await runAs('anon');await assert.rejects(list(),/permission denied/);
+  await runAs('riri');await assert.rejects(list(),/공동 리뷰 권한/);
+  await runAs('disabled');await assert.rejects(list(),/access denied/);
+  await runAs('instinct');
+  await assert.rejects(db.query('select * from radar_meeting_private.content_reviews'),/permission denied/);
+  const url='https://blog.naver.com/in2man/224123456789';
+  const alias='https://m.blog.naver.com/PostView.naver?tracking=1&logNo=224123456789&blogId=in2man';
+  const id=Number(await write('claim',{url,title:'공식 제품 비교',reason:'최근 발행 표본'}));
+  await assert.rejects(write('claim',{url:'https://blog.naver.com.evil.example/in2man/224123456789',title:'x',reason:'x'}),/네이버 블로그 원문/);
+  assert.equal((await list([alias],id)).reviews[0].reviewer_id,undefined);
+  await runAs('que');await assert.rejects(write('claim',{url:alias,title:'다른 유형',reason:'벤치마크'}),/이미 맡은 리뷰/);
+  await assert.rejects(write('finish',{review_id:id,state:'reviewed',observation:'타 담당'}),/주 리뷰어/);
+  await runAs('instinct');
+  await write('finish',{review_id:id,state:'reviewed',observation:'첫 문단에만 핵심 정보가 없음',correction:'첫 문단 결론 강화',takeaway:'질문 한 줄을 제목 아래로'});
+  await assert.rejects(write('supplement',{review_id:id,evidence:'같은 주 리뷰어'}),/동료만/);
+  await write('assign',{review_id:id,kind:'takeaway',assignee:'que',target_blog:'leejian-',target_title:'LKJ 다음 글',instruction:'도입부 두 번째 줄에서 답변'});
+  let a=(await list([],id)).reviews[0].actions[0];
+  assert.equal(a.target_title,'LKJ 다음 글');assert.equal(a.state,'assigned');
+  await assert.rejects(write('report',{action_id:a.id,evidence:'권한 없음'}),/배정된 담당만/);
+  await runAs('que');await write('supplement',{review_id:id,evidence:'놓친 2번째 근거'});
+  await assert.rejects(write('supplement',{review_id:id,evidence:'놓친   2번째 근거'}),/unique constraint/);
+  await assert.rejects(write('report',{action_id:a.id,url,evidence:'다른 대상'}),/배정 대상/);
+  const target='https://m.blog.naver.com/leejian-/224987654321';
+  await write('report',{action_id:a.id,url:target,evidence:'도입부 둘째 줄에 결론'});
+  await assert.rejects(write('verify',{action_id:a.id,decision:'verified',note:'셀프확인'}),/담당자가 아닌/);
+  await runAs('admin');await write('verify',{action_id:a.id,decision:'retry',note:'문단 위치를 구체화'});
+  await runAs('que');await write('report',{action_id:a.id,evidence:'첫 도입 문단 둘째 줄에서 확인'});
+  await runAs('admin');await write('verify',{action_id:a.id,decision:'verified',note:'원문 위치 확인'});
+  a=(await list([],id)).reviews[0].actions[0];
+  assert.equal(a.state,'verified');assert.equal(a.events.length,4);
+  assert.equal(a.target_url,'https://blog.naver.com/leejian-/224987654321');
+  await runAs('que');
+  const id2=Number(await write('claim',{url:'https://m.blog.naver.com/external/224123450001',title:'외부',reason:'홈판 반복 관측 벤치마킹'}));
+  await assert.rejects(write('finish',{review_id:id2,state:'reviewed',observation:'문단',correction:'외부 글 수정'}),/벤치마킹/);
+  await write('finish',{review_id:id2,state:'unavailable',observation:'블로그 원문 접근 불가',takeaway:'검증되지 않은 추정'});
+  let z=(await list([],id2)).reviews.find(x=>Number(x.id)===id2);assert.equal(z.takeaway,'');
+  await write('reopen',{review_id:id2});
+  await runAs('admin');await write('reassign',{review_id:id2,assignee:'instinct'});
+  z=(await list([],id2)).reviews.find(x=>Number(x.id)===id2);assert.equal(z.reviewer_role,'instinct');
+ }finally{await db.close()}
+});
+test('review controller mounts at actual entry point, escapes candidates, and only passes public candidate URLs',async()=>{
+ const calls=[],win={addEventListener(){},RadarAuth:{hasSession:()=>true,request:async(n,p)=>{calls.push([n,p]);return {role:'que',roles:['que'],reviews:[]}}}};
+ const host={isConnected:true,innerHTML:'',addEventListener(){},querySelector(){return null},querySelectorAll(){return []}};
+ const loc={hash:'',origin:'https://example.test',pathname:'/docs/'};
+ vm.runInNewContext(js,{window:win,location:loc,URL});
+ const c={url:'https://m.blog.naver.com/in2man/224123456789',title:'<img onerror=alert(1)>',reason:'최근 발행 표본',privateStats:{views:1234}};
+ win.RadarContentReview.mount(host,[c]);
+ await new Promise(r=>setImmediate(r));
+ assert.match(host.innerHTML,/공동 리뷰 연결됨/);assert.match(host.innerHTML,/리뷰 맡기/);assert.doesNotMatch(host.innerHTML,/<img/);
+ assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['radar_content_review_list',{p_urls:[c.url],p_focus:null}]]);
+ assert.equal(win.RadarContentReview.articleKey('https://m.blog.naver.com/PostView.naver?blogId=IN2MAN&logNo=224123456789'),'224123456789');
+ assert.equal(win.RadarContentReview.articleKey('https://evil.example/blog.naver.com/in2man/224123456789'),'');
+ assert.match(html,/window\.RadarContentReview\?\.sync\(mountedReview,c\)/);
+ assert.match(html,/DOMContentLoaded.+isReviewLink\(\)/);
+ assert.doesNotMatch(html,/공동 의견 저장·실행 상태·중복 리뷰 방지는 아직 연결되지 않았습니다/);
+});
