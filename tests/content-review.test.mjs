@@ -65,6 +65,20 @@ test('production-equivalent RPCs enforce dedup, review ownership, application tr
   await write('reopen',{review_id:id2});
   await runAs('admin');await write('reassign',{review_id:id2,assignee:'instinct'});
   z=(await list([],id2)).reviews.find(x=>Number(x.id)===id2);assert.equal(z.reviewer_role,'instinct');
+  await runAs('instinct');
+  await write('assign',{review_id:id,kind:'correction',assignee:'que',instruction:'현재 원문 도입부 수정'});
+  await runAs('que');
+  let ca=(await list([],id)).reviews.find(x=>Number(x.id)===id).actions.find(x=>x.kind==='correction');
+  await write('report',{action_id:ca.id,evidence:'현재 원문 도입부 수정'});
+  await db.exec('reset role');
+  await db.query(`insert into radar_meeting_private.content_reviews(article_key,url,title,reason,owned,reviewer_id,reviewer_role,state)
+   select i::text,'https://blog.naver.com/in2man/'||i,'fixture','fixture',true,$1,'instinct','reviewed' from generate_series(225000000000,225000000029) i`,[people.instinct]);
+  await runAs('instinct');
+  assert.ok((await list()).reviews.some(x=>Number(x.id)===id),'old application visible for independent verifier');
+  await runAs('admin');
+  const open=(await list()).reviews;
+  assert.ok(open.some(x=>Number(x.id)===id),'old application visible for admin');
+  assert.ok(open.some(x=>Number(x.id)===id2),'old review in progress visible for admin');
  }finally{await db.close()}
 });
 test('review controller mounts at actual entry point, escapes candidates, and only passes public candidate URLs',async()=>{
