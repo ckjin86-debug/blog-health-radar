@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T21:06:00+09:00",
- "generated_at_utc": "2026-12-07T12:06:00+00:00",
+ "generated_at": "2026-12-08T21:07:51+09:00",
+ "generated_at_utc": "2026-12-08T12:07:51+00:00",
  "timezone": "Asia/Seoul",
  "runner": {
   "where": "local",
@@ -12,8 +12,8 @@
  "naver_search": {
   "enabled": true,
   "requested": 48,
-  "exposed": 42,
-  "missing": 6,
+  "exposed": 48,
+  "missing": 0,
   "unknown": 0,
   "blocked": false
  },
@@ -25,17 +25,17 @@
  },
  "summary": {
   "channels_total": 9,
-  "green": 2,
-  "yellow": 3,
-  "orange": 4,
-  "red": 0,
+  "green": 6,
+  "yellow": 0,
+  "orange": 0,
+  "red": 3,
   "unknown": 0,
-  "problem_channels": 4,
+  "problem_channels": 3,
   "today_posts_naver": 12,
   "today_posts_blogspot": 0,
   "today_posts_total": 12,
-  "yesterday_posts_total": 15,
-  "report_candidates": 5,
+  "yesterday_posts_total": 12,
+  "report_candidates": 0,
   "reported_waiting": 0
  },
  "naver_channels": [
@@ -52,17 +52,44 @@
    "rss_url": "https://rss.blog.naver.com/day_of_mylife.xml",
    "posts": [
     {
-     "title": "겨울방학 실내 과학관 예약, 과천·서울시립 헛걸음 막는 4가지 기준",
-     "url": "https://blog.naver.com/day_of_mylife/224506358896",
-     "log_no": "224506358896",
-     "published_at": "2026-12-07T15:30:00+09:00",
-     "published_text": "2026-12-07 15:30",
-     "age_hours": 5.6,
+     "title": "양평 빙송어축제 2026 돔송어 2만원 예약 전 15시 입장 기준",
+     "url": "https://blog.naver.com/day_of_mylife/224507106694",
+     "log_no": "224507106694",
+     "published_at": "2026-12-08T15:40:00+09:00",
+     "published_text": "2026-12-08 15:40",
+     "age_hours": 5.4,
      "state": "pending",
      "exposed": null,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false
+    },
+    {
+     "title": "뚝섬한강공원 한강 나이트 사우나, 12/10 선착순 예약·70명 정원",
+     "url": "https://blog.naver.com/day_of_mylife/224507103883",
+     "log_no": "224507103883",
+     "published_at": "2026-12-08T09:20:00+09:00",
+     "published_text": "2026-12-08 09:20",
+     "age_hours": 11.8,
+     "state": "pending",
+     "exposed": null,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false
+    },
+    {
+     "title": "겨울방학 실내 과학관 예약, 과천·서울시립 헛걸음 막는 4가지 기준",
+     "url": "https://blog.naver.com/day_of_mylife/224506358896",
+     "log_no": "224506358896",
+     "published_at": "2026-12-07T15:30:00+09:00",
+     "published_text": "2026-12-07 15:30",
+     "age_hours": 29.6,
+     "state": "ok",
+     "exposed": true,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "matched_query": "겨울방학 실내 과학관 예약"
     },
     {
      "title": "군산 당일치기 여행, KTX 직통은 없어요 — 겨울 교통·실내 동선",
@@ -70,12 +97,13 @@
      "log_no": "224506352494",
      "published_at": "2026-12-07T08:40:00+09:00",
      "published_text": "2026-12-07 08:40",
-     "age_hours": 12.4,
-     "state": "pending",
-     "exposed": null,
+     "age_hours": 36.4,
+     "state": "ok",
+     "exposed": true,
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "matched_query": "군산 당일치기 여행, KTX 직통은 없어요 — 겨울 교통·실내 동선"
     },
     {
      "title": "제주도 뚜벅이 여행 2박3일, 겨울 버스 동선 '한 축'만 골라야 하는 이유",
@@ -83,7 +111,7 @@
      "log_no": "224505086400",
      "published_at": "2026-12-06T15:40:00+09:00",
      "published_text": "2026-12-06 15:40",
-     "age_hours": 29.4,
+     "age_hours": 53.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -97,7 +125,7 @@
      "log_no": "224505083866",
      "published_at": "2026-12-06T09:10:00+09:00",
      "published_text": "2026-12-06 09:10",
-     "age_hours": 35.9,
+     "age_hours": 59.9,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -111,7 +139,7 @@
      "log_no": "224504395890",
      "published_at": "2026-12-05T16:40:00+09:00",
      "published_text": "2026-12-05 16:40",
-     "age_hours": 52.4,
+     "age_hours": 76.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -125,7 +153,7 @@
      "log_no": "224504393303",
      "published_at": "2026-12-05T07:40:00+09:00",
      "published_text": "2026-12-05 07:40",
-     "age_hours": 61.4,
+     "age_hours": 85.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -139,7 +167,7 @@
      "log_no": "224502345693",
      "published_at": "2026-12-04T15:40:00+09:00",
      "published_text": "2026-12-04 15:40",
-     "age_hours": 77.4,
+     "age_hours": 101.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -153,55 +181,28 @@
      "log_no": "224502340510",
      "published_at": "2026-12-04T06:30:00+09:00",
      "published_text": "2026-12-04 06:30",
-     "age_hours": 86.6,
+     "age_hours": 110.6,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false,
      "matched_query": "서울근교당일치기 겨울 기차"
-    },
-    {
-     "title": "겨울 제주도 여행 카멜리아힐, 5시 입장 마감과 12월 개화 기준",
-     "url": "https://blog.naver.com/day_of_mylife/224501314177",
-     "log_no": "224501314177",
-     "published_at": "2026-12-03T15:00:00+09:00",
-     "published_text": "2026-12-03 15:00",
-     "age_hours": 102.1,
-     "state": "missing",
-     "exposed": false,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false
-    },
-    {
-     "title": "유성온천 크리스마스축제, 드론 1,500대는 4일 금요일 하루뿐",
-     "url": "https://blog.naver.com/day_of_mylife/224501310910",
-     "log_no": "224501310910",
-     "published_at": "2026-12-03T06:00:00+09:00",
-     "published_text": "2026-12-03 06:00",
-     "age_hours": 111.1,
-     "state": "ok",
-     "exposed": true,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false,
-     "matched_query": "유성온천 크리스마스축제, 드론 1,500대는 4일 금요일 하루뿐"
     }
    ],
    "count_today": 2,
    "count_yesterday": 2,
    "exposure": {
     "checked": 8,
-    "exposed": 7,
-    "missing": 1,
-    "ratio": 0.875
+    "exposed": 8,
+    "missing": 0,
+    "ratio": 1.0
    },
    "reported_waiting": 0,
-   "last_published_at": "2026-12-07T15:30:00+09:00",
+   "last_published_at": "2026-12-08T15:40:00+09:00",
    "days_since_last": 0.2,
-   "status": "orange",
-   "status_reason": "최근 8건 중 1건 검색 미노출 — 1건은 일시적일 수 있어 다음 점검에서 재확인",
+   "status": "green",
+   "status_reason": "최근 8건 모두 검색 노출",
    "error": null
   },
   {
@@ -217,17 +218,44 @@
    "rss_url": "https://rss.blog.naver.com/in2man.xml",
    "posts": [
     {
-     "title": "송년회 복장 스마트 캐주얼, 블레이저 vs 니트 한 달 입어보고 남긴 기준",
-     "url": "https://blog.naver.com/in2man/224506367305",
-     "log_no": "224506367305",
-     "published_at": "2026-12-07T14:20:00+09:00",
-     "published_text": "2026-12-07 14:20",
-     "age_hours": 6.7,
+     "title": "위스키 잔, 글렌케언 vs 위스키 텀블러 — 같은 30mL가 다르게 느껴지는 조건",
+     "url": "https://blog.naver.com/in2man/224507153386",
+     "log_no": "224507153386",
+     "published_at": "2026-12-08T13:40:00+09:00",
+     "published_text": "2026-12-08 13:40",
+     "age_hours": 7.4,
      "state": "pending",
      "exposed": null,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false
+    },
+    {
+     "title": "겨울 장갑, 가죽 vs 캐시미어 — 손 시린 날 몇 분 버티는지와 한 철 관리비로 갈리는 선택",
+     "url": "https://blog.naver.com/in2man/224507151296",
+     "log_no": "224507151296",
+     "published_at": "2026-12-08T06:50:00+09:00",
+     "published_text": "2026-12-08 06:50",
+     "age_hours": 14.3,
+     "state": "pending",
+     "exposed": null,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false
+    },
+    {
+     "title": "송년회 복장 스마트 캐주얼, 블레이저 vs 니트 한 달 입어보고 남긴 기준",
+     "url": "https://blog.naver.com/in2man/224506367305",
+     "log_no": "224506367305",
+     "published_at": "2026-12-07T14:20:00+09:00",
+     "published_text": "2026-12-07 14:20",
+     "age_hours": 30.8,
+     "state": "ok",
+     "exposed": true,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "matched_query": "송년회 복장 스마트 캐주얼, 블레이저 vs 니트 한 달 입어보고 남긴 기준"
     },
     {
      "title": "겨울 코트 세탁 드라이클리닝 vs 스팀, 울 100% 살리는 조건",
@@ -235,12 +263,13 @@
      "log_no": "224506365677",
      "published_at": "2026-12-07T07:40:00+09:00",
      "published_text": "2026-12-07 07:40",
-     "age_hours": 13.4,
-     "state": "pending",
-     "exposed": null,
+     "age_hours": 37.4,
+     "state": "ok",
+     "exposed": true,
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "matched_query": "겨울 코트 세탁 드라이클리닝 vs 스팀, 울 100% 살리는 조건"
     },
     {
      "title": "티쏘 PRX vs 해밀턴 카키필드 5년 유지비, 스트랩에서 39만 원 갈린다",
@@ -248,7 +277,7 @@
      "log_no": "224505081685",
      "published_at": "2026-12-06T14:40:00+09:00",
      "published_text": "2026-12-06 14:40",
-     "age_hours": 30.4,
+     "age_hours": 54.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -262,7 +291,7 @@
      "log_no": "224505079188",
      "published_at": "2026-12-06T08:00:00+09:00",
      "published_text": "2026-12-06 08:00",
-     "age_hours": 37.1,
+     "age_hours": 61.1,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -276,7 +305,7 @@
      "log_no": "224504400073",
      "published_at": "2026-12-05T17:40:00+09:00",
      "published_text": "2026-12-05 17:40",
-     "age_hours": 51.4,
+     "age_hours": 75.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -290,7 +319,7 @@
      "log_no": "224504398310",
      "published_at": "2026-12-05T08:40:00+09:00",
      "published_text": "2026-12-05 08:40",
-     "age_hours": 60.4,
+     "age_hours": 84.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -304,7 +333,7 @@
      "log_no": "224502364587",
      "published_at": "2026-12-04T17:40:00+09:00",
      "published_text": "2026-12-04 17:40",
-     "age_hours": 75.4,
+     "age_hours": 99.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -318,41 +347,13 @@
      "log_no": "224502361329",
      "published_at": "2026-12-04T08:30:00+09:00",
      "published_text": "2026-12-04 08:30",
-     "age_hours": 84.6,
+     "age_hours": 108.6,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false,
      "matched_query": "겨울향수 지속력 갈리는 진짜 이유, 머르 앤 통카 vs 탐 다오"
-    },
-    {
-     "title": "40대 남자 시계 추천, 티쏘 PRX vs 해밀턴 카키필드 일주일씩 차보고 고른 쪽",
-     "url": "https://blog.naver.com/in2man/224501374990",
-     "log_no": "224501374990",
-     "published_at": "2026-12-03T17:00:00+09:00",
-     "published_text": "2026-12-03 17:00",
-     "age_hours": 100.1,
-     "state": "ok",
-     "exposed": true,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false,
-     "matched_query": "40대 남자 시계 추천"
-    },
-    {
-     "title": "잭다니엘 위스키 올드 No.7 vs 젠틀맨 잭, 2만 원 더 쓸 조건",
-     "url": "https://blog.naver.com/in2man/224501374149",
-     "log_no": "224501374149",
-     "published_at": "2026-12-03T08:00:00+09:00",
-     "published_text": "2026-12-03 08:00",
-     "age_hours": 109.1,
-     "state": "ok",
-     "exposed": true,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false,
-     "matched_query": "잭다니엘 위스키 올드 No.7 vs 젠틀맨 잭"
     }
    ],
    "count_today": 2,
@@ -364,7 +365,7 @@
     "ratio": 1.0
    },
    "reported_waiting": 0,
-   "last_published_at": "2026-12-07T14:20:00+09:00",
+   "last_published_at": "2026-12-08T13:40:00+09:00",
    "days_since_last": 0.3,
    "status": "green",
    "status_reason": "최근 8건 모두 검색 노출",
@@ -383,11 +384,11 @@
    "rss_url": "https://rss.blog.naver.com/bbinvest_.xml",
    "posts": [
     {
-     "title": "주식 마지막 거래일 12월 30일, 올해 출금하려면 28일이 마지노선",
-     "url": "https://blog.naver.com/bbinvest_/224506339125",
-     "log_no": "224506339125",
-     "published_at": "2026-12-07T17:40:00+09:00",
-     "published_text": "2026-12-07 17:40",
+     "title": "‘12/10이야 12/11이야?’ 동시만기일 주의사항·매매 기준",
+     "url": "https://blog.naver.com/bbinvest_/224507100879",
+     "log_no": "224507100879",
+     "published_at": "2026-12-08T17:40:00+09:00",
+     "published_text": "2026-12-08 17:40",
      "age_hours": 3.4,
      "state": "pending",
      "exposed": null,
@@ -396,12 +397,12 @@
      "reported_waiting": false
     },
     {
-     "title": "배당락일 12/29에 사면 늦는다, 28일 매수 마감과 지급일 확인법",
-     "url": "https://blog.naver.com/bbinvest_/224506337235",
-     "log_no": "224506337235",
-     "published_at": "2026-12-07T11:00:00+09:00",
-     "published_text": "2026-12-07 11:00",
-     "age_hours": 10.1,
+     "title": "‘2,200억 다 내나’ 파라다이스 메종글래드 제주 인수 지분 38%",
+     "url": "https://blog.naver.com/bbinvest_/224507097982",
+     "log_no": "224507097982",
+     "published_at": "2026-12-08T11:20:00+09:00",
+     "published_text": "2026-12-08 11:20",
+     "age_hours": 9.8,
      "state": "pending",
      "exposed": null,
      "reported_at": null,
@@ -409,12 +410,40 @@
      "reported_waiting": false
     },
     {
+     "title": "주식 마지막 거래일 12월 30일, 올해 출금하려면 28일이 마지노선",
+     "url": "https://blog.naver.com/bbinvest_/224506339125",
+     "log_no": "224506339125",
+     "published_at": "2026-12-07T17:40:00+09:00",
+     "published_text": "2026-12-07 17:40",
+     "age_hours": 27.4,
+     "state": "ok",
+     "exposed": true,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "matched_query": "주식 마지막 거래일 12월 30일, 올해 출금하려면 28일이 마지노선"
+    },
+    {
+     "title": "배당락일 12/29에 사면 늦는다, 28일 매수 마감과 지급일 확인법",
+     "url": "https://blog.naver.com/bbinvest_/224506337235",
+     "log_no": "224506337235",
+     "published_at": "2026-12-07T11:00:00+09:00",
+     "published_text": "2026-12-07 11:00",
+     "age_hours": 34.1,
+     "state": "ok",
+     "exposed": true,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "matched_query": "배당락일 12/29에 사면 늦는다, 28일 매수 마감과 지급일 확인법"
+    },
+    {
      "title": "코스피 5% 급락에 매도 사이드카, 월요일 전 확인할 3가지",
      "url": "https://blog.naver.com/bbinvest_/224505090628",
      "log_no": "224505090628",
      "published_at": "2026-12-06T16:40:00+09:00",
      "published_text": "2026-12-06 16:40",
-     "age_hours": 28.4,
+     "age_hours": 52.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -428,7 +457,7 @@
      "log_no": "224505088588",
      "published_at": "2026-12-06T10:10:00+09:00",
      "published_text": "2026-12-06 10:10",
-     "age_hours": 34.9,
+     "age_hours": 58.9,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -442,7 +471,7 @@
      "log_no": "224504388275",
      "published_at": "2026-12-05T15:40:00+09:00",
      "published_text": "2026-12-05 15:40",
-     "age_hours": 53.4,
+     "age_hours": 77.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -456,7 +485,7 @@
      "log_no": "224504385840",
      "published_at": "2026-12-05T06:40:00+09:00",
      "published_text": "2026-12-05 06:40",
-     "age_hours": 62.4,
+     "age_hours": 86.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -470,7 +499,7 @@
      "log_no": "224502323757",
      "published_at": "2026-12-04T16:40:00+09:00",
      "published_text": "2026-12-04 16:40",
-     "age_hours": 76.4,
+     "age_hours": 100.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -484,41 +513,13 @@
      "log_no": "224502319849",
      "published_at": "2026-12-04T07:30:00+09:00",
      "published_text": "2026-12-04 07:30",
-     "age_hours": 85.6,
+     "age_hours": 109.6,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false,
      "matched_query": "ISA계좌 vs 일반계좌, 배당 300만원이면 세금 36만원 차이"
-    },
-    {
-     "title": "젬백스 3,200억 매각, 매출 86% 비우고 남는 3가지 변수",
-     "url": "https://blog.naver.com/bbinvest_/224501356954",
-     "log_no": "224501356954",
-     "published_at": "2026-12-03T16:00:00+09:00",
-     "published_text": "2026-12-03 16:00",
-     "age_hours": 101.1,
-     "state": "ok",
-     "exposed": true,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false,
-     "matched_query": "젬백스 3,200억 매각, 매출 86% 비우고 남는 3가지 변수"
-    },
-    {
-     "title": "다올투자증권 3,002억 인수, 0.73배 가격에도 주가가 꺾인 이유",
-     "url": "https://blog.naver.com/bbinvest_/224501354936",
-     "log_no": "224501354936",
-     "published_at": "2026-12-03T07:00:00+09:00",
-     "published_text": "2026-12-03 07:00",
-     "age_hours": 110.1,
-     "state": "ok",
-     "exposed": true,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false,
-     "matched_query": "다올투자증권 3,002억 인수, 0.73배 가격에도 주가가 꺾인 이유"
     }
    ],
    "count_today": 2,
@@ -530,7 +531,7 @@
     "ratio": 1.0
    },
    "reported_waiting": 0,
-   "last_published_at": "2026-12-07T17:40:00+09:00",
+   "last_published_at": "2026-12-08T17:40:00+09:00",
    "days_since_last": 0.1,
    "status": "green",
    "status_reason": "최근 8건 모두 검색 노출",
@@ -549,11 +550,11 @@
    "rss_url": "https://rss.blog.naver.com/ckjin86.xml",
    "posts": [
     {
-     "title": "전기밥솥 6인용 vs 10인용, 쿠쿠 트윈프레셔로 본 월 전기요금·보온 차이",
-     "url": "https://blog.naver.com/ckjin86/224506334497",
-     "log_no": "224506334497",
-     "published_at": "2026-12-07T18:40:00+09:00",
-     "published_text": "2026-12-07 18:40",
+     "title": "식기건조기 vs 식기 건조대, 연말 설거지가 몰리는 날 — 한 달 전기료와 놓을 자리로 갈리는 선택",
+     "url": "https://blog.naver.com/ckjin86/224507142672",
+     "log_no": "224507142672",
+     "published_at": "2026-12-08T18:40:00+09:00",
+     "published_text": "2026-12-08 18:40",
      "age_hours": 2.4,
      "state": "pending",
      "exposed": null,
@@ -562,12 +563,12 @@
      "reported_waiting": false
     },
     {
-     "title": "체온계 귀형 vs 이마형, 브라운 IRT6030 vs 오므론 MC-720 0.5도 갈린 조건",
-     "url": "https://blog.naver.com/ckjin86/224506333303",
-     "log_no": "224506333303",
-     "published_at": "2026-12-07T12:00:00+09:00",
-     "published_text": "2026-12-07 12:00",
-     "age_hours": 9.1,
+     "title": "스마트워치 혈중산소·체온 측정, 애플워치 vs 갤럭시워치 — 같은 밤에 숫자가 갈리는 착용 조건",
+     "url": "https://blog.naver.com/ckjin86/224507139964",
+     "log_no": "224507139964",
+     "published_at": "2026-12-08T12:20:00+09:00",
+     "published_text": "2026-12-08 12:20",
+     "age_hours": 8.8,
      "state": "pending",
      "exposed": null,
      "reported_at": null,
@@ -575,12 +576,40 @@
      "reported_waiting": false
     },
     {
+     "title": "전기밥솥 6인용 vs 10인용, 쿠쿠 트윈프레셔로 본 월 전기요금·보온 차이",
+     "url": "https://blog.naver.com/ckjin86/224506334497",
+     "log_no": "224506334497",
+     "published_at": "2026-12-07T18:40:00+09:00",
+     "published_text": "2026-12-07 18:40",
+     "age_hours": 26.4,
+     "state": "ok",
+     "exposed": true,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "matched_query": "전기밥솥 6인용 vs 10인용"
+    },
+    {
+     "title": "체온계 귀형 vs 이마형, 브라운 IRT6030 vs 오므론 MC-720 0.5도 갈린 조건",
+     "url": "https://blog.naver.com/ckjin86/224506333303",
+     "log_no": "224506333303",
+     "published_at": "2026-12-07T12:00:00+09:00",
+     "published_text": "2026-12-07 12:00",
+     "age_hours": 33.1,
+     "state": "ok",
+     "exposed": true,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "matched_query": "체온계 귀형 vs 이마형"
+    },
+    {
      "title": "가정용 혈압계 팔뚝형 vs 손목형, 손목이 10cm 내려가면 8mmHg 높게 찍힌다",
      "url": "https://blog.naver.com/ckjin86/224505069983",
      "log_no": "224505069983",
      "published_at": "2026-12-06T18:40:00+09:00",
      "published_text": "2026-12-06 18:40",
-     "age_hours": 26.4,
+     "age_hours": 50.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -594,12 +623,13 @@
      "log_no": "224505065363",
      "published_at": "2026-12-06T12:20:00+09:00",
      "published_text": "2026-12-06 12:20",
-     "age_hours": 32.7,
-     "state": "missing",
-     "exposed": false,
+     "age_hours": 56.8,
+     "state": "ok",
+     "exposed": true,
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "matched_query": "4도어 vs 양문형 냉장고"
     },
     {
      "title": "31만 원 vs 12만 원 온수매트, 나비엔 EQM352·일월 갈림길",
@@ -607,7 +637,7 @@
      "log_no": "224504383416",
      "published_at": "2026-12-05T18:40:00+09:00",
      "published_text": "2026-12-05 18:40",
-     "age_hours": 50.4,
+     "age_hours": 74.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -621,7 +651,7 @@
      "log_no": "224504379874",
      "published_at": "2026-12-05T09:40:00+09:00",
      "published_text": "2026-12-05 09:40",
-     "age_hours": 59.4,
+     "age_hours": 83.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -635,7 +665,7 @@
      "log_no": "224502315620",
      "published_at": "2026-12-04T18:40:00+09:00",
      "published_text": "2026-12-04 18:40",
-     "age_hours": 74.4,
+     "age_hours": 98.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -649,56 +679,28 @@
      "log_no": "224502311682",
      "published_at": "2026-12-04T09:40:00+09:00",
      "published_text": "2026-12-04 09:40",
-     "age_hours": 83.4,
+     "age_hours": 107.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false,
      "matched_query": "무선청소기 LG A9S vs 다이슨 V12"
-    },
-    {
-     "title": "빔프로젝터 프리스타일 2세대 vs 시네빔 큐브, 4K보다 무게가 먼저다",
-     "url": "https://blog.naver.com/ckjin86/224501380327",
-     "log_no": "224501380327",
-     "published_at": "2026-12-03T18:00:00+09:00",
-     "published_text": "2026-12-03 18:00",
-     "age_hours": 99.1,
-     "state": "ok",
-     "exposed": true,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false,
-     "matched_query": "빔프로젝터 프리스타일 2세대 vs 시네빔 큐브, 4K보다 무게가 먼저다"
-    },
-    {
-     "title": "로지텍 K380s vs K650, 17.8cm 격차와 숫자패드 갈림길",
-     "url": "https://blog.naver.com/ckjin86/224501379689",
-     "log_no": "224501379689",
-     "published_at": "2026-12-03T09:00:00+09:00",
-     "published_text": "2026-12-03 09:00",
-     "age_hours": 108.1,
-     "state": "ok",
-     "exposed": true,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false,
-     "matched_query": "로지텍 K380s vs K650, 17.8cm 격차와 숫자패드 갈림길"
     }
    ],
    "count_today": 2,
    "count_yesterday": 2,
    "exposure": {
     "checked": 8,
-    "exposed": 7,
-    "missing": 1,
-    "ratio": 0.875
+    "exposed": 8,
+    "missing": 0,
+    "ratio": 1.0
    },
    "reported_waiting": 0,
-   "last_published_at": "2026-12-07T18:40:00+09:00",
+   "last_published_at": "2026-12-08T18:40:00+09:00",
    "days_since_last": 0.1,
-   "status": "orange",
-   "status_reason": "최근 8건 중 1건 검색 미노출 — 1건은 일시적일 수 있어 다음 점검에서 재확인",
+   "status": "green",
+   "status_reason": "최근 8건 모두 검색 노출",
    "error": null
   },
   {
@@ -714,17 +716,44 @@
    "rss_url": "https://rss.blog.naver.com/within718.xml",
    "posts": [
     {
-     "title": "연말 대청소, 손님 오기 전 안방은 빼고 욕실·주방부터 3시간 순서",
-     "url": "https://blog.naver.com/within718/224506345319",
-     "log_no": "224506345319",
-     "published_at": "2026-12-07T13:10:00+09:00",
-     "published_text": "2026-12-07 13:10",
-     "age_hours": 7.9,
+     "title": "전기난로 화재 예방, 겨울 빨래 말리다 부주의 화재 51% 막는 기준",
+     "url": "https://blog.naver.com/within718/224507118378",
+     "log_no": "224507118378",
+     "published_at": "2026-12-08T16:40:00+09:00",
+     "published_text": "2026-12-08 16:40",
+     "age_hours": 4.4,
      "state": "pending",
      "exposed": null,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false
+    },
+    {
+     "title": "베란다 김치 보관, 한파에 얼지 않는 바닥 띄우기·용기 70% 기준",
+     "url": "https://blog.naver.com/within718/224507112980",
+     "log_no": "224507112980",
+     "published_at": "2026-12-08T10:20:00+09:00",
+     "published_text": "2026-12-08 10:20",
+     "age_hours": 10.8,
+     "state": "pending",
+     "exposed": null,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false
+    },
+    {
+     "title": "연말 대청소, 손님 오기 전 안방은 빼고 욕실·주방부터 3시간 순서",
+     "url": "https://blog.naver.com/within718/224506345319",
+     "log_no": "224506345319",
+     "published_at": "2026-12-07T13:10:00+09:00",
+     "published_text": "2026-12-07 13:10",
+     "age_hours": 31.9,
+     "state": "ok",
+     "exposed": true,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "matched_query": "연말 대청소, 손님 오기 전 안방은 빼고 욕실·주방부터 3시간 순서"
     },
     {
      "title": "정전기 없애는 법, 가습기 없이 옷·문고리 찌릿함 줄이는 4가지 기준",
@@ -732,12 +761,13 @@
      "log_no": "224506341736",
      "published_at": "2026-12-07T06:30:00+09:00",
      "published_text": "2026-12-07 06:30",
-     "age_hours": 14.6,
-     "state": "pending",
-     "exposed": null,
+     "age_hours": 38.6,
+     "state": "ok",
+     "exposed": true,
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "matched_query": "정전기 없애는 법, 가습기 없이 옷·문고리 찌릿함 줄이는 4가지 기준"
     },
     {
      "title": "제습기 vs 건조기 전기료, 4시간 19분 넘기면 역전됩니다",
@@ -745,7 +775,7 @@
      "log_no": "224505075450",
      "published_at": "2026-12-06T13:40:00+09:00",
      "published_text": "2026-12-06 13:40",
-     "age_hours": 31.4,
+     "age_hours": 55.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -759,7 +789,7 @@
      "log_no": "224505072877",
      "published_at": "2026-12-06T07:00:00+09:00",
      "published_text": "2026-12-06 07:00",
-     "age_hours": 38.1,
+     "age_hours": 62.1,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -773,7 +803,7 @@
      "log_no": "224504402541",
      "published_at": "2026-12-05T14:40:00+09:00",
      "published_text": "2026-12-05 14:40",
-     "age_hours": 54.4,
+     "age_hours": 78.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -787,7 +817,7 @@
      "log_no": "224503860723",
      "published_at": "2026-12-04T14:10:00+09:00",
      "published_text": "2026-12-04 14:10",
-     "age_hours": 78.9,
+     "age_hours": 102.9,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -801,7 +831,7 @@
      "log_no": "224502351654",
      "published_at": "2026-12-03T18:54:08+09:00",
      "published_text": "2026-12-03 18:54",
-     "age_hours": 98.2,
+     "age_hours": 122.2,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -815,54 +845,28 @@
      "log_no": "224501344580",
      "published_at": "2026-12-02T16:40:00+09:00",
      "published_text": "2026-12-02 16:40",
-     "age_hours": 124.4,
+     "age_hours": 148.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false,
      "matched_query": "현관문 결로, 단열시트로 끝나는 집과 벽까지 번지는 집의 차이"
-    },
-    {
-     "title": "린나이 보일러 에러코드, 먼저 볼 점검 순서와 A/S 기준",
-     "url": "https://blog.naver.com/within718/224496672006",
-     "log_no": "224496672006",
-     "published_at": "2026-11-29T10:08:41+09:00",
-     "published_text": "2026-11-29 10:08",
-     "age_hours": 202.9,
-     "state": "missing",
-     "exposed": false,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false
-    },
-    {
-     "title": "실리콘 곰팡이 제거, 락스 바르기 전 먼저 확인할 순서",
-     "url": "https://blog.naver.com/within718/224496082297",
-     "log_no": "224496082297",
-     "published_at": "2026-11-28T18:02:18+09:00",
-     "published_text": "2026-11-28 18:02",
-     "age_hours": 219.0,
-     "state": "missing",
-     "exposed": false,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false
     }
    ],
    "count_today": 2,
    "count_yesterday": 2,
    "exposure": {
     "checked": 8,
-    "exposed": 6,
-    "missing": 2,
-    "ratio": 0.75
+    "exposed": 8,
+    "missing": 0,
+    "ratio": 1.0
    },
    "reported_waiting": 0,
-   "last_published_at": "2026-12-07T13:10:00+09:00",
-   "days_since_last": 0.3,
-   "status": "orange",
-   "status_reason": "최근 8건 중 2건 검색 미노출",
+   "last_published_at": "2026-12-08T16:40:00+09:00",
+   "days_since_last": 0.2,
+   "status": "green",
+   "status_reason": "최근 8건 모두 검색 노출",
    "error": null
   },
   {
@@ -878,17 +882,44 @@
    "rss_url": "https://rss.blog.naver.com/leejian-.xml",
    "posts": [
     {
-     "title": "연말 포인트 소멸, 12월 31일에 다 사라진다는 말이 절반만 맞는 이유",
-     "url": "https://blog.naver.com/leejian-/224506363532",
-     "log_no": "224506363532",
-     "published_at": "2026-12-07T16:40:00+09:00",
-     "published_text": "2026-12-07 16:40",
-     "age_hours": 4.4,
+     "title": "부모님과의 전화가 3분 만에 끊기는 이유 — 용건보다 먼저 꺼내는 한 문장 (다음 통화에 바로 쓰는 말 3개)",
+     "url": "https://blog.naver.com/leejian-/224507148800",
+     "log_no": "224507148800",
+     "published_at": "2026-12-08T14:20:00+09:00",
+     "published_text": "2026-12-08 14:20",
+     "age_hours": 6.8,
      "state": "pending",
      "exposed": null,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false
+    },
+    {
+     "title": "내년 최저임금, 내 월급·알바 시급에 언제부터 반영되나 — 고시 원문에서 확인할 3줄 (수습·주휴 포함)",
+     "url": "https://blog.naver.com/leejian-/224507145800",
+     "log_no": "224507145800",
+     "published_at": "2026-12-08T08:10:00+09:00",
+     "published_text": "2026-12-08 08:10",
+     "age_hours": 12.9,
+     "state": "pending",
+     "exposed": null,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false
+    },
+    {
+     "title": "연말 포인트 소멸, 12월 31일에 다 사라진다는 말이 절반만 맞는 이유",
+     "url": "https://blog.naver.com/leejian-/224506363532",
+     "log_no": "224506363532",
+     "published_at": "2026-12-07T16:40:00+09:00",
+     "published_text": "2026-12-07 16:40",
+     "age_hours": 28.4,
+     "state": "ok",
+     "exposed": true,
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "matched_query": "연말 포인트 소멸, 12월 31일에 다 사라진다는 말이 절반만 맞는 이유"
     },
     {
      "title": "12월 연봉 협상, 말하는 숫자보다 먼저 볼 3가지",
@@ -896,12 +927,13 @@
      "log_no": "224506361864",
      "published_at": "2026-12-07T09:50:00+09:00",
      "published_text": "2026-12-07 09:50",
-     "age_hours": 11.2,
-     "state": "pending",
-     "exposed": null,
+     "age_hours": 35.3,
+     "state": "ok",
+     "exposed": true,
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "matched_query": "12월 연봉 협상, 말하는 숫자보다 먼저 볼 3가지"
     },
     {
      "title": "12월에 유독 무기력한 이유, 계절성 우울과 연말 번아웃 구분법",
@@ -909,7 +941,7 @@
      "log_no": "224505097055",
      "published_at": "2026-12-06T17:40:00+09:00",
      "published_text": "2026-12-06 17:40",
-     "age_hours": 27.4,
+     "age_hours": 51.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -923,7 +955,7 @@
      "log_no": "224505093552",
      "published_at": "2026-12-06T11:10:00+09:00",
      "published_text": "2026-12-06 11:10",
-     "age_hours": 33.9,
+     "age_hours": 57.9,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -937,7 +969,7 @@
      "log_no": "224504404932",
      "published_at": "2026-12-05T13:40:00+09:00",
      "published_text": "2026-12-05 13:40",
-     "age_hours": 55.4,
+     "age_hours": 79.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -951,7 +983,7 @@
      "log_no": "224503859113",
      "published_at": "2026-12-04T12:59:40+09:00",
      "published_text": "2026-12-04 12:59",
-     "age_hours": 80.1,
+     "age_hours": 104.1,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -965,7 +997,7 @@
      "log_no": "224502357792",
      "published_at": "2026-12-03T20:00:00+09:00",
      "published_text": "2026-12-03 20:00",
-     "age_hours": 97.1,
+     "age_hours": 121.1,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
@@ -979,54 +1011,28 @@
      "log_no": "224501339165",
      "published_at": "2026-12-02T15:39:31+09:00",
      "published_text": "2026-12-02 15:39",
-     "age_hours": 125.4,
+     "age_hours": 149.4,
      "state": "ok",
      "exposed": true,
      "reported_at": null,
      "reported_text": null,
      "reported_waiting": false,
      "matched_query": "퇴직연금 중도인출, 전세금만 되는 게 아니라 계좌부터 갈립니다"
-    },
-    {
-     "title": "말을 비워내는 사람의 특징 4가지",
-     "url": "https://blog.naver.com/leejian-/224496672985",
-     "log_no": "224496672985",
-     "published_at": "2026-11-29T10:09:46+09:00",
-     "published_text": "2026-11-29 10:09",
-     "age_hours": 202.9,
-     "state": "missing",
-     "exposed": false,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false
-    },
-    {
-     "title": "붙이는 벽지, 거실 한쪽 벽만 바꿔도 될 집 vs 도배가 나은 집",
-     "url": "https://blog.naver.com/leejian-/224496082962",
-     "log_no": "224496082962",
-     "published_at": "2026-11-28T18:03:09+09:00",
-     "published_text": "2026-11-28 18:03",
-     "age_hours": 219.0,
-     "state": "missing",
-     "exposed": false,
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false
     }
    ],
    "count_today": 2,
    "count_yesterday": 2,
    "exposure": {
     "checked": 8,
-    "exposed": 6,
-    "missing": 2,
-    "ratio": 0.75
+    "exposed": 8,
+    "missing": 0,
+    "ratio": 1.0
    },
    "reported_waiting": 0,
-   "last_published_at": "2026-12-07T16:40:00+09:00",
-   "days_since_last": 0.2,
-   "status": "orange",
-   "status_reason": "최근 8건 중 2건 검색 미노출",
+   "last_published_at": "2026-12-08T14:20:00+09:00",
+   "days_since_last": 0.3,
+   "status": "green",
+   "status_reason": "최근 8건 모두 검색 노출",
    "error": null
   }
  ],
@@ -1046,78 +1052,78 @@
      "url": "https://www.kkomccom.com/2026/12/cj-logistics-in-kind-dividend.html",
      "published_at": "2026-12-06T15:26:22+09:00",
      "published_text": "2026-12-06 15:26",
-     "age_hours": 29.6
+     "age_hours": 53.7
     },
     {
      "title": "공모주 상장일 매도, 따상보다 유통물량·해제일 먼저",
      "url": "https://www.kkomccom.com/2026/12/ipo-listing-day-sell-float-lockup.html",
      "published_at": "2026-12-05T15:58:11+09:00",
      "published_text": "2026-12-05 15:58",
-     "age_hours": 53.1
+     "age_hours": 77.1
     },
     {
      "title": "ISA 배당 300만원 세금, 일반계좌보다 36만원 적다",
      "url": "https://www.kkomccom.com/2026/12/isa-dividend-300-tax-difference.html",
      "published_at": "2026-12-04T13:31:59+09:00",
      "published_text": "2026-12-04 13:31",
-     "age_hours": 79.5
+     "age_hours": 103.6
     },
     {
      "title": "워런 버핏 96세 별세, 승계 마친 버크셔 확인 포인트",
      "url": "https://www.kkomccom.com/2026/12/warren-buffett-berkshire-succession-check.html",
      "published_at": "2026-12-03T13:53:51+09:00",
      "published_text": "2026-12-03 13:53",
-     "age_hours": 103.2
+     "age_hours": 127.2
     },
     {
      "title": "대동 유상증자 562억, 할인율 25%가 구주주 손해",
      "url": "https://www.kkomccom.com/2026/12/daedong-rights-issue-562b-discount.html",
      "published_at": "2026-12-02T13:21:25+09:00",
      "published_text": "2026-12-02 13:21",
-     "age_hours": 127.7
+     "age_hours": 151.7
     },
     {
      "title": "키움증권 23% 급등, 증안펀드 10조는 종목 안 산다",
      "url": "https://www.kkomccom.com/2026/12/kiwoom-stabilization-fund-index-etf.html",
      "published_at": "2026-12-01T14:20:23+09:00",
      "published_text": "2026-12-01 14:20",
-     "age_hours": 150.7
+     "age_hours": 174.8
     },
     {
      "title": "에이피알 주가, 3,900억 인수 매출 반영 시점",
      "url": "https://www.kkomccom.com/2026/11/apr-brand501-acquisition.html",
      "published_at": "2026-11-30T14:21:16+09:00",
      "published_text": "2026-11-30 14:21",
-     "age_hours": 174.7
+     "age_hours": 198.7
     },
     {
      "title": "한국가스공사 3분기 영업이익 5,878억, 미수금 14조",
      "url": "https://www.kkomccom.com/2026/11/kogas-q3-profit-146t-receivables.html",
      "published_at": "2026-11-29T23:12:12+09:00",
      "published_text": "2026-11-29 23:12",
-     "age_hours": 189.9
+     "age_hours": 213.9
     },
     {
      "title": "12월 28일 매수 마감, 12월 배당은 코스피200 54개뿐 — 2026 결산배당 달력",
      "url": "https://www.kkomccom.com/2026/11/2026-year-end-dividend-december-28-deadline.html",
      "published_at": "2026-11-29T10:14:19+09:00",
      "published_text": "2026-11-29 10:14",
-     "age_hours": 202.8
+     "age_hours": 226.9
     },
     {
      "title": "LS전선 2,363억 공시, LS 사기 전 체크할 3가지",
      "url": "https://www.kkomccom.com/2026/11/ls-cable-2363-disclosure-checks.html",
      "published_at": "2026-11-28T15:35:34+09:00",
      "published_text": "2026-11-28 15:35",
-     "age_hours": 221.5
+     "age_hours": 245.5
     }
    ],
    "count_today": 0,
-   "count_yesterday": 1,
+   "count_yesterday": 0,
    "last_published_at": "2026-12-06T15:26:22+09:00",
-   "days_since_last": 1.2,
-   "status": "yellow",
-   "status_reason": "오늘 발행 아직 없음",
+   "days_since_last": 2.2,
+   "status": "red",
+   "status_reason": "마지막 발행이 2.2일 전 — 발행 중단",
    "error": null
   },
   {
@@ -1135,78 +1141,78 @@
      "url": "https://life.kkomccom.com/2026/12/city-gas-discount-december-bill-3-checks.html",
      "published_at": "2026-12-06T15:26:52+09:00",
      "published_text": "2026-12-06 15:26",
-     "age_hours": 29.6
+     "age_hours": 53.6
     },
     {
      "title": "화장실 하수구 냄새 제거, 트랩 사기 전 4단계 확인법",
      "url": "https://life.kkomccom.com/2026/12/bathroom-drain-smell-trap-check-4-steps.html",
      "published_at": "2026-12-05T15:58:44+09:00",
      "published_text": "2026-12-05 15:58",
-     "age_hours": 53.1
+     "age_hours": 77.1
     },
     {
      "title": "세탁기 급수가 약할 때 냉수·온수 나누는 5분 점검법",
      "url": "https://life.kkomccom.com/2026/12/washing-machine-weak-water-supply-cold-hot-check.html",
      "published_at": "2026-12-04T19:36:42+09:00",
      "published_text": "2026-12-04 19:36",
-     "age_hours": 73.4
+     "age_hours": 97.5
     },
     {
      "title": "제설제 7만 3,258t이 지나간 길 — 어그·가죽·운동화, 겨울 신발 3단계 관리와 비용",
      "url": "https://life.kkomccom.com/2026/12/winter-shoes-calcium-chloride-suede-leather-care.html",
      "published_at": "2026-12-03T13:06:08+09:00",
      "published_text": "2026-12-03 13:06",
-     "age_hours": 104.0
+     "age_hours": 128.0
     },
     {
      "title": "구스는 30℃, 양모는 드라이 — 겨울 이불 세탁·건조·보관과 세탁소 13,000원 vs 코인세탁 6,500원",
      "url": "https://life.kkomccom.com/2026/12/winter-duvet-washing-down-wool-microfiber-care.html",
      "published_at": "2026-12-02T13:22:09+09:00",
      "published_text": "2026-12-02 13:22",
-     "age_hours": 127.7
+     "age_hours": 151.7
     },
     {
      "title": "하룻밤 젖어 있으면 냄새균 30배 — 겨울 실내 건조, 제습기 464원과 건조기 656원",
      "url": "https://life.kkomccom.com/2026/12/winter-indoor-laundry-drying-dehumidifier-vs-dryer.html",
      "published_at": "2026-12-01T14:20:30+09:00",
      "published_text": "2026-12-01 14:20",
-     "age_hours": 150.7
+     "age_hours": 174.8
     },
     {
      "title": "8시간에 458Wh vs 1,503Wh — 전기장판·카본매트·온수매트, 한 달 전기료로 고르기",
      "url": "https://life.kkomccom.com/2026/11/winter-heating-mat-electricity-cost-comparison.html",
      "published_at": "2026-11-30T14:21:24+09:00",
      "published_text": "2026-11-30 14:21",
-     "age_hours": 174.7
+     "age_hours": 198.7
     },
     {
      "title": "0W는 영하 35도, 5W는 영하 30도 — 겨울 엔진오일, 2,000원 더 낼 값이 있을까",
      "url": "https://life.kkomccom.com/2026/11/winter-engine-oil-0w-vs-5w-viscosity.html",
      "published_at": "2026-11-30T11:13:23+09:00",
      "published_text": "2026-11-30 11:13",
-     "age_hours": 177.8
+     "age_hours": 201.9
     },
     {
      "title": "부동액 45%는 영하 30도, 물만 보충하면 영하 15도 — 겨울 냉각수·워셔액·와이퍼 30분 점검",
      "url": "https://life.kkomccom.com/2026/11/winter-coolant-washer-wiper-30-minute-check.html",
      "published_at": "2026-11-29T23:14:22+09:00",
      "published_text": "2026-11-29 23:14",
-     "age_hours": 189.8
+     "age_hours": 213.9
     },
     {
      "title": "성에엔 뜨거운 물 금지, 김서림엔 A/C — 겨울 앞유리 3분 정리법과 방법별 비용",
      "url": "https://life.kkomccom.com/2026/11/winter-windshield-frost-fog-3-minute-guide.html",
      "published_at": "2026-11-29T10:14:34+09:00",
      "published_text": "2026-11-29 10:14",
-     "age_hours": 202.8
+     "age_hours": 226.9
     }
    ],
    "count_today": 0,
-   "count_yesterday": 1,
+   "count_yesterday": 0,
    "last_published_at": "2026-12-06T15:26:52+09:00",
-   "days_since_last": 1.2,
-   "status": "yellow",
-   "status_reason": "오늘 발행 아직 없음",
+   "days_since_last": 2.2,
+   "status": "red",
+   "status_reason": "마지막 발행이 2.2일 전 — 발행 중단",
    "error": null
   },
   {
@@ -1224,138 +1230,82 @@
      "url": "https://en.kkomccom.com/2026/12/cj-logistics-in-kind-dividend-5-6-percent.html",
      "published_at": "2026-12-06T15:27:19+09:00",
      "published_text": "2026-12-06 15:27",
-     "age_hours": 29.6
+     "age_hours": 53.6
     },
     {
      "title": "Korea IPO Listing Day: When to Sell — Float and Lock-Up Releases Matter More Than the First-Day Pop",
      "url": "https://en.kkomccom.com/2026/12/korea-ipo-listing-day-sell-float-lockup.html",
      "published_at": "2026-12-05T15:58:30+09:00",
      "published_text": "2026-12-05 15:58",
-     "age_hours": 53.1
+     "age_hours": 77.1
     },
     {
      "title": "Korea ISA Account Dividend Tax: KRW 3 Million Profit Taxed at 462,000 Won, 99,000 Won, or 0 Won",
      "url": "https://en.kkomccom.com/2026/12/korea-isa-dividend-tax-3-million.html",
      "published_at": "2026-12-04T13:44:34+09:00",
      "published_text": "2026-12-04 13:44",
-     "age_hours": 79.3
+     "age_hours": 103.4
     },
     {
      "title": "Doosan Enerbility's Backlog Grew 71%. Its ROE Is Still 3%.",
      "url": "https://en.kkomccom.com/2026/12/doosan-enerbility-backlog-roe-2026-valuation.html",
      "published_at": "2026-12-03T13:05:50+09:00",
      "published_text": "2026-12-03 13:05",
-     "age_hours": 104.0
+     "age_hours": 128.0
     },
     {
      "title": "Korea's Transformer Makers Just Posted Record Quarters. Their Stocks Are Down 57% and 66%.",
      "url": "https://en.kkomccom.com/2026/12/hd-hyundai-electric-ls-electric-ge-vernova-eaton-power-equipment-2026.html",
      "published_at": "2026-12-02T13:22:41+09:00",
      "published_text": "2026-12-02 13:22",
-     "age_hours": 127.7
+     "age_hours": 151.7
     },
     {
      "title": "Samsung Biologics: 845,000 Litres, $21.9 Billion of Orders, and a 50x Multiple",
      "url": "https://en.kkomccom.com/2026/12/samsung-biologics-q3-2026-cdmo-capacity-polypeptide-tariffs.html",
      "published_at": "2026-12-01T14:20:16+09:00",
      "published_text": "2026-12-01 14:20",
-     "age_hours": 150.7
+     "age_hours": 174.8
     },
     {
      "title": "LG Energy Solution Lost Money on Record Revenue. CATL Earned 13 Trillion Won at a Lower Book Multiple.",
      "url": "https://en.kkomccom.com/2026/11/lges-vs-catl-q3-2026-ampc-ess-valuation.html",
      "published_at": "2026-11-30T14:21:32+09:00",
      "published_text": "2026-11-30 14:21",
-     "age_hours": 174.7
+     "age_hours": 198.7
     },
     {
      "title": "NAVER Grew Revenue 10.7% and Lost a Fifth of Its Profit. It Still Trades at 0.89x Book.",
      "url": "https://en.kkomccom.com/2026/11/naver-q3-2026-profit-drop-089x-book.html",
      "published_at": "2026-11-29T23:14:07+09:00",
      "published_text": "2026-11-29 23:14",
-     "age_hours": 189.8
+     "age_hours": 213.9
     },
     {
      "title": "The World Orders 58% of Its LNG Carriers in Korea. Korean Shipyard Stocks Are Down 50%.",
      "url": "https://en.kkomccom.com/2026/11/korea-shipyards-lng-carrier-orders-valuation-2026.html",
      "published_at": "2026-11-29T10:14:46+09:00",
      "published_text": "2026-11-29 10:14",
-     "age_hours": 202.8
+     "age_hours": 226.8
     },
     {
      "title": "Hanwha Aerospace Earned More Than Rheinmetall This Year. It Trades at Half the Book.",
      "url": "https://en.kkomccom.com/2026/11/hanwha-aerospace-vs-rheinmetall-q3-2026-valuation.html",
      "published_at": "2026-11-28T20:29:09+09:00",
      "published_text": "2026-11-28 20:29",
-     "age_hours": 216.6
+     "age_hours": 240.6
     }
    ],
    "count_today": 0,
-   "count_yesterday": 1,
+   "count_yesterday": 0,
    "last_published_at": "2026-12-06T15:27:19+09:00",
-   "days_since_last": 1.2,
-   "status": "yellow",
-   "status_reason": "오늘 발행 아직 없음",
+   "days_since_last": 2.2,
+   "status": "red",
+   "status_reason": "마지막 발행이 2.2일 전 — 발행 중단",
    "error": null
   }
  ],
- "report_candidates": [
-  {
-   "channel_id": "within718",
-   "channel_name": "WITH",
-   "blog_url": "https://blog.naver.com/within718",
-   "title": "실리콘 곰팡이 제거, 락스 바르기 전 먼저 확인할 순서",
-   "url": "https://blog.naver.com/within718/224496082297",
-   "published_at": "2026-11-28T18:02:18+09:00",
-   "published_text": "2026-11-28 18:02",
-   "age_hours": 219.0,
-   "age_days": 9.1
-  },
-  {
-   "channel_id": "leejian-",
-   "channel_name": "LKJ",
-   "blog_url": "https://blog.naver.com/leejian-",
-   "title": "붙이는 벽지, 거실 한쪽 벽만 바꿔도 될 집 vs 도배가 나은 집",
-   "url": "https://blog.naver.com/leejian-/224496082962",
-   "published_at": "2026-11-28T18:03:09+09:00",
-   "published_text": "2026-11-28 18:03",
-   "age_hours": 219.0,
-   "age_days": 9.1
-  },
-  {
-   "channel_id": "within718",
-   "channel_name": "WITH",
-   "blog_url": "https://blog.naver.com/within718",
-   "title": "린나이 보일러 에러코드, 먼저 볼 점검 순서와 A/S 기준",
-   "url": "https://blog.naver.com/within718/224496672006",
-   "published_at": "2026-11-29T10:08:41+09:00",
-   "published_text": "2026-11-29 10:08",
-   "age_hours": 202.9,
-   "age_days": 8.5
-  },
-  {
-   "channel_id": "leejian-",
-   "channel_name": "LKJ",
-   "blog_url": "https://blog.naver.com/leejian-",
-   "title": "말을 비워내는 사람의 특징 4가지",
-   "url": "https://blog.naver.com/leejian-/224496672985",
-   "published_at": "2026-11-29T10:09:46+09:00",
-   "published_text": "2026-11-29 10:09",
-   "age_hours": 202.9,
-   "age_days": 8.5
-  },
-  {
-   "channel_id": "day_of_mylife",
-   "channel_name": "DAY",
-   "blog_url": "https://blog.naver.com/day_of_mylife",
-   "title": "겨울 제주도 여행 카멜리아힐, 5시 입장 마감과 12월 개화 기준",
-   "url": "https://blog.naver.com/day_of_mylife/224501314177",
-   "published_at": "2026-12-03T15:00:00+09:00",
-   "published_text": "2026-12-03 15:00",
-   "age_hours": 102.1,
-   "age_days": 4.3
-  }
- ],
+ "report_candidates": [],
  "reported_recent": [],
  "inquiry_url": "https://help.naver.com/inquiry/input.help?categoryNo=5228&serviceNo=5626&lang=ko"
 }
