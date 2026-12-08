@@ -13,7 +13,7 @@
   if(name==='radar_style_list')return{role,can_edit:role==='admin',can_reply:role==='muse',examples:data?[structuredClone(data)]:[]};
   if(fail)throw Error('연결 실패');
   last={name,b};
-  if(name==='radar_style_save')data={...example,source_role:b.p_source_role,title:b.p_title,original:b.p_original,revised:b.p_revised};
+  if(name==='radar_style_save_feedback')data={...example,source_role:b.p_source_role,blog_id:b.p_blog_id,feedback:b.p_feedback,title:b.p_title,original:b.p_original,revised:b.p_revised};
   if(name==='radar_style_reply')data.replies.push({role,stance:b.p_stance,reason:b.p_reason,direction:b.p_direction,mine:true,updated_at:example.updated_at});
   return 1;
  }};
@@ -24,9 +24,9 @@
  await open();
  let f=root.querySelector('form[data-style-save]');
  check(f,'operator form missing');
- for(const [k,v] of Object.entries({source_role:'instinct',title:example.title,original:example.original,revised:example.revised}))val(f,k,v);
+ for(const [k,v] of Object.entries({source_role:'instinct',blog_id:'in2man',feedback:'내용부터 보완',title:example.title,original:example.original,revised:example.revised}))val(f,k,v);
  fail=true;f.requestSubmit();await pause();check(f.isConnected&&f.elements.original.value===example.original,'failure lost input');
- fail=false;f.requestSubmit();await pause();check(last.name==='radar_style_save'&&data.revised===example.revised,'save did not round trip');
+ fail=false;f.requestSubmit();await pause();check(last.name==='radar_style_save_feedback'&&data.revised===example.revised&&data.blog_id==='in2man'&&data.feedback==='내용부터 보완','save did not round trip');
  check(!root.querySelector('img')&&!window.executed,'plain-text rendering failed');
  root.innerHTML='';delete root.dataset.styleReady;role='muse';await open();
  check(!root.querySelector('form[data-style-save]'),'writer has operator edit form');
