@@ -35,7 +35,7 @@ function replyForm(e){
 }
 function card(e,state){
  const key=String(e.id), replies=e.replies, url=articleUrl(e.source_url);
- return '<details class="radpanel rs-card" data-style-card="'+esc(key)+'"'+(state.open.has(key)?' open':'')+'><summary><b>'+esc(title(e))+'</b> · 원문 '+esc(people[e.source_role]||e.source_role)+' · '+(replies.length?'의견 '+replies.length+'건':'의견 대기')+'</summary>'+
+ return '<details class="radpanel rs-card" data-style-card="'+esc(key)+'"'+(state.open.has(key)?' open':'')+'><summary><b>'+esc(title(e))+'</b> · '+esc(e.blog_id?(blogs[e.blog_id]||e.blog_id):'공통')+(e.source_role==='general'?'':' · 원문 '+esc(people[e.source_role]||e.source_role))+' · '+(replies.length?'의견 '+replies.length+'건':'의견 대기')+'</summary>'+
  '<p class="rm-meta">최근 수정 '+esc(when(e.updated_at))+'</p>'+
  (url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">블로그 글 열기</a></p>':'')+
  (e.feedback?'<div class="rm-comment"><h4>규진님 의견</h4><p class="rm-pre">'+esc(e.feedback)+'</p></div>':'')+
