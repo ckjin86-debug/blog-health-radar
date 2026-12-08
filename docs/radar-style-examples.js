@@ -10,9 +10,15 @@ const when=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:f
 const rpc=(name,body={})=>window.RadarAuth.request('radar_style_'+name,body);
 const title=e=>e.title||'운영자 피드백 #'+e.id;
 const PAGE=6;
+const articleUrl=value=>{
+ try{const raw=String(value||'').trim();if(!/^https?:\/\//i.test(raw))return '';const u=new URL(raw);
+  return !u.username&&!u.password&&['http:','https:'].includes(u.protocol)?u.href:'';
+ }catch(_){return ''}
+};
 function editForm(e={}){
  return '<form data-style-save><label>원문 작성자<select class="rs-select" name="source_role" required>'+options(sources,e.source_role||'general','선택하세요')+'</select></label>'+
  '<label>블로그 ID<select class="rs-select" name="blog_id">'+options(blogs,e.blog_id,'공통 · 블로그 지정 안 함')+'</select></label>'+
+ '<label>블로그 글 링크 (선택)<input name="source_url" type="url" maxlength="2000" placeholder="https://blog.naver.com/…" value="'+esc(e.source_url)+'"></label>'+
  '<label>제목 (선택)<input name="title" maxlength="160" value="'+esc(e.title)+'"></label>'+
  '<label>운영자 의견<textarea name="feedback" rows="5" maxlength="10000" placeholder="내용, 구성, 근거, 제목 등. 글을 다시 쓰지 않아도 의견만 남길 수 있어요.">'+esc(e.feedback)+'</textarea></label>'+
  '<div class="rs-columns"><label>AI 원문 (선택)<textarea name="original" rows="8" maxlength="30000">'+esc(e.original)+'</textarea></label>'+
@@ -28,9 +34,10 @@ function replyForm(e){
  '<button type="submit">'+(mine.mine?'내 의견 수정 저장':'적용 의견 저장')+'</button></form>';
 }
 function card(e,state){
- const key=String(e.id), replies=e.replies;
+ const key=String(e.id), replies=e.replies, url=articleUrl(e.source_url);
  return '<details class="radpanel rs-card" data-style-card="'+esc(key)+'"'+(state.open.has(key)?' open':'')+'><summary><b>'+esc(title(e))+'</b> · 원문 '+esc(people[e.source_role]||e.source_role)+' · '+(replies.length?'의견 '+replies.length+'건':'의견 대기')+'</summary>'+
  '<p class="rm-meta">최근 수정 '+esc(when(e.updated_at))+'</p>'+
+ (url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">블로그 글 열기</a></p>':'')+
  (e.feedback?'<div class="rm-comment"><h4>규진님 의견</h4><p class="rm-pre">'+esc(e.feedback)+'</p></div>':'')+
  (e.original||e.revised?'<div class="rs-columns">'+
  (e.original?'<section><h4>AI 원문</h4><p class="rm-pre">'+esc(e.original)+'</p></section>':'')+
@@ -100,8 +107,10 @@ function mount(el){
   run(async()=>{
    const own=f.closest('[data-style-card]')?.dataset.styleCard||null;
    const reply=f.hasAttribute('data-style-reply');
+   const rawUrl=reply?'':String(val('source_url')||'').trim();
+   if(rawUrl&&!articleUrl(rawUrl))throw Error('블로그 글 링크는 올바른 http:// 또는 https:// 주소로 입력하세요.');
    const id=reply?await rpc('reply',{p_id:own,p_stance:val('stance'),p_reason:val('reason'),p_direction:val('direction')}):
-    await rpc('save_feedback',{p_id:own,p_source_role:val('source_role'),p_blog_id:val('blog_id'),p_title:val('title'),p_original:val('original'),p_revised:val('revised'),p_feedback:val('feedback')});
+    await rpc('save_feedback_link',{p_id:own,p_source_role:val('source_role'),p_blog_id:val('blog_id'),p_title:val('title'),p_original:val('original'),p_revised:val('revised'),p_feedback:val('feedback'),p_source_url:rawUrl});
    if(!el.isConnected)return;
    const notice=reply?'적용 의견을 저장했습니다.':'저장했습니다. 회의실에 공유됐습니다.';
    if(!reply){s.edit=null;if(!own){s.cursor=null;s.back=[]}}
