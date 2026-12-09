@@ -46,18 +46,18 @@
         "id": "within718",
         "name": "WITH",
         "theme": "생활",
-        "daily_target": 1,
-        "daily_max": 1,
-        "quota_label": "시범 · 하루 1편",
+        "daily_target": 2,
+        "daily_max": 2,
+        "quota_label": "하루 2편",
         "rest": false
       },
       {
         "id": "leejian-",
         "name": "LKJ",
         "theme": "인생 · 리빙",
-        "daily_target": 1,
-        "daily_max": 1,
-        "quota_label": "시범 · 하루 1편",
+        "daily_target": 2,
+        "daily_max": 2,
+        "quota_label": "하루 2편",
         "rest": false
       }
     ]

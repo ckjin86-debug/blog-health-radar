@@ -715,9 +715,16 @@
   try { publishingSettings = JSON.parse(localStorage.getItem(publishingSettingsKey) || "{}") || {}; } catch (e) {}
   var publishingNotice = "";
 
-  function publishingChannels(platform, settings){
+  function fixedPublishingQuota(platform,id,date){
+    var day=date||new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+    return day>="2026-12-10" && platform==="naver" && (id==="within718"||id==="leejian-");
+  }
+  function publishingChannels(platform, settings, date){
     var isBlogspot = platform === "blogspot";
     return (data[platform + "_channels"] || []).map(function(ch){
+      if(fixedPublishingQuota(platform,ch.id,date)){
+        return Object.assign({},ch,{platform:"네이버",rest:false,daily_target:2,daily_max:2,quota_label:"하루 2편",publishingStatus:"active",quotaFixed:true});
+      }
       var custom = settings[platform + ":" + ch.id];
       var status = ch.rest || Number(ch.daily_max ?? ch.daily_target) === 0 ? "stop" :
         (ch.quota_label || "").startsWith("시범") ? "trial" : "active";
@@ -731,7 +738,7 @@
   }
 
   function scheduledChannels(platform, settings, date){
-    var channels=publishingChannels(platform,settings);
+    var channels=publishingChannels(platform,settings,date);
     // Dec 5–7 KST production is planned for Dec 6–8 publication.
     if(platform==="naver"&&date>="2026-12-06"&&date<="2026-12-08"){
       return channels.map(function(ch){
@@ -746,6 +753,7 @@
     var fields = ["naver","blogspot"].map(function(platform){
       var rows = scheduledChannels(platform,publishingSettings,nextPublishingDate()).map(function(ch){
         var key = platform + ":" + ch.id;
+        if(ch.quotaFixed)return '<tr><th scope="row">'+esc(ch.name)+'</th><td>운영</td><td>2편 고정</td></tr>';
         var count = publishingSettings[key]?.count || ch.daily_target || 1;
         return '<tr><th scope="row">'+esc(ch.name)+'</th><td><select name="'+esc(key)+'-status" aria-label="'+esc(ch.name)+' 운영 상태">'+Object.keys(labels).map(function(status){
           return '<option value="'+status+'"'+(status===ch.publishingStatus?' selected':'')+'>'+labels[status]+'</option>';
@@ -765,6 +773,7 @@
     ["naver","blogspot"].forEach(function(platform){
       scheduledChannels(platform,publishingSettings,nextPublishingDate()).forEach(function(ch){
         var key = platform + ":" + ch.id;
+        if(ch.quotaFixed)return;
         var status = fields.get(key + "-status"), count = Number(fields.get(key + "-count"));
         var originalCount = publishingSettings[key]?.count || ch.daily_target || 1;
         if(status !== ch.publishingStatus || count !== originalCount) updated[key] = {status:status,count:count};
@@ -850,7 +859,7 @@
   function tomorrowPlan(date, settings){
     var chosen = settings || publishingSettings;
     if(date<"2026-12-06"){
-      var old=publishingPlan(publishingChannels("naver",chosen).concat(publishingChannels("blogspot",chosen)),date);
+      var old=publishingPlan(publishingChannels("naver",chosen,date).concat(publishingChannels("blogspot",chosen,date)),date);
       function existing(platform){
         var entries=old.entries.filter(function(x){return x.platform===platform;});
         var slots=old.slots.filter(function(x){return x.platform===platform;});
@@ -1548,7 +1557,7 @@
   restoreKey();
 })();
 </script>
-<script src="./radar-topic-slots.js?v=20261209-slot-rules"></script>
+<script src="./radar-topic-slots.js?v=20261210-fixed-editorial"></script>
 <script src="./radar-topic-vote.js?v=20261206-riri"></script>
 <script src="./radar-learning.js?v=20261202-3"></script>
 <script src="./radar-style-examples.js?v=20261208-feedback-4"></script>
