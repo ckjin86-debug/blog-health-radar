@@ -15,6 +15,12 @@ const fixedEditorial={
  within718: [editorial.within718[0], '실용 인테리어 비교: 같은 공간·조건에서 배치나 소품 하나만 바꿔 비교. 생활 해결로 대체하지 않습니다.'],
  in2man: ['향수 또는 위스키 후기형: 둘 중 한 가지를 후기형으로 제안합니다.', '시계·만년필 등 취향 아이템: 향수·위스키 후기형 슬롯과 구분합니다.']
 };
+const productReviewFrom='2026-12-11';
+const productReviewEditorial={
+ ...fixedEditorial,
+ in2man: ['향수 또는 위스키 한 제품 후기형: 제품명을 적고, 고를 때 궁금할 점 한 가지를 제안하세요.', '시계·만년필 등 취향 아이템 한 제품 후기형: 제품명 또는 모델과 고를 때 궁금할 점을 적으세요.'],
+ ckjin86: ['특정 제품 한 가지 후기형: 브랜드·제품명 또는 모델과 고를 때 궁금할 점을 적으세요.', '특정 제품 한 가지 후기형: 1편과 다른 제품의 브랜드·제품명 또는 모델과 고를 때 궁금할 점을 적으세요.']
+};
 const voterRoles=['instinct','pickle','muse','keyring','que','riri'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(n,label)=>'<label>'+esc(label)+'<textarea name="'+n+'" rows="2" required maxlength="10000"></textarea></label>';
@@ -26,6 +32,7 @@ function render(d,current){
  let html='<p><b>'+esc(phaseLabel[d.phase]||d.phase)+'</b> · 각자 슬롯마다 주제 하나씩 등록하고 따로 투표 (두 주제를 한 칸에 묶지 않음)</p><p class="radmuted">기간을 제한하지 않고 <a href="https://docs.google.com/spreadsheets/d/1lL6wOGCQJozhKGn0AGQxa3MHtSZ4g9CZ0YCE5FfZbwM/edit" target="_blank" rel="noopener noreferrer">드라이브 원장</a>과 당일 후보를 대조하세요. 같은 독자 질문에 같은 답이면 중복 등록하지 않습니다.</p>';
  const fixed=(d.date??'')>=fixedFrom;
  if(fixed)html+='<p><b>슬롯 유형 준수</b> · 지정된 유형에 맞는 후보만 제출·투표·확정하세요. 유형별 1편씩 선정하고, 맞는 후보가 없으면 다른 유형으로 대체하지 말고 사유를 남기세요.</p>';
+ const productReview=(d.date??'')>=productReviewFrom;
  let final=[];
  for(const s of slots){
   const b=s.blog_id, slot=s.slot??s.slot_no, owner=s.owner??s.producer_role, key=b+'|'+slot, ps=s.proposals||[];
@@ -34,8 +41,9 @@ function render(d,current){
   const myVote=ps.find(p=>p.vote_details?.some(v=>v.mine));
   const options=ps.filter(p=>p!==myProposal);
   const chosen=s.result;
-  const guide=(d.date??'')>='2026-12-09' ? (fixed?fixedEditorial:editorial)[b]?.[slot-1] : null;
+  const guide=(d.date??'')>='2026-12-09' ? (productReview?productReviewEditorial:fixed?fixedEditorial:editorial)[b]?.[slot-1] : null;
   html+='<section class="radcard"><h4>'+esc(label)+'</h4>'+ (guide ? '<p class="radmuted">'+esc(guide)+'</p>' : '');
+  if(productReview&&['in2man','ckjin86'].includes(b))html+='<p class="radmuted">등록·투표·선정 공통: 제품군 사용법이나 여러 제품 추천 대신 제품 하나의 후기를 제안하세요. 맞는 후보가 없으면 공석 사유를 남기세요.</p>';
   if(chosen)html+='<p><b>'+esc(chosen.topic??chosen.topics?.[0]??'공석')+'</b> · '+esc(chosen.ledger_id??'')+(chosen.reason?' · '+esc(chosen.reason):'')+'</p>';
   if(!ps.length)html+='<p class="radmuted">등록된 후보 없음</p>';
   else html+='<ul>'+ps.map(p=>'<li>'+esc(p.topic??p.topics?.[0])+' · '+esc(p.votes??0)+'표'+(p===myVote?' · 내 투표':'')+
