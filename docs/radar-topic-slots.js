@@ -43,7 +43,7 @@ function render(d,current){
  const fixed=(d.date??'')>=fixedFrom;
  if(fixed)html+='<p><b>슬롯 유형 준수</b> · 지정된 유형에 맞는 후보만 제출·투표·확정하세요. 유형별 1편씩 선정하고, 맞는 후보가 없으면 다른 유형으로 대체하지 말고 사유를 남기세요.</p>';
  const productReview=(d.date??'')>=productReviewFrom;
- if(split)html+='<p><b>시범 운영: 전담자 직접 선정 1편 + 공동 투표 1편</b> · 06:00–07:00 직접 선정·후보 등록 · 08:00–08:50 공동 투표 · 09:00 확정. 슬롯은 당일 바꿀 수 없습니다.</p>';
+ if(split)html+='<p><b>전담자 직접 선정 1편 + 공동 투표 1편</b> · 06:00–07:00 직접 선정·후보 등록 · 08:00–08:50 공동 투표 · 09:00 확정. 전날 직접 선정 슬롯만 지정하고, 실제 주제는 당일 등록합니다.</p>';
  let final=[];
  for(const s of slots){
   const b=s.blog_id, slot=s.slot??s.slot_no, owner=s.owner??s.producer_role, key=b+'|'+slot, ps=s.proposals||[];
@@ -59,7 +59,7 @@ function render(d,current){
   if(common&&s.direction)html+='<p style="white-space:pre-wrap"><b>전담자가 받고 싶은 소재 범위: </b>'+esc(s.direction)+'</p>';
   if(d.can_configure_split&&common&&canDirect){
    const active=3-slot;
-   html+='<details><summary>다음 회차 슬롯·후보 방향 설정</summary><form data-slot-action="layout" data-blog="'+esc(b)+'"><label>직접 선정 슬롯<select name="direct_slot"><option value="1"'+(active===1?' selected':'')+'>1편</option><option value="2"'+(active===2?' selected':'')+'>2편</option></select></label><label>공동 투표 후보 방향 (선택, 넓게)<textarea name="direction" rows="2" maxlength="240">'+esc(s.direction??'')+'</textarea></label><p class="radmuted">다른 슬롯은 공동 투표입니다. 새로 바꾸기 전까지 시범 기간에 유지됩니다.</p>'+btn('다음 회차 설정 저장')+'</form></details>';
+   html+='<details><summary>다음 회차 슬롯·후보 방향 설정</summary><form data-slot-action="layout" data-blog="'+esc(b)+'"><label>직접 선정 슬롯<select name="direct_slot"><option value="1"'+(active===1?' selected':'')+'>1편</option><option value="2"'+(active===2?' selected':'')+'>2편</option></select></label><label>공동 투표 후보 방향 (선택, 넓게)<textarea name="direction" rows="2" maxlength="240">'+esc(s.direction??'')+'</textarea></label><p class="radmuted">다른 슬롯은 공동 투표입니다. 새로 바꾸기 전까지 다음 회차에도 유지됩니다.</p>'+btn('다음 회차 설정 저장')+'</form></details>';
   }
   if(productReview&&b==='ckjin86')html+='<p class="radmuted">등록·투표·선정 공통: 단품 후기 대신 비슷한 제품을 같은 기준으로 비교해 누구에게 어느 쪽이 맞는지 제안하세요. 맞는 후보가 없으면 공석 사유를 남기세요.</p>';
   if(chosen)html+='<p><b>'+esc(chosen.topic??chosen.topics?.[0]??'공석')+'</b> · '+esc(chosen.ledger_id??'')+(chosen.reason?' · '+esc(chosen.reason):'')+'</p>';
