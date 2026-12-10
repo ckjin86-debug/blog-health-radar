@@ -96,11 +96,12 @@ async function submit(s,f){
   if(f.dataset.slotAction){
    const cmd=f.dataset.slotAction;
    const input={topic:String(d.get('topic')||'').trim(),reason,review:String(d.get('review')||'').trim(),proposal_id:d.get('proposal')?Number(d.get('proposal')):null};
+   if(cmd==='layout')input.direction=String(d.get('direction')||'').trim();
    if(cmd==='finalize'){
     input.choices={};
     for(const item of s.data.slots){const k=item.blog_id+'|'+item.slot;input.choices[k]={proposal_id:d.get(k)?Number(d.get(k)):null,reason:String(d.get(k+':reason')||'').trim()};}
    }
-   await rpc('slot_write',{p_date:s.date,p_action:cmd,p_blog:f.dataset.blog||null,p_slot:f.dataset.slot?Number(f.dataset.slot):null,p_data:input});
+   await rpc('slot_write',{p_date:s.date,p_action:cmd,p_blog:f.dataset.blog||null,p_slot:cmd==='layout'?Number(d.get('direct_slot')):f.dataset.slot?Number(f.dataset.slot):null,p_data:input});
   }
   else if(a==='propose'||a==='join')await rpc('propose',{...base,p_topics:a==='join'?null:[d.get('topic1'),d.get('topic2')].map(x=>String(x||'').trim()).filter(Boolean),p_count:a==='join'?null:Number(d.get('count')),p_reason:reason,p_review:String(d.get('review')||'').trim(),p_join_id:a==='join'?id:null});
   else if(a==='vote')await rpc('vote',{...base,p_proposal:id,p_reason:reason});
