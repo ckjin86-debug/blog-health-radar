@@ -24,6 +24,10 @@ const aclBefore=(await db.query("select proacl::text from pg_proc where oid='pub
 await db.exec(readFileSync('supabase/migrations/20261213_radar_restore_topic_slots.sql','utf8'));
 
 await db.exec(readFileSync('supabase/migrations/20261218_radar_direct_and_vote_pilot.sql','utf8'));
+const splitAcl=()=>db.query("select proacl::text from pg_proc where oid='radar_meeting_private.slot_split_pilot(date)'::regprocedure").then(r=>r.rows);
+const oldSplitAcl=await splitAcl();
+await db.exec(readFileSync('supabase/migrations/20261219_radar_direct_and_vote_permanent.sql','utf8'));
+assert.deepEqual(await splitAcl(),oldSplitAcl);
 date='2026-12-12';
 await db.exec("set test.clock='2026-12-11 17:00'");
 await role(riri);
@@ -36,7 +40,14 @@ await write('layout','within718',1,{direction:'겨울 집에서 불편한 동선
 assert.equal((await find('within718',1)).mode,'direct');
 assert.equal((await find('within718',2)).direction,'겨울 집에서 불편한 동선');
 assert.equal((await list('2026-12-13')).slots.find(s=>s.blog_id==='within718'&&s.slot===2).direction,'겨울 집에서 불편한 동선');
-assert.equal((await list('2026-12-19')).slots.find(s=>s.blog_id==='within718'&&s.slot===2).mode,null);
+for(const future of ['2026-12-19','2027-01-07','2027-12-12']){
+ const futureSlots=(await list(future)).slots;
+ assert.equal(futureSlots.length,12);
+ for(const group of new Set(futureSlots.map(s=>s.blog_id))){
+  assert.deepEqual(futureSlots.filter(s=>s.blog_id===group).map(s=>s.mode).sort(),['direct','vote']);
+ }
+ assert.equal(futureSlots.find(s=>s.blog_id==='within718'&&s.slot===1).mode,'direct');
+}
 await db.exec("set test.clock='2026-12-12 06:15'");
 await assert.rejects(write('layout','within718',2,{direction:'too late'}),/전날/);
 await assert.rejects(write('propose','within718',1,proposal('no votes here')),/직접 선정/);
@@ -66,6 +77,11 @@ assert.equal(fin.results.within718.slots[0].ledger_id,'2026-12-12|within718|1');
 assert.deepEqual(fin.results.within718.topics,['Final direct','Vote contender']);
 assert.equal(fin.results.in2man.slots[1].status,'unfilled');
 assert.equal((await list('2026-12-11')).slots[0].mode,null);
+await db.exec("set test.clock='2026-12-19 06:10'");
+await role(muse);
+date='2026-12-19';
+await write('direct','within718',1,proposal('Later direct selection'));
+await assert.rejects(write('propose','within718',1,proposal('Do not reopen ballot')),/직접 선정/);
 await db.close();
 const ctx={window:{}};vm.runInNewContext(readFileSync('docs/radar-topic-slots.js','utf8'),ctx);
 const render=ctx.window.RadarTopicSlots.render;
@@ -78,4 +94,6 @@ assert.equal((view('riri','registration').match(/data-slot-action="propose"/g)||
 assert.match(view('pickle','scheduled',false),/data-slot-action="layout"/);
 assert.doesNotMatch(view('riri','scheduled',false),/data-slot-action="layout"/);
 assert.match(view('riri','registration'),/익숙한 계열/);
-console.log('PASS: pilot defaults, ownership and cutoff, direct and ballot isolation, finalization and UI');
+assert.doesNotMatch(view('pickle','scheduled',false),/시범/);
+assert.match(view('pickle','scheduled',false),/전날 직접 선정 슬롯만 지정하고, 실제 주제는 당일 등록/);
+console.log('PASS: permanent split defaults, ownership and cutoff, direct and ballot isolation, finalization and UI');
