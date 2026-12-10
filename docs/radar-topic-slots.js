@@ -23,6 +23,12 @@ const productReviewEditorial={
 };
 const comparisonEditorial={
  ...productReviewEditorial,
+ ckjin86: [
+  '제품 비교형: 용도·쓰는 상황 또는 느낌이 비슷한 제품을 비교합니다. 제품명·모델과 같은 조건에서 볼 기준을 적으세요.',
+  '제품 비교형: 용도나 느낌이 비슷한 제품을 비교합니다. 1편과 다른 제품 조합 또는 독자 질문을 제안하세요.'
+ ],
+ within718: ['생활 문제 해결형: 집에서 겪는 구체적인 불편과 바로 해볼 해결법을 제안하세요.', '실용 인테리어형: 같은 공간·조건에서 배치나 소품 하나만 바꿔 동선·수납·쓰임을 비교하세요. 생활 문제 해결형으로 대체하지 않습니다.'],
+ 'leejian-': ['인간관계·심리형: 실제로 겪을 법한 관계 장면에서 왜 그런 반응이 나오는지 짚고, 다음 대화에 써볼 말이나 행동을 제안하세요.', fixedEditorial['leejian-'][1]],
  in2man: ['향수·위스키: 특정 제품 한 가지 후기 또는 제품명이 분명한 특정 제품 간 비교. 비교 기준과 독자 질문을 적으세요.', '시계·만년필 등 취향 아이템: 특정 제품 한 가지 후기 또는 제품명이 분명한 특정 제품 간 비교. 제품군 일반론이나 추천 목록은 제외합니다.']
 };
 const voterRoles=['instinct','pickle','muse','keyring','que','riri'];
@@ -55,7 +61,7 @@ function render(d,current){
    const active=3-slot;
    html+='<details><summary>다음 회차 슬롯·후보 방향 설정</summary><form data-slot-action="layout" data-blog="'+esc(b)+'"><label>직접 선정 슬롯<select name="direct_slot"><option value="1"'+(active===1?' selected':'')+'>1편</option><option value="2"'+(active===2?' selected':'')+'>2편</option></select></label><label>공동 투표 후보 방향 (선택, 넓게)<textarea name="direction" rows="2" maxlength="240">'+esc(s.direction??'')+'</textarea></label><p class="radmuted">다른 슬롯은 공동 투표입니다. 새로 바꾸기 전까지 시범 기간에 유지됩니다.</p>'+btn('다음 회차 설정 저장')+'</form></details>';
   }
-  if(productReview&&b==='ckjin86')html+='<p class="radmuted">등록·투표·선정 공통: 제품군 사용법이나 여러 제품 추천 대신 제품 하나의 후기를 제안하세요. 맞는 후보가 없으면 공석 사유를 남기세요.</p>';
+  if(productReview&&b==='ckjin86')html+='<p class="radmuted">등록·투표·선정 공통: 단품 후기 대신 비슷한 제품을 같은 기준으로 비교해 누구에게 어느 쪽이 맞는지 제안하세요. 맞는 후보가 없으면 공석 사유를 남기세요.</p>';
   if(chosen)html+='<p><b>'+esc(chosen.topic??chosen.topics?.[0]??'공석')+'</b> · '+esc(chosen.ledger_id??'')+(chosen.reason?' · '+esc(chosen.reason):'')+'</p>';
   if(!ps.length)html+='<p class="radmuted">'+(direct?'직접 선정 주제 미등록':'등록된 후보 없음')+'</p>';
   else html+='<ul>'+ps.map(p=>'<li>'+esc(p.topic??p.topics?.[0])+(direct?' · 전담자 선정':' · '+esc(p.votes??0)+'표'+(p===myVote?' · 내 투표':''))+
