@@ -1,6 +1,6 @@
 {
  "schemaVersion": "clip_stats.v1",
- "generatedAt": "2026-12-07T14:32:54.532929+09:00",
+ "generatedAt": "2026-12-11T20:37:43.901068+09:00",
  "source": "gpt_sheet_collection",
  "periodMetrics": [
   {
@@ -834,11 +834,203 @@
    "profileViews": 30,
    "totalFollowers": 9,
    "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 831,
+   "uniqueViewers": 600,
+   "followContribution": null,
+   "impressions": 71,
+   "clicks": 11,
+   "ctr": 15.5,
+   "profileViews": null,
+   "totalFollowers": null,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "type": "프로필",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": null,
+   "uniqueViewers": null,
+   "followContribution": 1,
+   "impressions": null,
+   "clicks": null,
+   "ctr": null,
+   "profileViews": 27,
+   "totalFollowers": 20,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 347,
+   "uniqueViewers": 242,
+   "followContribution": null,
+   "impressions": 62,
+   "clicks": 3,
+   "ctr": 4.8,
+   "profileViews": null,
+   "totalFollowers": null,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "type": "프로필",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": null,
+   "uniqueViewers": null,
+   "followContribution": null,
+   "impressions": null,
+   "clicks": null,
+   "ctr": null,
+   "profileViews": 17,
+   "totalFollowers": 21,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 685,
+   "uniqueViewers": 445,
+   "followContribution": null,
+   "impressions": 127,
+   "clicks": 11,
+   "ctr": 8.7,
+   "profileViews": null,
+   "totalFollowers": null,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "type": "프로필",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": null,
+   "uniqueViewers": null,
+   "followContribution": null,
+   "impressions": null,
+   "clicks": null,
+   "ctr": null,
+   "profileViews": 27,
+   "totalFollowers": 6,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 122,
+   "uniqueViewers": 93,
+   "followContribution": null,
+   "impressions": 25,
+   "clicks": 2,
+   "ctr": 8,
+   "profileViews": null,
+   "totalFollowers": null,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "type": "프로필",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": null,
+   "uniqueViewers": null,
+   "followContribution": 4,
+   "impressions": null,
+   "clicks": null,
+   "ctr": null,
+   "profileViews": 8,
+   "totalFollowers": 45,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 204,
+   "uniqueViewers": 161,
+   "followContribution": null,
+   "impressions": 16,
+   "clicks": 1,
+   "ctr": 6.3,
+   "profileViews": null,
+   "totalFollowers": null,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "type": "프로필",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": null,
+   "uniqueViewers": null,
+   "followContribution": null,
+   "impressions": null,
+   "clicks": null,
+   "ctr": null,
+   "profileViews": 3,
+   "totalFollowers": 1,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 1534,
+   "uniqueViewers": 1286,
+   "followContribution": null,
+   "impressions": 744,
+   "clicks": 48,
+   "ctr": 6.5,
+   "profileViews": null,
+   "totalFollowers": null,
+   "note": ""
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "type": "프로필",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": null,
+   "uniqueViewers": null,
+   "followContribution": 2,
+   "impressions": null,
+   "clicks": null,
+   "ctr": null,
+   "profileViews": 50,
+   "totalFollowers": 9,
+   "note": ""
   }
  ],
  "clips": [
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "A40DDDDB4F07F86352A8E262B0318B3800EE",
    "type": "동영상",
@@ -849,11 +1041,11 @@
    "duration": "0:39",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 118,
+   "totalViews": 150,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "C46C4F969C0DB50DF7D263D2D416FFF39DAD",
    "type": "동영상",
@@ -864,11 +1056,11 @@
    "duration": "0:53",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 445,
+   "totalViews": 465,
    "totalLikes": 4
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "D3937C17F8EB023671EFF50A90352DF3E3D1",
    "type": "동영상",
@@ -879,11 +1071,11 @@
    "duration": "1:24",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 169,
+   "totalViews": 173,
    "totalLikes": 6
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "402F5903E690031568A17E48F7778B839E76",
    "type": "동영상",
@@ -894,11 +1086,11 @@
    "duration": "1:27",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 416,
+   "totalViews": 428,
    "totalLikes": 12
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "9B490EED62A5E5DB4537185158158FA1F14E",
    "type": "동영상",
@@ -909,11 +1101,11 @@
    "duration": "1:15",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 262,
+   "totalViews": 268,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "3E18003F519204CA19068BCD56F24A4E0B38",
    "type": "동영상",
@@ -924,11 +1116,11 @@
    "duration": "1:03",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 766,
+   "totalViews": 777,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "55CC217E8CCB834D0D5E141B435665847E88",
    "type": "동영상",
@@ -939,11 +1131,11 @@
    "duration": "0:51",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 110,
+   "totalViews": 165,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "E2DAE9019C00A099F912998B60B2C16EC343",
    "type": "동영상",
@@ -954,11 +1146,11 @@
    "duration": "1:14",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 117,
+   "totalViews": 181,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "96979292C5EF930BDFCBD9DA3DC67EB9F2D6",
    "type": "동영상",
@@ -969,11 +1161,11 @@
    "duration": "0:58",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 78,
+   "totalViews": 82,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "E0F537E93571F54ACCF78880C6DFA2B1982A",
    "type": "동영상",
@@ -984,11 +1176,11 @@
    "duration": "0:51",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 128,
+   "totalViews": 135,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "F41A8F9523225F7DB3485508428F425CE66C",
    "type": "동영상",
@@ -999,11 +1191,11 @@
    "duration": "1:19",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 250,
+   "totalViews": 252,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "leejian-",
    "clipId": "D1516769E5394D615EA067E14EA5F5776C90",
    "type": "동영상",
@@ -1014,11 +1206,11 @@
    "duration": "0:35",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 6,
+   "totalViews": 8,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "46165E44FD9780FFBA27C10964006B52B35C",
    "type": "동영상",
@@ -1029,11 +1221,11 @@
    "duration": "0:37",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 5,
+   "totalViews": 10,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "5A15186E7D4B4A92DA0952A0EA1074CFB900",
    "type": "동영상",
@@ -1044,11 +1236,11 @@
    "duration": "0:33",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 106,
+   "totalViews": 122,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "D9AEA93D55D9640A68250BE27D9CB43938FC",
    "type": "동영상",
@@ -1059,11 +1251,11 @@
    "duration": "0:30",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 26,
+   "totalViews": 29,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "FC85194A1523C27DD0209C7C5F97885BFB1D",
    "type": "동영상",
@@ -1074,11 +1266,11 @@
    "duration": "2:02",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 136,
+   "totalViews": 145,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "CB094EF2359D66B06E099578829A1448A813",
    "type": "동영상",
@@ -1089,11 +1281,11 @@
    "duration": "1:57",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 288,
+   "totalViews": 291,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "116226B179CC5FFC045540F656150C5CDDDD",
    "type": "동영상",
@@ -1108,7 +1300,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "6FA1C26FAF8D4DE2F4C32F0D47ED6C563A19",
    "type": "동영상",
@@ -1119,11 +1311,11 @@
    "duration": "1:32",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 263,
+   "totalViews": 265,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "8E9EF323E45C08B7F7B7B4264BA06B551CF2",
    "type": "동영상",
@@ -1134,11 +1326,11 @@
    "duration": "1:38",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 5306,
+   "totalViews": 5310,
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "9FF8793D5C381954F8E9C2262953FCCA04AD",
    "type": "동영상",
@@ -1149,11 +1341,11 @@
    "duration": "1:18",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 105,
+   "totalViews": 106,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "BA7D7E076C471D6A78440FC3B833223888E9",
    "type": "동영상",
@@ -1164,11 +1356,11 @@
    "duration": "0:38",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 98,
+   "totalViews": 100,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "0857814E12E2D32E7B62B915120ECAA4C9CF",
    "type": "동영상",
@@ -1179,11 +1371,11 @@
    "duration": "1:36",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 68,
+   "totalViews": 72,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "47BACC8607CDCB12E09464BAEDD96BED6A22",
    "type": "동영상",
@@ -1194,11 +1386,11 @@
    "duration": "1:26",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 103,
+   "totalViews": 105,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "48579F9580C989E14410B915120ECAA4C9CF",
    "type": "동영상",
@@ -1209,11 +1401,11 @@
    "duration": "1:25",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 145,
+   "totalViews": 149,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "DF674668951D3DFBBD2F92F3F72172592656",
    "type": "동영상",
@@ -1228,7 +1420,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "1017C630C86B1D9F5B5EFC00F15DF45674A3",
    "type": "동영상",
@@ -1239,11 +1431,11 @@
    "duration": "1:18",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 8,
+   "totalViews": 9,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "21FFE4D0255EEC222631B40CDB3266D6F045",
    "type": "동영상",
@@ -1258,7 +1450,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "2C7DEB070CBA8F9A5A280FC3B833223888E9",
    "type": "동영상",
@@ -1273,7 +1465,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "6941AAE5999A18593E6708BA95D58F5A04AF",
    "type": "동영상",
@@ -1288,7 +1480,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "818BA8AB46ECD2817A8400D26FDC49F157F5",
    "type": "동영상",
@@ -1299,11 +1491,11 @@
    "duration": "1:47",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 92,
+   "totalViews": 93,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "89DF9B1B508C8F86CC269B5051667AA86F18",
    "type": "동영상",
@@ -1314,11 +1506,11 @@
    "duration": "1:45",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 61,
+   "totalViews": 63,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "587CC294CBF570D42F33757BD6F9E80411AA",
    "type": "동영상",
@@ -1329,11 +1521,11 @@
    "duration": "1:19",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 6,
+   "totalViews": 7,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "B1AA865F1A6B9DE8C86D7F0CCCD89C1657BB",
    "type": "동영상",
@@ -1348,7 +1540,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "2B39E428FC1F08D0A1B0CF0B3C27A2E312A4",
    "type": "동영상",
@@ -1363,7 +1555,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "F3B1AE4DD944FBD036AF7A67A5AD5D619C81",
    "type": "동영상",
@@ -1378,7 +1570,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "18539A7A5270743D6BB017D8E33A4F4D3B9A",
    "type": "동영상",
@@ -1393,7 +1585,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "1256D56EF3408A8C6216345BD8049F05F0EC",
    "type": "동영상",
@@ -1408,7 +1600,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "026C899191A5D3D725B201AB119AE8EE4E70",
    "type": "동영상",
@@ -1423,7 +1615,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "FE36B828870086CE455C977D5A4B782B3374",
    "type": "동영상",
@@ -1438,7 +1630,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "9BF40B052737F9983FD205DB91FDF0C90244",
    "type": "동영상",
@@ -1453,7 +1645,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "9924842318F098825182880AE4DB2F78ED65",
    "type": "동영상",
@@ -1468,7 +1660,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "77511A4CD008BF4F3D125CBCE47C6133C858",
    "type": "동영상",
@@ -1483,7 +1675,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "A4AEFA1205C6C75EE262EFE991439D518C76",
    "type": "동영상",
@@ -1498,7 +1690,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "6F52FB035BC9CBAA897A3CB77C61323B65B1",
    "type": "동영상",
@@ -1513,7 +1705,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "09D56EE3A265C30C5CBD090E2665BA2BA6DA",
    "type": "동영상",
@@ -1528,7 +1720,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "2AC429AF892554CDDF6F92B3E8799DCE9E7A",
    "type": "동영상",
@@ -1543,7 +1735,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "DC3E0FA345599535DC0BE16091B636BBE62E",
    "type": "동영상",
@@ -1558,7 +1750,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "53A54C22321DB457E34A1EF465B30833B890",
    "type": "동영상",
@@ -1573,7 +1765,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "20DDAA6D475E2DDE2178F1C081D499184087",
    "type": "동영상",
@@ -1588,7 +1780,7 @@
    "totalLikes": 3
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "35ACF429E857534881749FBAC37C07F8CBB8",
    "type": "동영상",
@@ -1603,7 +1795,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "6D7E875F836414D035E84A3CAA3ECBDFAD95",
    "type": "동영상",
@@ -1618,7 +1810,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "9A1666E4E1628DD1EB5EC10964006B52B35C",
    "type": "동영상",
@@ -1633,7 +1825,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "51743C37E83E8B734265BFBBAB7E73063724",
    "type": "동영상",
@@ -1648,7 +1840,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "016C089D09D50A898D5390517F46C3AFDEC1",
    "type": "동영상",
@@ -1663,7 +1855,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "BC0514B1B8B9B3C8288B8295B968A542A734",
    "type": "동영상",
@@ -1674,11 +1866,11 @@
    "duration": "1:27",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 85,
+   "totalViews": 88,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "5CE8A24508ACDB9D3A929A7FCCFDE058CAB5",
    "type": "동영상",
@@ -1693,7 +1885,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "A1A137B6F38758871EA4150397D951899E63",
    "type": "동영상",
@@ -1708,7 +1900,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "69238DCC7554A92954235D241B37B14007B5",
    "type": "동영상",
@@ -1723,7 +1915,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "E5FA2FEC0385F2C98D5B5D7B2D97555D7B0A",
    "type": "동영상",
@@ -1738,7 +1930,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "04A2528B60EC93F3F73E4304CA058CC3AD52",
    "type": "동영상",
@@ -1753,7 +1945,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "DBDC063B9381E24F87A3E5A92727D3B5ADC8",
    "type": "동영상",
@@ -1768,7 +1960,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "B58BFDB0071322F8EF3C1515FC4D1DA68552",
    "type": "동영상",
@@ -1783,7 +1975,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "66F04976BC150B0EE5ABA9EA8080776841A3",
    "type": "동영상",
@@ -1798,7 +1990,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "A13FBAEB046979B3027D79CA53828221F8B5",
    "type": "동영상",
@@ -1813,7 +2005,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "62DDFC10FD1CB98B6DD4E1830D16FB1F369D",
    "type": "동영상",
@@ -1828,7 +2020,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "EAEAB34E076C3A80D82DEAEEFB71A5BD30BF",
    "type": "동영상",
@@ -1839,11 +2031,11 @@
    "duration": "1:29",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 536,
+   "totalViews": 537,
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "8C98850D59597ADC2CE90A6DD4AD13278429",
    "type": "동영상",
@@ -1858,7 +2050,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "308EE3A706D59AAEEC0829717E6F14F6A6FA",
    "type": "동영상",
@@ -1869,11 +2061,11 @@
    "duration": "2:21",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 342,
+   "totalViews": 343,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "23846CB6F211B5FFF1BEED08BB127F3E5B66",
    "type": "동영상",
@@ -1888,7 +2080,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "0A2206F51441443B9455E8F098C6513ACF08",
    "type": "동영상",
@@ -1903,7 +2095,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "4FD046EF6CED69DB92D8539917A6A68D3809",
    "type": "동영상",
@@ -1918,7 +2110,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "6DBD8648356C7C484D2189E8A81F47963A63",
    "type": "동영상",
@@ -1929,11 +2121,11 @@
    "duration": "1:29",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 1501,
+   "totalViews": 1515,
    "totalLikes": 6
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "F84F927470FA55FC899C18D00D22679809A4",
    "type": "동영상",
@@ -1948,7 +2140,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "97F71D0BDB0A42CBB4F2062E833F97B7DA2E",
    "type": "동영상",
@@ -1963,7 +2155,7 @@
    "totalLikes": 3
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "B39E54BDA0A24159C6E9A657CAE4FAFC3B27",
    "type": "동영상",
@@ -1978,7 +2170,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "879DEF753881BBED06BA83C0492C90796F5C",
    "type": "동영상",
@@ -1993,7 +2185,7 @@
    "totalLikes": 27
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "48943EBA539321FE2431198B8C5F07A0D6FB",
    "type": "동영상",
@@ -2004,11 +2196,11 @@
    "duration": "1:10",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 6988,
+   "totalViews": 6989,
    "totalLikes": 14
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "864CD0E8384650D6DA3EC512BA14C9317C83",
    "type": "동영상",
@@ -2023,7 +2215,7 @@
    "totalLikes": 6
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "27214EA80F833381BAFEA26D7F39FD5EFBC1",
    "type": "동영상",
@@ -2038,7 +2230,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "D9DAEC31EE9F6D6504C119CB9DA6927362BD",
    "type": "동영상",
@@ -2053,7 +2245,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "B7D2E0A3C8CF2758A2469B09557FB349DE0B",
    "type": "동영상",
@@ -2064,11 +2256,11 @@
    "duration": "1:32",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 378,
+   "totalViews": 380,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "A8C9CCCFD1267EC13E224AAAC45AA20D9C99",
    "type": "동영상",
@@ -2083,7 +2275,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "D062A97B2F61C863C12DD5214D64A898008D",
    "type": "동영상",
@@ -2098,7 +2290,7 @@
    "totalLikes": 6
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "34818E8258E3C311647661C4A80D03A42BDD",
    "type": "동영상",
@@ -2109,11 +2301,11 @@
    "duration": "1:46",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 18804,
+   "totalViews": 18805,
    "totalLikes": 21
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "A6AB9E8069351349EF6B3BC9ACBCCF6D5791",
    "type": "동영상",
@@ -2128,7 +2320,7 @@
    "totalLikes": 9
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "B55FFA9B25622CFAE43CA331E085A0127C04",
    "type": "동영상",
@@ -2139,11 +2331,11 @@
    "duration": "1:14",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 5075,
+   "totalViews": 5081,
    "totalLikes": 8
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "D29BBB951606EB2A8C6CACB9DC3074B7360C",
    "type": "동영상",
@@ -2158,7 +2350,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "B14DE18F349EBC1EFFF824DC4351A3D98262",
    "type": "동영상",
@@ -2173,7 +2365,7 @@
    "totalLikes": 17
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "00B05A5E8F916EA0E035351E1CF10CD905BD",
    "type": "동영상",
@@ -2188,7 +2380,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "DE3A35439B4F0A6FD3E5D0D35E98EA296CC1",
    "type": "동영상",
@@ -2203,7 +2395,7 @@
    "totalLikes": 28
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "333B6BB08298F13D833D2CA2528C0ACF5323",
    "type": "동영상",
@@ -2218,7 +2410,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "0649583D785D3AFD44D2185158158FA1F14E",
    "type": "동영상",
@@ -2233,7 +2425,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "BAA376EE872EA5A6A16184E49B65315D787C",
    "type": "동영상",
@@ -2244,11 +2436,11 @@
    "duration": "1:30",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 26455,
+   "totalViews": 26456,
    "totalLikes": 18
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "ED8D6843400022EA44081AB575D276BEF723",
    "type": "동영상",
@@ -2263,7 +2455,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "ABB914B2AA654229A6809A98B54504B28AEE",
    "type": "동영상",
@@ -2278,7 +2470,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "6B1BFEFA809A99880850B27AABE2167CB414",
    "type": "동영상",
@@ -2293,7 +2485,7 @@
    "totalLikes": 6
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "2B478DF250BD64EB8EBC021DC9E8493B2099",
    "type": "동영상",
@@ -2308,7 +2500,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "896706A6AA21D18C8940A0C234A5CD2D9B76",
    "type": "동영상",
@@ -2323,7 +2515,7 @@
    "totalLikes": 3
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "42546EFB76632A799179653B2C0802EA8620",
    "type": "동영상",
@@ -2338,7 +2530,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "F49A6EF19AC862E1FEF2788E63201F8D332E",
    "type": "동영상",
@@ -2353,7 +2545,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "0DF054444372BAD5071FA6173005782BACE7",
    "type": "동영상",
@@ -2368,7 +2560,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "2F63EB44213C6FB0B04C56E9BE4B1EE33E3D",
    "type": "동영상",
@@ -2383,7 +2575,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "3C0BE0C251AA152822C8F6CFF91B91F7AAEC",
    "type": "동영상",
@@ -2398,7 +2590,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "D36E499B736A6F9A76FE8259540C9C08A8AA",
    "type": "동영상",
@@ -2413,7 +2605,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "42F6326623F1C499CF4BB2CC93DC3DE96101",
    "type": "동영상",
@@ -2428,7 +2620,7 @@
    "totalLikes": 25
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "BA219080CB53642B1F01A26D7F39FD5EFBC1",
    "type": "동영상",
@@ -2439,11 +2631,11 @@
    "duration": "1:32",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 6960,
+   "totalViews": 6963,
    "totalLikes": 4
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "45A53D6CB33F88FBBEEE3E3B3A248396C18F",
    "type": "동영상",
@@ -2458,7 +2650,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "A7981A85EC0FF1D05B5D0A6DD4AD13278429",
    "type": "동영상",
@@ -2473,7 +2665,7 @@
    "totalLikes": 5
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "5BD5E06640A66F9C0E1EE9DA3807ACA411CA",
    "type": "동영상",
@@ -2488,7 +2680,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "CE561D1D84AA7B49ADA1D51FF106DF604502",
    "type": "동영상",
@@ -2503,7 +2695,7 @@
    "totalLikes": 28
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "DC48F64A63EBA686964E003324B12FD4FBBA",
    "type": "동영상",
@@ -2518,7 +2710,7 @@
    "totalLikes": 11
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "B6AB620A4C3B6929C5087A18A40ECE6E5A7D",
    "type": "동영상",
@@ -2533,7 +2725,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "0D7B06E98F10E123E78FE9972361517CA7C3",
    "type": "동영상",
@@ -2548,7 +2740,7 @@
    "totalLikes": 19
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "E1335FC1AA44EB0FD5E50C6D1B1808F8CCED",
    "type": "동영상",
@@ -2563,7 +2755,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "CBA5102ED93F5FE6382CF6C8F8BCEE14E7D4",
    "type": "동영상",
@@ -2578,7 +2770,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "C5B8C33E3A84E023E535D3B32D2F617EC61B",
    "type": "동영상",
@@ -2593,7 +2785,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "C46E0B943FAE2F6D2390FA92B8F04F613BEA",
    "type": "동영상",
@@ -2608,7 +2800,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "1515560B62C78B2AA03EC5839C19102EA8B6",
    "type": "동영상",
@@ -2623,7 +2815,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "DA99F993BB603E1331AD200255FEC3FF193C",
    "type": "동영상",
@@ -2638,7 +2830,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "FD17ED64B414C4A14FE2FC00F15DF45674A3",
    "type": "동영상",
@@ -2653,7 +2845,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "9596672AF5D95E4627E566FB526A2C868B1E",
    "type": "동영상",
@@ -2668,7 +2860,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "15BE10FA4DC7D3DE6CA825D50D1A947E78F3",
    "type": "동영상",
@@ -2683,7 +2875,7 @@
    "totalLikes": 3
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "8D3E91C315F3AD7C4F897E2512E5271A7F64",
    "type": "동영상",
@@ -2698,7 +2890,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "15F655C018B40186FCCA9951A28A16AA38E4",
    "type": "동영상",
@@ -2713,7 +2905,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "D499D7457B008DA963DAC2EDCBC4718269AB",
    "type": "동영상",
@@ -2728,7 +2920,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "A56C3190C9571211909994DC9EB05DAC9860",
    "type": "동영상",
@@ -2743,7 +2935,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "043224EB63457C147A4EA369E35B11C600C4",
    "type": "동영상",
@@ -2758,7 +2950,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "3D072DDC418BAE141592ECA3C8EEA26A3BCD",
    "type": "동영상",
@@ -2773,7 +2965,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "05AEB853E0F29B338FC3FBAD86A56F575DDA",
    "type": "동영상",
@@ -2788,7 +2980,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "4356BFC1BB9BA982B0F278D9A4D831058F8C",
    "type": "동영상",
@@ -2803,7 +2995,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "11E78439FBC42504E4E443A3B8D82C4C0D5D",
    "type": "동영상",
@@ -2818,7 +3010,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "5B1F4D948287A6A4374F1AEC7FC67DCED3E8",
    "type": "동영상",
@@ -2833,7 +3025,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "CEC7C5C781A2E89E22DB2780974B2E7A6B6B",
    "type": "동영상",
@@ -2848,7 +3040,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "CDB17F3863DDB15689084D2849AF75299176",
    "type": "동영상",
@@ -2863,7 +3055,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "86A334186B0E4B8EA68B84E49B65315D787C",
    "type": "동영상",
@@ -2878,7 +3070,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "4FD77712E47378C8346EE02F448C29271F60",
    "type": "동영상",
@@ -2893,7 +3085,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "1A1C4D298ECB800D7B9D1B6811099841C5E0",
    "type": "동영상",
@@ -2904,11 +3096,11 @@
    "duration": "0:47",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 9045,
+   "totalViews": 9048,
    "totalLikes": 18
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "C2232D9F3E13A785B7445D241B37B14007B5",
    "type": "동영상",
@@ -2919,11 +3111,11 @@
    "duration": "0:41",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 15176,
+   "totalViews": 15177,
    "totalLikes": 36
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "3BEEFCEAC9A4430A0FC9B83C47D24A191490",
    "type": "동영상",
@@ -2938,7 +3130,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "49C2CE0F1D0778579B39231E17F531B10E29",
    "type": "동영상",
@@ -2949,11 +3141,11 @@
    "duration": "0:34",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 59,
+   "totalViews": 78,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "65EC990BB2BDDFB95DE99D1861E270E5DCAD",
    "type": "동영상",
@@ -2964,11 +3156,11 @@
    "duration": "1:12",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 175,
+   "totalViews": 177,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "F837A289A25AE15E97D21ABDE6698C375FF1",
    "type": "동영상",
@@ -2979,11 +3171,11 @@
    "duration": "1:31",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 200,
+   "totalViews": 205,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "F86D7780E8640E19D7DF84CCF60FDBEDD037",
    "type": "동영상",
@@ -2994,11 +3186,11 @@
    "duration": "1:21",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 86,
+   "totalViews": 87,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "8F5293D96BD28F786335C71E3D306CB4EE57",
    "type": "동영상",
@@ -3013,7 +3205,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "A1CFCDD99DDF4DFD16E2693FC12A4E395EB3",
    "type": "동영상",
@@ -3024,11 +3216,11 @@
    "duration": "1:16",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 565,
+   "totalViews": 568,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "FB4EC772B8F58E4E9CEC285572F2E8ADBC70",
    "type": "동영상",
@@ -3043,7 +3235,7 @@
    "totalLikes": 3
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "75A6D8EB0715ED1911677E788E22A210D8B9",
    "type": "동영상",
@@ -3054,11 +3246,11 @@
    "duration": "1:13",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 176,
+   "totalViews": 177,
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "940D2E595C100417B22F581B9E0A39ED6159",
    "type": "동영상",
@@ -3073,7 +3265,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "B7F50A627C6734B611638880C6DFA2B1982A",
    "type": "동영상",
@@ -3084,11 +3276,11 @@
    "duration": "1:12",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 1099,
+   "totalViews": 1101,
    "totalLikes": 4
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "9743CA5A8AF07A8304B02F6CB9F880882D50",
    "type": "동영상",
@@ -3099,11 +3291,11 @@
    "duration": "1:31",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 289,
+   "totalViews": 292,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "2EF14B1553625AA30112E201CF17FAE48083",
    "type": "동영상",
@@ -3114,11 +3306,11 @@
    "duration": "1:20",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 5474,
+   "totalViews": 5478,
    "totalLikes": 14
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "EC7FCFC40F4A2F3516DB220DC81AA09BC824",
    "type": "동영상",
@@ -3133,7 +3325,7 @@
    "totalLikes": 11
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "16F75C4AEDE40257476C062E833F97B7DA2E",
    "type": "동영상",
@@ -3148,7 +3340,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "F0E3D6DC2EB758A0DB0864038139B1DA06D8",
    "type": "동영상",
@@ -3159,11 +3351,11 @@
    "duration": "1:20",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 837,
+   "totalViews": 840,
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "30EAF710A31D45BEB165EAEEFB71A5BD30BF",
    "type": "동영상",
@@ -3174,11 +3366,11 @@
    "duration": "1:10",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 163,
+   "totalViews": 170,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "74615D8A12E57A559E4CB21FA7062EFA1C02",
    "type": "동영상",
@@ -3193,7 +3385,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "4452048545130F7691AB2FF2BA6FACF84F8B",
    "type": "동영상",
@@ -3204,11 +3396,11 @@
    "duration": "0:58",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 3413,
+   "totalViews": 3419,
    "totalLikes": 4
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "0E09F9D9B5D03BD64A492CD61F593F3C9338",
    "type": "동영상",
@@ -3219,11 +3411,11 @@
    "duration": "1:22",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 158,
+   "totalViews": 159,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "A1573C51E0507DA3514EB915120ECAA4C9CF",
    "type": "동영상",
@@ -3234,11 +3426,11 @@
    "duration": "1:20",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 1954,
+   "totalViews": 1966,
    "totalLikes": 8
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "D185E4D525EA31652A5E9C7C5F97885BFB1D",
    "type": "동영상",
@@ -3253,7 +3445,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "3184DC896BDF7DE6E8537EF4289DEE87DCE9",
    "type": "동영상",
@@ -3268,7 +3460,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "8E1EEF0CD1AA3B66FBE1BB9EAD3D6B3A7A4A",
    "type": "동영상",
@@ -3279,11 +3471,11 @@
    "duration": "1:30",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 198,
+   "totalViews": 199,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "C77B6E0F08E92715F891637D5AFA2849738F",
    "type": "동영상",
@@ -3294,11 +3486,11 @@
    "duration": "1:20",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 490,
+   "totalViews": 499,
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "7A810050C9CE61B78A9E53A1924EB5783E87",
    "type": "동영상",
@@ -3309,11 +3501,11 @@
    "duration": "1:50",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 184,
+   "totalViews": 188,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "A7E3CD3E061E5BFE5ED764038139B1DA06D8",
    "type": "동영상",
@@ -3324,11 +3516,11 @@
    "duration": "0:40",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 436,
+   "totalViews": 439,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "F5F4B10CEC4A78C4421961F1A68EA5FF5366",
    "type": "동영상",
@@ -3339,11 +3531,11 @@
    "duration": "1:43",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 27,
+   "totalViews": 35,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "EDE44E7BF7187C166EA0346FF3FB11FE605A",
    "type": "동영상",
@@ -3354,11 +3546,11 @@
    "duration": "0:52",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 3,
+   "totalViews": 4,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "445E848AFAF32B670AAB6ADFD10800810E81",
    "type": "동영상",
@@ -3369,11 +3561,11 @@
    "duration": "1:30",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 14,
+   "totalViews": 16,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "D919FCA26DDA884CB745F9D37289474B4F81",
    "type": "동영상",
@@ -3384,11 +3576,11 @@
    "duration": "0:49",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 10,
+   "totalViews": 12,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "638C39CC7EF5D54E80F404CC676647DAE467",
    "type": "동영상",
@@ -3399,11 +3591,11 @@
    "duration": "0:48",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 23,
+   "totalViews": 29,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "C1A9418A346F970F0142BA6B3D1A47100729",
    "type": "동영상",
@@ -3414,11 +3606,11 @@
    "duration": "1:47",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 30,
+   "totalViews": 38,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "E93CF6521C39E6D3E7716AC265F0176E6ECC",
    "type": "동영상",
@@ -3429,11 +3621,11 @@
    "duration": "0:54",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 25,
+   "totalViews": 27,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "C908682277CB14A2860E928155487839090E",
    "type": "동영상",
@@ -3444,11 +3636,11 @@
    "duration": "0:46",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 33,
+   "totalViews": 34,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "537E253A84B3069807B6A9711BABCAE25E0E",
    "type": "동영상",
@@ -3459,11 +3651,11 @@
    "duration": "0:58",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 27,
+   "totalViews": 30,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "834CD3BC0341A0F4CFEB16FD0D3610605689",
    "type": "동영상",
@@ -3474,11 +3666,11 @@
    "duration": "0:48",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 45,
+   "totalViews": 53,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "2F507DA4D5E4E31AA2CC94A078FC7B95103A",
    "type": "동영상",
@@ -3489,11 +3681,11 @@
    "duration": "0:35",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 60,
+   "totalViews": 61,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "16711332920B16472832FDA4DB6F4A1C8272",
    "type": "동영상",
@@ -3504,11 +3696,11 @@
    "duration": "0:56",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 11,
+   "totalViews": 12,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "38B7CE71C3E21792D92DBA0540DD5B8EF599",
    "type": "동영상",
@@ -3523,7 +3715,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "537E6E4A7260E1F8E19CA9711BABCAE25E0E",
    "type": "동영상",
@@ -3534,11 +3726,11 @@
    "duration": "0:43",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 26,
+   "totalViews": 28,
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "6C6D6BEEA99FA991255D4A948F255DCD90E9",
    "type": "동영상",
@@ -3553,7 +3745,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "CDE4D2B779BDBD74D04E346FF3FB11FE605A",
    "type": "동영상",
@@ -3564,11 +3756,11 @@
    "duration": "1:11",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 56,
+   "totalViews": 57,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "2E078A396937086DBF330E0FA09B4CDBBBC6",
    "type": "동영상",
@@ -3579,11 +3771,11 @@
    "duration": "1:15",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 47,
+   "totalViews": 50,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "8ED0EAB39ED2363F3FAE539917A6A68D3809",
    "type": "동영상",
@@ -3594,11 +3786,11 @@
    "duration": "1:12",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 104,
+   "totalViews": 110,
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "799D5E5FDB8E899AFCC8B8CEFD32BBFE2D7A",
    "type": "동영상",
@@ -3609,11 +3801,11 @@
    "duration": "0:52",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 24,
+   "totalViews": 26,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "3D706D7367DAFB0BD4956F850D20745D59CD",
    "type": "동영상",
@@ -3624,11 +3816,11 @@
    "duration": "0:55",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 93,
+   "totalViews": 94,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "EB73FFFF5A066DF914CBE99F098659534BB5",
    "type": "동영상",
@@ -3643,7 +3835,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "5002FD20D73A57B0815857AA820458275CD7",
    "type": "동영상",
@@ -3654,11 +3846,11 @@
    "duration": "1:04",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 213,
+   "totalViews": 239,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "2ABF238870EF5BF8A49459498E28E4722CA9",
    "type": "동영상",
@@ -3673,7 +3865,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "93E9073221A52CC0C96962EE1B296CDDB4EC",
    "type": "동영상",
@@ -3684,11 +3876,11 @@
    "duration": "0:56",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 29,
+   "totalViews": 31,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "22A18200E19A67AD39C09E7537EE4C87D784",
    "type": "동영상",
@@ -3703,7 +3895,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "03836AB0978DD0D8C08F26AE0E820EF3DC32",
    "type": "동영상",
@@ -3718,7 +3910,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "CCDD9A9B533743AD153E0E4968D79599F0C0",
    "type": "동영상",
@@ -3733,7 +3925,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "A809018C33A86BBEDAD222CB3AC929DCCB29",
    "type": "동영상",
@@ -3748,7 +3940,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "4C041A47E40E722F99FE3EEDE749FF3FC015",
    "type": "동영상",
@@ -3763,7 +3955,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "84422AFE60E486BBF182DFC99C0873F50B77",
    "type": "동영상",
@@ -3774,11 +3966,11 @@
    "duration": "1:00",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 17,
+   "totalViews": 18,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "C658A2CCF614EA316AA02787E2CDDCAD24C6",
    "type": "동영상",
@@ -3793,7 +3985,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "A3C4B17890BB6E1D54C692B3E8799DCE9E7A",
    "type": "동영상",
@@ -3808,7 +4000,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "74186C712EDEFEF989848BCD56F24A4E0B38",
    "type": "동영상",
@@ -3823,7 +4015,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "A114422369D4B9FD5046C4D3050A14FD0CF9",
    "type": "동영상",
@@ -3838,7 +4030,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "0A463D89FBAD8E727877E77B8BF50C066627",
    "type": "동영상",
@@ -3849,11 +4041,11 @@
    "duration": "0:43",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 76,
+   "totalViews": 78,
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "00E7757E5B5A9432D48BAF6D20AB0469013C",
    "type": "동영상",
@@ -3864,11 +4056,11 @@
    "duration": "0:41",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 26,
+   "totalViews": 27,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "E24E85B5223A0336258F285572F2E8ADBC70",
    "type": "동영상",
@@ -3879,11 +4071,11 @@
    "duration": "0:49",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 59,
+   "totalViews": 63,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "971541F9085F1EEFDE515FA969BCE4EDE89F",
    "type": "동영상",
@@ -3898,7 +4090,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "BE0AD67350A791C3FF886B9438F8028AAF5E",
    "type": "동영상",
@@ -3913,7 +4105,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "F1C231C57FE23B13DEF9231E17F531B10E29",
    "type": "동영상",
@@ -3924,11 +4116,11 @@
    "duration": "1:31",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 57,
+   "totalViews": 59,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "5A097783F4766A074F23639B23A1E8F70D8A",
    "type": "동영상",
@@ -3939,11 +4131,11 @@
    "duration": "1:06",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 56,
+   "totalViews": 58,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "1AAB8441CD011916A33F6D7487856BB14276",
    "type": "동영상",
@@ -3954,11 +4146,11 @@
    "duration": "1:00",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 146,
+   "totalViews": 149,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "CFD2578B1107736F7B089B09557FB349DE0B",
    "type": "동영상",
@@ -3973,7 +4165,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "CD965900C4EAAA331B9766FB526A2C868B1E",
    "type": "동영상",
@@ -3984,11 +4176,11 @@
    "duration": "1:00",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 88,
+   "totalViews": 92,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "8319961F15BFF0463F30F9D37289474B4F81",
    "type": "동영상",
@@ -4003,7 +4195,7 @@
    "totalLikes": 4
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "1EA078F25615EA606520C6C8BCBD22996D1D",
    "type": "동영상",
@@ -4018,7 +4210,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "4665344C91B9BA373E74C0E0C7C3DDE67A18",
    "type": "동영상",
@@ -4033,7 +4225,7 @@
    "totalLikes": 4
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "4552CA5BAB5FB276497F7F290127201D30BB",
    "type": "동영상",
@@ -4048,7 +4240,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "7FA9826114F464F95B01BA6B3D1A47100729",
    "type": "동영상",
@@ -4063,7 +4255,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "6AC11EDA47E58F8A7C2A3E18CECAAE499F65",
    "type": "동영상",
@@ -4078,7 +4270,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "E1649A3CBBA7C679046F9A07FF7C0E18BFCE",
    "type": "동영상",
@@ -4093,7 +4285,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "C1293FE8B624AB1F56F34342F71ADCCEE3E9",
    "type": "동영상",
@@ -4108,7 +4300,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "A0481F17083FA853A03A655F4399D52C7709",
    "type": "동영상",
@@ -4123,7 +4315,7 @@
    "totalLikes": 3
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "leejian-",
    "clipId": "078C3AAAF77C0E7F36EE04CC676647DAE467",
    "type": "동영상",
@@ -4134,11 +4326,11 @@
    "duration": "0:43",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 15,
+   "totalViews": 17,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "510F3E8C6A054CB7E0A46B07F725244EF16D",
    "type": "동영상",
@@ -4149,11 +4341,11 @@
    "duration": "1:32",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 29,
+   "totalViews": 43,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "56D7E3645B8333D0A6FCE02F448C29271F60",
    "type": "동영상",
@@ -4164,11 +4356,11 @@
    "duration": "0:37",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 7,
+   "totalViews": 9,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "D631F1001625A501C23A51C2BC97B561A10C",
    "type": "동영상",
@@ -4179,11 +4371,11 @@
    "duration": "1:29",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 60,
+   "totalViews": 75,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "CC035F43E526C75B4A1817D6CB9A33EB0552",
    "type": "동영상",
@@ -4194,11 +4386,11 @@
    "duration": "0:38",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 103,
+   "totalViews": 147,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "B7D1C36DDEA38A1E1B68367527B20FB14363",
    "type": "동영상",
@@ -4209,11 +4401,11 @@
    "duration": "1:23",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 350,
+   "totalViews": 351,
    "totalLikes": 12
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "4810F0A26E10FA7962B9FE297E8A4C9500A8",
    "type": "동영상",
@@ -4224,11 +4416,11 @@
    "duration": "0:58",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 0,
+   "totalViews": 2,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "40DB79F1FF36A5E69721675B389FA5C322ED",
    "type": "동영상",
@@ -4239,11 +4431,11 @@
    "duration": "1:02",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 350,
+   "totalViews": 352,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "6670D3FA558C19F20ACC6F850D20745D59CD",
    "type": "동영상",
@@ -4258,7 +4450,7 @@
    "totalLikes": 7
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "1E7F1EEFFEA7C5B9481F65B65B63FC02169B",
    "type": "동영상",
@@ -4269,11 +4461,11 @@
    "duration": "1:25",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 2710,
+   "totalViews": 2714,
    "totalLikes": 10
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "ED1F0A99A7E0B2D3CC9F1AEC7FC67DCED3E8",
    "type": "동영상",
@@ -4284,11 +4476,11 @@
    "duration": "1:36",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 4231,
+   "totalViews": 4233,
    "totalLikes": 8
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "28FCB714E2741DF8C87156C6A3282113CD28",
    "type": "동영상",
@@ -4299,11 +4491,11 @@
    "duration": "1:28",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 391,
+   "totalViews": 395,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "DE30DD95819E87910DC3B9822D7AE024021C",
    "type": "동영상",
@@ -4318,7 +4510,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "64ACB7CD8A1068659B549FBAC37C07F8CBB8",
    "type": "동영상",
@@ -4333,7 +4525,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "4E334049C971309246D90C6D1B1808F8CCED",
    "type": "동영상",
@@ -4348,7 +4540,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "2179F6875C1C55C76E9D0911B1A8BFA391D4",
    "type": "동영상",
@@ -4363,7 +4555,7 @@
    "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "2F7419CD8ABD088A04C63D81BD0790A9B273",
    "type": "동영상",
@@ -4378,7 +4570,7 @@
    "totalLikes": 3
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "AAA94E558B32B471528BBA6B3D1A47100729",
    "type": "동영상",
@@ -4393,7 +4585,7 @@
    "totalLikes": 11
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "5B08BBB8A72A7B32F369928155487839090E",
    "type": "동영상",
@@ -4408,7 +4600,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "0CE129A05C7689F5609343EBF961804F0453",
    "type": "동영상",
@@ -4423,7 +4615,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "259CB1FB4AA6AEC7D8FD9B4AE236E28DA6E2",
    "type": "동영상",
@@ -4438,7 +4630,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "9AE6F5020FE52E736709343B1734C0A7D68A",
    "type": "동영상",
@@ -4453,7 +4645,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "915B5897E7B45E73D4F557707F7CE007402B",
    "type": "동영상",
@@ -4464,11 +4656,11 @@
    "duration": "1:20",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 42,
+   "totalViews": 62,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "6473606C09466ADB2C6BBFE3D96F64F57891",
    "type": "동영상",
@@ -4479,11 +4671,11 @@
    "duration": "0:52",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 24,
+   "totalViews": 41,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "68B025DCE9FF576257C36B7D52998EE2CAB1",
    "type": "동영상",
@@ -4494,11 +4686,11 @@
    "duration": "2:53",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 133,
+   "totalViews": 181,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "47974337AE9C4173B388D9DA3DC67EB9F2D6",
    "type": "동영상",
@@ -4509,11 +4701,11 @@
    "duration": "0:37",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 27,
+   "totalViews": 44,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "4F8490B2EDFA2B4F0F47CBA322022F84AB84",
    "type": "동영상",
@@ -4528,7 +4720,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "992366F998C3232271705D241B37B14007B5",
    "type": "동영상",
@@ -4539,11 +4731,11 @@
    "duration": "1:35",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 0,
+   "totalViews": 1,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "65F821F6A63E4BE30B67C2262953FCCA04AD",
    "type": "동영상",
@@ -4558,7 +4750,7 @@
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "bbinvest_",
    "clipId": "55B3CB66CB9E0E85D9C60E798E7B382BB0E8",
    "type": "동영상",
@@ -4573,7 +4765,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "1072D6CA90F28E5D7585585B357349F26BBD",
    "type": "동영상",
@@ -4584,11 +4776,11 @@
    "duration": "0:38",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 19,
+   "totalViews": 54,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "FFA19E851B51D9CDEEF158677DD1D34C1AA0",
    "type": "동영상",
@@ -4599,11 +4791,11 @@
    "duration": "0:38",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 22,
-   "totalLikes": 0
+   "totalViews": 42,
+   "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "579BA5F4600E9006338CACB9DC3074B7360C",
    "type": "동영상",
@@ -4614,11 +4806,11 @@
    "duration": "0:36",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 42,
+   "totalViews": 87,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "in2man",
    "clipId": "AAF4EF3ACCAE2142AFD6030AA7D787695371",
    "type": "동영상",
@@ -4629,11 +4821,11 @@
    "duration": "0:37",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 56,
+   "totalViews": 96,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "9F68E694CB1B5104615E3CA56F088A8C12A7",
    "type": "동영상",
@@ -4644,11 +4836,11 @@
    "duration": "0:52",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 15,
+   "totalViews": 58,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "5DFC8F4238C060F6F45B56C6A3282113CD28",
    "type": "동영상",
@@ -4659,11 +4851,11 @@
    "duration": "0:52",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 56,
+   "totalViews": 74,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "C85792334D0CDABF6EA3B915120ECAA4C9CF",
    "type": "동영상",
@@ -4674,11 +4866,11 @@
    "duration": "0:52",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 79,
+   "totalViews": 91,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "thenwasright",
    "clipId": "9FD8543194A05FF1B4E6D96732A009E527A9",
    "type": "동영상",
@@ -4689,11 +4881,11 @@
    "duration": "0:52",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 15,
+   "totalViews": 20,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "leejian-",
    "clipId": "6DDA90F6AF148CB3C3B9F94ECE45A4CCF71F",
    "type": "동영상",
@@ -4704,11 +4896,11 @@
    "duration": "1:12",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 0,
+   "totalViews": 2,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "leejian-",
    "clipId": "18B26C3DDA36AAA9DE704942ABB4CE7E0336",
    "type": "동영상",
@@ -4719,11 +4911,11 @@
    "duration": "1:12",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 2,
+   "totalViews": 3,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "leejian-",
    "clipId": "3E48EAD7D535CCFEA96884D1B63409BE592A",
    "type": "동영상",
@@ -4734,11 +4926,11 @@
    "duration": "1:08",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 7,
+   "totalViews": 8,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "leejian-",
    "clipId": "180261BFDE13D340F8E257AA820458275CD7",
    "type": "동영상",
@@ -4753,7 +4945,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "ED58059EA2432C80D8A12E3D02F810B11111",
    "type": "동영상",
@@ -4764,11 +4956,11 @@
    "duration": "2:35",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 1,
+   "totalViews": 15,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "430BB230FB0D3802A625F6CFF91B91F7AAEC",
    "type": "동영상",
@@ -4783,7 +4975,7 @@
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "7061FB483E2D0625CAD2B21FA7062EFA1C02",
    "type": "동영상",
@@ -4794,11 +4986,11 @@
    "duration": "2:54",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 8,
+   "totalViews": 12,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "scentfin",
    "clipId": "54C1682BAE0FD392E45D3E18CECAAE499F65",
    "type": "동영상",
@@ -4809,11 +5001,11 @@
    "duration": "0:59",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 16,
+   "totalViews": 19,
    "totalLikes": 0
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "D01242D4D44DEC0E754F76BE1F7411BE3F3B",
    "type": "동영상",
@@ -4824,11 +5016,11 @@
    "duration": "1:08",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 68,
-   "totalLikes": 0
+   "totalViews": 481,
+   "totalLikes": 2
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "E442652CCD625A29AFA2D82A2A7D0EF2AF7C",
    "type": "동영상",
@@ -4839,11 +5031,11 @@
    "duration": "0:48",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 109,
+   "totalViews": 175,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "25860DDF32868A7DD698E300A9B7110B6DD1",
    "type": "동영상",
@@ -4854,11 +5046,11 @@
    "duration": "1:27",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 58,
+   "totalViews": 143,
    "totalLikes": 1
   },
   {
-   "collectedDate": "2026-12-07",
+   "collectedDate": "2026-12-11",
    "profile": "day_of_mylife",
    "clipId": "0A4CF079AFF4FBD6F4D83B48CD97FC21BF39",
    "type": "동영상",
@@ -4869,8 +5061,398 @@
    "duration": "1:21",
    "category": "[object Object]",
    "status": "",
-   "totalViews": 257,
+   "totalViews": 285,
    "totalLikes": 2
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "AD2EECF272463326658561B4C9B7B2CFE54E",
+   "type": "동영상",
+   "title": "afternote_피클_겨울아침면도.mp4",
+   "publicUrl": "https://clip.naver.com/@in2man/AD2EECF272463326658561B4C9B7B2CFE54E",
+   "analysisUrl": "https://clipcreators.naver.com/jHKfewFSe_qf-faZCshs/analysis/clip/AD2EECF272463326658561B4C9B7B2CFE54E",
+   "publishedAt": "2026-12-10",
+   "duration": "0:40",
+   "category": "",
+   "status": "",
+   "totalViews": null,
+   "totalLikes": null
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "AB12EFEED7FBBDA139697E5B1E093673AF20",
+   "type": "동영상",
+   "title": "겹쳐 뿌리면 한 병만 남습니다 — 이솝 테싯 × 톰포드 오드우드, 30분·3시간 잔향 이솝 테싯 트루스 위에 톰포드 오드 우드를 한 번 더 뿌려 봤습니다. 결론부터 말하면 더 진해지지 않습니다. 두 향이 섞여 커지는 게 아니라, 먼저 뿌린 쪽이 걷히고 나중에 뿌린 쪽만",
+   "publicUrl": "https://clip.naver.com/@in2man/AB12EFEED7FBBDA139697E5B1E093673AF20",
+   "analysisUrl": "https://clipcreators.naver.com/jHKfewFSe_qf-faZCshs/analysis/clip/AB12EFEED7FBBDA139697E5B1E093673AF20",
+   "publishedAt": "2026-12-11",
+   "duration": "0:36",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 1,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "76CFC1C9540D9F7C5484693FC12A4E395EB3",
+   "type": "동영상",
+   "title": "안경 무거운 건 테가 아니라 렌즈 — 3g 테에 렌즈 18g, 김서림은 코받침에서 갈린다 겨울에 안경을 바꾸러 매장에 가면 뿔테와 티타늄을 먼저 권합니다. 정작 하루 여섯 시간 넘게 쓰는 사람에게 중요한 건 테 무게가 아니라 렌즈 무게였습니다. 브랜드가 공개한 프레임",
+   "publicUrl": "https://clip.naver.com/@in2man/76CFC1C9540D9F7C5484693FC12A4E395EB3",
+   "analysisUrl": "https://clipcreators.naver.com/jHKfewFSe_qf-faZCshs/analysis/clip/76CFC1C9540D9F7C5484693FC12A4E395EB3",
+   "publishedAt": "2026-12-09",
+   "duration": "0:36",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 14,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "A658F572594C6D660E5434ECF2CA537817A8",
+   "type": "동영상",
+   "title": "정가가 같은 두 시계, 5년 뒤 39만 원 차이 — 티쏘 PRX vs 해밀턴 카키필드 정가가 1,170,000원으로 똑같은 두 시계를 한동안 번갈아 차보고, 5년 뒤 유지비를 계산했습니다. 결론부터 말하면 티쏘 PRX 40mm는 5년에 29만 원, 해밀턴 카키필드 38",
+   "publicUrl": "https://clip.naver.com/@in2man/A658F572594C6D660E5434ECF2CA537817A8",
+   "analysisUrl": "https://clipcreators.naver.com/jHKfewFSe_qf-faZCshs/analysis/clip/A658F572594C6D660E5434ECF2CA537817A8",
+   "publishedAt": "2026-12-08",
+   "duration": "0:39",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 88,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "F268D5339C320E0D98D54EC60FE8ECDABFA7",
+   "type": "동영상",
+   "title": "코트 드라이클리닝 시즌 두 번이면 3년째 뻣뻣 — 울 100% 살리는 케어라벨 4개 겨울 코트를 시즌마다 두 번씩 드라이클리닝에 맡기다가 한 벌을 뻣뻣하게 만든 뒤에 정리한 기준입니다. 코트 드라이클리닝은 보통 1만~2만 원대이고, 캐시미어 함량이 높거나 모피 트리밍이",
+   "publicUrl": "https://clip.naver.com/@in2man/F268D5339C320E0D98D54EC60FE8ECDABFA7",
+   "analysisUrl": "https://clipcreators.naver.com/jHKfewFSe_qf-faZCshs/analysis/clip/F268D5339C320E0D98D54EC60FE8ECDABFA7",
+   "publishedAt": "2026-12-07",
+   "duration": "0:39",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 82,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "B2348F7C65D1EB8E05F25CAA732847BA922E",
+   "type": "동영상",
+   "title": "영업이익 83조(+632%)인데 왜 안 오를까? SK하이닉스 선반영 원리 1분 정리 영업이익 83조 3,338억 원(+632%), 매출 104조 6,155억 원(영업이익률 79.7%)인데 왜 주가는 기대만큼 안 오를까요? 핵심은 '선반영' — 시장은 작년(YoY)이 아",
+   "publicUrl": "https://clip.naver.com/@bbinvest_/B2348F7C65D1EB8E05F25CAA732847BA922E",
+   "analysisUrl": "https://clipcreators.naver.com/TTKPQixW7Y9xvFWsxh3n/analysis/clip/B2348F7C65D1EB8E05F25CAA732847BA922E",
+   "publishedAt": "2026-12-10",
+   "duration": "1:30",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 0,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "4D1943540BCC5CE5D723F9D37289474B4F81",
+   "type": "동영상",
+   "title": "파라다이스 2,200억 호텔 인수, 회사 돈은 500억만 나간다 파라다이스가 지분 약 38%(500억 출자) 사모펀드로 2,200억 규모 메종글래드 제주를 인수합니다. 흥미로운 점은 파라다이스 카지노 제주와 완전히 같은 주소(제주시 노연로 80)라는 것! 2,200억이",
+   "publicUrl": "https://clip.naver.com/@bbinvest_/4D1943540BCC5CE5D723F9D37289474B4F81",
+   "analysisUrl": "https://clipcreators.naver.com/TTKPQixW7Y9xvFWsxh3n/analysis/clip/4D1943540BCC5CE5D723F9D37289474B4F81",
+   "publishedAt": "2026-12-09",
+   "duration": "1:17",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 2,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "42557185D741F246A8846787C8E4FA39A4DA",
+   "type": "동영상",
+   "title": "5.6% 배당인데 현금 0원? CJ대한통운 0.057주 현물배당 변수 시가배당률 5.6% CJ대한통운 배당은 현금이 아닌 자사주 0.05715681주 현물배당입니다. 12월 16일 장 마감 전 매수해야 17일 배당락을 거쳐 31일 입고 대상이 되며, 단수주 정산·배당소",
+   "publicUrl": "https://clip.naver.com/@bbinvest_/42557185D741F246A8846787C8E4FA39A4DA",
+   "analysisUrl": "https://clipcreators.naver.com/TTKPQixW7Y9xvFWsxh3n/analysis/clip/42557185D741F246A8846787C8E4FA39A4DA",
+   "publishedAt": "2026-12-08",
+   "duration": "1:58",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 0,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "FA17668A6D4AA6FFD1AAFC00F15DF45674A3",
+   "type": "동영상",
+   "title": "매출 86% 매각하는 젬백스, 현금 3,200억 뒤 3대 변수 매출 815억 중 700억(86%)을 넘기고 확정 3,200억(+최대 200억 언아웃)을 확보하는 젬백스! 신규사업 인수 1,100억과 GV1001 임상 1,000억 등 미래 투자에 65% 이상 배정됐지만,",
+   "publicUrl": "https://clip.naver.com/@bbinvest_/FA17668A6D4AA6FFD1AAFC00F15DF45674A3",
+   "analysisUrl": "https://clipcreators.naver.com/TTKPQixW7Y9xvFWsxh3n/analysis/clip/FA17668A6D4AA6FFD1AAFC00F15DF45674A3",
+   "publishedAt": "2026-12-07",
+   "duration": "1:55",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 2,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "AE385FA6E8E79FF20BA509A50CB4C302D8F9",
+   "type": "동영상",
+   "title": "연말 홈파티, 테이블만 돌렸더니 6명이 앉았어요 EP.17 | 연말 홈파티, 테이블만 돌렸더니 6명이 앉았어요. ① 벽에서 떼어 양쪽에 앉기 ② 1인당 60cm씩 재기 ③ 의자 뒤 90cm 비우기 ④ 남는 자리는 접이식 의자 140cm 식탁도 벽에 붙이면 한쪽만 써서",
+   "publicUrl": "https://clip.naver.com/@thenwasright/AE385FA6E8E79FF20BA509A50CB4C302D8F9",
+   "analysisUrl": "https://clipcreators.naver.com/LE_58b11ExMlP9H724EV/analysis/clip/AE385FA6E8E79FF20BA509A50CB4C302D8F9",
+   "publishedAt": "2026-12-11",
+   "duration": "0:52",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 0,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "5D09026CE98C04443FD75890047AC9DAA2BA",
+   "type": "동영상",
+   "title": "베란다 김치, 바닥에서 띄웠더니 한파에도 안 얼었어요 EP.16 | 베란다 김치, 바닥에서 띄웠더니 한파에도 안 얼었어요. ① 바닥에서 띄우기 ② 용기 70~80%만 채우기 ③ 한파엔 스티로폼 상자+이불 ④ 얼었으면 재동결 금지 김치통, 베란다 바닥에 바로 두면 밑부분",
+   "publicUrl": "https://clip.naver.com/@thenwasright/5D09026CE98C04443FD75890047AC9DAA2BA",
+   "analysisUrl": "https://clipcreators.naver.com/LE_58b11ExMlP9H724EV/analysis/clip/5D09026CE98C04443FD75890047AC9DAA2BA",
+   "publishedAt": "2026-12-10",
+   "duration": "0:53",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 12,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "5AF7854A9058E5CF0040062E833F97B7DA2E",
+   "type": "동영상",
+   "title": "좁은 현관 벤치, 사기 전에 줄자부터 드세요 EP.15 | 좁은 현관 벤치, 사기 전에 줄자부터 드세요. ① 줄자로 현관 폭 재기 ② 앉는 사람 있으면 벤치 ③ 통로 빠듯하면 벽걸이 ④ 외투 걸 곳 먼저 따지기 벤치 깊이를 빼고도 두 사람이 엇갈릴 수 있으면 벤치, 안",
+   "publicUrl": "https://clip.naver.com/@thenwasright/5AF7854A9058E5CF0040062E833F97B7DA2E",
+   "analysisUrl": "https://clipcreators.naver.com/LE_58b11ExMlP9H724EV/analysis/clip/5AF7854A9058E5CF0040062E833F97B7DA2E",
+   "publishedAt": "2026-12-09",
+   "duration": "0:54",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 20,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "4FCB707373C95B0C94307BD2BCA70FDC093B",
+   "type": "동영상",
+   "title": "책장 앞 60cm 비웠더니, 방 한쪽이 서재가 됐어요 EP.14 | 책장 앞 60cm 비웠더니, 방 한쪽이 서재가 됐어요. ① 책장 앞 60cm 비우기 ② 스탠드 하나로 구역 나누기 ③ 자주 읽는 책 5권 손 닿는 높이 ④ 잡동사니는 바구니 한 곳으로 서재가 없어서 책",
+   "publicUrl": "https://clip.naver.com/@thenwasright/4FCB707373C95B0C94307BD2BCA70FDC093B",
+   "analysisUrl": "https://clipcreators.naver.com/LE_58b11ExMlP9H724EV/analysis/clip/4FCB707373C95B0C94307BD2BCA70FDC093B",
+   "publishedAt": "2026-12-08",
+   "duration": "0:52",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 17,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "67E1E755019702C0B2F3B55948D80A723EEF",
+   "type": "동영상",
+   "title": "보일러 끄고 외출하면 배관이 터져요? 영하 5도 한파엔 외출모드예요 EP.13 | 보일러 끄고 외출하면 배관이 터져요? 영하 5도 한파엔 외출모드예요. ① 외출모드, 전원 끄는 대신 누르기 ② 구형 보일러는 15~17도 유지 ③ 2박 이상은 온수 살짝 틀어 물 흐르게",
+   "publicUrl": "https://clip.naver.com/@thenwasright/67E1E755019702C0B2F3B55948D80A723EEF",
+   "analysisUrl": "https://clipcreators.naver.com/LE_58b11ExMlP9H724EV/analysis/clip/67E1E755019702C0B2F3B55948D80A723EEF",
+   "publishedAt": "2026-12-07",
+   "duration": "0:53",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 9,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "4842DF6C6377B08DD3D6307069D2FBFAB83F",
+   "type": "동영상",
+   "title": "모두에게 잘 보이려다 지칠 필요는 없습니다｜관계를 돌아보는 질문 하나 싫은 말을 듣고도 분위기 때문에 웃어넘긴 뒤 혼자 오래 신경 쓰였던 적 있으신가요? 모든 관계를 유지하려 애쓰느라 정작 내 마음과 시간을 미루고 있었다면, 오늘 딱 한 가지만 스스로에게 물어보세요.",
+   "publicUrl": "https://clip.naver.com/@leejian-/4842DF6C6377B08DD3D6307069D2FBFAB83F",
+   "analysisUrl": "https://clipcreators.naver.com/SxHUVfp3QJEoGdGZncp-/analysis/clip/4842DF6C6377B08DD3D6307069D2FBFAB83F",
+   "publishedAt": "2026-12-10",
+   "duration": "0:35",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 0,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "F419FB5A91D2334B8286F9D37289474B4F81",
+   "type": "동영상",
+   "title": "12월만 되면 조급해지는 마음, 올해를 닫는 3가지 연습 12월 달력을 넘기며 괜히 마음이 조급해진다면 이 3가지 연습만 기억해 보세요. 첫째, 성과 대신 올해 잘 버틴 것 3가지를 종이에 적기. 둘째, 미완성은 자책 대신 내년 1월의 나에게 넘기기. 셋째, 12월을",
+   "publicUrl": "https://clip.naver.com/@leejian-/F419FB5A91D2334B8286F9D37289474B4F81",
+   "analysisUrl": "https://clipcreators.naver.com/SxHUVfp3QJEoGdGZncp-/analysis/clip/F419FB5A91D2334B8286F9D37289474B4F81",
+   "publishedAt": "2026-12-09",
+   "duration": "0:59",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 1,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "E25FAAAD9D11EE155E271B5E853D1DBC077F",
+   "type": "동영상",
+   "title": "윗집 발소리 들릴 때 문 두드리기 전 확인할 순서 3가지 새벽 층간소음에 잠 못 들 때 당장 올라가 따지고 싶어지지만, 감정싸움으로 번지기 쉽습니다. 첫째, 소리 종류와 시간대를 며칠만 메모장에 기록해 패턴을 정리하세요. 둘째, 직접 방문 전 관리사무소를 먼저 거쳐 중",
+   "publicUrl": "https://clip.naver.com/@leejian-/E25FAAAD9D11EE155E271B5E853D1DBC077F",
+   "analysisUrl": "https://clipcreators.naver.com/SxHUVfp3QJEoGdGZncp-/analysis/clip/E25FAAAD9D11EE155E271B5E853D1DBC077F",
+   "publishedAt": "2026-12-07",
+   "duration": "0:56",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 97,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "AA195A898E8D90666891F9D37289474B4F81",
+   "type": "동영상",
+   "title": "마사지건_vs_목어깨_안마기_혼자_등까지_닿을까_트라택_vs_브람스.mp4",
+   "publicUrl": "https://clip.naver.com/@scentfin/AA195A898E8D90666891F9D37289474B4F81",
+   "analysisUrl": "https://clipcreators.naver.com/wdmoq7y5hclam7AXJg2R/analysis/clip/AA195A898E8D90666891F9D37289474B4F81",
+   "publishedAt": "2026-12-10",
+   "duration": "1:27",
+   "category": "",
+   "status": "",
+   "totalViews": null,
+   "totalLikes": null
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "21F777B577BFCC588152062E833F97B7DA2E",
+   "type": "동영상",
+   "title": "마사지건 vs 목어깨 안마기, 혼자 등까지 닿을까? 트라택 액티브건 팟 vs 브람스 크랩 BM-399N 혼자 쓸 안마기, 마사지건 vs 팔걸이형 목어깨 안마기 중 뭘 사야 서랍행을 피할까요? 트라택 액티브건 팟 vs 브람스 크랩 BM-399N 4가지 핵심 비교! ✅ 트",
+   "publicUrl": "https://clip.naver.com/@scentfin/21F777B577BFCC588152062E833F97B7DA2E",
+   "analysisUrl": "https://clipcreators.naver.com/wdmoq7y5hclam7AXJg2R/analysis/clip/21F777B577BFCC588152062E833F97B7DA2E",
+   "publishedAt": "2026-12-10",
+   "duration": "1:27",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 3,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "42233B1FC08D98A2FCA95D241B37B14007B5",
+   "type": "동영상",
+   "title": "애플워치 11 vs 갤럭시 워치8, 같은 밤 96%·93% 갈린 이유 같은 밤에 잤는데 수면 산소 수치가 96%와 93%로 다르게 나온다면 센서보다 착용 조건(손목뼈 1~2cm 위 밀착·차가운 손·±2~4% 오차)을 먼저 확인하세요! 애플워치 11은 59만 9천 원~,",
+   "publicUrl": "https://clip.naver.com/@scentfin/42233B1FC08D98A2FCA95D241B37B14007B5",
+   "analysisUrl": "https://clipcreators.naver.com/wdmoq7y5hclam7AXJg2R/analysis/clip/42233B1FC08D98A2FCA95D241B37B14007B5",
+   "publishedAt": "2026-12-09",
+   "duration": "1:36",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 11,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "50F433081A0AC87AC3C7804D50E0563D5223",
+   "type": "동영상",
+   "title": "팔뚝형 vs 손목형 혈압계, 10cm에 135와 142 갈리는 기준 손목이 심장보다 10cm만 내려가도 혈압이 7~8mmHg 높게 찍혀 정상 135가 142로 넘어가게 됩니다! 집에서 꾸준히 기록할 땐 심장 높이가 고정되는 팔뚝형(오므론 HEM-7156T 11.9만 원",
+   "publicUrl": "https://clip.naver.com/@scentfin/50F433081A0AC87AC3C7804D50E0563D5223",
+   "analysisUrl": "https://clipcreators.naver.com/wdmoq7y5hclam7AXJg2R/analysis/clip/50F433081A0AC87AC3C7804D50E0563D5223",
+   "publishedAt": "2026-12-08",
+   "duration": "1:38",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 10,
+   "totalLikes": 1
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "0914F305277FA853731FF6988EC5520FDEB5",
+   "type": "동영상",
+   "title": "프리스타일 2세대 vs 시네빔 큐브, 4K보다 무게 660g 먼저 보세요 화질은 4K·500안시·120인치 LG 시네빔 큐브가 압승이지만, 실제 만족도는 설치 환경에서 갈립니다! 침실 천장 투사·방 이동·본체 5W 스피커·87만 원대 실속 예산이면 삼성 프리스타일 2세",
+   "publicUrl": "https://clip.naver.com/@scentfin/0914F305277FA853731FF6988EC5520FDEB5",
+   "analysisUrl": "https://clipcreators.naver.com/wdmoq7y5hclam7AXJg2R/analysis/clip/0914F305277FA853731FF6988EC5520FDEB5",
+   "publishedAt": "2026-12-07",
+   "duration": "1:48",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 24,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "971504EAB97C193C2ED45FA969BCE4EDE89F",
+   "type": "동영상",
+   "title": "한강 눈썰매장 12월 18일 개장, 잠원은 안 엽니다｜서울·근교 3곳 요금·정비시간 올해 한강 눈썰매장은 잠원이 시설 공사로 미운영, 12월 18일 뚝섬·여의도 2곳만 개장합니다! ✅ 한강(뚝섬·여의도): 12/18~2/14, 09:00~17:00, 전 연령 6,000",
+   "publicUrl": "https://clip.naver.com/@day_of_mylife/971504EAB97C193C2ED45FA969BCE4EDE89F",
+   "analysisUrl": "https://clipcreators.naver.com/GbQY_3KKpaIs_53F2bu-/analysis/clip/971504EAB97C193C2ED45FA969BCE4EDE89F",
+   "publishedAt": "2026-12-10",
+   "duration": "1:40",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 5,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "A3974365FDFF1DC53A12D9DA3DC67EB9F2D6",
+   "type": "동영상",
+   "title": "양평 빙송어축제 평일 휴장 주의｜온라인 2만 원 vs 현장 3만 원 경기 양평 수미마을 빙송어축제(12/5~3/7), 12월 24일~2월 15일 외 평일엔 문을 닫습니다! 돔송어패키지는 온라인 예약 2만 원, 현장 3만 원으로 1만 원 차이가 나고 눈썰매도 무료 포함돼",
+   "publicUrl": "https://clip.naver.com/@day_of_mylife/A3974365FDFF1DC53A12D9DA3DC67EB9F2D6",
+   "analysisUrl": "https://clipcreators.naver.com/GbQY_3KKpaIs_53F2bu-/analysis/clip/A3974365FDFF1DC53A12D9DA3DC67EB9F2D6",
+   "publishedAt": "2026-12-09",
+   "duration": "1:15",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 185,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "0E81D36E97F8F7A8F1AB3F37E45D2527202D",
+   "type": "동영상",
+   "title": "과천 4천 원 vs 서울시립 무료, 겨울방학 과학관 예약 규칙 정반대 겨울방학 실내 과학관 두 곳, 예약 규칙이 완전히 반대입니다! 과천은 어른 4천 원(16:30 발권 마감, 마지막 수요일 반값, 별바라기 온라인 1만 원), 서울시립은 전시 무료·무예약이지만 체험은",
+   "publicUrl": "https://clip.naver.com/@day_of_mylife/0E81D36E97F8F7A8F1AB3F37E45D2527202D",
+   "analysisUrl": "https://clipcreators.naver.com/GbQY_3KKpaIs_53F2bu-/analysis/clip/0E81D36E97F8F7A8F1AB3F37E45D2527202D",
+   "publishedAt": "2026-12-08",
+   "duration": "1:31",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 59,
+   "totalLikes": 0
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "1EA4A29514073667AFF36671EC6E8F9B804D",
+   "type": "동영상",
+   "title": "군산 겨울 당일치기 3시간 코스 (월요일 휴관 주의) 서울 출발 군산 겨울 당일치기, 기차보다 고속버스(약 3시간)가 동선 짜기 훨씬 편해요! 눈 쌓인 근대역사거리 산책 전 매주 월요일 박물관 휴관 꼭 체크하시고, 이성당 갓 구운 단팥빵·야채빵과 노을빛 경암동 철길마을",
+   "publicUrl": "https://clip.naver.com/@day_of_mylife/1EA4A29514073667AFF36671EC6E8F9B804D",
+   "analysisUrl": "https://clipcreators.naver.com/GbQY_3KKpaIs_53F2bu-/analysis/clip/1EA4A29514073667AFF36671EC6E8F9B804D",
+   "publishedAt": "2026-12-07",
+   "duration": "1:00",
+   "category": "[object Object]",
+   "status": "",
+   "totalViews": 45,
+   "totalLikes": 0
   }
  ],
  "clipPeriodMetrics": [
@@ -8352,6 +8934,1218 @@
    "views": 7,
    "uniqueViewers": null,
    "rank": 17,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "AAF4EF3ACCAE2142AFD6030AA7D787695371",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 88,
+   "uniqueViewers": null,
+   "rank": 1,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "579BA5F4600E9006338CACB9DC3074B7360C",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 85,
+   "uniqueViewers": null,
+   "rank": 2,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "A658F572594C6D660E5434ECF2CA537817A8",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 78,
+   "uniqueViewers": null,
+   "rank": 3,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "A40DDDDB4F07F86352A8E262B0318B3800EE",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 76,
+   "uniqueViewers": null,
+   "rank": 4,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "F268D5339C320E0D98D54EC60FE8ECDABFA7",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 65,
+   "uniqueViewers": null,
+   "rank": 5,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "49C2CE0F1D0778579B39231E17F531B10E29",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 64,
+   "uniqueViewers": null,
+   "rank": 6,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "1072D6CA90F28E5D7585585B357349F26BBD",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 51,
+   "uniqueViewers": null,
+   "rank": 7,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "C46C4F969C0DB50DF7D263D2D416FFF39DAD",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 50,
+   "uniqueViewers": null,
+   "rank": 8,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "FFA19E851B51D9CDEEF158677DD1D34C1AA0",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 40,
+   "uniqueViewers": null,
+   "rank": 9,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "47974337AE9C4173B388D9DA3DC67EB9F2D6",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 28,
+   "uniqueViewers": null,
+   "rank": 10,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "402F5903E690031568A17E48F7778B839E76",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 19,
+   "uniqueViewers": null,
+   "rank": 11,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "A1573C51E0507DA3514EB915120ECAA4C9CF",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 18,
+   "uniqueViewers": null,
+   "rank": 12,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "3E18003F519204CA19068BCD56F24A4E0B38",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 17,
+   "uniqueViewers": null,
+   "rank": 13,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "30EAF710A31D45BEB165EAEEFB71A5BD30BF",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 15,
+   "uniqueViewers": null,
+   "rank": 14,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "76CFC1C9540D9F7C5484693FC12A4E395EB3",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 13,
+   "uniqueViewers": null,
+   "rank": 15,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "C77B6E0F08E92715F891637D5AFA2849738F",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 12,
+   "uniqueViewers": null,
+   "rank": 16,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "F837A289A25AE15E97D21ABDE6698C375FF1",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 12,
+   "uniqueViewers": null,
+   "rank": 17,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "9B490EED62A5E5DB4537185158158FA1F14E",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 8,
+   "uniqueViewers": null,
+   "rank": 18,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "2EF14B1553625AA30112E201CF17FAE48083",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 8,
+   "uniqueViewers": null,
+   "rank": 19,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "in2man",
+   "clipId": "65EC990BB2BDDFB95DE99D1861E270E5DCAD",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 8,
+   "uniqueViewers": null,
+   "rank": 20,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "B7D2E0A3C8CF2758A2469B09557FB349DE0B",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 38,
+   "uniqueViewers": null,
+   "rank": 1,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "48579F9580C989E14410B915120ECAA4C9CF",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 27,
+   "uniqueViewers": null,
+   "rank": 2,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "BA7D7E076C471D6A78440FC3B833223888E9",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 24,
+   "uniqueViewers": null,
+   "rank": 3,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "016C089D09D50A898D5390517F46C3AFDEC1",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 21,
+   "uniqueViewers": null,
+   "rank": 4,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "9FF8793D5C381954F8E9C2262953FCCA04AD",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 20,
+   "uniqueViewers": null,
+   "rank": 5,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "47BACC8607CDCB12E09464BAEDD96BED6A22",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 20,
+   "uniqueViewers": null,
+   "rank": 6,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "0857814E12E2D32E7B62B915120ECAA4C9CF",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 18,
+   "uniqueViewers": null,
+   "rank": 7,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "55B3CB66CB9E0E85D9C60E798E7B382BB0E8",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 15,
+   "uniqueViewers": null,
+   "rank": 8,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "6DBD8648356C7C484D2189E8A81F47963A63",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 15,
+   "uniqueViewers": null,
+   "rank": 9,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "9AE6F5020FE52E736709343B1734C0A7D68A",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 13,
+   "uniqueViewers": null,
+   "rank": 10,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "818BA8AB46ECD2817A8400D26FDC49F157F5",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 12,
+   "uniqueViewers": null,
+   "rank": 11,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "89DF9B1B508C8F86CC269B5051667AA86F18",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 11,
+   "uniqueViewers": null,
+   "rank": 12,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "DF674668951D3DFBBD2F92F3F72172592656",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 10,
+   "uniqueViewers": null,
+   "rank": 13,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "B14DE18F349EBC1EFFF824DC4351A3D98262",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 10,
+   "uniqueViewers": null,
+   "rank": 14,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "B55FFA9B25622CFAE43CA331E085A0127C04",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 10,
+   "uniqueViewers": null,
+   "rank": 15,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "A8C9CCCFD1267EC13E224AAAC45AA20D9C99",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 6,
+   "uniqueViewers": null,
+   "rank": 16,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "53A54C22321DB457E34A1EF465B30833B890",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 5,
+   "uniqueViewers": null,
+   "rank": 17,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "0A2206F51441443B9455E8F098C6513ACF08",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 4,
+   "uniqueViewers": null,
+   "rank": 18,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "9924842318F098825182880AE4DB2F78ED65",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 4,
+   "uniqueViewers": null,
+   "rank": 19,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "bbinvest_",
+   "clipId": "65F821F6A63E4BE30B67C2262953FCCA04AD",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 4,
+   "uniqueViewers": null,
+   "rank": 20,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "C85792334D0CDABF6EA3B915120ECAA4C9CF",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 90,
+   "uniqueViewers": null,
+   "rank": 1,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "E2DAE9019C00A099F912998B60B2C16EC343",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 89,
+   "uniqueViewers": null,
+   "rank": 2,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "55CC217E8CCB834D0D5E141B435665847E88",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 83,
+   "uniqueViewers": null,
+   "rank": 3,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "5DFC8F4238C060F6F45B56C6A3282113CD28",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 62,
+   "uniqueViewers": null,
+   "rank": 4,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "9F68E694CB1B5104615E3CA56F088A8C12A7",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 42,
+   "uniqueViewers": null,
+   "rank": 5,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "6473606C09466ADB2C6BBFE3D96F64F57891",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 31,
+   "uniqueViewers": null,
+   "rank": 6,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "5002FD20D73A57B0815857AA820458275CD7",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 27,
+   "uniqueViewers": null,
+   "rank": 7,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "F5F4B10CEC4A78C4421961F1A68EA5FF5366",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 21,
+   "uniqueViewers": null,
+   "rank": 8,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "9FD8543194A05FF1B4E6D96732A009E527A9",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 18,
+   "uniqueViewers": null,
+   "rank": 9,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "E0F537E93571F54ACCF78880C6DFA2B1982A",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 17,
+   "uniqueViewers": null,
+   "rank": 10,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "4FCB707373C95B0C94307BD2BCA70FDC093B",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 16,
+   "uniqueViewers": null,
+   "rank": 11,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "5AF7854A9058E5CF0040062E833F97B7DA2E",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 16,
+   "uniqueViewers": null,
+   "rank": 12,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "E24E85B5223A0336258F285572F2E8ADBC70",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 14,
+   "uniqueViewers": null,
+   "rank": 13,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "C1A9418A346F970F0142BA6B3D1A47100729",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 14,
+   "uniqueViewers": null,
+   "rank": 14,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "834CD3BC0341A0F4CFEB16FD0D3610605689",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 12,
+   "uniqueViewers": null,
+   "rank": 15,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "638C39CC7EF5D54E80F404CC676647DAE467",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 11,
+   "uniqueViewers": null,
+   "rank": 16,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "2F507DA4D5E4E31AA2CC94A078FC7B95103A",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 10,
+   "uniqueViewers": null,
+   "rank": 17,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "8ED0EAB39ED2363F3FAE539917A6A68D3809",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 10,
+   "uniqueViewers": null,
+   "rank": 18,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "1AAB8441CD011916A33F6D7487856BB14276",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 9,
+   "uniqueViewers": null,
+   "rank": 19,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "thenwasright",
+   "clipId": "67E1E755019702C0B2F3B55948D80A723EEF",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 8,
+   "uniqueViewers": null,
+   "rank": 20,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "E25FAAAD9D11EE155E271B5E853D1DBC077F",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 83,
+   "uniqueViewers": null,
+   "rank": 1,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "078C3AAAF77C0E7F36EE04CC676647DAE467",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 15,
+   "uniqueViewers": null,
+   "rank": 2,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "3E48EAD7D535CCFEA96884D1B63409BE592A",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 8,
+   "uniqueViewers": null,
+   "rank": 3,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "180261BFDE13D340F8E257AA820458275CD7",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 7,
+   "uniqueViewers": null,
+   "rank": 4,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "18B26C3DDA36AAA9DE704942ABB4CE7E0336",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 3,
+   "uniqueViewers": null,
+   "rank": 5,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "D1516769E5394D615EA067E14EA5F5776C90",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 3,
+   "uniqueViewers": null,
+   "rank": 6,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "6DDA90F6AF148CB3C3B9F94ECE45A4CCF71F",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 2,
+   "uniqueViewers": null,
+   "rank": 7,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "leejian-",
+   "clipId": "F419FB5A91D2334B8286F9D37289474B4F81",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 1,
+   "uniqueViewers": null,
+   "rank": 8,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "915B5897E7B45E73D4F557707F7CE007402B",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 50,
+   "uniqueViewers": null,
+   "rank": 1,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "5A15186E7D4B4A92DA0952A0EA1074CFB900",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 34,
+   "uniqueViewers": null,
+   "rank": 2,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "510F3E8C6A054CB7E0A46B07F725244EF16D",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 23,
+   "uniqueViewers": null,
+   "rank": 3,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "0914F305277FA853731FF6988EC5520FDEB5",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 23,
+   "uniqueViewers": null,
+   "rank": 4,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "54C1682BAE0FD392E45D3E18CECAAE499F65",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 18,
+   "uniqueViewers": null,
+   "rank": 5,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "ED58059EA2432C80D8A12E3D02F810B11111",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 15,
+   "uniqueViewers": null,
+   "rank": 6,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "7061FB483E2D0625CAD2B21FA7062EFA1C02",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 12,
+   "uniqueViewers": null,
+   "rank": 7,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "50F433081A0AC87AC3C7804D50E0563D5223",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 8,
+   "uniqueViewers": null,
+   "rank": 8,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "42233B1FC08D98A2FCA95D241B37B14007B5",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 7,
+   "uniqueViewers": null,
+   "rank": 9,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "D9AEA93D55D9640A68250BE27D9CB43938FC",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 6,
+   "uniqueViewers": null,
+   "rank": 10,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "46165E44FD9780FFBA27C10964006B52B35C",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 6,
+   "uniqueViewers": null,
+   "rank": 11,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "21F777B577BFCC588152062E833F97B7DA2E",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 1,
+   "uniqueViewers": null,
+   "rank": 12,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "scentfin",
+   "clipId": "56D7E3645B8333D0A6FCE02F448C29271F60",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 1,
+   "uniqueViewers": null,
+   "rank": 13,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "D01242D4D44DEC0E754F76BE1F7411BE3F3B",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 440,
+   "uniqueViewers": null,
+   "rank": 1,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "0A4CF079AFF4FBD6F4D83B48CD97FC21BF39",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 282,
+   "uniqueViewers": null,
+   "rank": 2,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "A3974365FDFF1DC53A12D9DA3DC67EB9F2D6",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 171,
+   "uniqueViewers": null,
+   "rank": 3,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "E442652CCD625A29AFA2D82A2A7D0EF2AF7C",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 160,
+   "uniqueViewers": null,
+   "rank": 4,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "25860DDF32868A7DD698E300A9B7110B6DD1",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 136,
+   "uniqueViewers": null,
+   "rank": 5,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "68B025DCE9FF576257C36B7D52998EE2CAB1",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 115,
+   "uniqueViewers": null,
+   "rank": 6,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "CC035F43E526C75B4A1817D6CB9A33EB0552",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 56,
+   "uniqueViewers": null,
+   "rank": 7,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "0E81D36E97F8F7A8F1AB3F37E45D2527202D",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 54,
+   "uniqueViewers": null,
+   "rank": 8,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "1EA4A29514073667AFF36671EC6E8F9B804D",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 40,
+   "uniqueViewers": null,
+   "rank": 9,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "D631F1001625A501C23A51C2BC97B561A10C",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 39,
+   "uniqueViewers": null,
+   "rank": 10,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "FC85194A1523C27DD0209C7C5F97885BFB1D",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 11,
+   "uniqueViewers": null,
+   "rank": 11,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "28FCB714E2741DF8C87156C6A3282113CD28",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 7,
+   "uniqueViewers": null,
+   "rank": 12,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "6FA1C26FAF8D4DE2F4C32F0D47ED6C563A19",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 7,
+   "uniqueViewers": null,
+   "rank": 13,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "8E9EF323E45C08B7F7B7B4264BA06B551CF2",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 4,
+   "uniqueViewers": null,
+   "rank": 14,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "116226B179CC5FFC045540F656150C5CDDDD",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 3,
+   "uniqueViewers": null,
+   "rank": 15,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "1E7F1EEFFEA7C5B9481F65B65B63FC02169B",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 3,
+   "uniqueViewers": null,
+   "rank": 16,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "CB094EF2359D66B06E099578829A1448A813",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 2,
+   "uniqueViewers": null,
+   "rank": 17,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "40DB79F1FF36A5E69721675B389FA5C322ED",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 1,
+   "uniqueViewers": null,
+   "rank": 18,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "ED1F0A99A7E0B2D3CC9F1AEC7FC67DCED3E8",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 1,
+   "uniqueViewers": null,
+   "rank": 19,
+   "source": "동영상 분석 인기 순위"
+  },
+  {
+   "collectedDate": "2026-12-11",
+   "profile": "day_of_mylife",
+   "clipId": "64ACB7CD8A1068659B549FBAC37C07F8CBB8",
+   "type": "동영상",
+   "periodStart": "2026-12-04",
+   "periodEnd": "2026-12-10",
+   "views": 1,
+   "uniqueViewers": null,
+   "rank": 20,
    "source": "동영상 분석 인기 순위"
   }
  ]
