@@ -13,6 +13,8 @@ await db.exec(`insert into production_private.members(user_id,role) values ('${m
 insert into radar_meeting_private.topic_riri_member(user_id) values ('${riri}');
 create or replace function radar_meeting_private.slot_now() returns timestamp language sql stable set search_path='' as $$ select current_setting('test.clock')::timestamp $$;
 set test.clock='2026-12-07 06:15';`);
+const keyring='00000000-0000-4000-a000-000000000004';
+await db.exec(`insert into auth.users values ('${keyring}'); insert into production_private.members(user_id,role) values ('${keyring}','keyring');`);
 const role=async (id,name='authenticated')=>db.exec(`reset role; set test.uid='${id??''}'; set role ${name}`);
 const call=(name,args=[])=>db.query('select public.'+name+'('+args.map((_,i)=>'$'+(i+1)).join(',')+') as v',args).then(x=>x.rows[0].v);
 const list=(date='2026-12-07')=>call('radar_topic_list',[date]);
@@ -28,11 +30,18 @@ const splitAcl=()=>db.query("select proacl::text from pg_proc where oid='radar_m
 const oldSplitAcl=await splitAcl();
 await db.exec(readFileSync('supabase/migrations/20261219_radar_direct_and_vote_permanent.sql','utf8'));
 assert.deepEqual(await splitAcl(),oldSplitAcl);
+await db.exec(readFileSync('supabase/migrations/20261220_radar_day_keyring.sql','utf8'));
 date='2026-12-12';
 await db.exec("set test.clock='2026-12-11 17:00'");
 await role(riri);
 const find=(blog,slot)=>list(date).then(d=>d.slots.find(s=>s.blog_id===blog&&s.slot===slot));
 assert.equal((await find('within718',2)).mode,'direct');
+assert.equal((await list('2026-12-11')).slots.find(s=>s.blog_id==='day_of_mylife').owner,'gemini');
+assert.equal((await find('day_of_mylife',2)).owner,'keyring');
+await role(keyring);
+await write('layout','day_of_mylife',2,{direction:'방문 전에 가는 시간 결정'});
+await assert.rejects(write('layout','within718',2,{direction:'not owner'}),/owner/);
+await role(riri);
 assert.equal((await find('within718',1)).mode,'vote');
 await assert.rejects(write('layout','within718',1,{direction:'생활 속 공간 문제'}),/owner/);
 await role(muse);
@@ -51,6 +60,10 @@ for(const future of ['2026-12-19','2027-01-07','2027-12-12']){
 await db.exec("set test.clock='2026-12-12 06:15'");
 await assert.rejects(write('layout','within718',2,{direction:'too late'}),/전날/);
 await assert.rejects(write('propose','within718',1,proposal('no votes here')),/직접 선정/);
+await role(keyring);
+assert.ok(Number(await write('direct','day_of_mylife',2,proposal('Day actual direct pick')))>0);
+await assert.rejects(write('direct','within718',1,proposal('Not mine')),/owner/);
+await role(muse);
 const direct=Number(await write('direct','within718',1,proposal('Draft direct')));
 assert.equal(Number(await write('direct','within718',1,proposal('Final direct'))),direct);
 await assert.rejects(write('propose','within718',2,proposal('Final direct')),/duplicate topic/);
