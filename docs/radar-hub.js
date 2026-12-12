@@ -40,7 +40,8 @@
         { id: "rad-home", label: "홈판 분석", kind: "rad", radtab: "home" },
         { id: "rad-stats", label: "블로그 내부 통계", kind: "rad", radtab: "stats" },
         { id: "rad-rank", label: "검색 순위", kind: "rad", radtab: "rank" },
-        { id: "rad-benchmark", label: "경쟁 블로그", kind: "rad", radtab: "benchmark" }
+        { id: "rad-benchmark", label: "경쟁 블로그", kind: "rad", radtab: "benchmark" },
+        { id: "rad-bench-channels", label: "🏆 벤치마킹 채널", kind: "bench" }
       ]
     },
     {
@@ -81,8 +82,8 @@
       .hubsub button[aria-selected="true"]{background:rgba(96,165,250,.15);border-color:var(--accent);color:var(--tx)}
       .hub-ext{margin-left:auto;font-size:11.5px;color:var(--tx3);white-space:nowrap;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
       .hub-ext:hover{color:var(--accent);border-color:var(--accent)}
-      #hub-prod-pane,#hub-digest-pane,#hub-vote-pane{margin-bottom:18px}
-      #hub-prod-frame{width:100%;min-height:680px;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:block}
+      #hub-prod-pane,#hub-digest-pane,#hub-vote-pane,#hub-bench-pane{margin-bottom:18px}
+      #hub-prod-frame,#hub-bench-frame{width:100%;min-height:760px;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:block}
       .hub-vote-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
       .hub-vote-card input,.hub-vote-card textarea,.hub-vote-card select{width:100%;box-sizing:border-box;margin:5px 0 10px;padding:9px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);color:var(--tx);font:inherit}
       .hub-vote-card label{display:block;font-weight:600;font-size:13px;margin-top:6px}
@@ -124,15 +125,21 @@
     votePane.id = "hub-vote-pane";
     votePane.hidden = true;
 
+    const benchPane = document.createElement("section");
+    benchPane.id = "hub-bench-pane";
+    benchPane.hidden = true;
+
     radnav.parentNode.insertBefore(hubNav, radnav);
     radnav.parentNode.insertBefore(hubSub, radnav);
     radextra.parentNode.insertBefore(prodPane, radextra);
     radextra.parentNode.insertBefore(digestPane, radextra);
     radextra.parentNode.insertBefore(votePane, radextra);
+    radextra.parentNode.insertBefore(benchPane, radextra);
 
     let activeGroup = "home";
     let activeSub = "overview";
     let prodFrame = null;
+    let benchFrame = null;
     let prodLoaded = false;
     let pendingProdTab = null;
 
@@ -211,6 +218,8 @@
       ).join("");
       if (activeGroup === "production" || activeGroup === "video") {
         subHtml += '<a class="hub-ext" href="./production/secure.html" target="_blank" rel="noopener">제작관리 새창 ↗</a>';
+      } else if (activeSub === "rad-bench-channels") {
+        subHtml += '<a class="hub-ext" href="./benchmark-channels.html" target="_blank" rel="noopener">벤치마킹 새창 ↗</a>';
       }
       hubSub.innerHTML = subHtml;
     }
@@ -219,6 +228,7 @@
       prodPane.hidden = true;
       digestPane.hidden = true;
       votePane.hidden = true;
+      benchPane.hidden = true;
     }
 
     function activateSub(groupId, subId) {
@@ -254,6 +264,17 @@
         app.hidden = true;
         votePane.hidden = false;
         mountVotePane();
+      } else if (sub.kind === "bench") {
+        radextra.hidden = true;
+        app.hidden = true;
+        benchPane.hidden = false;
+        if (!benchFrame) {
+          benchFrame = document.createElement("iframe");
+          benchFrame.id = "hub-bench-frame";
+          benchFrame.title = "경쟁 채널 벤치마킹";
+          benchFrame.src = "./benchmark-channels.html";
+          benchPane.appendChild(benchFrame);
+        }
       }
     }
 
