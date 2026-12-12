@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const names={bbinvest_:'BB','leejian-':'LKJ',within718:'WITH',day_of_mylife:'DAY',ckjin86:'CK',in2man:'IN2MAN'};
-const roles={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',riri:'리리',admin:'운영자'};
+const roles={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',riri:'리리',admin:'운영자'};
 const editorial={
  bbinvest_: ['기업 분석: 기업 한 곳의 공시나 사업 변화가 실적·현금흐름·가치에 어떤 영향을 주는지. 공시 요약이나 증시 일정은 제외합니다.', '한겹: 시장·산업·정책의 전제나 통념을 숫자와 반례로 검증해, 언제 맞고 언제 틀리는지 제안하세요.'],
  within718: ['생활 해결: 집에서 겪는 불편을 지금 있는 것으로 해결.', '실용 인테리어: 같은 공간·조건에서 배치나 소품 하나만 바꿔 비교. 적합한 후보가 없으면 생활 해결로 대체하거나 공석 사유를 남깁니다.'],
