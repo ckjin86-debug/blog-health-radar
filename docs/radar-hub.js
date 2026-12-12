@@ -27,7 +27,7 @@
       label: "⚡ 키워드·투표",
       defaultSub: "kw-vote",
       subs: [
-        { id: "kw-vote", label: "🗳️ 주제 선정·투표 (주제1 직접 · 주제2 공동)", kind: "vote" },
+        { id: "kw-vote", label: "🗳️ 주제 선정·투표 (직접 1편 · 공동 1편)", kind: "vote" },
         { id: "kw-search", label: "⚡ 키워드 검색", kind: "rad", radtab: "keyword" }
       ]
     },
@@ -163,7 +163,7 @@
       if (!window.RadarAuth || !window.RadarAuth.hasSession()) {
         votePane.innerHTML =
           '<div class="hub-vote-card">' +
-          '<h3>🗳️ 주제 선정·투표 (주제1 직접 선정 · 주제2 공동 투표)</h3>' +
+          '<h3>🗳️ 주제 선정·투표 (전담자 직접 선정 1편 · 공동 투표 1편)</h3>' +
           '<p class="radmuted">V4 계정으로 한 번만 로그인하면 주제 투표 · 제작 배정 · AI 소통실이 모두 자동 연결됩니다.</p>' +
           '<form id="hub-vote-login" style="max-width:400px">' +
           '<label>이메일<input type="email" id="hv-email" required autocomplete="username" placeholder="등록 이메일"></label>' +
