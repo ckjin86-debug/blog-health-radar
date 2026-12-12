@@ -300,6 +300,7 @@
     <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="benchmark">경쟁 블로그</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="review">콘텐츠 리뷰</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="ideas">AI 개선 회의실</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="radextra" data-radtab="keyword">⚡ 키워드 검색</button>
   </nav>
   <section id="radextra" class="radpane" hidden aria-live="polite"></section>
   <div id="app">
@@ -1481,6 +1482,7 @@
   function refresh(){
     if(tab==="health")return;
     if(tab==="ideas"&&root.querySelector("#radar-meeting-host"))return;
+    if(tab==="keyword"&&root.querySelector("#radar-keyword-host"))return;
     const mountedReview=root.querySelector("#radar-content-review-host");
     if(tab==="review"&&mountedReview){
       const c=reviewCandidates(), listing=root.querySelector("#rad-review-candidates"), html=reviewCandidateTable(c);
@@ -1489,9 +1491,10 @@
       window.RadarContentReview?.sync(mountedReview,c);
       return;
     }
-    root.innerHTML=tab==="overview"?overviewView():tab==="home"?homeView():tab==="stats"?statsView():tab==="clips"?clipView():tab==="rank"?rankActual():tab==="benchmark"?benchmarkView():tab==="ideas"?ideaView():reviewView();
+    root.innerHTML=tab==="overview"?overviewView():tab==="home"?homeView():tab==="stats"?statsView():tab==="clips"?clipView():tab==="rank"?rankActual():tab==="benchmark"?benchmarkView():tab==="ideas"?ideaView():tab==="keyword"?'<div id="radar-keyword-host"></div>':reviewView();
     if(tab==="review")window.RadarContentReview?.mount(root.querySelector("#radar-content-review-host"),reviewCandidates());
     if(tab==="ideas"&&window.RadarMeeting)window.RadarMeeting.mount(root.querySelector("#radar-meeting-host"));
+    if(tab==="keyword"&&window.RadarKeywordSearch)window.RadarKeywordSearch.mount(root.querySelector("#radar-keyword-host"));
     if(tab==="overview"&&window.RadarTopicVote)window.RadarTopicVote.mountSummary(root.querySelector("#radar-topic-today-summary"));
   }
   function openTab(next){
@@ -1563,5 +1566,6 @@
 <script src="./radar-style-examples.js?v=20261208-feedback-4"></script>
 <script src="./radar-meeting.js?v=20261208-style-examples"></script>
 <script src="./radar-content-review.js?v=20261207-1"></script>
+<script src="./radar-keyword-search.js?v=20261212-1"></script>
 </body>
 </html>
