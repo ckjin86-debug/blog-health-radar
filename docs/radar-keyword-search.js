@@ -514,7 +514,8 @@
           throw new Error(data.error || ("서버 응답 오류 (" + resp.status + ")"));
         }
         if (Array.isArray(data.errors) && data.errors.length) {
-          state.error = data.errors.join(" / ");
+          const visibleErrors = data.errors.filter(msg => !String(msg).startsWith("DataLab 401"));
+          if (visibleErrors.length) state.error = visibleErrors.join(" / ");
         }
         if (!data.ad && !data.blog) {
           state.result = null;
