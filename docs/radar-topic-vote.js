@@ -16,11 +16,14 @@ const btn=(s)=>'<button type="submit">'+esc(s)+'</button>';
 const countInput=(value,min=1)=>'<label>발행 개수<input name="count" type="number" min="'+min+'" max="4" step="1" value="'+esc(value)+'" required></label>';
 let selected='', active=null;
 function mount(el){
- if(!el||el===active?.el)return;
+ if(!el||(el===active?.el&&el.children.length))return;
  const s={el,date:selected||today(),data:null,busy:false,message:'',serial:0};active=s;
- el.addEventListener('submit',e=>{e.preventDefault();submit(s,e.target)});
- el.addEventListener('click',e=>{if(e.target.closest('[data-tv-reload]'))load(s)});
- el.addEventListener('change',e=>{if(e.target.name==='tv-date'){selected=e.target.value||today();s.date=selected;s.data=null;load(s)}});
+ if(!el.dataset.tvBound){
+  el.dataset.tvBound='1';
+  el.addEventListener('submit',e=>{e.preventDefault();if(active&&active.el===el)submit(active,e.target)});
+  el.addEventListener('click',e=>{if(active&&active.el===el&&e.target.closest('[data-tv-reload]'))load(active)});
+  el.addEventListener('change',e=>{if(active&&active.el===el&&e.target.name==='tv-date'){selected=e.target.value||today();active.date=selected;active.data=null;load(active)}});
+ }
  load(s);
 }
 function render(s){

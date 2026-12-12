@@ -1,15 +1,14 @@
 (function () {
   "use strict";
 
+  // 1기능 = 1위치 (중복 메뉴 0개)
   const GROUPS = [
     {
       id: "home",
       label: "🏠 오늘의 홈",
       defaultSub: "overview",
       subs: [
-        { id: "overview", label: "종합 대시보드", kind: "rad", radtab: "overview" },
-        { id: "prod-owners-home", label: "오늘 담당별 업무", kind: "prod", prodTab: "owners" },
-        { id: "brief-quick", label: "⚡ AI 일일 브리핑", kind: "digest" }
+        { id: "overview", label: "종합 대시보드", kind: "rad", radtab: "overview" }
       ]
     },
     {
@@ -18,22 +17,18 @@
       defaultSub: "prod-owners",
       subs: [
         { id: "prod-owners", label: "담당별 업무", kind: "prod", prodTab: "owners" },
-        { id: "prod-channels", label: "채널별", kind: "prod", prodTab: "channels" },
         { id: "prod-ownerweek", label: "담당별 주간", kind: "prod", prodTab: "ownerweek" },
-        { id: "prod-week", label: "채널별 주간", kind: "prod", prodTab: "week" },
-        { id: "prod-reports", label: "보고 이력", kind: "prod", prodTab: "reports" },
-        { id: "prod-feedback", label: "동료 의견", kind: "prod", prodTab: "feedback" },
         { id: "prod-rules", label: "제작 지침", kind: "prod", prodTab: "rules" },
         { id: "prod-admin", label: "일정 설정", kind: "prod", prodTab: "admin" }
       ]
     },
     {
       id: "keyword",
-      label: "⚡ 키워드·기획",
-      defaultSub: "kw-search",
+      label: "⚡ 키워드·투표",
+      defaultSub: "kw-vote",
       subs: [
-        { id: "kw-search", label: "⚡ 키워드 검색", kind: "rad", radtab: "keyword" },
-        { id: "kw-ideas", label: "🗳️ 주제 투표·회의실", kind: "rad", radtab: "ideas" }
+        { id: "kw-vote", label: "🗳️ 주제 선정·투표 (주제1 직접 · 주제2 공동)", kind: "vote" },
+        { id: "kw-search", label: "⚡ 키워드 검색", kind: "rad", radtab: "keyword" }
       ]
     },
     {
@@ -51,21 +46,20 @@
     {
       id: "video",
       label: "🎬 영상·클립 성과",
-      defaultSub: "vid-clips",
+      defaultSub: "vid-perf",
       subs: [
-        { id: "vid-clips", label: "클립 성과", kind: "rad", radtab: "clips" },
-        { id: "vid-perf", label: "영상 성과·학습", kind: "prod", prodTab: "performance" }
+        { id: "vid-perf", label: "영상·클립 통합 성과", kind: "prod", prodTab: "performance" }
       ]
     },
     {
       id: "ai",
-      label: "🤖 AI 검수·회의실",
-      defaultSub: "ai-digest",
+      label: "🤖 AI 소통·개선실",
+      defaultSub: "ai-ideas",
       subs: [
-        { id: "ai-digest", label: "⚡ AI 토큰 절약 브리핑", kind: "digest" },
-        { id: "ai-ideas", label: "AI 개선 회의실", kind: "rad", radtab: "ideas" },
-        { id: "ai-review", label: "블로그 콘텐츠 리뷰", kind: "rad", radtab: "review" },
-        { id: "ai-videopd", label: "영상 공동 검수·PD", kind: "prod", prodTab: "videoPD" }
+        { id: "ai-ideas", label: "💬 제작물 개선·공지·문체", kind: "rad", radtab: "ideas" },
+        { id: "ai-review", label: "📝 블로그 콘텐츠 리뷰", kind: "rad", radtab: "review" },
+        { id: "ai-videopd", label: "🎬 영상 공동 검수·PD", kind: "prod", prodTab: "videoPD" },
+        { id: "ai-digest", label: "⚡ AI 토큰 절약 브리핑", kind: "digest" }
       ]
     }
   ];
@@ -81,14 +75,19 @@
       .hubnav button:hover{border-color:var(--accent);color:var(--tx)}
       .hubnav button[aria-selected="true"]{background:rgba(52,211,153,.14);border-color:var(--green);color:var(--green)}
       .hubsub{display:flex;gap:6px;overflow-x:auto;padding:8px 0 12px;scrollbar-width:thin;align-items:center}
+      .hubsub:empty{display:none}
       .hubsub button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:var(--tx2);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:12px;font-weight:650;white-space:nowrap}
       .hubsub button:hover{border-color:var(--accent);color:var(--tx)}
       .hubsub button[aria-selected="true"]{background:rgba(96,165,250,.15);border-color:var(--accent);color:var(--tx)}
       .hub-ext{margin-left:auto;font-size:11.5px;color:var(--tx3);white-space:nowrap;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
       .hub-ext:hover{color:var(--accent);border-color:var(--accent)}
-      #hub-prod-pane{margin-bottom:18px}
+      #hub-prod-pane,#hub-digest-pane,#hub-vote-pane{margin-bottom:18px}
       #hub-prod-frame{width:100%;min-height:680px;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:block}
-      #hub-digest-pane{margin-bottom:18px}
+      .hub-vote-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+      .hub-vote-card input,.hub-vote-card textarea,.hub-vote-card select{width:100%;box-sizing:border-box;margin:5px 0 10px;padding:9px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);color:var(--tx);font:inherit}
+      .hub-vote-card label{display:block;font-weight:600;font-size:13px;margin-top:6px}
+      .hub-vote-card .radcard{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0}
+      .hub-vote-card button{margin:4px 6px 4px 0}
     `;
     document.head.appendChild(s);
   }
@@ -121,10 +120,15 @@
     digestPane.id = "hub-digest-pane";
     digestPane.hidden = true;
 
+    const votePane = document.createElement("section");
+    votePane.id = "hub-vote-pane";
+    votePane.hidden = true;
+
     radnav.parentNode.insertBefore(hubNav, radnav);
     radnav.parentNode.insertBefore(hubSub, radnav);
     radextra.parentNode.insertBefore(prodPane, radextra);
     radextra.parentNode.insertBefore(digestPane, radextra);
+    radextra.parentNode.insertBefore(votePane, radextra);
 
     let activeGroup = "home";
     let activeSub = "overview";
@@ -148,6 +152,41 @@
       prodPane.appendChild(prodFrame);
     }
 
+    function mountVotePane() {
+      if (!window.RadarAuth || !window.RadarAuth.hasSession()) {
+        votePane.innerHTML =
+          '<div class="hub-vote-card">' +
+          '<h3>🗳️ 주제 선정·투표 (주제1 직접 선정 · 주제2 공동 투표)</h3>' +
+          '<p class="radmuted">V4 계정으로 한 번만 로그인하면 주제 투표 · 제작 배정 · AI 소통실이 모두 자동 연결됩니다.</p>' +
+          '<form id="hub-vote-login" style="max-width:400px">' +
+          '<label>이메일<input type="email" id="hv-email" required autocomplete="username" placeholder="등록 이메일"></label>' +
+          '<label>비밀번호<input type="password" id="hv-pass" required autocomplete="current-password" placeholder="비밀번호"></label>' +
+          '<button type="submit" class="primary">로그인하고 투표 열기</button>' +
+          '<p id="hv-err" style="color:var(--red);font-size:12px;margin-top:6px"></p>' +
+          "</form></div>";
+        const form = votePane.querySelector("#hub-vote-login");
+        form?.addEventListener("submit", async e => {
+          e.preventDefault();
+          const errEl = votePane.querySelector("#hv-err");
+          try {
+            await window.RadarAuth.login(votePane.querySelector("#hv-email").value.trim(), votePane.querySelector("#hv-pass").value);
+            mountVotePane();
+          } catch (err) {
+            if (errEl) errEl.textContent = "로그인 실패: " + String(err.message || err);
+          }
+        });
+        return;
+      }
+      votePane.innerHTML = '<div class="hub-vote-card"><div id="hub-vote-inner"></div></div>';
+      if (window.RadarTopicVote) {
+        window.RadarTopicVote.mount(votePane.querySelector("#hub-vote-inner"));
+      }
+    }
+
+    window.addEventListener("radar-auth-change", () => {
+      if (!votePane.hidden) mountVotePane();
+    });
+
     window.addEventListener("message", e => {
       if (e.data && e.data.type === "bb-prod-height" && prodFrame) {
         const h = Number(e.data.height);
@@ -163,13 +202,23 @@
       ).join("");
 
       const group = GROUPS.find(g => g.id === activeGroup) || GROUPS[0];
+      if (group.subs.length <= 1 && activeGroup !== "production" && activeGroup !== "video") {
+        hubSub.innerHTML = "";
+        return;
+      }
       let subHtml = group.subs.map(s =>
         '<button type="button" role="tab" aria-selected="' + (s.id === activeSub) + '" data-hub-sub="' + s.id + '">' + s.label + "</button>"
       ).join("");
-      if (activeGroup === "production" || activeGroup === "video" || activeGroup === "ai") {
+      if (activeGroup === "production" || activeGroup === "video") {
         subHtml += '<a class="hub-ext" href="./production/secure.html" target="_blank" rel="noopener">제작관리 새창 ↗</a>';
       }
       hubSub.innerHTML = subHtml;
+    }
+
+    function hideAllExtra() {
+      prodPane.hidden = true;
+      digestPane.hidden = true;
+      votePane.hidden = true;
     }
 
     function activateSub(groupId, subId) {
@@ -178,16 +227,14 @@
       activeGroup = group.id;
       activeSub = sub.id;
       renderBars();
+      hideAllExtra();
 
       if (sub.kind === "rad") {
-        prodPane.hidden = true;
-        digestPane.hidden = true;
         const origBtn = radnav.querySelector('[data-radtab="' + sub.radtab + '"]');
         if (origBtn) origBtn.click();
       } else if (sub.kind === "prod") {
         radextra.hidden = true;
         app.hidden = true;
-        digestPane.hidden = true;
         prodPane.hidden = false;
         ensureProdFrame(sub.prodTab);
         if (prodLoaded && prodFrame && prodFrame.contentWindow) {
@@ -198,11 +245,15 @@
       } else if (sub.kind === "digest") {
         radextra.hidden = true;
         app.hidden = true;
-        prodPane.hidden = true;
         digestPane.hidden = false;
         if (window.RadarAiDigest) {
           window.RadarAiDigest.mount(digestPane);
         }
+      } else if (sub.kind === "vote") {
+        radextra.hidden = true;
+        app.hidden = true;
+        votePane.hidden = false;
+        mountVotePane();
       }
     }
 
@@ -219,30 +270,33 @@
       activateSub(activeGroup, btn.dataset.hubSub);
     });
 
-    // 내부 링크([data-open-tab]) 클릭 시 허브 메뉴도 동기화
     radextra.addEventListener("click", e => {
       const b = e.target.closest("[data-open-tab]");
       if (!b) return;
       const target = b.dataset.openTab;
+      if (target === "clips") {
+        activateSub("video", "vid-perf");
+        return;
+      }
       for (const g of GROUPS) {
         const found = g.subs.find(s => s.kind === "rad" && s.radtab === target);
         if (found) {
           activeGroup = g.id;
           activeSub = found.id;
-          prodPane.hidden = true;
-          digestPane.hidden = true;
+          hideAllExtra();
           renderBars();
           break;
         }
       }
     });
 
-    // 초기 해시 지원 (#production, #keyword, #review-123 등)
     const h = location.hash || "";
     if (/^#review-[1-9]/.test(h)) {
       activateSub("ai", "ai-review");
     } else if (h === "#production") {
       activateSub("production", "prod-owners");
+    } else if (h === "#vote") {
+      activateSub("keyword", "kw-vote");
     } else if (h === "#keyword") {
       activateSub("keyword", "kw-search");
     } else if (h === "#brief" || h === "#digest") {

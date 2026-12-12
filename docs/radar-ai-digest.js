@@ -129,12 +129,28 @@
     };
   }
 
-  function formatFullBriefText(d, includeCompactRule) {
+  function formatFullBriefText(d, includeCompactRule, notices, styles) {
     const lines = [
       `[BB DAILY AI DIGEST · ${d.date}]`,
       `요약: 전체 ${d.summary.totalBlogs}채널 | 🚨이상치 ${d.summary.alertCount} | 🟡주의 ${d.summary.warningCount} | 🟢정상 ${d.summary.normalCount}(자동 스킵) | 홈판노출 ${d.summary.myHomeHitCount}건`,
       ""
     ];
+    if (Array.isArray(notices) && notices.length) {
+      lines.push("## 📢 운영자 필수 공지 (최신 " + notices.length + "건)");
+      notices.forEach(n => {
+        const bodyOneLine = String(n.body || "").replace(/\s+/g, " ").trim().slice(0, 120);
+        lines.push(`- ${n.title}${bodyOneLine ? " : " + bodyOneLine : ""}`);
+      });
+      lines.push("");
+    }
+    if (Array.isArray(styles) && styles.length) {
+      lines.push("## ✍️ 문체 · 구성 피드백 지침 (최신 " + styles.length + "건)");
+      styles.forEach(st => {
+        const fb = String(st.feedback || "").replace(/\s+/g, " ").trim().slice(0, 130);
+        if (fb) lines.push(`- [${st.blog_id || "공통"}] ${st.title || "피드백"}: ${fb}`);
+      });
+      lines.push("");
+    }
     if (d.alerts.length) {
       lines.push("## 🚨 즉시 점검 (누락/중단)");
       d.alerts.forEach(a => lines.push(`- ${a.name} [${a.status}] 오늘 ${a.todayPosts}/${a.target}편 · 누락 ${a.missingCount}건`));
@@ -213,11 +229,21 @@
     injectStyles();
     host.innerHTML = '<div class="dig-card"><p class="radmuted">대형 JSON 데이터를 0토큰 규칙 필터로 압축 중…</p></div>';
 
-    const [h, home, clips, bench] = await Promise.all([
+    const [h, home, clips, bench, liveAuth] = await Promise.all([
       fetchJsonSafe("./data.json"),
       fetchJsonSafe("./home-panel.json"),
       fetchJsonSafe("./clip-stats.json"),
-      fetchJsonSafe("./benchmark.json")
+      fetchJsonSafe("./benchmark.json"),
+      (async () => {
+        if (!window.RadarAuth || !window.RadarAuth.hasSession()) return { notices: [], styles: [], authed: false };
+        const [att, sty] = await Promise.all([
+          window.RadarAuth.request("radar_meeting_attention", {}).catch(() => null),
+          window.RadarAuth.request("radar_style_list", { p_before: null }).catch(() => null)
+        ]);
+        const notices = Array.isArray(att?.notices) ? att.notices.slice(0, 5) : [];
+        const styles = Array.isArray(sty?.examples) ? sty.examples.slice(0, 5) : [];
+        return { notices, styles, authed: true };
+      })()
     ]);
 
     const rawBytes = h.bytes + home.bytes + clips.bytes + bench.bytes;
@@ -225,7 +251,7 @@
     let includeRule = true;
 
     function render() {
-      const fullText = formatFullBriefText(digest, includeRule);
+      const fullText = formatFullBriefText(digest, includeRule, liveAuth.notices, liveAuth.styles);
       const anomalyText = formatAnomalyOnlyText(digest);
       const compBytes = new Blob([fullText]).size;
       const savedPct = rawBytes > 0 ? Math.max(0, (1 - compBytes / rawBytes) * 100).toFixed(1) : "99.0";
@@ -235,10 +261,10 @@
         <div class="dig-wrap">
           <section class="dig-card">
             <h3>
-              <span>⚡ AI 토큰 절약 통합 브리핑 (0토큰 사전 필터링)</span>
+              <span>⚡ AI 토큰 절약 통합 브리핑 (공지 · 문체 · 이상치 자동 통합)</span>
               <span class="dig-badge">원본 대비 ${savedPct}% 압축 · 약 ${estTokens.toLocaleString("ko-KR")} 토큰</span>
             </h3>
-            <p class="radmuted">뮤즈 · 피클 · Gemini · GPT가 대형 JSON(${(rawBytes / 1024).toFixed(0)}KB)을 매번 중복으로 읽지 않도록, <b>이상치·누락(하위)과 상위 10% 성공 패턴만</b> 추출한 공용 1장 브리핑입니다.</p>
+            <p class="radmuted">운영자 공지(${liveAuth.notices.length}건) · 문체 피드백(${liveAuth.styles.length}건)과 <b>이상치·상위 10% 성공 패턴만</b> 1장에 자동 압축했습니다.${liveAuth.authed ? "" : " (제작·배정 또는 소통실에 로그인하면 최신 공지·문체 지침도 자동 포함됩니다.)"}</p>
             <div class="dig-kpis">
               <div class="dig-kpi"><span>원본 데이터 크기</span><strong>${(rawBytes / 1024).toFixed(0)} KB</strong><small>data + home + clip + bench</small></div>
               <div class="dig-kpi"><span>압축 브리핑 크기</span><strong style="color:var(--green)">${(compBytes / 1024).toFixed(1)} KB</strong><small>약 ${estTokens.toLocaleString("ko-KR")} 토큰</small></div>
