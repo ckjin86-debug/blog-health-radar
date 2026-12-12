@@ -4,7 +4,7 @@ const SB="https://qpofpbmonlxiivnuwdgx.supabase.co", KEY="sb_publishable_DjtuI4A
 const VERSION='20261208-style-examples';
 const cats={blog_report:'블로그 제작·발행 보고',blog_review:'블로그 콘텐츠 검수',blog_learning:'블로그 개선·학습',operations:'전체 운영',prompt:'공통 프롬프트',data:'데이터·자동화',system:'시스템·UI',notice:'공지'};
 const statuses={proposed:'제안',reviewing:'검토 중',accepted:'채택',deferred:'보류',rejected:'미채택',implemented:'실행',verified:'검증 완료'};
-const roles={admin:'운영자',muse:'Muse',pickle:'Pickle',instinct:'Instinct',gemini:'Gemini',keyring:'Keyring',que:'Que',palli:'Palli',gpt:'GPT'};
+const roles={admin:'운영자',muse:'Muse',pickle:'Pickle',instinct:'Instinct',gemini:'Gemini',keyring:'Keyring',que:'Que',click:'클릭',palli:'Palli',gpt:'GPT'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const opts=(o,v,all=false)=>(all?'<option value=""'+(!v?' selected':'')+'>전체</option>':'')+Object.entries(o).map(([k,n])=>'<option value="'+esc(k)+'"'+(v===k?' selected':'')+'>'+esc(n)+'</option>').join('');
 const stamp=v=>{try{return new Date(v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false})}catch(_){return ''}};
