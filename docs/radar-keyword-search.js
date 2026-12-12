@@ -3,6 +3,7 @@
 
   const STORAGE_CREDS = "bb_radar_kw_creds_v1";
   const STORAGE_SAVED = "bb_radar_kw_saved_v1";
+  const DEFAULT_PROXY_URL = "https://bb-keyword-proxy.ckjin86.workers.dev";
 
   const CATEGORIES = [
     { key: "REALTIME", label: "🔥 실시간 종합", seeds: ["환율", "미국증시", "한국은행 금리", "연말정산", "청약홈", "코스피", "국민연금", "엔비디아", "디딤돌대출", "넷플릭스추천", "독감예방접종", "난방비절약", "아이폰16", "물가상승"] },
@@ -38,9 +39,12 @@
 
   function loadCreds() {
     try {
-      return Object.assign({ proxyUrl: "", adKey: "", adSecret: "", customerId: "", hubId: "", hubSecret: "" }, JSON.parse(localStorage.getItem(STORAGE_CREDS) || "{}"));
+      const saved = JSON.parse(localStorage.getItem(STORAGE_CREDS) || "{}");
+      const merged = Object.assign({ proxyUrl: DEFAULT_PROXY_URL, adKey: "", adSecret: "", customerId: "", hubId: "", hubSecret: "" }, saved);
+      if (!merged.proxyUrl) merged.proxyUrl = DEFAULT_PROXY_URL;
+      return merged;
     } catch (_) {
-      return { proxyUrl: "", adKey: "", adSecret: "", customerId: "", hubId: "", hubSecret: "" };
+      return { proxyUrl: DEFAULT_PROXY_URL, adKey: "", adSecret: "", customerId: "", hubId: "", hubSecret: "" };
     }
   }
 
@@ -296,7 +300,8 @@
     function render() {
       const creds = loadCreds();
       const saved = loadSaved();
-      const hasProxy = Boolean(creds.proxyUrl && (creds.adKey || creds.hubId));
+      const hasProxy = Boolean(creds.proxyUrl);
+      const hasLocalKeys = Boolean(creds.adKey || creds.hubId);
       const kw = state.keyword.trim();
       const encKw = encodeURIComponent(kw || "인테리어");
       const isSaved = kw && saved.some(x => x.keyword.toLowerCase() === kw.toLowerCase());
@@ -306,9 +311,9 @@
       // 1. 검색 카드
       html += '<section class="kw-card">';
       html += '<h3><span>⚡ 키워드 검색 · 분석</span><span style="display:flex;gap:6px;align-items:center">';
-      html += hasProxy
+      html += hasLocalKeys
         ? '<span class="kw-badge">API 연동됨</span>'
-        : '<span style="font-size:11px;color:var(--tx3)">바로가기 모드 (API 선택연동)</span>';
+        : '<span class="kw-badge" style="background:rgba(96,165,250,.14);color:var(--accent)">프록시 연결됨</span>';
       html += '<button type="button" data-kw-toggle-settings>' + (state.showSettings ? "설정 닫기" : "⚙️ API 설정") + "</button>";
       html += "</span></h3>";
 
@@ -486,22 +491,39 @@
       const existing = loadSaved().find(x => x.keyword.toLowerCase() === kw.toLowerCase());
       if (existing && !state.memo) state.memo = existing.memo || "";
 
-      if (!creds.proxyUrl || (!creds.adKey && !creds.hubId)) {
-        state.result = null;
-        render();
-        return;
-      }
-
+      const proxy = (creds.proxyUrl || DEFAULT_PROXY_URL).replace(/\/+$/, "");
       state.loading = true;
       render();
       try {
-        const [ad, blog, trend] = await Promise.all([
-          fetchSearchAd(kw, creds).catch(e => { state.error += "검색광고: " + e.message + " "; return null; }),
-          fetchNaverBlog(kw, creds).catch(e => { state.error += "블로그: " + e.message + " "; return null; }),
-          fetchTrend90d(kw, creds).catch(() => null)
-        ]);
-        state.result = { keyword: kw, ad, blog, trend };
+        const resp = await fetch(proxy + "/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            keyword: kw,
+            creds: {
+              adKey: creds.adKey || "",
+              adSecret: creds.adSecret || "",
+              customerId: creds.customerId || "",
+              hubId: creds.hubId || "",
+              hubSecret: creds.hubSecret || ""
+            }
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || ("서버 응답 오류 (" + resp.status + ")"));
+        }
+        if (Array.isArray(data.errors) && data.errors.length) {
+          state.error = data.errors.join(" / ");
+        }
+        if (!data.ad && !data.blog) {
+          state.result = null;
+          if (!state.error) state.error = "네이버 API 키가 아직 설정되지 않았습니다. [⚙️ API 설정]에 키를 입력해 주세요.";
+        } else {
+          state.result = { keyword: kw, ad: data.ad || null, blog: data.blog || null, trend: data.trend || null };
+        }
       } catch (e) {
+        state.result = null;
         state.error = String(e.message || e);
       } finally {
         state.loading = false;
