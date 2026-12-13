@@ -36,6 +36,20 @@ UA = (
 )
 
 NAVER_SEARCH = "https://search.naver.com/search.naver?where=blog&sort=0&query={q}"
+# 모바일 블로그 탭 — PC 결과에 없는 노출을 잡기 위한 보조 서피스
+NAVER_MOBILE_SEARCH = "https://m.search.naver.com/search.naver?ssc=tab.m_blog.all&sm=mtb_jum&query={q}"
+
+# 서피스별 검색 주소·레퍼러·UA (모바일 탭은 모바일 UA로 요청한다)
+SEARCH_URLS = {"pc": NAVER_SEARCH, "mobile": NAVER_MOBILE_SEARCH}
+SEARCH_REFERERS = {"pc": "https://www.naver.com/", "mobile": "https://m.naver.com/"}
+SEARCH_UAS = {
+    "pc": UA,
+    "mobile": (
+        "Mozilla/5.0 (Linux; Android 14; SM-F741N) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+    ),
+}
+MOBILE_QUERY_LIMIT = 4  # 모바일은 후보 질의를 앞 4개까지만 재확인한다
 
 # 네이버가 자동화 요청을 막았을 때 나오는 신호
 BLOCK_MARKERS = (
@@ -43,6 +57,8 @@ BLOCK_MARKERS = (
     "비정상적인 접근",
     "일시적으로 제한",
     "접속이 차단",
+    "이용이 제한되었습니다",
+    "검색 서비스 이용이 제한",
     "Access Denied",
     "captcha",
 )
@@ -55,12 +71,14 @@ def log(msg: str) -> None:
 # ---------------------------------------------------------------- HTTP
 
 
-def fetch(url: str, referer: str | None = None, tries: int = 3, timeout: int = 30) -> tuple[int, str]:
+def fetch(
+    url: str, referer: str | None = None, tries: int = 3, timeout: int = 30, ua: str | None = None
+) -> tuple[int, str]:
     """URL을 읽어 (status, body) 를 돌려준다. 네트워크 오류는 재시도한다."""
     last_err: Exception | None = None
     for attempt in range(1, tries + 1):
         headers = {
-            "User-Agent": UA,
+            "User-Agent": ua or UA,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.6,en;q=0.5",
             "Accept-Encoding": "gzip, deflate",
@@ -79,7 +97,11 @@ def fetch(url: str, referer: str | None = None, tries: int = 3, timeout: int = 3
         except urllib.error.HTTPError as err:  # 4xx/5xx
             body = ""
             try:
-                body = err.read().decode("utf-8", "replace")
+                raw_err = err.read()
+                # 차단 페이지도 gzip으로 오는 경우가 있어 풀어서 읽는다(차단 문구 판별용).
+                if raw_err[:2] == b"\x1f\x8b":
+                    raw_err = gzip.GzipFile(fileobj=io.BytesIO(raw_err)).read()
+                body = raw_err.decode("utf-8", "replace")
             except Exception:
                 pass
             if err.code in (429, 500, 502, 503, 504) and attempt < tries:
@@ -150,7 +172,18 @@ def read_rss(url: str, referer: str | None = None) -> tuple[str, list[dict]]:
         published = parse_rfc822(pub) if pub else None
         if not link and guid.startswith("http"):
             link = guid
-        items.append({"title": title, "url": link, "guid": guid, "published": published})
+        summary = strip_tags(item.findtext("description") or "")[:600]
+        tags = [t.strip() for t in (item.findtext("tag") or "").split(",") if t.strip()]
+        items.append(
+            {
+                "title": title,
+                "url": link,
+                "guid": guid,
+                "published": published,
+                "summary": summary,
+                "tags": tags,
+            }
+        )
     return feed_title, items
 
 
@@ -234,67 +267,206 @@ def annotate_reported(posts: list[dict], reported: dict, now: datetime) -> None:
 
 # ---------------------------------------------------------------- 노출 확인
 
+SEPARATOR_RE = re.compile(r"[—–~|｜]")
+STOPWORD_TOKENS = {
+    "vs", "ml", "cm", "mm", "kg", "km", "g", "l", "ai", "ok", "http", "https",
+    "www", "com", "kr", "co", "the", "and", "for", "with", "of", "in",
+}
 
-def query_variants(title: str) -> list[str]:
+
+def normalize_title(text: str) -> str:
+    """제목 장식 기호를 정리한다. 가운뎃점(·)은 단어 구분이므로 공백으로 바꾼다
+    ('원룸·투룸' → '원룸 투룸'). 따옴표는 질의에서 빼고, 공백을 하나로 합친다."""
+    t = re.sub(r"[·ㆍ•⋅]", " ", text or "")
+    t = re.sub(r"[\"'“”‘’]", "", t)
+    t = re.sub(r"\s+", " ", t)
+    return t.strip(" ,.\t")
+
+
+def title_head(text: str) -> str:
+    """`—`·`–`·`~` 같은 장식 구분자 뒤 설명을 떼어 낸 머리말."""
+    return SEPARATOR_RE.split(normalize_title(text))[0].strip(" ,.\t")
+
+
+def proper_nouns(text: str) -> list[str]:
+    """본문 요약·제목에서 브랜드·모델명처럼 고유명사로 쓸 수 있는 영문·숫자 토큰을 뽑는다."""
+    found: list[str] = []
+    for pattern in (r"[A-Za-z][A-Za-z0-9&/+.\-]{1,}", r"\d+[A-Za-z][A-Za-z0-9./\-]*"):
+        for match in re.finditer(pattern, text or ""):
+            token = match.group(0).strip(".-/&")
+            low = token.lower()
+            if len(token) < 2 or low in STOPWORD_TOKENS:
+                continue
+            if token not in found:
+                found.append(token)
+    return found
+
+
+def query_variants(title: str, summary: str = "", tags: list[str] | None = None) -> list[str]:
     """검색어 후보. 긴 제목은 그대로 넣으면 결과 상위에 안 나오는 경우가 많아
-    앞부분 키워드로 한 번 더 확인한다(글번호로 대조하므로 오탐 위험은 낮다)."""
-    t = re.sub(r"\s+", " ", (title or "").strip())
-    if not t:
+    앞부분 키워드로 한 번 더 확인한다(글번호로 대조하므로 오탐 위험은 낮다).
+
+    예전에는 `·`·`,` 앞을 잘라 첫 마디만 썼는데, `원룸·투룸 현관 방풍, …`가
+    `원룸`(2글자)으로 잘려 엉뚱한 결과만 뒤지게 됐다. 지금은
+    `·`를 공백으로 바꾼 머리말 → 첫 문장 → 앞 4·3·2단어 → 쉼표 앞 구절 →
+    본문 태그·고유명사 조합 순서로 넣는다."""
+    full = normalize_title(title)
+    head = title_head(title)
+    if not head:
         return []
-    cands = [t]
-    first = re.split(r"[,·\|]", t)[0].strip()
-    if first and first != t:
-        cands.append(first)
-    words = [w for w in re.split(r"\s+", re.sub(r"[\"'“”?!:;]", "", first)) if w]
-    for n in (3, 2):
-        if len(words) > n:
-            q = " ".join(words[:n])
-            if q not in cands:
-                cands.append(q)
-    return cands[:3]
+
+    cands: list[str] = []
+
+    def add(query: str) -> None:
+        q = re.sub(r"[\"'“”‘’]", "", re.sub(r"\s+", " ", query or "")).strip(" ,.\t")
+        if len(q) < 2 or q in cands:
+            return
+        cands.append(q)
+
+    add(head)
+    first_sentence = re.split(r"[.?!]", head)[0]
+    add(first_sentence)
+    head_words = head.split()
+    for n in (4, 3, 2):
+        if len(head_words) >= n:
+            add(" ".join(head_words[:n]))
+    add(first_sentence.split(",")[0])
+
+    # 본문 요약·제목의 고유명사(브랜드·모델명)를 머리말 두 단어와 조합한다.
+    head_lower = [w.lower() for w in head_words]
+    names = [n for n in proper_nouns(f"{full} {summary}") if n.lower() not in head_lower]
+    if names and head_words:
+        add(f"{' '.join(head_words[:2])} {names[0]}")
+        if re.search(r"\d", names[0]):
+            add(names[0])
+
+    tag_list = [re.sub(r"\s+", "", str(tag)) for tag in (tags or []) if str(tag).strip()]
+    if tag_list:
+        # 본문에서 직접 단 키워드 — 검색 질의로 그대로 성립하는 경우가 많다.
+        add(tag_list[0])
+        if len(tag_list) >= 2:
+            add(f"{tag_list[0]} {tag_list[1]}")
+
+    add(full)
+    return cands[:8]
 
 
-def search_naver_exposure(blog_id: str, post: dict) -> str:
-    """'ok' | 'missing' | 'unknown' — 네이버 블로그 검색 결과에 글 번호가 있는지."""
-    log_no = post["log_no"]
-    queries = query_variants(post["title"])
-    if not log_no or not queries:
-        return "unknown"
-
-    # 글 번호가 이 블로그의 글 주소 형태로 등장하면 노출된 것으로 본다.
+def has_post(body: str, blog_id: str, log_no: str) -> bool:
+    """검색 결과 HTML에 이 블로그·글 번호가 들어 있는지."""
     needles = (
         f"{blog_id}/{log_no}",
         f"logNo={log_no}",
         f"logNo%3D{log_no}",
         f"logNo%3d{log_no}",
     )
+    if any(needle in body for needle in needles):
+        return True
+    # 블로그 아이디가 URL 인코딩된 형태(하이픈 없음 등)도 확인
+    encoded_id = urllib.parse.quote(blog_id, safe="")
+    return encoded_id != blog_id and f"{encoded_id}%2F{log_no}" in body
+
+
+def search_surface(
+    surface: str,
+    blog_id: str,
+    log_no: str,
+    queries: list[str],
+    delay: tuple[float, float],
+    block_log: dict | None = None,
+) -> tuple[str, str]:
+    """한 서피스(pc·mobile)에서 글 번호를 찾는다 → ('ok'|'missing'|'unknown', 맞은 질의)."""
+    url_template = SEARCH_URLS[surface]
     saw_block = False
     for query in queries:
-        url = NAVER_SEARCH.format(q=urllib.parse.quote(query))
+        url = url_template.format(q=urllib.parse.quote(query))
         try:
-            status, body = fetch(url, referer="https://www.naver.com/")
+            status, body = fetch(url, referer=SEARCH_REFERERS[surface], ua=SEARCH_UAS[surface])
         except Exception as err:
-            log(f"    · 검색 요청 실패({blog_id}): {err}")
+            if block_log is not None and not block_log.get(surface):
+                log(f"    · {surface} 검색 요청 실패({blog_id}): {err}")
+                block_log[surface] = True
             saw_block = True
             continue
         if looks_blocked(status, body):
-            log(f"    · 검색 차단 의심({blog_id}): HTTP {status}")
+            if block_log is not None and not block_log.get(surface):
+                log(f"    · {surface} 검색 차단 의심({blog_id}): HTTP {status}")
+                block_log[surface] = True
             saw_block = True
             continue
-        if any(n in body for n in needles):
-            post["matched_query"] = query
-            return "ok"
-        # 블로그 아이디가 URL 인코딩된 형태(하이픈 없음 등)도 확인
-        encoded_id = urllib.parse.quote(blog_id, safe="")
-        if encoded_id != blog_id and f"{encoded_id}%2F{log_no}" in body:
-            post["matched_query"] = query
-            return "ok"
-        time.sleep(random.uniform(0.5, 0.8))
-
-    return "unknown" if saw_block else "missing"
+        if has_post(body, blog_id, log_no):
+            return "ok", query
+        time.sleep(random.uniform(*delay))
+    return ("unknown" if saw_block else "missing"), ""
 
 
-# ---------------------------------------------------------------- 판정
+def exposure_result(pc_state: str, mobile_state: str) -> tuple[str, str]:
+    """PC·모바일 서피스 결과를 (state, exposure_surface)로 합친다.
+    한 곳이라도 블로그 탭 노출이 확인되면 ok. exposure_surface로 어느 서피스였는지 남진다.
+    미노출(missing)은 기준 서피스인 PC 검색이 응답했을 때만 내린다(PC가 막혔으면 unknown)."""
+    if pc_state == "ok" and mobile_state == "ok":
+        return "ok", "pc+mobile"
+    if pc_state == "ok":
+        return "ok", "pc_only"
+    if mobile_state == "ok":
+        return "ok", "mobile_only"
+    if pc_state == "missing":
+        return "missing", "missing"
+    return "unknown", "unknown"
+
+
+def search_naver_exposure(
+    blog_id: str,
+    post: dict,
+    delay: tuple[float, float] = (0.5, 0.8),
+    do_mobile: bool = True,
+    block_log: dict | None = None,
+) -> None:
+    """PC 블로그 탭을 먼저 보고, 못 찾았을 때만 모바일 블로그 탭을 재확인한다.
+    결과를 post 에 state·pc_state·mobile_state·exposure_surface 로 적는다."""
+    log_no = post["log_no"]
+    queries = query_variants(post["title"], post.get("summary", ""), post.get("tags"))
+    if not log_no or not queries:
+        post.update(
+            state="unknown", exposed=None, pc_state="unknown",
+            mobile_state="unknown", mobile_checked=False, exposure_surface="unknown",
+        )
+        return
+
+    pc_state, pc_query = search_surface("pc", blog_id, log_no, queries, delay, block_log)
+    mobile_state, mobile_query = "unknown", ""
+    mobile_checked = False
+    if pc_state != "ok" and do_mobile:
+        mobile_checked = True
+        mobile_state, mobile_query = search_surface(
+            "mobile", blog_id, log_no, queries[:MOBILE_QUERY_LIMIT], delay, block_log
+        )
+
+    state, surface = exposure_result(pc_state, mobile_state)
+    post["state"] = state
+    post["exposed"] = {"ok": True, "missing": False}.get(state)
+    post["pc_state"] = pc_state
+    post["mobile_state"] = mobile_state
+    post["mobile_checked"] = mobile_checked
+    post["exposure_surface"] = surface
+    if state == "ok":
+        post["matched_surface"] = "pc" if pc_state == "ok" else "mobile"
+        post["matched_query"] = pc_query if pc_state == "ok" else mobile_query
+    else:
+        post["matched_surface"] = None
+        post["matched_query"] = None
+
+
+def surface_note(missing_posts: list[dict]) -> str:
+    """미노출 글의 서피스 확인 범위를 짧게 붙인다(PC만 봤는지, 모바일까지 봤는지)."""
+    if not missing_posts:
+        return ""
+    unchecked = sum(1 for p in missing_posts if p.get("mobile_state") != "missing")
+    confirmed = len(missing_posts) - unchecked
+    if unchecked == 0:
+        return " (PC·모바일 모두)"
+    if confirmed:
+        return f" (PC 미노출·모바일 확인 불가 {unchecked}건)"
+    return " (PC 기준·모바일 확인 불가)"
 
 
 def status_of_channel(ch: dict, posts: list[dict], count_today: int, search_blocked: bool) -> tuple[str, str]:
@@ -307,12 +479,12 @@ def status_of_channel(ch: dict, posts: list[dict], count_today: int, search_bloc
         return "unknown", "네이버 검색 확인이 차단되어 노출 여부를 알 수 없음"
 
     if len(checked) >= 2 and len(missing) == len(checked):
-        return "red", f"최근 {len(checked)}건 전부 검색 미노출(통누락)"
+        return "red", f"최근 {len(checked)}건 전부 검색 미노출(통누락)" + surface_note(missing)
     if missing:
         extra = ""
         if len(missing) == 1 and len(checked) >= 5:
             extra = " — 1건은 일시적일 수 있어 다음 점검에서 재확인"
-        return "orange", f"최근 {len(checked)}건 중 {len(missing)}건 검색 미노출{extra}"
+        return "orange", f"최근 {len(checked)}건 중 {len(missing)}건 검색 미노출{surface_note(missing)}{extra}"
 
     if posts:
         days = posts[0]["age_hours"] / 24
@@ -327,7 +499,9 @@ def status_of_channel(ch: dict, posts: list[dict], count_today: int, search_bloc
         return "yellow", f"오늘 발행 {count_today}편으로 권장({quota})보다 적음"
 
     if all(p["state"] == "ok" for p in checked) and checked:
-        return "green", f"최근 {len(checked)}건 모두 검색 노출"
+        mobile_only = sum(1 for p in checked if p.get("exposure_surface") == "mobile_only")
+        suffix = f" (모바일에서만 확인 {mobile_only}건)" if mobile_only else ""
+        return "green", f"최근 {len(checked)}건 모두 검색 노출{suffix}"
     if ch.get("rest"):
         return "green", "휴재 채널 — 발행 없음이 정상"
     return "green", "이상 없음"
@@ -364,13 +538,24 @@ def load_previous(path: str) -> dict:
                 known[post["log_no"]] = {
                     "state": post["state"],
                     "exposed": post.get("exposed"),
+                    "exposure_surface": post.get("exposure_surface") or "unknown",
+                    "pc_state": post.get("pc_state") or "unknown",
+                    "mobile_state": post.get("mobile_state") or "unknown",
+                    "mobile_checked": bool(post.get("mobile_checked")),
+                    "matched_surface": post.get("matched_surface"),
+                    "matched_query": post.get("matched_query"),
                     "checked_at": prev.get("generated_at"),
                 }
     return known
 
 
 def collect_naver(
-    cfg: dict, now: datetime, do_search: bool, prev: dict | None = None, reported: dict | None = None
+    cfg: dict,
+    now: datetime,
+    do_search: bool,
+    prev: dict | None = None,
+    reported: dict | None = None,
+    do_mobile: bool = True,
 ) -> tuple[list[dict], dict]:
     limit = cfg.get("recent_limit", 10)
     pending_h = cfg.get("pending_hours", 24)
@@ -378,7 +563,15 @@ def collect_naver(
     delay = (search_cfg.get("min_delay_sec", 0.5), search_cfg.get("max_delay_sec", 0.8))
 
     channels = []
-    search_results = {"requested": 0, "ok": 0, "missing": 0, "unknown": 0}
+    search_results = {
+        "requested": 0,
+        "ok": 0,
+        "missing": 0,
+        "unknown": 0,
+        "pc": {"requested": 0, "ok": 0, "missing": 0, "unknown": 0},
+        "mobile": {"requested": 0, "ok": 0, "missing": 0, "unknown": 0},
+    }
+    block_log: dict = {"pc": False, "mobile": False}
 
     for ch in cfg["channels"]:
         blog_id = ch["id"]
@@ -421,6 +614,11 @@ def collect_naver(
                         "age_hours": age,
                         "state": "pending" if age < pending_h else "unknown",
                         "exposed": None,
+                        "exposure_surface": "unknown",
+                        "pc_state": "unknown",
+                        "mobile_state": "unknown",
+                        "summary": it.get("summary", ""),
+                        "tags": it.get("tags", []),
                     }
                 )
                 if it["published"].date() == now.date():
@@ -445,15 +643,19 @@ def collect_naver(
         entry["reported_waiting"] = sum(1 for p in entry["posts"] if p.get("reported_waiting"))
 
         # 24시간이 지난 글만 검색 노출을 확인한다(그 전 글은 ⏳).
+        # PC 블로그 탭에서 못 찾은 글만 모바일 블로그 탭까지 본다.
         if do_search:
             for post in entry["posts"]:
                 if post["state"] != "unknown":
                     continue
-                result = search_naver_exposure(blog_id, post)
-                post["state"] = result
-                post["exposed"] = {"ok": True, "missing": False}.get(result)
+                search_naver_exposure(blog_id, post, delay=delay, do_mobile=do_mobile, block_log=block_log)
                 search_results["requested"] += 1
-                search_results[result] += 1
+                search_results[post["state"]] += 1
+                search_results["pc"]["requested"] += 1
+                search_results["pc"][post.get("pc_state", "unknown")] += 1
+                if post.get("mobile_checked"):
+                    search_results["mobile"]["requested"] += 1
+                    search_results["mobile"][post.get("mobile_state", "unknown")] += 1
                 time.sleep(random.uniform(*delay))
 
         # 검색이 막혔을 때는 직전 점검의 판정을 그대로 이어 쓴다(순간 차단으로 상태가 흔들리지 않게).
@@ -463,16 +665,29 @@ def collect_naver(
                     carried = prev[post["log_no"]]
                     post["state"] = carried["state"]
                     post["exposed"] = carried["exposed"]
+                    post["exposure_surface"] = carried.get("exposure_surface") or "unknown"
+                    post["pc_state"] = carried.get("pc_state") or "unknown"
+                    post["mobile_state"] = carried.get("mobile_state") or "unknown"
+                    post["mobile_checked"] = bool(carried.get("mobile_checked"))
+                    post["matched_surface"] = carried.get("matched_surface")
+                    post["matched_query"] = carried.get("matched_query")
                     post["carried_over"] = True
                     post["checked_at"] = carried["checked_at"]
 
         checked = [p for p in entry["posts"] if p["state"] in ("ok", "missing")]
         missing = [p for p in checked if p["state"] == "missing"]
+        surfaces = {"pc+mobile": 0, "pc_only": 0, "mobile_only": 0, "missing": 0, "unknown": 0}
+        for post in checked:
+            surface = post.get("exposure_surface") or "unknown"
+            surfaces[surface] = surfaces.get(surface, 0) + 1
         entry["exposure"] = {
             "checked": len(checked),
             "exposed": len(checked) - len(missing),
             "missing": len(missing),
             "ratio": round((len(checked) - len(missing)) / len(checked), 3) if checked else None,
+            "surfaces": surfaces,
+            "mobile_attempted": sum(1 for p in checked if p.get("mobile_checked")),
+            "mobile_confirmed": sum(1 for p in checked if p.get("mobile_state") in ("ok", "missing")),
         }
         blocked = bool(entry["posts"]) and not checked and any(p["state"] == "unknown" for p in entry["posts"])
         entry["status"], entry["status_reason"] = status_of_channel(ch, entry["posts"], entry["count_today"], blocked)
@@ -608,6 +823,7 @@ def main() -> int:
     parser.add_argument("--config", default=os.path.join(here, "config", "blogs.json"))
     parser.add_argument("--out", default=os.path.join(here, "docs", "data.json"))
     parser.add_argument("--no-search", action="store_true", help="네이버 검색 노출 확인을 건너뛴다(빠른 점검용)")
+    parser.add_argument("--no-mobile", action="store_true", help="모바일 블로그 탭 확인을 건너뛴다(PC만 확인)")
     parser.add_argument("--only", default="", help="쉼표로 구분한 채널 id만 점검")
     parser.add_argument("--no-carry-over", action="store_true", help="차단 시 직전 판정을 이어 쓰지 않는다")
     parser.add_argument(
@@ -633,13 +849,24 @@ def main() -> int:
     if reported["items"]:
         log(f"■ 제보 이력 {len(reported['items'])}건 (최근 {reported['window_days']}일 제외 기준)")
     naver_channels, search_results = collect_naver(
-        cfg["naver"], now, do_search=not args.no_search, prev=prev, reported=reported
+        cfg["naver"],
+        now,
+        do_search=not args.no_search,
+        prev=prev,
+        reported=reported,
+        do_mobile=not args.no_mobile,
     )
     blogspot_channels = collect_blogspot(cfg["blogspot"], now)
 
     min_hours = cfg["naver"].get("report_min_hours", 48)
     report_candidates = build_report_candidates(naver_channels, min_hours, reported["window_days"])
     reported_recent = build_reported_recent(reported, naver_channels, now)
+
+    # 검색어 생성에만 쓰는 RSS 요약·태그는 대시보드 데이터에 남기지 않는다(파일 크기·본문 노출 최소화).
+    for ch in naver_channels:
+        for post in ch["posts"]:
+            post.pop("summary", None)
+            post.pop("tags", None)
 
     all_channels = naver_channels + blogspot_channels
     counts = {"green": 0, "yellow": 0, "orange": 0, "red": 0, "unknown": 0}
@@ -649,6 +876,10 @@ def main() -> int:
     search_blocked = False
     if not args.no_search and search_results["requested"] >= 5:
         search_blocked = search_results["unknown"] / search_results["requested"] > 0.5
+    mobile_blocked = bool(
+        search_results["mobile"]["requested"]
+        and search_results["mobile"]["unknown"] == search_results["mobile"]["requested"]
+    )
 
     data = {
         "schema": 1,
@@ -660,6 +891,7 @@ def main() -> int:
             "workflow_run": os.environ.get("GITHUB_RUN_ID", ""),
             "repo": os.environ.get("GITHUB_REPOSITORY", "ckjin86-debug/blog-health-radar"),
             "search_skipped": bool(args.no_search),
+            "mobile_skipped": bool(args.no_mobile),
         },
         "naver_search": {
             "enabled": not args.no_search,
@@ -668,12 +900,16 @@ def main() -> int:
             "missing": search_results["missing"],
             "unknown": search_results["unknown"],
             "blocked": search_blocked,
+            "mobile_enabled": not args.no_mobile,
+            "pc": search_results["pc"],
+            "mobile": {**search_results["mobile"], "blocked": mobile_blocked},
         },
         "rules": {
             "pending_hours": cfg["naver"].get("pending_hours", 24),
             "report_min_hours": min_hours,
             "report_max_items": 3,
             "report_window_days": reported["window_days"],
+            "mobile_check": not args.no_mobile,
         },
         "summary": {
             "channels_total": len(all_channels),
@@ -725,6 +961,9 @@ def write_step_summary(path: str, data: dict) -> None:
         f"- 오늘 발행: **{s['today_posts_total']}편** (네이버 {s['today_posts_naver']} · 블로그스팟 {s['today_posts_blogspot']})",
         f"- 상태: 정상 {s['green']} · 주의 {s['yellow']} · 부분누락 {s['orange']} · 통누락/중단 {s['red']} · 확인불가 {s['unknown']}",
         f"- 검색 확인: 요청 {data['naver_search']['requested']}건 / 노출 {data['naver_search']['exposed']} / 미노출 {data['naver_search']['missing']} / 실패 {data['naver_search']['unknown']}",
+        f"- 서피스: PC {data['naver_search']['pc']['requested']}건(노출 {data['naver_search']['pc']['ok']}) · "
+        f"모바일 {data['naver_search']['mobile']['requested']}건(노출 {data['naver_search']['mobile']['ok']}"
+        + (", 차단됨)" if data['naver_search']['mobile'].get('blocked') else ")"),
         f"- 48시간 초과 미노출(제보 후보): **{s['report_candidates']}건** (제보 후 대기 {s.get('reported_waiting', 0)}건은 제외)",
         "",
         "| 채널 | 상태 | 오늘/권장 | 최근 노출 | 비고 |",
