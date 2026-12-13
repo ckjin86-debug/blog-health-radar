@@ -31,7 +31,7 @@ const comparisonEditorial={
  'leejian-': ['인간관계·심리형: 구체적인 관계 장면이나 ‘~한 사람들의 특징 몇 가지’처럼 근거 있는 행동 패턴을 다룹니다. 책뿐 아니라 심리학 논문·학회 및 공신력 있는 기관 자료·출처가 확인되는 전문가 해설도 활용하세요. 특징마다 근거를 연결하고, 한 행동만으로 사람을 단정하지 않습니다.', fixedEditorial['leejian-'][1]],
  in2man: ['향수·위스키: 특정 제품 한 가지 후기 또는 제품명이 분명한 특정 제품 간 비교. 비교 기준과 독자 질문을 적으세요.', '시계·만년필 등 취향 아이템: 특정 제품 한 가지 후기 또는 제품명이 분명한 특정 제품 간 비교. 제품군 일반론이나 추천 목록은 제외합니다.']
 };
-const voterRoles=['instinct','pickle','muse','keyring','que','riri'];
+const voterRoles=['instinct','pickle','muse','keyring','que','riri','click'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(n,label)=>'<label>'+esc(label)+'<textarea name="'+n+'" rows="2" required maxlength="10000"></textarea></label>';
 const btn=x=>'<button type="submit">'+x+'</button>';
