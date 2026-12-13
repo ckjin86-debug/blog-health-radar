@@ -694,7 +694,7 @@
     var n = ch.count_today || 0;
     var quota = target + (max > target ? "~" + max : "") + "편";
     if(ch.rest || max <= 0){
-      return {n:n, quota:"0편", key:"stop", label:"발행 중단", note:(n ? n + "편 올라옴" : "0편 유지")};
+      return {n:n, quota:"0편", key:"stop", label:"계획상 중단", note:(n ? n + "편 올라옴" : "0편 유지")};
     }
     if(n > max) return {n:n, quota:quota, key:"over", label:"초과 주의", note:(n-max) + "편 초과"};
     if(n >= max) return {n:n, quota:quota, key:"done", label:"오늘 끝", note:""};
@@ -935,7 +935,7 @@
     nv.concat(bs).forEach(function(ch){ cnt[guideInfo(ch).key]++; });
     return '<section class="guide">' +
       '<div class="gh"><h2>📅 오늘의 블로그별 발행 가이드</h2>' +
-      '<span class="sum">여유 <b>' + cnt.free + '</b> · 오늘 끝 <b>' + cnt.done + '</b> · 발행 중단 <b>' + cnt.stop + '</b> · 초과 <b>' + cnt.over + '</b></span></div>' +
+      '<span class="sum">여유 <b>' + cnt.free + '</b> · 오늘 끝 <b>' + cnt.done + '</b> · 계획상 중단 <b>' + cnt.stop + '</b> · 초과 <b>' + cnt.over + '</b></span></div>' +
       '<div class="gsub">네이버 ' + nv.length + '곳</div>' +
       '<div class="grows">' + nv.map(guideRow).join("") + '</div>' +
       (bs.length ? '<div class="gsub">블로그스팟 ' + bs.length + '곳</div><div class="grows">' + bs.map(guideRow).join("") + '</div>' : '') +
@@ -1560,14 +1560,14 @@
   restoreKey();
 })();
 </script>
-<script src="./radar-topic-slots.js?v=20261213-hub"></script>
-<script src="./radar-topic-vote.js?v=20261213-hub"></script>
+<script src="./radar-topic-slots.js?v=20261213-replacement"></script>
+<script src="./radar-topic-vote.js?v=20261213-replacement"></script>
 <script src="./radar-learning.js?v=20261202-3"></script>
 <script src="./radar-style-examples.js?v=20261208-feedback-4"></script>
 <script src="./radar-meeting.js?v=20261213-3"></script>
 <script src="./radar-content-review.js?v=20261207-1"></script>
 <script src="./radar-keyword-search.js?v=20261212-3"></script>
-<script src="./radar-ai-digest.js?v=20261213-3"></script>
-<script src="./radar-hub.js?v=20261213-4"></script>
+<script src="./radar-ai-digest.js?v=20261213-replacement"></script>
+<script src="./radar-hub.js?v=20261213-replacement"></script>
 </body>
 </html>

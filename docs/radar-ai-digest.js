@@ -151,6 +151,7 @@
       });
       lines.push("");
     }
+    if (Array.isArray(styles) && !styles.length) lines.push('문체 피드백: 브리핑에 표시할 별도 운영자 의견 없음 · 원문·수정 예시는 문체 예시함에서 확인');
     if (d.alerts.length) {
       lines.push("## 🚨 즉시 점검 (누락/중단)");
       d.alerts.forEach(a => lines.push(`- ${a.name} [${a.status}] 오늘 ${a.todayPosts}/${a.target}편 · 누락 ${a.missingCount}건`));
@@ -191,6 +192,7 @@
       lines.push("현재 통누락·부분누락 이상치 없음. (AI 심층 검수 불필요 — 토큰 0 소비 권장)");
       return lines.join("\n");
     }
+    if (Array.isArray(styles) && !styles.length) lines.push('문체 피드백: 브리핑에 표시할 별도 운영자 의견 없음 · 원문·수정 예시는 문체 예시함에서 확인');
     if (d.alerts.length) {
       lines.push("이상치 채널:");
       d.alerts.forEach(a => lines.push(`- ${a.name} (${a.status}, 누락 ${a.missingCount}건, 발행 ${a.todayPosts}/${a.target})`));
@@ -241,7 +243,7 @@
           window.RadarAuth.request("radar_style_list", { p_before: null }).catch(() => null)
         ]);
         const notices = Array.isArray(att?.notices) ? att.notices.slice(0, 5) : [];
-        const styles = Array.isArray(sty?.examples) ? sty.examples.slice(0, 5) : [];
+        const styles = Array.isArray(sty?.examples) ? sty.examples.filter(st=>String(st.feedback || '').trim()).slice(0,5) : [];
         return { notices, styles, authed: true };
       })()
     ]);

@@ -51,9 +51,10 @@ function render(d,current){
   const b=s.blog_id, slot=s.slot??s.slot_no, owner=s.owner??s.producer_role, key=b+'|'+slot, ps=s.proposals||[];
   const direct=s.mode==='direct', common=s.mode==='vote', canDirect=s.can_direct || (s.can_direct==null&&(d.role===owner||(d.role==='instinct'&&owner==='gemini')));
   const label=(names[b]||b)+' '+slot+'편 · '+(roles[owner]||owner)+(direct?' · 전담자 직접 선정':common?' · 공동 투표':'');
-  const myProposal=ps.find(p=>p.mine||p.members?.some(m=>m.mine));
+  const own=p=>p.mine||p.members?.some(m=>m.mine);
+  const myProposal=ps.find(own);
   const myVote=ps.find(p=>p.vote_details?.some(v=>v.mine));
-  const options=ps.filter(p=>p!==myProposal);
+  const options=ps.filter(p=>!own(p));
   const chosen=s.result, draft=hub?.slots?.[key], decision=hub?.choices?.[key];
   const reasonArea=(fallback='')=>'<label>확정 사유<textarea name="'+esc(key+':reason')+'" rows="2" maxlength="10000">'+esc(decision?.reason||fallback)+'</textarea></label>';
   const hubOpt=draft&&!ps.length?'<option value="hub"'+(decision?.use_hub?' selected':'')+'>허브 보완(투표 없음): '+esc(draft.topic)+'</option>':'';
@@ -67,12 +68,19 @@ function render(d,current){
   }
   if(productReview&&b==='ckjin86')html+='<p class="radmuted">등록·투표·선정 공통: 단품 후기 대신 비슷한 제품을 같은 기준으로 비교해 누구에게 어느 쪽이 맞는지 제안하세요. 맞는 후보가 없으면 공석 사유를 남기세요.</p>';
   if(chosen)html+='<p><b>'+esc(chosen.topic??chosen.topics?.[0]??'공석')+'</b> · '+esc(chosen.ledger_id??'')+(chosen.method==='hub'?' · 허브 보완':'')+(chosen.reason?' · '+esc(chosen.reason):'')+'</p>';
+  if(d.phase==='finalized'){
+   const history=d.replacements?.[key]||[], latest=history[0];
+   const record=x=>esc(x.topic)+' · '+esc(x.approved_by)+' · '+esc(new Date(x.approved_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' KST · '+esc(x.reason);
+   if(latest)html+='<p><b>제작에 쓸 주제 · 운영자 승인 대체</b><br>'+record(latest)+'</p>'+
+    (history.length>1?'<details><summary>이전 대체 기록 '+(history.length-1)+'건</summary><ul>'+history.slice(1).map(x=>'<li>'+record(x)+'</li>').join('')+'</ul></details>':'');
+   if(d.role==='admin'&&!d.replacementError)html+='<details><summary>운영자 승인 대체 기록 추가</summary><form data-slot-action="replacement" data-blog="'+esc(b)+'" data-slot="'+esc(slot)+'"><p class="radmuted">기존 확정 결과와 투표는 그대로 보존합니다. 원장·예약과 대조한 뒤 기록하세요.</p><label>제작에 쓸 주제<input name="topic" required maxlength="300"></label><label>승인 사유·원장 근거<textarea name="reason" required maxlength="3000" rows="2"></textarea></label>'+btn('대체 기록 저장')+'</form></details>';
+  }
   if(hub&&!ps.length){
    html+='<details><summary>허브 공석 보완 · '+esc(label)+(draft?' · 임시저장됨':'')+'</summary><form data-slot-action="hub_slot" data-blog="'+esc(b)+'" data-slot="'+esc(slot)+'"><label>보완 주제 한 건<input name="topic" required maxlength="300" value="'+esc(draft?.topic||'')+'"></label>'+
     '<label>선정 이유<textarea name="reason" required maxlength="10000" rows="2">'+esc(draft?.reason||'')+'</textarea></label><label>원장·발행 예정 중복 확인 근거<textarea name="review" required maxlength="10000" rows="2">'+esc(draft?.review||'')+'</textarea></label>'+btn('보완안 임시저장')+'</form></details>';
   }
   if(!ps.length)html+='<p class="radmuted">'+(direct?'직접 선정 주제 미등록':'등록된 후보 없음')+'</p>';
-  else html+='<ul>'+ps.map(p=>'<li>'+esc(p.topic??p.topics?.[0])+(direct?' · 전담자 선정':' · '+esc(p.votes??0)+'표'+(p===myVote?' · 내 투표':''))+
+  else html+='<ul>'+ps.map(p=>'<li>'+esc(p.topic??p.topics?.[0])+(direct?' · 전담자 선정':' · '+esc(p.votes??0)+'표'+(p===myVote?' · 내 투표':'')+(own(p)?(p.mine?' · 본인 제안 · 투표 불가':' · 공동 제안 · 투표 불가'):''))+
     '<details><summary>제안 근거 및 투표 이유</summary>'+
     (p.members||[]).map(m=>'<p><b>'+esc(roles[m.role]||m.role)+'</b> · '+esc(m.reason)+'<br>이전 글 검토: '+esc(m.previous_review)+'</p>').join('')+
     (p.vote_details||[]).map(v=>'<p>'+esc(roles[v.role]||v.role)+' · '+esc(v.reason)+'</p>').join('')+'</details></li>').join('')+'</ul>';

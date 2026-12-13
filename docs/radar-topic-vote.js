@@ -1,7 +1,7 @@
 /* Topic voting panel. Uses existing RadarAuth; no local quota overrides or credentials. */
 (()=>{
 'use strict';
-const VERSION='20261205-slots', names={day_of_mylife:'DAY',in2man:'IN2MAN',bbinvest_:'BB',ckjin86:'CK',within718:'WITH', 'leejian-':'LKJ'};
+const names={day_of_mylife:'DAY',in2man:'IN2MAN',bbinvest_:'BB',ckjin86:'CK',within718:'WITH', 'leejian-':'LKJ'};
 const roles={pickle:'피클',instinct:'인스팅트',keyring:'키링',que:'큐',muse:'뮤즈',riri:'리리',admin:'운영자'};
 const phases={scheduled:'시작 전',registration:'제안 등록 중',registration_closed:'제안 마감',voting:'투표 중',voting_closed:'투표 마감',awaiting_finalization:'확정 대기',finalized:'확정 완료'};
 const participants=['pickle','instinct','keyring','que','muse','riri'];
@@ -26,10 +26,11 @@ function mount(el){
  }
  load(s);
 }
+function nextDate(date){const x=new Date(date+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+1);return x.toISOString().slice(0,10);}
 function render(s){
  if(!s.el.isConnected||active!==s)return;
  const d=s.data, can=d&&participants.includes(d.role), admin=d?.role==='admin', editor=admin||d?.role==='instinct', current=s.date===today();
- let html='<h3>주제 투표 · '+VERSION+'</h3><p class="radmuted">매일 KST 06:00–07:00 제안 · 08:00–08:50 투표 · 09:00 확정. 네이버 6개 블로그 전날 글 확인 후 데이터 근거를 등록하세요. 블로그스팟 제외.</p><label>세션 날짜<input type="date" name="tv-date" value="'+esc(s.date)+'"></label><button type="button" data-tv-reload>투표 현황 새로고침</button><p role="status" class="radmuted">'+esc(s.message)+'</p>';
+ let html='<h3>주제 투표 · '+esc(s.date)+' 선정 · '+esc(nextDate(s.date))+' 발행분</h3><p class="radmuted">매일 KST 06:00–07:00 제안 · 08:00–08:50 투표 · 09:00 확정. 네이버 6개 블로그 전날 글 확인 후 데이터 근거를 등록하세요. 블로그스팟 제외.</p><label>세션 날짜<input type="date" name="tv-date" value="'+esc(s.date)+'"></label><button type="button" data-tv-reload>투표 현황 새로고침</button><p role="status" class="radmuted">'+esc(s.message)+'</p>';
  if(!d){s.el.innerHTML=html;return}
  if(Array.isArray(d.slots)&&window.RadarTopicSlots){
   s.el.innerHTML=html+window.RadarTopicSlots.render(d,current);
@@ -90,7 +91,8 @@ async function load(s){
  try{const d=await rpc('list',{p_date:date});if(serial!==s.serial||active!==s)return;if(!d||!Array.isArray(d.proposals)||!Array.isArray(d.blogs))throw Error('응답 형식 오류');if(d.role==='instinct'&&d.phase!=='finalized'&&d.slots?.some(x=>x.mode==='direct')){
   const local=new Date(today()+'T00:00:00Z');local.setUTCDate(local.getUTCDate()+1);
   if(date===today()||date===local.toISOString().slice(0,10))try{d.hub=await rpc('hub_draft',{p_date:date,p_action:'get',p_data:{}})}catch(e){d.hubError=String(e.message||e);}
- }if(serial!==s.serial||active!==s)return;s.data=d;s.message=d.hubError?'조회 완료 · 허브: '+d.hubError:'조회 완료';}
+ }if(d.phase==='finalized'&&d.slots?.some(x=>x.mode==='direct'))try{d.replacements=await rpc('approved_replacement',{p_date:date,p_action:'list',p_data:{}})}catch(e){d.replacementError=true;}
+ if(serial!==s.serial||active!==s)return;s.data=d;s.message=d.hubError?'조회 완료 · 허브: '+d.hubError:d.replacementError?'투표 조회 완료 · 승인 대체 기록은 조회하지 못했습니다.':'조회 완료';}
  catch(e){if(serial!==s.serial||active!==s)return;s.data=null;s.message=e.code==='PGRST202'||e.status===404?'주제 투표 서버 미배포 · 기존 회의실은 계속 이용할 수 있습니다.':String(e.message||e);}
  render(s);
 }
@@ -107,7 +109,8 @@ async function submit(s,f,button){
     input.choices={};
     for(const item of s.data.slots){const k=item.blog_id+'|'+item.slot;const raw=d.get(k);input.choices[k]={proposal_id:raw&&raw!=='hub'?Number(raw):null,use_hub:raw==='hub',reason:String(d.get(k+':reason')||'').trim()};}
    }
-   if(cmd==='hub_slot'||cmd==='hub_choices')await rpc('hub_draft',{p_date:s.date,p_action:cmd==='hub_slot'?'slot':'choices',p_data:{...input,blog:f.dataset.blog,slot:Number(f.dataset.slot)||null}});
+   if(cmd==='replacement')await rpc('approved_replacement',{p_date:s.date,p_action:'save',p_data:{blog:f.dataset.blog,slot:Number(f.dataset.slot),topic:input.topic,reason:input.reason}});
+   else if(cmd==='hub_slot'||cmd==='hub_choices')await rpc('hub_draft',{p_date:s.date,p_action:cmd==='hub_slot'?'slot':'choices',p_data:{...input,blog:f.dataset.blog,slot:Number(f.dataset.slot)||null}});
    else await rpc('slot_write' ,{p_date:s.date,p_action:cmd,p_blog:f.dataset.blog||null,p_slot:cmd==='layout'?Number(d.get('direct_slot')):f.dataset.slot?Number(f.dataset.slot):null,p_data:input});
   }
   else if(a==='propose'||a==='join')await rpc('propose',{...base,p_topics:a==='join'?null:[d.get('topic1'),d.get('topic2')].map(x=>String(x||'').trim()).filter(Boolean),p_count:a==='join'?null:Number(d.get('count')),p_reason:reason,p_review:String(d.get('review')||'').trim(),p_join_id:a==='join'?id:null});
