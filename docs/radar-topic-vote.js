@@ -20,7 +20,7 @@ function mount(el){
  const s={el,date:selected||today(),data:null,busy:false,message:'',serial:0};active=s;
  if(!el.dataset.tvBound){
   el.dataset.tvBound='1';
-  el.addEventListener('submit',e=>{e.preventDefault();if(active&&active.el===el)submit(active,e.target)});
+  el.addEventListener('submit',e=>{e.preventDefault();if(active&&active.el===el)submit(active,e.target,e.submitter)});
   el.addEventListener('click',e=>{if(active&&active.el===el&&e.target.closest('[data-tv-reload]'))load(active)});
   el.addEventListener('change',e=>{if(active&&active.el===el&&e.target.name==='tv-date'){selected=e.target.value||today();active.date=selected;active.data=null;load(active)}});
  }
@@ -87,24 +87,28 @@ function render(s){
 }
 async function load(s){
  const serial=++s.serial,date=s.date;s.message='조회 중…';render(s);
- try{const d=await rpc('list',{p_date:date});if(serial!==s.serial||active!==s)return;if(!d||!Array.isArray(d.proposals)||!Array.isArray(d.blogs))throw Error('응답 형식 오류');s.data=d;s.message='조회 완료';}
+ try{const d=await rpc('list',{p_date:date});if(serial!==s.serial||active!==s)return;if(!d||!Array.isArray(d.proposals)||!Array.isArray(d.blogs))throw Error('응답 형식 오류');if(d.role==='instinct'&&d.phase!=='finalized'&&d.slots?.some(x=>x.mode==='direct')){
+  const local=new Date(today()+'T00:00:00Z');local.setUTCDate(local.getUTCDate()+1);
+  if(date===today()||date===local.toISOString().slice(0,10))try{d.hub=await rpc('hub_draft',{p_date:date,p_action:'get',p_data:{}})}catch(e){d.hubError=String(e.message||e);}
+ }if(serial!==s.serial||active!==s)return;s.data=d;s.message=d.hubError?'조회 완료 · 허브: '+d.hubError:'조회 완료';}
  catch(e){if(serial!==s.serial||active!==s)return;s.data=null;s.message=e.code==='PGRST202'||e.status===404?'주제 투표 서버 미배포 · 기존 회의실은 계속 이용할 수 있습니다.':String(e.message||e);}
  render(s);
 }
-async function submit(s,f){
+async function submit(s,f,button){
  if(s.busy||(!f.dataset.tvAction&&!f.dataset.slotAction)||!s.data)return;
  const a=f.dataset.tvAction,d=new FormData(f),base={p_date:s.date,p_blog:f.dataset.blog},id=Number(f.dataset.proposal),reason=String(d.get('reason')||'').trim();
  s.busy=true;s.el.inert=true;s.el.setAttribute('aria-busy','true');
  try{
   if(f.dataset.slotAction){
-   const cmd=f.dataset.slotAction;
+   const cmd=button?.value==='hub_choices'?'hub_choices':f.dataset.slotAction;
    const input={topic:String(d.get('topic')||'').trim(),reason,review:String(d.get('review')||'').trim(),proposal_id:d.get('proposal')?Number(d.get('proposal')):null};
    if(cmd==='layout')input.direction=String(d.get('direction')||'').trim();
-   if(cmd==='finalize'){
+   if(cmd==='finalize'||cmd==='hub_choices'){
     input.choices={};
-    for(const item of s.data.slots){const k=item.blog_id+'|'+item.slot;input.choices[k]={proposal_id:d.get(k)?Number(d.get(k)):null,reason:String(d.get(k+':reason')||'').trim()};}
+    for(const item of s.data.slots){const k=item.blog_id+'|'+item.slot;const raw=d.get(k);input.choices[k]={proposal_id:raw&&raw!=='hub'?Number(raw):null,use_hub:raw==='hub',reason:String(d.get(k+':reason')||'').trim()};}
    }
-   await rpc('slot_write',{p_date:s.date,p_action:cmd,p_blog:f.dataset.blog||null,p_slot:cmd==='layout'?Number(d.get('direct_slot')):f.dataset.slot?Number(f.dataset.slot):null,p_data:input});
+   if(cmd==='hub_slot'||cmd==='hub_choices')await rpc('hub_draft',{p_date:s.date,p_action:cmd==='hub_slot'?'slot':'choices',p_data:{...input,blog:f.dataset.blog,slot:Number(f.dataset.slot)||null}});
+   else await rpc('slot_write' ,{p_date:s.date,p_action:cmd,p_blog:f.dataset.blog||null,p_slot:cmd==='layout'?Number(d.get('direct_slot')):f.dataset.slot?Number(f.dataset.slot):null,p_data:input});
   }
   else if(a==='propose'||a==='join')await rpc('propose',{...base,p_topics:a==='join'?null:[d.get('topic1'),d.get('topic2')].map(x=>String(x||'').trim()).filter(Boolean),p_count:a==='join'?null:Number(d.get('count')),p_reason:reason,p_review:String(d.get('review')||'').trim(),p_join_id:a==='join'?id:null});
   else if(a==='vote')await rpc('vote',{...base,p_proposal:id,p_reason:reason});
