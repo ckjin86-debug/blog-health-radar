@@ -374,9 +374,9 @@ def search_surface(
     delay: tuple[float, float],
     block_log: dict | None = None,
 ) -> tuple[str, str]:
-    """한 서피스(pc·mobile)에서 글 번호를 찾는다 → ('ok'|'missing'|'unknown', 맞은 질의)."""
+    """한 서피스(pc·mobile)에서 글 번호를 찾는다 → ('ok'|'missing'|'unknown', 맞은 질의).
+    차단이 확인되면 남은 질의를 반복하지 않고 바로 unknown으로 끝낸다(차단 중 재시도는 부하만 늘린다)."""
     url_template = SEARCH_URLS[surface]
-    saw_block = False
     for query in queries:
         url = url_template.format(q=urllib.parse.quote(query))
         try:
@@ -385,18 +385,16 @@ def search_surface(
             if block_log is not None and not block_log.get(surface):
                 log(f"    · {surface} 검색 요청 실패({blog_id}): {err}")
                 block_log[surface] = True
-            saw_block = True
-            continue
+            return "unknown", ""
         if looks_blocked(status, body):
             if block_log is not None and not block_log.get(surface):
                 log(f"    · {surface} 검색 차단 의심({blog_id}): HTTP {status}")
                 block_log[surface] = True
-            saw_block = True
-            continue
+            return "unknown", ""
         if has_post(body, blog_id, log_no):
             return "ok", query
         time.sleep(random.uniform(*delay))
-    return ("unknown" if saw_block else "missing"), ""
+    return "missing", ""
 
 
 def exposure_result(pc_state: str, mobile_state: str) -> tuple[str, str]:
@@ -435,7 +433,9 @@ def search_naver_exposure(
     pc_state, pc_query = search_surface("pc", blog_id, log_no, queries, delay, block_log)
     mobile_state, mobile_query = "unknown", ""
     mobile_checked = False
-    if pc_state != "ok" and do_mobile:
+    # 이 실행에서 이미 모바일이 막혔다면 더 두드리지 않는다.
+    mobile_blocked = bool(block_log and block_log.get("mobile"))
+    if pc_state != "ok" and do_mobile and not mobile_blocked:
         mobile_checked = True
         mobile_state, mobile_query = search_surface(
             "mobile", blog_id, log_no, queries[:MOBILE_QUERY_LIMIT], delay, block_log
