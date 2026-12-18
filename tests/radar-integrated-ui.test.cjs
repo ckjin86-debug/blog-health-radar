@@ -62,18 +62,85 @@ test('dashboard: signal, missing check, todo, Ready status and improvement log a
   await new Promise(r => setTimeout(r, 20));
   const text = host.textContent;
   assert.match(text, /오늘의 대시보드/);
+  assert.match(text, /한눈에 보는 오늘/);
   assert.match(text, /신호등 정상/);
   assert.match(text, /어제 발행 누락/);
   assert.match(text, /미노출 글 B/);
-  assert.match(text, /오늘 사이클 확정/);
-  assert.match(text, /Ready 업로드/);
+  assert.match(text, /오늘 주제 확정/);
+  assert.match(text, /오늘 선정된 블로그 · 영상 주제/);
+  assert.match(text, /수납 비교/); // confirmed 1편 topic
+  assert.match(text, /첫 3초 후킹/); // confirmed video topic
+  assert.match(text, /동선 정리/); // tied slot -> top candidate visible before finalization
+  assert.match(text, /후보\s?\d*표?|최다득표|확정 대기/);
+  assert.match(text, /주제확정/);
+  assert.match(text, /Ready\s?업로드/);
   assert.match(text, /규진 님이 확인할 것/);
   assert.match(text, /지수 필수 입력/);
   assert.match(text, /도입부 결론 선배치/);
-  assert.match(text, /블로그 1·2편 모두 공동 투표|\+19/);
   // data-go targets exist for navigation
   const go = [...host.querySelectorAll('[data-dash-go]')].map(e => e.dataset.dashGo);
   assert.ok(go.includes('home-health') && go.includes('board-suggest') && go.includes('cycle-log') && go.includes('cycle-today'));
+});
+
+test('dashboard: new cycle before finalization shows top-voted candidate and voting badge (05:30 확정)', async () => {
+  const voting = JSON.parse(JSON.stringify(boardFixture));
+  voting.phase = 'voting';
+  voting.slots.forEach(s => { s.result = null; }); // nothing finalized yet, candidates/votes remain
+  const dom = boot(['docs/radar-dashboard.js'], {
+    auth: loggedIn(async (name) => { assert.equal(name, 'radar_cycle_board'); return voting; }),
+    fetch: async () => ({ ok: true, json: async () => healthFixture })
+  });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.RadarDashboard.mount(host); await new Promise(r => setTimeout(r, 20));
+  const text = host.textContent;
+  assert.match(text, /수납 비교/);
+  assert.match(text, /최다득표 후보 2표/);
+  assert.match(text, /투표 진행 중\(05:30 확정\)/);
+  assert.match(text, /투표중/);
+});
+
+test('dashboard: legacy day (no cycle records) falls back to topic list and video PD reports', async () => {
+  const emptyBoard = JSON.parse(JSON.stringify(boardFixture));
+  emptyBoard.phase = 'awaiting_finalization'; emptyBoard.finalized_at = null;
+  emptyBoard.slots.forEach(s => { s.candidates = []; s.result = null; });
+  emptyBoard.productions = []; emptyBoard.publications = []; emptyBoard.improvements = [];
+  const legacy = {
+    date: '2026-12-18', phase: 'finalized',
+    slots: [
+      { blog_id: 'within718', slot: 1, owner: 'muse', result: { topic: '보일러 물보충 질문', status: 'confirmed', method: 'vote', votes: 2 } },
+      { blog_id: 'within718', slot: 2, owner: 'muse', result: { topic: '카우치소파 질문', status: 'confirmed', method: 'direct', votes: 0 } },
+      { blog_id: 'in2man', slot: 1, owner: 'pickle', result: { topic: null, status: 'unfilled', reason: '중복으로 공석 처리' } },
+      { blog_id: 'in2man', slot: 2, owner: 'pickle', result: { topic: '타임모어 분쇄 시간', status: 'confirmed', method: 'direct', votes: 0 } }
+    ],
+    proposals: []
+  };
+  const vpd = { assignments: [{ channel: 'transform', producer_role: 'muse', existing_topic: null }, { channel: 'after', producer_role: 'pickle', existing_topic: null }],
+    reports: [{ id: 1, channel: 'transform', production_date: '2026-12-18', topic: '거실 수납장 높이 기준', producer_role: 'muse', links: [] }] };
+  const tasks = { tasks: [{ channel: 'after', owner: 'pickle', topic: '송년회 복장 기준', stage: '제작완료' }] };
+  const dom = boot([], {
+    auth: loggedIn(async (name) => {
+      if (name === 'radar_cycle_board') return emptyBoard;
+      if (name === 'radar_topic_list') return legacy;
+      if (name === 'production_v4_video_pd_list') return vpd;
+      if (name === 'production_v4_tasks') return tasks;
+      throw new Error('unexpected ' + name);
+    }),
+    fetch: async () => ({ ok: true, json: async () => healthFixture })
+  });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T21:40:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T21:40:00+09:00'); } };
+  w.eval(read('docs/radar-dashboard.js'));
+  w.RadarDashboard.mount(host); await new Promise(r => setTimeout(r, 30));
+  const text = host.textContent;
+  assert.match(text, /보일러 물보충 질문/);
+  assert.match(text, /카우치소파 질문/);
+  assert.match(text, /타임모어 분쇄 시간/);
+  assert.match(text, /공석/);
+  assert.match(text, /중복으로 공석 처리/);
+  assert.match(text, /거실 수납장 높이 기준/);
+  assert.match(text, /송년회 복장 기준/);
+  assert.match(text, /제작완료/);
+  assert.match(text, /확정 완료/);
 });
 
 test('dashboard: logged-out visitor still sees public signals and login box', async () => {
@@ -82,6 +149,8 @@ test('dashboard: logged-out visitor still sees public signals and login box', as
   w.RadarDashboard.mount(host); await new Promise(r => setTimeout(r, 20));
   assert.match(host.textContent, /V4 계정 로그인/);
   assert.match(host.textContent, /어제 발행 누락/);
+  assert.match(host.textContent, /오늘 선정된 블로그 · 영상 주제/);
+  assert.doesNotMatch(host.textContent, /확인할 항목이 없습니다/); // unknown until login
   assert.equal(host.querySelector('form[data-dash-action="login"]') !== null, true);
 });
 
