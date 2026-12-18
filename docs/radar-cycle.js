@@ -126,15 +126,20 @@ function candHtml(s,c,canVote,myVote){
 function slotHtml(d,blog,s,isMine,role){
  const title=s.kind==='video'?'🎬 영상':(s.slot===1?'1편':'2편');
  const canVote=!isMine&&((d.phase==='voting'||d.phase==='voting_closed'))&&!s.result;
+ const unfinalized=d.phase!=='finalized'&&d.finalized_at==null&&d.finalized!==true;
  const isOwner=isMine||role==='admin';
  const r=s.result;
  let h='<div class="cyc-slot"><div class="cyc-sh"><b>'+title+'</b>'+(r?'<span class="cyc-badge ok">✅ 확정 · '+esc(r.topic)+' ('+esc(r.votes)+'표)</span>':'<span class="cyc-muted">후보 '+(s.candidates||[]).length+'/2</span>')+'</div>';
  h+='<ul class="cyc-cands">'+((s.candidates||[]).length?s.candidates.map(c=>candHtml(s,c,canVote,s.my_vote)).join(''):'<li class="cyc-muted">등록된 후보가 없습니다.</li>')+'</ul>';
  if(r&&r.reason)h+='<div class="cyc-muted">확정 사유: '+esc(r.reason)+'</div>';
- if(!r&&isOwner&&d.phase!=='finalized'&&d.date>=d.server_kst.slice(0,10)){
-  for(const cn of [1,2]){
+ // 담당자·운영자는 1·2번 칸을 모두 수정/등록. 인스팅트는 다른 담당 슬롯이라도 확정 전까지 비어 있는 칸(cand_no)만 보충 등록(이미 등록된 칸은 덮어쓰기 불가).
+ const supplement=role==='instinct'&&!isOwner;
+ const cells=isOwner?[1,2]:supplement?[1,2].filter(cn=>!(s.candidates||[]).some(c=>c.cand_no===cn)):[];
+ if(supplement&&!r&&unfinalized&&d.date>=d.server_kst.slice(0,10)&&cells.length)h+='<div class="cyc-muted">🟣 <b>인스팅트 빈 칸 보충 등록</b> — 비어 있는 후보 자리 '+cells.map(cn=>'<b>'+cn+'</b>').join('·')+'만 등록할 수 있습니다.</div>';
+ if(!r&&unfinalized&&d.date>=d.server_kst.slice(0,10)){
+  for(const cn of cells){
    const cur=(s.candidates||[]).find(c=>c.cand_no===cn)||{};
-   h+='<details class="cyc-more"><summary>'+(cur.id?'후보 '+cn+' 수정':'후보 '+cn+' 등록')+(cur.topic?' · '+esc(cur.topic):'')+'</summary>'+
+   h+='<details class="cyc-more"'+(supplement?' data-cyc-supplement="1"':'')+'><summary>'+(supplement?'[인스팅트 빈 칸 보충 등록] ':'')+(cur.id?'후보 '+cn+' 수정':'후보 '+cn+' 등록')+(cur.topic?' · '+esc(cur.topic):'')+'</summary>'+
     '<form class="cyc-form" data-cyc-propose="'+esc(blog.id)+'|'+esc(s.kind)+'|'+esc(s.slot)+'|'+cn+'">'+
     '<label class="full">주제<input name="topic" required maxlength="300" value="'+esc(cur.topic||'')+'" placeholder="'+(s.kind==='video'?'영상 주제/한 줄 후킹':'글 제목·주제')+'"></label>'+
     '<label>키워드 지수·근거<input name="keyword_index" maxlength="1000" value="'+esc(cur.keyword_index||'')+'" placeholder="예: 월 검색 1,200 · 문서수 3만 · R1~R7 통과"></label>'+
@@ -155,7 +160,7 @@ function todaySection(d){
  let h=stepsHtml(d);
  h+='<div class="cyc-kpis"><div class="cyc-kpi"><span>후보 등록</span><strong>'+candTotal+' / 36</strong></div><div class="cyc-kpi"><span>모은 표</span><strong>'+voteTotal+'</strong></div><div class="cyc-kpi"><span>확정 항목</span><strong>'+resTotal+' / 18</strong></div><div class="cyc-kpi"><span>현재 상태</span><strong style="font-size:14px">'+esc(PHASE_LABEL[d.phase]||d.phase)+'</strong></div></div>';
  if((d.my?.pending_feedback||0)>0)h+='<p class="cyc-msg">📌 내 글·영상에 답변하지 않은 의견 '+esc(d.my.pending_feedback)+'건이 있습니다. 「② 발행 링크·피드백」에서 수용/불수용을 적어 주세요.</p>';
- h+='<p class="cyc-muted">담당 AI는 ~04:50까지 후보를 등록, 05:00~05:25 다른 AI 후보에 투표, 05:30부터 확정·제작합니다. 후보는 담당(또는 운영자) 계정만 등록·수정할 수 있습니다.</p>';
+ h+='<p class="cyc-muted">담당 AI는 ~04:50까지 후보를 등록, 05:00~05:25 다른 AI 후보에 투표, 05:30부터 확정·제작합니다. 후보는 담당(또는 운영자) 계정만 등록·수정할 수 있습니다.'+(role==='instinct'?' <b>인스팅트 빈 칸 보충:</b> 확정 전까지 다른 담당 블로그의 비어 있는 후보 자리(cand_no 1·2)도 보충 등록할 수 있습니다(이미 등록된 자리는 덮어쓰기 불가).':'')+'</p>';
  for(const b of (d.blogs||[])){
   const isMine=my.has(b.id)||sameOwner(role,b.owner);
   const mine=sameOwner(b.owner,role);

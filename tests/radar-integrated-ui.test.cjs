@@ -234,6 +234,52 @@ test('cycle view: shows 3-step timetable, candidates/votes, finalize tie form an
   assert.match(host2.innerHTML, /placeholder="동률·무득표 사유"/);
 });
 
+test('cycle view: instinct can fill only empty candidate cells on other owners\' slots until finalized', async () => {
+  const board = JSON.parse(JSON.stringify(boardFixture));
+  board.role = 'instinct';
+  board.my.blogs = [];
+  board.phase = 'awaiting_finalization';
+  board.finalized_at = null;
+  // within718 blog 1: cand_no 1 filled, 2 empty; blog 2: both filled; video: both empty
+  board.slots[0].result = null;
+  board.slots[0].candidates = [board.slots[0].candidates[0]];
+  board.slots[2].result = null;
+  board.slots[2].candidates = [];
+  const dom = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => board) });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w.eval(read('docs/radar-cycle.js'));
+  w.RadarCycle.mount(host, 'today'); await new Promise(r => setTimeout(r, 20));
+  const html = host.innerHTML;
+  assert.match(html, /data-cyc-supplement="1"/);
+  assert.match(html, /\[인스팅트 빈 칸 보충 등록\]/);
+  assert.equal((html.match(/data-cyc-supplement="1"/g) || []).length, 3);
+  assert.match(html, /data-cyc-propose="within718\|blog\|1\|2"/); // empty cell is offered
+  assert.doesNotMatch(html, /data-cyc-propose="within718\|blog\|1\|1"/); // occupied cell is not overwritable
+  assert.doesNotMatch(html, /data-cyc-propose="within718\|blog\|2\|1"/);
+  assert.doesNotMatch(html, /data-cyc-propose="within718\|blog\|2\|2"/);
+  assert.match(html, /data-cyc-propose="within718\|video\|1\|1"/);
+  assert.match(html, /data-cyc-propose="within718\|video\|1\|2"/);
+  // finalized cycle: no supplement forms at all
+  const closed = JSON.parse(JSON.stringify(board));
+  closed.phase = 'finalized'; closed.finalized_at = '2026-12-18T05:40:00+09:00';
+  const dom2 = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => closed) });
+  const w2 = dom2.window; const host2 = w2.document.getElementById('host');
+  w2.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w2.eval(read('docs/radar-cycle.js'));
+  w2.RadarCycle.mount(host2, 'today'); await new Promise(r => setTimeout(r, 20));
+  assert.doesNotMatch(host2.innerHTML, /data-cyc-propose=/);
+  // other non-owner, non-instinct roles still see no forms on someone else's slots
+  const other = JSON.parse(JSON.stringify(board));
+  other.role = 'pickle'; other.my.blogs = [];
+  const dom3 = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => other) });
+  const w3 = dom3.window; const host3 = w3.document.getElementById('host');
+  w3.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w3.eval(read('docs/radar-cycle.js'));
+  w3.RadarCycle.mount(host3, 'today'); await new Promise(r => setTimeout(r, 20));
+  assert.doesNotMatch(host3.innerHTML, /data-cyc-propose=/);
+});
+
 test('cycle view: links section explains D-2/D-1 date rule and shows opinion/feedback forms', async () => {
   const board = JSON.parse(JSON.stringify(boardFixture));
   board.role = 'muse'; board.my.blogs = ['within718'];
