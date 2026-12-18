@@ -2,9 +2,10 @@
  "ok": true,
  "title": "경쟁 채널 벤치마킹",
  "description": "규진 님(최규진)의 6개 운영 채널별 경쟁 블로그·유튜브 채널 목록. 채널명, URL, 일평균 방문자/구독자, 최근 글·영상 제목, 제목 공식, 글 구조, 강점, 적용 포인트를 담는다. 다른 AI가 URL로 바로 읽어 쓰는 공용 데이터다.",
- "generated_at": "2026-12-13 02:01 KST",
- "data_as_of": "2026-12-13 02:00",
- "visitor_as_of": "2026-12-13 01:59",
+ "generated_at": "2026-12-19 01:38 KST",
+ "data_as_of": "2026-12-19 01:37",
+ "posts_as_of": "2026-12-19 01:37",
+ "visitor_as_of": "2026-12-19 01:37",
  "source": "경쟁 채널 레이더 미니앱 (879f8fb7-e153-4777-92e3-cced845f259e)",
  "total_channels": 69,
  "group_count": 6,
@@ -79,11 +80,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/loonshots88",
      "rank": 1,
-     "visitors": "일평균 3.4만 (오늘 272)",
-     "visitor_today": 272,
+     "visitors": "일평균 3.4만 (오늘 490)",
+     "visitor_today": 490,
      "visitor_avg": 34146,
-     "visitor_total": 21969706,
-     "visitor_at": "2026-12-13 01:56",
+     "visitor_total": 22056664,
+     "visitor_at": "2026-12-19 01:36",
      "target_channel": "",
      "summary": "경제·투자 관심 독자에게 일상적 경험과 역사적 비유를 엮어 반도체 산업의 이면을 통찰력 있게 분석하는 태도를 전달한다.",
      "title_formula": "따옴표 속 독자 속마음(이슈 제기) → 대상+핵심 상황 → '이유/전망'으로 호기심 유발",
@@ -109,34 +110,35 @@
      "channel_reason": "반도체 주식, 보상금 이슈 등 거시 경제와 산업 리스크를 꼼꼼하게 다루는 점이 내 채널의 K-Market Brief 성격과 유사하다.",
      "latest_posts": [
       {
-       "title": "\"호남 반도체가 드러낸 민낯\" 보상금 노리고 위장전입까지 한다고?",
-       "url": "https://blog.naver.com/loonshots88/224513903509",
-       "date": "Sat, 12 Dec 2026"
+       "title": "\"집 살때 정부 허락 받았어?\" 갭투자 금지 6개월 더 연장했다는데",
+       "url": "https://blog.naver.com/loonshots88/224522237629",
+       "date": "2026-12-19"
       },
       {
-       "title": "\"최태원이 다 불어버렸다\" SK하이닉스에게 닥친 뜻밖의 악재",
-       "url": "https://blog.naver.com/loonshots88/224513880696",
-       "date": "Sat, 12 Dec 2026"
+       "title": "\"젠슨 황이 또 살려주나\" LG전자 주가, 내년부터 이성을 잃을듯",
+       "url": "https://blog.naver.com/loonshots88/224522221659",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"드디어 숨겨둔 필살기 꺼내드나\" 삼전닉스 주가 이때부터 대세 상승이 시작할 이유",
-       "url": "https://blog.naver.com/loonshots88/224513812223",
-       "date": "Sat, 12 Dec 2026"
+       "title": "\"제2의 워뇨띠를 찾아라\" 포모 FOMO 앱으로 비트코인 수익률 높이는 방법",
+       "url": "https://blog.naver.com/loonshots88/224522166419",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"악재인 줄 알았는데 호재였나\" 삼성전자 주가, 14일부터 아무도 못 막을 이유",
-       "url": "https://blog.naver.com/loonshots88/224513032285",
-       "date": "Sat, 12 Dec 2026"
+       "title": "\"호남반도체는 허풍이었나\" 미국에 130조 승부수 던진 삼성전자",
+       "url": "https://blog.naver.com/loonshots88/224520974091",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"젠슨 황 때문이었나\" 중국 반도체의 무서운 승부수...삼전닉스 주가 안갯속 전망",
-       "url": "https://blog.naver.com/loonshots88/224512947025",
-       "date": "Fri, 11 Dec 2026"
+       "title": "\"트럼프가 큰 결단 내렸다\" SK하이닉스, 이제 다른 세상 주식이 될 이유",
+       "url": "https://blog.naver.com/loonshots88/224520930276",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:36",
+     "updated_at": "2026-12-19 01:36"
     },
     {
      "id": "naver-ranto28",
@@ -144,11 +146,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/ranto28",
      "rank": 2,
-     "visitors": "일평균 7.3만 (오늘 6,300)",
-     "visitor_today": 6300,
-     "visitor_avg": 73090,
+     "visitors": "일평균 8.0만 (오늘 4,422)",
+     "visitor_today": 4422,
+     "visitor_avg": 80159,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:56",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "경제·투자 관심 독자에게 방대한 거시경제와 1차 데이터(보고서·정책)를 짧은 번호 매기기 호흡으로 명쾌하게 해설하는 태도",
      "title_formula": "시기·대상 언급하기 → 핵심 질문 또는 현상 제시 → (feat. 출처·키워드 부연)",
@@ -173,34 +175,35 @@
      "channel_reason": "주식, 공시, 세금, 거시경제 정책을 꼼꼼하게 분석하고 구조화하는 방식이 경제·투자(BB) 채널과 완벽하게 일치하는 벤치마킹 대상이다.",
      "latest_posts": [
       {
-       "title": "2027년, 전월세시장은 괜찮을까?",
-       "url": "https://blog.naver.com/ranto28/224513594931",
-       "date": "Sun, 13 Dec 2026"
+       "title": "치매에 획기적 치료법이?",
+       "url": "https://blog.naver.com/ranto28/224521316928",
+       "date": "2026-12-19"
       },
       {
-       "title": "네타냐후의 역전과 아이젠코트 재역전, 흥미로운 이스라엘 총리선출",
-       "url": "https://blog.naver.com/ranto28/224513205608",
-       "date": "Sat, 12 Dec 2026"
+       "title": "이번주 국장에체크해야 할 한가지가 있다면? A/S",
+       "url": "https://blog.naver.com/ranto28/224521205606",
+       "date": "2026-12-18"
       },
       {
-       "title": "겨울 굴과 노로바이러스, 그리고 남포동 포장마차",
-       "url": "https://blog.naver.com/ranto28/224512395482",
-       "date": "Sat, 12 Dec 2026"
+       "title": "이번 네 마녀의 날이 특별한 이유(feat 12.18일,앤트로픽,코어위브)",
+       "url": "https://blog.naver.com/ranto28/224520320234",
+       "date": "2026-12-18"
       },
       {
-       "title": "데이터센터 공사가 멈췄다. (feat 엔비디아, 앤트로픽, 엔스케일)",
-       "url": "https://blog.naver.com/ranto28/224511886788",
-       "date": "Fri, 11 Dec 2026"
+       "title": "생산자물가(PPI)도 한번 뜯어보자",
+       "url": "https://blog.naver.com/ranto28/224519716372",
+       "date": "2026-12-17"
       },
       {
-       "title": "엔비디아 10-Q 보고서의 숨겨진 내용",
-       "url": "https://blog.naver.com/ranto28/224511321393",
-       "date": "Fri, 11 Dec 2026"
+       "title": "한국에 장단기 금리역전이 일어났다. 뭐가 문제?",
+       "url": "https://blog.naver.com/ranto28/224518970200",
+       "date": "2026-12-17"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-smartmoney_ss",
@@ -208,11 +211,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/smartmoney_ss",
      "rank": 3,
-     "visitors": "일평균 2.3만 (오늘 2,363)",
-     "visitor_today": 2363,
-     "visitor_avg": 23360,
+     "visitors": "일평균 2.7만 (오늘 376)",
+     "visitor_today": 376,
+     "visitor_avg": 27160,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "투자자들의 불안한 속마음을 자극하는 따옴표 후킹과 구체적인 미래 시점·목표가를 결합해 공포와 기대감을 동시에 전달하는 경제 블로그",
      "title_formula": "따옴표 속 독자 공포·속마음 → 기업명+주가 → 바닥 시점과 구체적 목표가 또는 충격 전망(~라는데)",
@@ -238,34 +241,35 @@
      "channel_reason": "주식 종목 분석과 구체적인 수치 제시라는 점에서 내 채널의 '꼼꼼한 K-Market Brief' 콘셉트와 직접적인 벤치마킹 대상이 됨",
      "latest_posts": [
       {
-       "title": "\"반도체 중국한테 뺏기나\" 삼성전자 주가 이대로면 되돌릴 수 없을거라는데",
-       "url": "https://blog.naver.com/smartmoney_ss/224504875962",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"반도체는 이제 끝장났나\" 삼성전자 주가 30년 동안 못 오를거라는데",
+       "url": "https://blog.naver.com/smartmoney_ss/224521782843",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"집 팔아야 하나\" SK하이닉스 주가 내년 3월 바닥 찍고 1,100만원 간다는데",
-       "url": "https://blog.naver.com/smartmoney_ss/224504850462",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"여보, 팔자\" SK하이닉스 주가 200만원에 3억 물렸는데 아내는 손절하자네",
+       "url": "https://blog.naver.com/smartmoney_ss/224521413960",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"내 돈 갖고 장난치나\" 삼성전기 주가 15만원 전망에 발칵 뒤집혔다는데",
-       "url": "https://blog.naver.com/smartmoney_ss/224504801075",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"미국도 싹싹 빈다\" 두산에너빌리티 주가 27년 최고의 한해가 될거라는데",
+       "url": "https://blog.naver.com/smartmoney_ss/224521300014",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"이걸 봐도 모르겠나\" 현대차 주가 지금껏 본 적 없는 세상 열린다는데",
-       "url": "https://blog.naver.com/smartmoney_ss/224504751523",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"구글이 판 뒤집나\" 현대차 주가 웨이모 5배 확대에 100만원 각나왔다는데",
+       "url": "https://blog.naver.com/smartmoney_ss/224521260015",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"JP모건의 힌트\" 두산에너빌리티 주가 13만원 간다는 난리날 전망 떴다",
-       "url": "https://blog.naver.com/smartmoney_ss/224504360897",
-       "date": "Sat, 05 Dec 2026"
+       "title": "삼성전기 주가 2027년 전고점 탈환을 위해 필요한 조건 3가지",
+       "url": "https://blog.naver.com/smartmoney_ss/224520456317",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-qkqk0456",
@@ -273,11 +277,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/qkqk0456",
      "rank": 4,
-     "visitors": "일평균 3.2만 (오늘 1,097)",
-     "visitor_today": 1097,
+     "visitors": "일평균 3.2만 (오늘 1,694)",
+     "visitor_today": 1694,
      "visitor_avg": 31640,
-     "visitor_total": 3715986,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_total": 4026497,
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "이슈에 관심 많은 대중에게 따옴표 속 대사체와 구체적 숫자를 활용해 정책·경제 쟁점을 흥미롭고 알기 쉽게 전달하는 블로그",
      "title_formula": "따옴표 속 독자 속마음 → 대상 이슈 및 구체적 수치(금액·기간) → 의문형·감탄사로 호기심 자극",
@@ -302,34 +306,35 @@
      "channel_reason": "경제·투자 이슈를 다루면서 구체적인 수치와 팩트를 분석한다는 점에서 참고할 만한 경쟁 채널",
      "latest_posts": [
       {
-       "title": "\"물도 전기도 없는데 뜬구름 잡나\" 호남반도체 댐 8263억, 실제 예타 통과는 0건?",
-       "url": "https://blog.naver.com/qkqk0456/224505193458",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"싹 다 팔아야 했나\" 삼성전자 주가, 내년 2월 11만원까지 폭락한다는 이유",
+       "url": "https://blog.naver.com/qkqk0456/224522068323",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"왜 공무원만 빼놓나\" 정년연장 논란에 삭발까지 나선 이유",
-       "url": "https://blog.naver.com/qkqk0456/224505122105",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"월 247만원 이하면 준다더니..\" 국민연금 받아도 기초연금 기준 따로 있다는데",
+       "url": "https://blog.naver.com/qkqk0456/224521993786",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"쑥대밭 만들어 놓고 특별조치법으로 땜질?\" 농지 전수조사 역풍에 고개 숙인 정부",
-       "url": "https://blog.naver.com/qkqk0456/224505058871",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"이웃이 신고하면 1,500만 원?\" 농지 전수조사, 10배나 뛴 포상금",
+       "url": "https://blog.naver.com/qkqk0456/224521762442",
+       "date": "2026-12-18"
       },
       {
-       "title": "코인으로 6년간 모은 자산 90% 날렸다는 유튜버..ㄷㄷ",
-       "url": "https://blog.naver.com/qkqk0456/224505052418",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"삼성전자 주가 18만 원인데..\" 1,204억 적자 기업에 3,000억 베팅하는 이유",
+       "url": "https://blog.naver.com/qkqk0456/224520370713",
+       "date": "2026-12-17"
       },
       {
-       "title": "\"트럼프 눈 밖에 단단히 났나\" 호남 반도체 중단될 초유의 위기",
-       "url": "https://blog.naver.com/qkqk0456/224504117454",
-       "date": "Fri, 04 Dec 2026"
+       "title": "\"금요일 오후 1시 퇴근 한다고?\" 공무원 주 4.5일제, 근무시간은 똑같다는데",
+       "url": "https://blog.naver.com/qkqk0456/224520474682",
+       "date": "2026-12-17"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-meaning87",
@@ -337,11 +342,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/meaning87",
      "rank": 5,
-     "visitors": "일평균 3.4만 (오늘 1,739)",
-     "visitor_today": 1739,
-     "visitor_avg": 34413,
+     "visitors": "일평균 2.5만 (오늘 956)",
+     "visitor_today": 956,
+     "visitor_avg": 25093,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "대중의 호기심을 자극하는 따옴표와 구체적 숫자를 활용해 경제적 현상을 스토리텔링형 어조로 풀어내는 채널",
      "title_formula": "따옴표 속 독자 속마음 → 대상+구체적 수치·사건 → 도발적 질문이나 상황 요약",
@@ -366,34 +371,35 @@
      "channel_reason": "주식·공시·세금을 다루는 내 채널에 대중적 흥미를 유발하는 후킹 포인트를 벤치마킹하기 좋은 관계",
      "latest_posts": [
       {
-       "title": "비트코인 사망선고 \"전망이고 뭐고 다 끝났네요\"",
-       "url": "https://blog.naver.com/meaning87/224504951792",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"망시아나 출신이 감히\" 통합 첫날부터 시끄러운 대한항공",
+       "url": "https://blog.naver.com/meaning87/224520627236",
+       "date": "2026-12-18"
       },
       {
-       "title": "코스피 폭락 때 마다 물타기 한 사람 최근 근황",
-       "url": "https://blog.naver.com/meaning87/224503723353",
-       "date": "Sat, 05 Dec 2026"
+       "title": "근로장려금 얼마 들어왔는지 봤는데 \"왜 반도 안들어 왔지?\"",
+       "url": "https://blog.naver.com/meaning87/224521688632",
+       "date": "2026-12-18"
       },
       {
-       "title": "노인들이 일을 가장 많이 하는 우리나라 \"그런데 왜 가난할까?\"",
-       "url": "https://blog.naver.com/meaning87/224503950807",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"대체 얼마나 옮기길래\" 공공기관 지방 이전 명단에 술렁이는 이유",
+       "url": "https://blog.naver.com/meaning87/224521159567",
+       "date": "2026-12-18"
       },
       {
-       "title": "남대문 스카프 아저씨는 한달에 얼마나 벌까?",
-       "url": "https://blog.naver.com/meaning87/224504766323",
-       "date": "Sat, 05 Dec 2026"
+       "title": "입벌려 \"반도체 민생지원금 1인당 69만원\" 들어간다",
+       "url": "https://blog.naver.com/meaning87/224521274719",
+       "date": "2026-12-18"
       },
       {
-       "title": "54만원 루이비통 여권지갑에 열광하는 이유",
-       "url": "https://blog.naver.com/meaning87/224503947297",
-       "date": "Sat, 05 Dec 2026"
+       "title": "소상공인 필수 \"더 좋아진\" 노란우산공제 납부 한도와 소득공제",
+       "url": "https://blog.naver.com/meaning87/224514367147",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-insightful69",
@@ -401,11 +407,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/insightful69",
      "rank": 6,
-     "visitors": "일평균 4.4만 (오늘 3,259)",
-     "visitor_today": 3259,
-     "visitor_avg": 44011,
+     "visitors": "일평균 3.8만 (오늘 695)",
+     "visitor_today": 695,
+     "visitor_avg": 37707,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "스포츠와 부동산 핫 이슈를 감탄사와 직관적 비유로 빠르게 전달하며 대중적 흥미를 유발하는 채널",
      "title_formula": "이슈 대상 언급 → 파격적 감탄사(ㅎㄷㄷㄷ) → 출처 및 비교 비유(ft. ~)",
@@ -430,34 +436,35 @@
      "channel_reason": "부동산 및 거시 이슈를 다루는 경제·투자 채널로서, 대중의 관심을 끄는 핫 이슈 짚어내기 방식을 참고하기 좋음",
      "latest_posts": [
       {
-       "title": "차기 프리미어12 대표팀 감독 이승엽 내정 ㅎㄷㄷㄷ ft. 1월 선임.",
-       "url": "https://blog.naver.com/insightful69/224505256152",
-       "date": "Sat, 05 Dec 2026"
+       "title": "박민 영입이 LG한테 개이득인 이유 ㅎㄷㄷㄷ",
+       "url": "https://blog.naver.com/insightful69/224522148003",
+       "date": "2026-12-18"
       },
       {
-       "title": "서울원 아이파크 논란 ㅎㄷㄷㄷ ft. 둔촌주공의 재림...",
-       "url": "https://blog.naver.com/insightful69/224505238858",
-       "date": "Sat, 05 Dec 2026"
+       "title": "연봉 21억 받고 고작 3승…롯데 박세웅, 4년치 성적을 보니 의외다",
+       "url": "https://blog.naver.com/insightful69/224522138894",
+       "date": "2026-12-18"
       },
       {
-       "title": "나바로가 아직도 홈런을? ‘삼성 48홈런 거포’ 39세에 116m 동점 투런",
-       "url": "https://blog.naver.com/insightful69/224505219256",
-       "date": "Sat, 05 Dec 2026"
+       "title": "삼성에서 20년 뛴 백정현, 은퇴하자마자 호주로 떠난 뭉클한 이유",
+       "url": "https://blog.naver.com/insightful69/224522067524",
+       "date": "2026-12-18"
       },
       {
-       "title": "194㎝ 고교생이 2분 만에 골…맨유·바르사까지 거론된 자오쑹위안",
-       "url": "https://blog.naver.com/insightful69/224505216985",
-       "date": "Sat, 05 Dec 2026"
+       "title": "보면 볼수록 폰세가 생각난다! 삼성의 새 용병 브라이언 마타",
+       "url": "https://blog.naver.com/insightful69/224522035538",
+       "date": "2026-12-18"
       },
       {
-       "title": "서울도 아닌데 30억 찍은 지방아파트 ㅎㄷㄷㄷ",
-       "url": "https://blog.naver.com/insightful69/224505209002",
-       "date": "Sat, 05 Dec 2026"
+       "title": "집 3채 사고 현금 바닥…한화 힐리, 한국에 왔던 진짜 이유 밝혔다",
+       "url": "https://blog.naver.com/insightful69/224521896178",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-troilos",
@@ -465,11 +472,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/troilos",
      "rank": 7,
-     "visitors": "일평균 2.4만 (오늘 320)",
-     "visitor_today": 320,
+     "visitors": "일평균 2.4만 (오늘 932)",
+     "visitor_today": 932,
      "visitor_avg": 24179,
-     "visitor_total": 31395011,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_total": 31493243,
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "출생연도별 국민연금과 대형주 주가를 구체적인 숫자로 분석하여 불안한 독자에게 현실적인 계산법을 제시하는 채널",
      "title_formula": "따옴표 속 독자 속마음 → 대상+핵심 이슈, 구체적 갈림길이나 수치 언급",
@@ -494,34 +501,35 @@
      "channel_reason": "주식, 공시, 세금 등 경제·투자 이슈를 숫자와 팩트를 기반으로 분석한다는 점에서 내 채널과 직접적인 타겟 및 포맷 겹침",
      "latest_posts": [
       {
-       "title": "\"1965~1972년생 더는 못 붓겠네\" 국민연금 조기수령, 신청하는 순간 닫히는 문 있다는데",
-       "url": "https://blog.naver.com/troilos/224505406822",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"36만원에 샀으면 두 배도 모자라\" 삼성전자 주가 목표가 40만원 안 내린 이유",
+       "url": "https://blog.naver.com/troilos/224521956047",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"월요일 18만원 깨지겠네\" 삼성전자 주가, 금요일 밤 미국에서 또 터졌다는데",
-       "url": "https://blog.naver.com/troilos/224505352704",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"다들 1월 명세서 봐라\" 연금개혁으로 직장인 1년에 이만큼 더 낸다는데",
+       "url": "https://blog.naver.com/troilos/224521602472",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"중소기업 1968~1972년생 웃겠네\" 65세 정년연장, 회사 크기 상관없이 늘어난다는데",
-       "url": "https://blog.naver.com/troilos/224505347348",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"연말정산 기대해라\" 개인연금 900만원 채운 직장인 최대 이만큼 돌려받는다는데",
+       "url": "https://blog.naver.com/troilos/224521391087",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"1964~1974년생 10년 채우겠네\" 국민연금 수령나이, 일시금 받았던 사람은 갈린다는데",
-       "url": "https://blog.naver.com/troilos/224505205235",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"부모 집 나온 20대 살 만하겠네\" 기초생활수급자조건 2027년부터 '이 돈' 꽂힌다",
+       "url": "https://blog.naver.com/troilos/224521082176",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"운동하는 직장인 30% 챙겨야\" 연말정산 소득공제, 다니는 곳 따라 0원 된다는데",
-       "url": "https://blog.naver.com/troilos/224505187446",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"122만원 반등 믿어도 되냐\" SK하이닉스 주가 '이 선' 깨지면 지옥문 열리는 이유",
+       "url": "https://blog.naver.com/troilos/224520733262",
+       "date": "2026-12-17"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-iiiekgmliii",
@@ -529,11 +537,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/iiiekgmliii",
      "rank": 8,
-     "visitors": "일평균 3,461 (오늘 37)",
-     "visitor_today": 37,
-     "visitor_avg": 3461,
+     "visitors": "일평균 402 (오늘 20)",
+     "visitor_today": 20,
+     "visitor_avg": 402,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "60대 은퇴세대의 구체적인 지출과 서운함을 날것의 숫자로 풀어내어 일상 속 경제적 공감을 이끌어내는 채널",
      "title_formula": "[분류표기] 대상 속마음·행동 → 구체적인 지출·사건 금액 → 결말 암시나 다짐",
@@ -558,34 +566,35 @@
      "channel_reason": "구체적인 자금 지출 내역과 숫자를 활용해 독자의 공감과 실익을 이끌어내는 서사 구조가 우리 채널의 '꼼꼼한 숫자 분석' 톤과 맞닿아 있음",
      "latest_posts": [
       {
-       "title": "30년 산 집 팔고 아들 집 가까이로 이사했는데, 1년 만에 아들이 떠났습니다.",
-       "url": "https://blog.naver.com/iiiekgmliii/224504873823",
-       "date": "Sat, 05 Dec 2026"
+       "title": "회사는 합병됐는데 사람은 합쳐지지 않았다.. 대한항공과 아시아나 이야기(블라인드를 보며..)",
+       "url": "https://blog.naver.com/iiiekgmliii/224521985110",
+       "date": "2026-12-18"
       },
       {
-       "title": "김장에 60만원을 쓰고 자식들에게 나눠줬습니다… 내년부터는 안 하려고 합니다",
-       "url": "https://blog.naver.com/iiiekgmliii/224504832412",
-       "date": "Sat, 05 Dec 2026"
+       "title": "같은 날 입사한 동기인데 한 사람은 대출 없는 집이 있고, 다른 한 사람은 아직 전세에 삽니다",
+       "url": "https://blog.naver.com/iiiekgmliii/224518359817",
+       "date": "2026-12-16"
       },
       {
-       "title": "스물여덟 딸 월세를 매달 40만원 보태 주다가, 이번 달 처음으로 안 보냈어요",
-       "url": "https://blog.naver.com/iiiekgmliii/224504053418",
-       "date": "Fri, 04 Dec 2026"
+       "title": "동료가 추천한 2차전지 몰빵, 와이프에게 아직 말하지 못한 마이너스 40%",
+       "url": "https://blog.naver.com/iiiekgmliii/224518355773",
+       "date": "2026-12-16"
       },
       {
-       "title": "시어머니 김장을 이틀 내내 도왔는데, 시어머니는 50만원 보낸 동서만 칭찬했다.",
-       "url": "https://blog.naver.com/iiiekgmliii/224504320342",
-       "date": "Fri, 04 Dec 2026"
+       "title": "주식으로 하루에 80만원을 번 날, 남편은 한 달 월급의 가치를 잊기 시작했습니다",
+       "url": "https://blog.naver.com/iiiekgmliii/224517889759",
+       "date": "2026-12-16"
       },
       {
-       "title": "무릎 수술하고 3주 동안 혼자 밥을 차리지 못했습니다",
-       "url": "https://blog.naver.com/iiiekgmliii/224504040506",
-       "date": "Fri, 04 Dec 2026"
+       "title": "“이번에는 아무것도 사 오지 마라”던 시어머니, 빈손으로 찾아갔더니 동서가 하는 말..",
+       "url": "https://blog.naver.com/iiiekgmliii/224517800294",
+       "date": "2026-12-15"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-hermebook",
@@ -593,11 +602,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/hermebook",
      "rank": 9,
-     "visitors": "일평균 1.8만 (오늘 1,646)",
-     "visitor_today": 1646,
-     "visitor_avg": 18119,
+     "visitors": "일평균 2.6만 (오늘 1,217)",
+     "visitor_today": 1217,
+     "visitor_avg": 25605,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "경제·투자 관심 독자에게 시의성 있는 이슈와 ETF 정보를 직관적이고 친근한 태도로 전달하는 채널",
      "title_formula": "카테고리 괄호 분류 → 핵심 현상 및 수치 제시 → '~라는데 ㄷㄷ' 또는 '폭락·폭등' 자극적 대비",
@@ -622,34 +631,35 @@
      "channel_reason": "시사 이슈를 주식 및 ETF 투자와 연결하는 방식이 내 채널의 K-Market Brief 및 주식·공시 분석 방향과 유사하여 참고하기 좋음",
      "latest_posts": [
       {
-       "title": "을지로 맛집 을지백탄뼈구이에서 아이와 즐거운 시간!",
-       "url": "https://blog.naver.com/hermebook/224505042623",
-       "date": "Sat, 05 Dec 2026"
+       "title": "마포보다 잠실이 더 저렴해진 근황 ㄷㄷ",
+       "url": "https://blog.naver.com/hermebook/224521245357",
+       "date": "2026-12-18"
       },
       {
-       "title": "비트코인 폭락했는데 오히려 폭등한 ETF",
-       "url": "https://blog.naver.com/hermebook/224504936122",
-       "date": "Sat, 05 Dec 2026"
+       "title": "고점 대비 60% 떨어진 월배당 ETF",
+       "url": "https://blog.naver.com/hermebook/224520951858",
+       "date": "2026-12-18"
       },
       {
-       "title": "27년에 집 팔려는 사람 대폭 늘어날 예정 ㄷㄷ",
-       "url": "https://blog.naver.com/hermebook/224504773938",
-       "date": "Sat, 05 Dec 2026"
+       "title": "부동산 끝물이라는 신호들 ㄷㄷ",
+       "url": "https://blog.naver.com/hermebook/224520459517",
+       "date": "2026-12-17"
       },
       {
-       "title": "삼성전자 주가 40% 폭락에 관심 생긴 ETF",
-       "url": "https://blog.naver.com/hermebook/224504539609",
-       "date": "Fri, 04 Dec 2026"
+       "title": "1년동안 받은 배당금이 무려 700만원",
+       "url": "https://blog.naver.com/hermebook/224520051406",
+       "date": "2026-12-17"
       },
       {
-       "title": "비트코인 폭락 팩트체크 3가지",
-       "url": "https://blog.naver.com/hermebook/224503564660",
-       "date": "Fri, 04 Dec 2026"
+       "title": "2006년 서울에서 제일 비쌌던 아파트 근황 ㄷㄷ",
+       "url": "https://blog.naver.com/hermebook/224518883038",
+       "date": "2026-12-16"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-kka_dream",
@@ -657,11 +667,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/kka_dream",
      "rank": 10,
-     "visitors": "일평균 1.1만 (오늘 574)",
-     "visitor_today": 574,
-     "visitor_avg": 11106,
+     "visitors": "일평균 1.1만 (오늘 416)",
+     "visitor_today": 416,
+     "visitor_avg": 10886,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "경제토르 몰니르투자는 주식·부동산·생활금융의 복잡한 이슈를 독자의 속마음 인용구와 구체적 숫자로 풀어내어 투자자에게 직관적인 시나리오를 전달한다.",
      "title_formula": "따옴표 속 독자 속마음 → 대상 + 핵심 수치·목표가 조합 → '~하는 이유/방법'으로 호기심 자극",
@@ -686,34 +696,35 @@
      "channel_reason": "주식·공시·세금을 다루는 '경제·투자(BB)' 채널 입장에서, 증권사 리포트와 정부 정책 데이터를 표와 숫자로 빠르게 요약해 주는 구조적 장치를 벤치마킹하기에 가장 적합한 경쟁 채널이다.",
      "latest_posts": [
       {
-       "title": "\"3년만 묵혀두면 90만원 된다고?\" 삼성전자 주가 90만원 시나리오",
-       "url": "https://blog.naver.com/kka_dream/224505515082",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"금을 샀어야...\" 국제 은시세 65% 폭락, 끝없이 추락하는 은값",
+       "url": "https://blog.naver.com/kka_dream/224521894928",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"10조원 증안펀드도 무용지물?\" 코스피 5000선마저 위태롭다",
-       "url": "https://blog.naver.com/kka_dream/224505147916",
-       "date": "Sat, 05 Dec 2026"
+       "title": "KCB 신용점수 850점인데 NICE는 900점? 같은 사람인데 왜 다를까",
+       "url": "https://blog.naver.com/kka_dream/224521827348",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"아껴둔다고 좋은 게 아니었네\" 문화누리카드 12월 31일 사라지는 지원금",
-       "url": "https://blog.naver.com/kka_dream/224505075354",
-       "date": "Sat, 05 Dec 2026"
+       "title": "레이저 홀리데이 인플딜, 비공개 링크로만 열리는 최대 41% 특가 총정리",
+       "url": "https://blog.naver.com/kka_dream/224521635539",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"미국 시장에 들어가자마자 일냈네\" 셀트리온 주가 내년이 기대되는 이유",
-       "url": "https://blog.naver.com/kka_dream/224504875376",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"주식이 장난이야?\" 삼성전자 주가 18만원 회복에 30년 걸린다니",
+       "url": "https://blog.naver.com/kka_dream/224521578482",
+       "date": "2026-12-18"
       },
       {
-       "title": "부산은행 햇살론 일반 웹 조회, 계좌 개설 없이 한도·금리 확인하는 방법",
-       "url": "https://blog.naver.com/kka_dream/224504819042",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"주주들 복장 터지겠네\" SK하이닉스 목표주가 한 번에 80만원 증발",
+       "url": "https://blog.naver.com/kka_dream/224521507214",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-malangok",
@@ -721,11 +732,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/malangok",
      "rank": 11,
-     "visitors": "일평균 2.7만 (오늘 2,216)",
-     "visitor_today": 2216,
-     "visitor_avg": 26602,
+     "visitors": "일평균 2.0만 (오늘 69)",
+     "visitor_today": 69,
+     "visitor_avg": 19895,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "일상적인 경제 고민이나 핫한 부동산 이슈를 대중의 시선에서 스토리텔링 형식으로 풀어내는 친근한 태도의 채널",
      "title_formula": "독자 속마음·인용구 형태의 훅 → 구체적 이슈·장소 → 호기심을 유발하는 질문 또는 수치",
@@ -751,34 +762,35 @@
      "channel_reason": "경제·투자 분야를 다루면서도 대중의 호기심을 자극하는 타이틀과 수치 활용법이 유사하여 벤치마킹하기 좋음",
      "latest_posts": [
       {
-       "title": "취업한 딸한테 생활비 20만 원 달라는 게 야박한가요?",
-       "url": "https://blog.naver.com/malangok/224505367359",
-       "date": "Sat, 05 Dec 2026"
+       "title": "갈 데까지 갔다는 올해 5성급 호텔 크리스마스 케이크",
+       "url": "https://blog.naver.com/malangok/224521907606",
+       "date": "2026-12-18"
       },
       {
-       "title": "잠실르엘 48평 종부세 보고 할 말 잃었습니다",
-       "url": "https://blog.naver.com/malangok/224505289328",
-       "date": "Sat, 05 Dec 2026"
+       "title": "한국은행마저 지방으로? 23일 발표 앞두고 난리 난 공공기관 근황",
+       "url": "https://blog.naver.com/malangok/224521654217",
+       "date": "2026-12-18"
       },
       {
-       "title": "“지금 일본 가면 개이득?” 엔화 환율 19년 만에 최저, 얼마나 싸졌길래",
-       "url": "https://blog.naver.com/malangok/224503330297",
-       "date": "Fri, 04 Dec 2026"
+       "title": "아시아나 마지막 비행 날, 공항에서 \"박삼구\" 욕설 터져 나온 이유",
+       "url": "https://blog.naver.com/malangok/224521390307",
+       "date": "2026-12-18"
       },
       {
-       "title": "“우리 동네도 역 생겨요?” 경기남부광역철도 봉담·광교·수지 노선도",
-       "url": "https://blog.naver.com/malangok/224503324247",
-       "date": "Fri, 04 Dec 2026"
+       "title": "요즘 2030이 연말 약속을 망설이는 진짜 이유",
+       "url": "https://blog.naver.com/malangok/224521291211",
+       "date": "2026-12-18"
       },
       {
-       "title": "36억 깎아준다는 강남 아파트 바겐세일 근황 ㅎㄷㄷ",
-       "url": "https://blog.naver.com/malangok/224503289995",
-       "date": "Thu, 03 Dec 2026"
+       "title": "[2026 마이 블로그 리포트] 데이터로 엮어보는 내 블로그 책",
+       "url": "https://blog.naver.com/malangok/224521177759",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:50"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-moneyzip27",
@@ -786,11 +798,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/moneyzip27",
      "rank": 12,
-     "visitors": "일평균 2.3만 (오늘 2,074)",
-     "visitor_today": 2074,
-     "visitor_avg": 22534,
+     "visitors": "일평균 4.0만 (오늘 2,238)",
+     "visitor_today": 2238,
+     "visitor_avg": 39725,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "구체적인 자산 가격과 입지 조건을 궁금해하는 실수요자에게 실거래가 데이터와 명확한 수치를 근거로 냉철하게 분석해 주는 태도",
      "title_formula": "인용문 속 독자 의문점 → 구체적 입지·가격·숫자 제시 → '이 아파트'로 호기심 유발",
@@ -815,34 +827,35 @@
      "channel_reason": "내 채널과 마찬가지로 철저한 데이터와 수치 분석을 기반으로 주식·부동산 시장을 짚어주어 실전 투자 관점을 벤치마킹하기 좋음",
      "latest_posts": [
       {
-       "title": "\"같은 집에 다시 살려면 3억 더 달라?\" 서울 전세 5억 아래는 도봉구 하나, 경기 남부는 또 뛰었다?(12월 5일 부동산 시장)",
-       "url": "https://blog.naver.com/moneyzip27/224505396102",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"1년 전 5.5억, 지금은 7.5억?\" 5억 박스권 뚫자 거래량 터지며 날아오르는 6호선 역세권 1,070세대 '이 아파트'",
+       "url": "https://blog.naver.com/moneyzip27/224521374132",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"광화문 30분 컷 가능한 3,830세대 34평이 8억대?\" 북한산 숲을 뒷마당으로 쓰는 '이 아파트'",
-       "url": "https://blog.naver.com/moneyzip27/224505255967",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"GTX 역 생겼는데 5.5억→3억?\" 3호선 역세권 1기 신도시, 4년째 해마다 떨어지는 '이 아파트'",
+       "url": "https://blog.naver.com/moneyzip27/224521369018",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"5호선 들어서는 힐스테이트 34평을 3억에?\" 1억2천으로 살 수 있는 초품아 1,382세대 '이 아파트'",
-       "url": "https://blog.naver.com/moneyzip27/224504795001",
-       "date": "Sat, 05 Dec 2026"
+       "title": "“토지거래허가구역 6개월 연장..” 서울 청약 경쟁률 31개월 만에 최저(12월 18일 부동산 시장)",
+       "url": "https://blog.naver.com/moneyzip27/224521979747",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"반포124 청약일정 3주 밀렸다\" 가점·특공 누가 득보고 누가 잃나",
-       "url": "https://blog.naver.com/moneyzip27/224504707042",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"10.8억→6.9억으로 4억이 빠졌다?\" 국제도시 노른자위 땅 GTX 개통도 앞둔 1,024세대,  '이 아파트'",
+       "url": "https://blog.naver.com/moneyzip27/224521363516",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"반포124 분양가 평당 9,768만원, 청약은 12월28일\" 잠실은 6억 낮춘 급매까지 나왔다?(12월 4일 부동산 시장)",
-       "url": "https://blog.naver.com/moneyzip27/224504301771",
-       "date": "Fri, 04 Dec 2026"
+       "title": "\"한강 옆 신도시 초품아 24평이 4.4억?\" 지하철역 4분 1,498세대, 꼭대기보다 1.7억 낮은 '이 아파트'",
+       "url": "https://blog.naver.com/moneyzip27/224521360631",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-isfj1995",
@@ -850,11 +863,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/isfj1995",
      "rank": 13,
-     "visitors": "일평균 2.4만 (오늘 734)",
-     "visitor_today": 734,
-     "visitor_avg": 23860,
+     "visitors": "일평균 1.9만 (오늘 778)",
+     "visitor_today": 778,
+     "visitor_avg": 19329,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "이 채널을 한 문장으로 독자 속마음 인용구와 구체적 수치로 호기심을 자극하고 공시 데이터를 꼼꼼하게 해설하는 태도",
      "title_formula": "따옴표 속 독자 속마음 → 대상 + 구체적 수치·목표가 → '~라는데'로 출처 빌리기",
@@ -880,34 +893,35 @@
      "channel_reason": "주식과 공시를 다루는 내 채널(BB)과 동일하게 기업 공시와 수치를 분석하므로 제목 후킹과 본문 팩트 체크 방식을 벤치마킹하기 좋은 관계",
      "latest_posts": [
       {
-       "title": "부산은행 햇살론 일반, 계좌 없이 웹에서 한도·금리 조회하기",
-       "url": "https://blog.naver.com/isfj1995/224505279074",
-       "date": "Sat, 05 Dec 2026"
+       "title": "“이재용 회장 통 크게 쏘나” 삼성전자 배당금 11배 전망에 주주들 돈벼락 맞는다는데",
+       "url": "https://blog.naver.com/isfj1995/224522144796",
+       "date": "2026-12-18"
       },
       {
-       "title": "“월요일 웬 횡재냐” 삼성중공업 주가 무려 9,703억 자사주 전량 없앤다는데",
-       "url": "https://blog.naver.com/isfj1995/224505276832",
-       "date": "Sat, 05 Dec 2026"
+       "title": "“최태원은 대체 뭘 내다봤나” SK하이닉스 주가 연말에 벌어진 어마무시한 일",
+       "url": "https://blog.naver.com/isfj1995/224522111412",
+       "date": "2026-12-18"
       },
       {
-       "title": "“절대 안 판다” 현대차 삼천주 쥔 사장님 주가 70만원까지 버틴다는데",
-       "url": "https://blog.naver.com/isfj1995/224505262735",
-       "date": "Sat, 05 Dec 2026"
+       "title": "“여보 잔칫상 차려야겠어” 삼성전기 주가 내년 340만원까지 바라본다는 어마무시한 전망",
+       "url": "https://blog.naver.com/isfj1995/224522099297",
+       "date": "2026-12-18"
       },
       {
-       "title": "“구광모는 알고 있었나” LG전자 주가 12월 무시무시한 상승 터진다는데",
-       "url": "https://blog.naver.com/isfj1995/224505193617",
-       "date": "Sat, 05 Dec 2026"
+       "title": "“이게 웬 연말 잭팟이냐” 현대모비스 주가 80만원 전망에 오늘 벌어진 뜻밖의 일",
+       "url": "https://blog.naver.com/isfj1995/224522088486",
+       "date": "2026-12-18"
       },
       {
-       "title": "삼성 4K TV 3종 비교, Q심포니까지! KU98UH9000FXKR·KQ75QNH70AFXKR·KQ43QNH70AFXKR",
-       "url": "https://blog.naver.com/isfj1995/224505162593",
-       "date": "Sat, 05 Dec 2026"
+       "title": "메타트레이더5와 MT5 거래소, 오르비스 시큐리티즈 서비스 살펴보기",
+       "url": "https://blog.naver.com/isfj1995/224521788489",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-partner6766",
@@ -915,11 +929,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/partner6766",
      "rank": 14,
-     "visitors": "일평균 2.6만 (오늘 2,908)",
-     "visitor_today": 2908,
-     "visitor_avg": 26190,
+     "visitors": "일평균 4.0만 (오늘 395)",
+     "visitor_today": 395,
+     "visitor_avg": 39812,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "시청자의 불안과 호기심을 자극하는 따옴표 문구와 구체적인 수치를 활용해 이슈의 핵심을 빠르게 파악하도록 돕는다.",
      "title_formula": "따옴표 속 독자 속마음 → 대상+주가·현황+핵심 변수 → '~라는데 / ~이유'로 호기심 유발",
@@ -945,34 +959,35 @@
      "channel_reason": "국내외 주식, 부동산, 코인 등 경제·투자 전반의 시황과 공시, 청약 이슈를 다루며 수치 중심의 분석을 제공한다는 점에서 당 채널과 직접적인 참고 및 경쟁 관계이다.",
      "latest_posts": [
       {
-       "title": "양자보안 관련주 '폭락장에 30% 급등' 결국 돈 벌게 될 3종목",
-       "url": "https://blog.naver.com/partner6766/224505474625",
-       "date": "Sat, 05 Dec 2026"
+       "title": "삼성전기 주가 97만원대, '뜻밖의 귀해진 부품' 10%만 올려도 벌어질 일이라는데",
+       "url": "https://blog.naver.com/partner6766/224522230452",
+       "date": "2026-12-18"
       },
       {
-       "title": "'7일부터 확 바뀌는' 미국주식 거래시간, '비싸게 사고 싸게 팔 수도' 있는 이유",
-       "url": "https://blog.naver.com/partner6766/224505462612",
-       "date": "Sat, 05 Dec 2026"
+       "title": "효성중공업 주가 260만원 물렸는데 탈출 가능? '19조원 일감' 쌓아놓고 못 오르는 이유",
+       "url": "https://blog.naver.com/partner6766/224522224328",
+       "date": "2026-12-18"
       },
       {
-       "title": "삼성전자 주가 '뜻밖의 반전...' 머스크 AI칩 포기, 23조원 계약 오히려 빨라질까?",
-       "url": "https://blog.naver.com/partner6766/224504721627",
-       "date": "Sat, 05 Dec 2026"
+       "title": "미국증시 '심상치 않네...' 마지막 네마녀의 날, '1경원짜리 폭탄' 터질까?",
+       "url": "https://blog.naver.com/partner6766/224522210831",
+       "date": "2026-12-18"
       },
       {
-       "title": "SK하이닉스 주가 -5% 하락에 '또 비상...' 59조 미국공장 철회 충격, 난리난 이유",
-       "url": "https://blog.naver.com/partner6766/224504656666",
-       "date": "Sat, 05 Dec 2026"
+       "title": "두산에너빌리티 주가 5만원 겨우 되찾더니… '2031년 물량까지 예약된' 뜻밖의 사업",
+       "url": "https://blog.naver.com/partner6766/224522198059",
+       "date": "2026-12-18"
       },
       {
-       "title": "두산에너빌리티 주가 5만원 위태로운데… '매년 1조원씩 돈 벌겠다'는 사업 정체",
-       "url": "https://blog.naver.com/partner6766/224504643922",
-       "date": "Sat, 05 Dec 2026"
+       "title": "SK하이닉스 주가 122만원대 멈추더니...'2년 뒤 호황 끝?' 68% 반박 보고서 나왔다는데",
+       "url": "https://blog.naver.com/partner6766/224522178457",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-everydaydoit",
@@ -980,11 +995,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/everydaydoit",
      "rank": 15,
-     "visitors": "일평균 1.2만 (오늘 265)",
-     "visitor_today": 265,
-     "visitor_avg": 11851,
+     "visitors": "일평균 1.1만 (오늘 569)",
+     "visitor_today": 569,
+     "visitor_avg": 11483,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "플라잉머니는 주식·경제 위기 상황을 파격적인 따옴표 후킹과 구체적인 수치로 풀어내어 투자자들의 공포와 호기심을 자극하는 채널이다.",
      "title_formula": "따옴표 속 독자 속마음 → 대상+파격적 수치·위기 묘사 → '~라는데/이유'로 호기심 유발",
@@ -1009,34 +1024,35 @@
      "channel_reason": "주식과 공시, 시황 분석을 다루는 경제·투자(BB) 채널과 타겟 독자층과 다루는 종목군이 겹쳐 벤치마킹하기에 적합하다.",
      "latest_posts": [
       {
-       "title": "\"날벼락 또 터졌다\" SK하이닉스 주가 월요일 5% 이상 곤두박질칠 이유",
-       "url": "https://blog.naver.com/everydaydoit/224504990219",
-       "date": "Sat, 05 Dec 2026"
+       "title": "이 정도가 실제 굴삭기 기사 평균 월수입이라는데",
+       "url": "https://blog.naver.com/everydaydoit/224512569655",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"1년 후 3.6배 오른다\" 삼성전자 주가 1월부터 완전히 딴 세상 가격된다는데",
-       "url": "https://blog.naver.com/everydaydoit/224504956363",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"291만원 주식 1,300원 됨\" 18년 투자하고 국밥 한그릇도 못 먹네",
+       "url": "https://blog.naver.com/everydaydoit/224520282025",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"트럼프한테 제대로 찍혔나\" 호남 반도체 중단될 사상 초유의 위기",
-       "url": "https://blog.naver.com/everydaydoit/224504892420",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"휴.. 부담 좀 덜겠네\" 2027년부터 달라지는 초등학생 혜택 7가지",
+       "url": "https://blog.naver.com/everydaydoit/224520763238",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"법 1개 바꿨다 농촌 초토화\" 농지 전수조사 후 평당 47만원 → 6만원",
-       "url": "https://blog.naver.com/everydaydoit/224504762409",
-       "date": "Sat, 05 Dec 2026"
+       "title": "주식으로 15억 싹 다 날려버린 40대 가장 근황",
+       "url": "https://blog.naver.com/everydaydoit/224520596528",
+       "date": "2026-12-18"
       },
       {
-       "title": "주식으로 60억 벌었던 형님을 대리기사로 만났습니다",
-       "url": "https://blog.naver.com/everydaydoit/224504393906",
-       "date": "Sat, 05 Dec 2026"
+       "title": "아빠가 주식 손절치자마자 5달 만에 9배 올라버림 ㅋㅋ",
+       "url": "https://blog.naver.com/everydaydoit/224520710770",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-minhee5896",
@@ -1044,11 +1060,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/minhee5896",
      "rank": 16,
-     "visitors": "일평균 1.2만 (오늘 968)",
-     "visitor_today": 968,
-     "visitor_avg": 12191,
+     "visitors": "일평균 1.2만 (오늘 563)",
+     "visitor_today": 563,
+     "visitor_avg": 11693,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "경제소문 채널은 주식·투자자들에게 파격적인 수치와 인물 서사를 결합한 훅으로 강한 호기심을 유발하는 태도를 취한다.",
      "title_formula": "따옴표 속 독자 속마음(인물·이슈) → 대상 종목명 → 구체적 폭등/수치 전망 '~라는데'",
@@ -1073,34 +1089,35 @@
      "channel_reason": "경제·투자 분야에서 공시와 수치를 다루며 독자 유입을 극대화하는 후킹 전략을 벤치마킹하기에 가장 적합한 경쟁 채널이다.",
      "latest_posts": [
       {
-       "title": "\"공매도도 돌아섰다\" 주성엔지니어링 주가 담주 어마무시한 폭등 터질거라는데",
-       "url": "https://blog.naver.com/minhee5896/224505127997",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"1월에 이거까지 터지면\" 두산에너빌리티 주가 12만원까지 폭등할 거라는데",
+       "url": "https://blog.naver.com/minhee5896/224521636765",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"배당금 2500원 끝이 아니다\" 현대차 자사주 40조 매입 후 소각 전망에 주주들 환호",
-       "url": "https://blog.naver.com/minhee5896/224505081795",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"드디어 인정 받나\" 현대차 주가 내년 54만원 대폭등 전망 터졌다는데",
+       "url": "https://blog.naver.com/minhee5896/224521143738",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"9배 폭등 전망\" 삼성전기 주가 완전히 딴 세상 가격 될거라는데",
-       "url": "https://blog.naver.com/minhee5896/224505016607",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"젠슨 황이 판 뒤집었다\" 삼성전기 주가 내년 340만원까지 폭등 할거라는데",
+       "url": "https://blog.naver.com/minhee5896/224521492670",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"최태원이 이걸 본거였어\" SK하이닉스 주가 담주부터 완전히 딴 판이 될거라는데",
-       "url": "https://blog.naver.com/minhee5896/224504823811",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"역시 안 팔길 잘했나\" SK하이닉스 주가 내년 470조 벌고 350만원 간다는 이유",
+       "url": "https://blog.naver.com/minhee5896/224521370466",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"이재용 이 갈았나\" 삼성전자 주가 영업이익 1,080조 전망에 주주들 난리났다는데",
-       "url": "https://blog.naver.com/minhee5896/224504639990",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"이재용이 제대로 쏜다\" 삼성전자 주가 내년 210조 주주환원 전망에 3배 폭등 터진다는데",
+       "url": "https://blog.naver.com/minhee5896/224521136198",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-chu0618",
@@ -1108,11 +1125,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/chu0618",
      "rank": 17,
-     "visitors": "일평균 1.3만 (오늘 862)",
-     "visitor_today": 862,
+     "visitors": "일평균 1.3만 (오늘 931)",
+     "visitor_today": 931,
      "visitor_avg": 13447,
-     "visitor_total": 1575225,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_total": 1766940,
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "직장인과 은퇴 예정자를 대상으로 정년 연장과 노동법 이슈를 불안 심리와 구체적 출생연도 표로 풀어주는 실용적 태도의 채널",
      "title_formula": "따옴표 속 독자 속마음 → 핵심 이슈명 → 세부 조건·출생연도 대상",
@@ -1137,34 +1154,35 @@
      "channel_reason": "주식·세금 등 경제·투자 이슈를 다루는 내 채널(BB)과 노동법 및 은퇴 제도를 꼼꼼한 팩트와 수치로 분석하는 방식이 유사하여 참고 가치가 높음",
      "latest_posts": [
       {
-       "title": "\"65세까지 다니면 월급은 깎는다고?\" 임금피크제 다시 나오나, 정년 법안의 월급 특례",
-       "url": "https://blog.naver.com/chu0618/224504680152",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"찾기 전에 알았더라면\" 퇴직금세금 2천만원 줄었을 텐데",
+       "url": "https://blog.naver.com/chu0618/224521075130",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"후배 밑으로 가라는데 버텨야 하나요\" 권고사직 거부 뒤 벌어지는 일",
-       "url": "https://blog.naver.com/chu0618/224504675883",
-       "date": "Sat, 05 Dec 2026"
+       "title": "농지은행 안 맡길 거면 땅 팔아라? 여주는 평당 38만→27만원",
+       "url": "https://blog.naver.com/chu0618/224521070380",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"버티면 정년 는다길래 버텼더니 지방 발령\" 희망퇴직 거부한 50대에게 생긴 일",
-       "url": "https://blog.naver.com/chu0618/224504671416",
-       "date": "Sat, 05 Dec 2026"
+       "title": "대통령은 청년자리 줄을까 걱정... 공무원정년연장시기 미지수",
+       "url": "https://blog.naver.com/chu0618/224521065703",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"2029년까지 기다리라고?\" 정년연장시행시기, 그 전에 나가는 사람은 1년짜리 임시 조항뿐",
-       "url": "https://blog.naver.com/chu0618/224504666616",
-       "date": "Sat, 05 Dec 2026"
+       "title": "1억 차익 남긴 시골 땅, 2027년 넘기면 양도세 2300만원 더?",
+       "url": "https://blog.naver.com/chu0618/224521060885",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"60년대생들 어쩌나...\" 정년연장법안 보완책 보니 영 시원찮네",
-       "url": "https://blog.naver.com/chu0618/224504661789",
-       "date": "Sat, 05 Dec 2026"
+       "title": "집 살 때 이거 안 보면, 남이 낼 벌금 내가 낸다",
+       "url": "https://blog.naver.com/chu0618/224521055331",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-swifty_7",
@@ -1172,11 +1190,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/swifty_7",
      "rank": 18,
-     "visitors": "일평균 2.0만 (오늘 509)",
-     "visitor_today": 509,
+     "visitors": "일평균 2.0만 (오늘 1,611)",
+     "visitor_today": 1611,
      "visitor_avg": 19749,
-     "visitor_total": 33179948,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_total": 33279156,
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "경제·이슈에 관심 많은 대중에게 시사성 높은 수치와 대중적 비유를 곁들여 친근하고 알기 쉽게 설명하는 채널",
      "title_formula": "따옴표 속 독자 속마음 → 핵심 이슈 및 대상 지칭 → 구체적 수치·전망 묻기",
@@ -1201,34 +1219,35 @@
      "channel_reason": "주식·세금·환율 등 실생활 밀접 경제 정보를 다루며 독자의 호기심을 자극하는 제목 훅과 표 활용법이 우리 채널의 꼼꼼한 분석 톤과 맞닿아 있음",
      "latest_posts": [
       {
-       "title": "\"65세부터 무조건 세금낸다?\" 국민연금 150만원 받으면 세금이 이만큼..",
-       "url": "https://blog.naver.com/swifty_7/224505502097",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"주식을 재미로 하냐고요?\" 네, 저는 그랬습니다",
+       "url": "https://blog.naver.com/swifty_7/224522289745",
+       "date": "2026-12-19"
       },
       {
-       "title": "엔화 환율 전망 \"800원도 깨질까?\" 2027년에도 역대급 엔저 이어지나",
-       "url": "https://blog.naver.com/swifty_7/224505201180",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"지금 사면 30년 물린다?\" 삼성전자 주가 53만원 부른 날 터진 폭탄 발언",
+       "url": "https://blog.naver.com/swifty_7/224522127569",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"5만달러도 깨졌다\" 비트코인 시세 급락 이유, 향후 전망은?",
-       "url": "https://blog.naver.com/swifty_7/224505044880",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"나만 못 받았나?\" 근로장려금 조기 지급, 내년엔 대상 확 늘어난다",
+       "url": "https://blog.naver.com/swifty_7/224521853786",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"일해서 남줘야하나\" 생계급여 수급자 2029년까지 27만명 늘린다는데",
-       "url": "https://blog.naver.com/swifty_7/224504647379",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"이재용도 주나요?\" 반도체 초과세수로 국민들에게 배당 쏘자는데",
+       "url": "https://blog.naver.com/swifty_7/224521570094",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"78만원 되찾을 셈인가\" 현대차 주가, 정의선이 꺼낸 승부수의 정체",
-       "url": "https://blog.naver.com/swifty_7/224504519901",
-       "date": "Fri, 04 Dec 2026"
+       "title": "\"집 한 채로 매달 463만원?\" 주택연금 솔깃했는데 걸리는 한 가지",
+       "url": "https://blog.naver.com/swifty_7/224521380312",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-hodrt",
@@ -1236,11 +1255,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/hodrt",
      "rank": 19,
-     "visitors": "일평균 8,623 (오늘 366)",
-     "visitor_today": 366,
-     "visitor_avg": 8623,
+     "visitors": "일평균 6,838 (오늘 286)",
+     "visitor_today": 286,
+     "visitor_avg": 6838,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "경제적 자유를 원하는 대중에게 시의성 있는 금융·투자 이슈를 불안감 해소와 객관적 수치 중심의 태도로 전달한다.",
      "title_formula": "따옴표 속 핵심 이슈 찌르기 → 대상·이슈 + 불안·기대 자극 → '~까지/~전망'으로 마무리",
@@ -1265,34 +1284,35 @@
      "channel_reason": "주식, 세금, 가상화폐 등 경제·투자 전반을 다루며 빠른 정보 전달과 수치 활용을 지향하는 점이 내 채널과 벤치마킹 관계로 적합하다.",
      "latest_posts": [
       {
-       "title": "'AI 거품론 확산' 반도체관련주 비상, 오픈AI 눈덩이 적자에 매출 정체까지",
-       "url": "https://blog.naver.com/hodrt/224505335082",
-       "date": "Sat, 05 Dec 2026"
+       "title": "부동산담보대출, 부동산대출 규제 속에서 LTV 95% 특판으로",
+       "url": "https://blog.naver.com/hodrt/224522045642",
+       "date": "2026-12-18"
       },
       {
-       "title": "낙폭 키운 미국증시, 월요일 코스피가 두렵다면..",
-       "url": "https://blog.naver.com/hodrt/224505265300",
-       "date": "Sat, 05 Dec 2026"
+       "title": "경기침체 위험신호, 미국 국채금리 장단기 금리차 역전 눈앞",
+       "url": "https://blog.naver.com/hodrt/224520432448",
+       "date": "2026-12-18"
       },
       {
-       "title": "13월의 월급을 만드는 연말정산 TIP 3가지",
-       "url": "https://blog.naver.com/hodrt/224501987083",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"아.. 긴장하자\" 연준, 기준금리 인상 앞당긴다 미국증시 빨간불",
+       "url": "https://blog.naver.com/hodrt/224520439678",
+       "date": "2026-12-18"
       },
       {
-       "title": "이게 뭔 날벼락이냐 도지코인 시세 전망, 머스크는 뭐하나",
-       "url": "https://blog.naver.com/hodrt/224504644599",
-       "date": "Sat, 05 Dec 2026"
+       "title": "2027 인상된 최저시급 최저임금 계산방법 총정리",
+       "url": "https://blog.naver.com/hodrt/224520478795",
+       "date": "2026-12-18"
       },
       {
-       "title": "경정청구, 더 낸 세금 5년안에 돌려받자 신청방법 총정리",
-       "url": "https://blog.naver.com/hodrt/224501988141",
-       "date": "Sat, 05 Dec 2026"
+       "title": "파킹통장 금리비교 추천 TOP3, 안전자산이 최고",
+       "url": "https://blog.naver.com/hodrt/224520471961",
+       "date": "2026-12-18"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:49"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-pro_grower_cara",
@@ -1300,11 +1320,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/pro_grower_cara",
      "rank": 20,
-     "visitors": "일평균 3,781 (오늘 35)",
-     "visitor_today": 35,
-     "visitor_avg": 3781,
+     "visitors": "일평균 597 (오늘 34)",
+     "visitor_today": 34,
+     "visitor_avg": 597,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "경제·사회적 이슈와 대중의 현실적 박탈감을 스토리텔링 형식으로 풀어내며 독자의 공감과 분노를 유발하는 채널",
      "title_formula": "따옴표 속 독자 속마음 또는 자극적 상황 → 대상+숫자·이유 → '이유/정체'로 호기심 자극",
@@ -1329,34 +1349,35 @@
      "channel_reason": "대중이 체감하는 경제적 불평등과 현실 문제를 다룬다는 점에서, 주식·세금 중심의 내 채널에 대중적 유입을 위한 스토리텔링 작법을 벤치마킹하기 좋음",
      "latest_posts": [
       {
-       "title": "월급 240만원에 경제력 없는 부모님.. 사는 게 너무 지치네요",
-       "url": "https://blog.naver.com/pro_grower_cara/224505089092",
-       "date": "Sat, 05 Dec 2026"
+       "title": "요즘 젊은 부부들이 이혼하는 이유라는데...",
+       "url": "https://blog.naver.com/pro_grower_cara/224521523648",
+       "date": "2026-12-18"
       },
       {
-       "title": "중산층은 모르는 진짜 가난.. ㄷㄷ",
-       "url": "https://blog.naver.com/pro_grower_cara/224505029547",
-       "date": "Sat, 05 Dec 2026"
+       "title": "한국 반도체 끝장나나.. 애플의 11조 계약에 삼전닉스 개미들 잠 못자는 이유",
+       "url": "https://blog.naver.com/pro_grower_cara/224521377300",
+       "date": "2026-12-18"
       },
       {
-       "title": "호남반도체 이래서 어느 세월에.. 물 65만톤 공급 계획에 섬진강 하류 주민들 날벼락 맞은 이유",
-       "url": "https://blog.naver.com/pro_grower_cara/224504931445",
-       "date": "Sat, 05 Dec 2026"
+       "title": "소름돋게 공감된다는 부동산 하락기 반응 5단계",
+       "url": "https://blog.naver.com/pro_grower_cara/224521266655",
+       "date": "2026-12-18"
       },
       {
-       "title": "2026년 요약. jpg",
-       "url": "https://blog.naver.com/pro_grower_cara/224504881074",
-       "date": "Sat, 05 Dec 2026"
+       "title": "요즘 2030이 인생 살기 싫다는 이유",
+       "url": "https://blog.naver.com/pro_grower_cara/224520180691",
+       "date": "2026-12-17"
       },
       {
-       "title": "\"83조 벌어도 안심 못 한다\" SK하이닉스 실적 잔치에 찬물 끼얹은 500억 달러의 정체",
-       "url": "https://blog.naver.com/pro_grower_cara/224504826370",
-       "date": "Sat, 05 Dec 2026"
+       "title": "택배차 못 들어오게 막았던 아파트 주민들 최후..ㄷㄷ",
+       "url": "https://blog.naver.com/pro_grower_cara/224520006346",
+       "date": "2026-12-17"
       }
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-05 23:46"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     }
    ]
   },
@@ -1429,11 +1450,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/sinnam88",
      "rank": 1,
-     "visitors": "일평균 2.7만 (오늘 1,945)",
-     "visitor_today": 1945,
-     "visitor_avg": 27481,
+     "visitors": "일평균 2.9만 (오늘 1,571)",
+     "visitor_today": 1571,
+     "visitor_avg": 29455,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:36",
      "target_channel": "",
      "summary": "포토그래퍼 신남의 IT 세상은 IT 기기 사용 중 겪는 불편한 오류와 설정 방법을 독자에게 친절하고 명확한 어조로 해결해 준다.",
      "title_formula": "대상 기능+불편 상황 언급 → 구체적인 원인과 해결 뉘앙스 → 해결 방법 명시",
@@ -1458,34 +1479,35 @@
      "channel_reason": "스마트폰과 태블릿 등 IT 기기의 실사용 문제 해결과 설정 방법을 다룬다는 점에서 내 채널과 직접적인 참고 관계이다.",
      "latest_posts": [
       {
-       "title": "갤럭시 구글 검색바 없애기 홈화면 구글검색창 위젯 삭제 방법",
-       "url": "https://blog.naver.com/sinnam88/224512552358",
-       "date": "Sun, 13 Dec 2026"
+       "title": "넷플릭스 고객센터 연결 방법 상담원 전화번호 운영시간",
+       "url": "https://blog.naver.com/sinnam88/224521862850",
+       "date": "2026-12-19"
       },
       {
-       "title": "애플펜슬 프로 연결 안됨 끊김 자꾸 끊겨요 해제 후 재설정 방법",
-       "url": "https://blog.naver.com/sinnam88/224510245800",
-       "date": "Sat, 12 Dec 2026"
+       "title": "유튜브 음원 다운로드 영상 저장 방법 y2mate 주의사항",
+       "url": "https://blog.naver.com/sinnam88/224521713723",
+       "date": "2026-12-18"
       },
       {
-       "title": "내 근처 프린트 할수있는곳 인쇄 출력 가능한 곳 찾는 법",
-       "url": "https://blog.naver.com/sinnam88/224512458387",
-       "date": "Sat, 12 Dec 2026"
+       "title": "쿠팡 와우 멤버십 해지 방법 환불 하는 법",
+       "url": "https://blog.naver.com/sinnam88/224521662390",
+       "date": "2026-12-18"
       },
       {
-       "title": "구글 지도 오프라인 저장 구글맵 다운 받는 법",
-       "url": "https://blog.naver.com/sinnam88/224512441656",
-       "date": "Sat, 12 Dec 2026"
+       "title": "컴퓨터 ip 주소 확인 방법 내 PC 아이피 변경 하는법",
+       "url": "https://blog.naver.com/sinnam88/224521627190",
+       "date": "2026-12-18"
       },
       {
-       "title": "갤럭시 백그라운드 앱 차단 실행 제한 방법 데이터 절전 설정 방법",
-       "url": "https://blog.naver.com/sinnam88/224512420790",
-       "date": "Sat, 12 Dec 2026"
+       "title": "무료 전자 도장 만들기 방법 한글 도장 삽입 넣기 넣는 법",
+       "url": "https://blog.naver.com/sinnam88/224521611123",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:55",
-     "updated_at": "2026-12-13 01:55"
+     "posts_at": "2026-12-19 01:36",
+     "updated_at": "2026-12-19 01:36"
     },
     {
      "id": "naver-sg90929",
@@ -1493,11 +1515,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/sg90929",
      "rank": 2,
-     "visitors": "일평균 1.4만 (오늘 753)",
-     "visitor_today": 753,
-     "visitor_avg": 13916,
+     "visitors": "일평균 1.4만 (오늘 775)",
+     "visitor_today": 775,
+     "visitor_avg": 13686,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:59",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "가전·IT와 자동차 제품의 스펙 차이와 타겟별 추천 포인트를 흥미로운 인용구 제목과 상세한 실사용 비교로 풀어내는 채널이다.",
      "title_formula": "따옴표 속 독자의 속마음 또는 가벼운 비유 → 스펙 및 수치·성능 강조 → 대상 명시",
@@ -1522,34 +1544,35 @@
      "channel_reason": "다양한 스마트기기와 가전의 스펙 및 세대별 차이점을 비교하여 독자의 구매 결정을 돕는 구성이 동일하다.",
      "latest_posts": [
       {
-       "title": "샤오미 미밴드 시리즈, 샤오미밴드 4 5 6 스펙 및 차이점 비교",
-       "url": "https://blog.naver.com/sg90929/224513816525",
-       "date": "Sat, 12 Dec 2026"
+       "title": "TTS 뜻과 자연어처리(NLP) 원리, 무료 TTS 사이트 활용까지",
+       "url": "https://blog.naver.com/sg90929/224522084918",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"랜드로버 디펜더 닮았는데?\" 536마력에 전기로만 188km 달리는 SUV",
-       "url": "https://blog.naver.com/sg90929/224512492400",
-       "date": "Sat, 12 Dec 2026"
+       "title": "아이폰 iOS 27.3 업데이트 핵심 신기능 6가지, 애플 시리 AI부터 건강 앱까지",
+       "url": "https://blog.naver.com/sg90929/224522069644",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"대표님 이제 차 바꾸셔야죠\" 신형 마이바흐 GLS 680의 압도적인 존재감",
-       "url": "https://blog.naver.com/sg90929/224512458183",
-       "date": "Sat, 12 Dec 2026"
+       "title": "\"전화만 받고 갈 건데?\" 고속도로 갓길에 세우면 카메라에 찍히는 2027년 새 단속",
+       "url": "https://blog.naver.com/sg90929/224522043311",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"이게 진짜 조선의 3시리즈지\" 제네시스 G70 페이스리프트 예상도, MLA 헤드램프의 위엄",
-       "url": "https://blog.naver.com/sg90929/224512372507",
-       "date": "Sat, 12 Dec 2026"
+       "title": "\"그냥 갔다간 반나절 날립니다\" 운전면허증 갱신, 연말에 안 기다리는 방법",
+       "url": "https://blog.naver.com/sg90929/224521951951",
+       "date": "2026-12-18"
       },
       {
-       "title": "“운전자들이 의외로 모르는 환급금” 5년 묵은 자동차 돈, 확인 안 하면 사라진다",
-       "url": "https://blog.naver.com/sg90929/224512204826",
-       "date": "Sat, 12 Dec 2026"
+       "title": "\"차라리 없는 게 낫겠다\" 운전자들 속 터진다는 도로 규칙 5가지",
+       "url": "https://blog.naver.com/sg90929/224520611894",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:59",
-     "updated_at": "2026-12-13 01:59"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-dawnmart",
@@ -1557,11 +1580,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/dawnmart",
      "rank": 3,
-     "visitors": "일평균 2.0만 (오늘 1,784)",
-     "visitor_today": 1784,
-     "visitor_avg": 20300,
+     "visitors": "일평균 2.2만 (오늘 1,507)",
+     "visitor_today": 1507,
+     "visitor_avg": 22200,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "자동차, 가전, IT 기기의 스펙과 가격을 꼼꼼하게 비교하여 구매 전 꼭 알아야 할 현실적인 차이를 짚어주는 태도의 채널",
      "title_formula": "대상+스펙·기능 → 구체적 가격·크기·용도 조건 → '~와 차이·사용기'",
@@ -1586,34 +1609,35 @@
      "channel_reason": "제품의 스펙·실사용 차이를 구체적으로 비교하고 구매 시 주의할 점을 짚어주는 관점이 정확히 일치하기 때문",
      "latest_posts": [
       {
-       "title": "체리 티고5X, 통풍시트까지 넣은 중국 소형 SUV의 가격",
-       "url": "https://blog.naver.com/dawnmart/224506002903",
-       "date": "Sun, 06 Dec 2026"
+       "title": "컨벡션히터 바퀴 달아 보니, 캠민 컨벡터 히터의 두께와 다이얼 사용법",
+       "url": "https://blog.naver.com/dawnmart/224522202023",
+       "date": "2026-12-18"
       },
       {
-       "title": "삼성 김치냉장고 추천, 뚜껑형김치냉장고 126·202·221L 크기 비교",
-       "url": "https://blog.naver.com/dawnmart/224505931269",
-       "date": "Sun, 06 Dec 2026"
+       "title": "하남시 폐기물 처리, 인테리어 공사 후 남은 목재와 혼합폐기물 정리",
+       "url": "https://blog.naver.com/dawnmart/224522070816",
+       "date": "2026-12-18"
       },
       {
-       "title": "기아 EV5, 351km·460km 선택과 풀플랫 가족 공간",
-       "url": "https://blog.naver.com/dawnmart/224505837105",
-       "date": "Sun, 06 Dec 2026"
+       "title": "노트북 모니터 연결, 4K 60Hz를 지원하는 베이직기어 C타입 허브 CH510",
+       "url": "https://blog.naver.com/dawnmart/224521812092",
+       "date": "2026-12-18"
       },
       {
-       "title": "‘아이패드 프로 활용’ 맥북과 연결하는 원격 데스크톱 앱 yosei(요세이) 사용기",
-       "url": "https://blog.naver.com/dawnmart/224505743680",
-       "date": "Sun, 06 Dec 2026"
+       "title": "폭스바겐 투아렉 중고차, 연식과 에어 서스펜션부터 볼 이유",
+       "url": "https://blog.naver.com/dawnmart/224521663271",
+       "date": "2026-12-18"
       },
       {
-       "title": "벤츠 GLC 전기차, 국내 448km와 128L 프렁크의 쓰임",
-       "url": "https://blog.naver.com/dawnmart/224505706274",
-       "date": "Sun, 06 Dec 2026"
+       "title": "프리랜서 연말정산, 월급 외에 3.3% 뗀 IT 외주비가 있다면 챙길 5가지",
+       "url": "https://blog.naver.com/dawnmart/224521522396",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:35",
-     "updated_at": "2026-12-06 14:35"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-aiwositai",
@@ -1621,11 +1645,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/aiwositai",
      "rank": 4,
-     "visitors": "일평균 1.7만 (오늘 1,315)",
-     "visitor_today": 1315,
-     "visitor_avg": 17137,
+     "visitors": "일평균 2.2만 (오늘 1,173)",
+     "visitor_today": 1173,
+     "visitor_avg": 22144,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "IT 기기와 인터넷 사용 중 마주하는 실생활 불편함을 빠르고 쉽게 해결해 주는 친절한 실용 가이드 채널",
      "title_formula": "대상+기능/문제점+해결 방법! → 독자 속마음 짚어주기 + 구체적인 해결 횟수나 소요 시간 강조하기",
@@ -1650,34 +1674,35 @@
      "channel_reason": "실생활 IT 기기의 기능 활용법과 팁을 단계별로 알기 쉽게 정리하여 독자에게 명확한 해결책을 제시하므로 가전·IT(CK) 채널과 참고·경쟁 관계이다.",
      "latest_posts": [
       {
-       "title": "PDF 암호 제거 방법! 비밀번호 해제 초간단 해결법",
-       "url": "https://blog.naver.com/aiwositai/224505728758",
-       "date": "Sun, 06 Dec 2026"
+       "title": "카톡 카카오톡 채널 삭제 및 만들기 ( 개설 부터 취소, 차단까지 )",
+       "url": "https://blog.naver.com/aiwositai/224521639376",
+       "date": "2026-12-18"
       },
       {
-       "title": "아이패드 배터리 효율 및 성능 사이클 확인 방법 2가지",
-       "url": "https://blog.naver.com/aiwositai/224504060507",
-       "date": "Sat, 05 Dec 2026"
+       "title": "윈도우11 PC 초기화 방법 USB 없이 즉시 컴퓨터 포맷하기",
+       "url": "https://blog.naver.com/aiwositai/224521529810",
+       "date": "2026-12-18"
       },
       {
-       "title": "네이버페이 포인트 현금 인출 방법 및 Npay 머니 계좌 송금 방법",
-       "url": "https://blog.naver.com/aiwositai/224504857156",
-       "date": "Sat, 05 Dec 2026"
+       "title": "배달의민족 배민 만나서 현금 카드 결제 없음 안 뜸 해결 방법",
+       "url": "https://blog.naver.com/aiwositai/224521588440",
+       "date": "2026-12-18"
       },
       {
-       "title": "한글(HWP) 페이지 삭제 추가 복사 방법 및 단축키까지 총정리",
-       "url": "https://blog.naver.com/aiwositai/224504068646",
-       "date": "Sat, 05 Dec 2026"
+       "title": "티머니 해킹? 티머니모빌리티 6.2만 건 유출 대상과 확인법",
+       "url": "https://blog.naver.com/aiwositai/224521611039",
+       "date": "2026-12-18"
       },
       {
-       "title": "초보자용 갤럭시 카메라 무음 소리 끄기 설정 방법 ( ADB 아님 최신폰 가능 훨씬 간단함)",
-       "url": "https://blog.naver.com/aiwositai/224504052279",
-       "date": "Fri, 04 Dec 2026"
+       "title": "쿠팡 와우 로켓배송 도착 시간 확인 및 배송 위치 조회 하는 방법",
+       "url": "https://blog.naver.com/aiwositai/224521450989",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:35",
-     "updated_at": "2026-12-06 14:35"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-franksong0030",
@@ -1685,11 +1710,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/franksong0030",
      "rank": 5,
-     "visitors": "일평균 1.3만 (오늘 669)",
-     "visitor_today": 669,
-     "visitor_avg": 12663,
+     "visitors": "일평균 1.5만 (오늘 651)",
+     "visitor_today": 651,
+     "visitor_avg": 14847,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "이 채널은 IT·소프트웨어·가전·자동차의 새로운 서비스나 제품 소식을 독자의 궁금증(출시일, 사용법, 대상 등)을 중심으로 빠르게 정리하여 전달합니다.",
      "title_formula": "분류 표기 → 대상+이슈 핵심 키워드 → 궁금증을 유발하는 의문형 어미",
@@ -1715,34 +1740,35 @@
      "channel_reason": "신제품 및 IT 서비스의 스펙과 사용 방식을 분석하고 독자에게 유용한 정보를 제공한다는 점에서 가전·IT 채널과 밀접합니다.",
      "latest_posts": [
       {
-       "title": "카카오 카나나 스페이스 12월 파일럿, 사전 신청자만 쓸 수 있을까?",
-       "url": "https://blog.naver.com/franksong0030/224505366798",
-       "date": "Sun, 06 Dec 2026"
+       "title": "자동차 리스 장기렌트 할부 비교, 월 부담 같은 기준 보는 법",
+       "url": "https://blog.naver.com/franksong0030/224519488693",
+       "date": "2026-12-19"
       },
       {
-       "title": "제네시스 G80 하이브리드, 국내 출시일은 얼마쯤일까?",
-       "url": "https://blog.naver.com/franksong0030/224504266002",
-       "date": "Sun, 06 Dec 2026"
+       "title": "대학생 직장인 노트북 추천, 갤럭시북6 vs 맥북 에어 M5 비교",
+       "url": "https://blog.naver.com/franksong0030/224520665781",
+       "date": "2026-12-18"
       },
       {
-       "title": "스포티파이 랩드 2026 공개, 내 결산 보는 법",
-       "url": "https://blog.naver.com/franksong0030/224504260279",
-       "date": "Sun, 06 Dec 2026"
+       "title": "부모님도 쓸 수 있을까? 이음큐브 100번 전화 방법",
+       "url": "https://blog.naver.com/franksong0030/224520670858",
+       "date": "2026-12-18"
       },
       {
-       "title": "갤럭시 긴급 SOS 설정, 119 오작동 막는 법 총정리",
-       "url": "https://blog.naver.com/franksong0030/224504255171",
-       "date": "Sun, 06 Dec 2026"
+       "title": "캡컷 프로 가격 할인 방법, 공모전 무료 AI 크레딧과 뭐가 다를까?",
+       "url": "https://blog.naver.com/franksong0030/224520750075",
+       "date": "2026-12-18"
       },
       {
-       "title": "GTA6 PC 버전 출시일, 콘솔 다음은 언제쯤일까?",
-       "url": "https://blog.naver.com/franksong0030/224504249817",
-       "date": "Sun, 06 Dec 2026"
+       "title": "아이폰 17 프로 vs 18 프로 비교, 차액 29만 원 값어치 있을까?",
+       "url": "https://blog.naver.com/franksong0030/224520657954",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:35",
-     "updated_at": "2026-12-06 14:35"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     }
    ]
   },
@@ -1815,11 +1841,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/invu1657",
      "rank": 1,
-     "visitors": "일평균 6,191 (오늘 477)",
-     "visitor_today": 477,
-     "visitor_avg": 6191,
+     "visitors": "일평균 6,767 (오늘 432)",
+     "visitor_today": 432,
+     "visitor_avg": 6767,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:56",
+     "visitor_at": "2026-12-19 01:36",
      "target_channel": "",
      "summary": "트렌디한 팝업 공간과 브랜드 아이템을 감성적인 시선과 상세한 정보로 기록하여 독자에게 세련된 라이프스타일 가이드를 제시한다.",
      "title_formula": "[카테고리] → 대상 브랜드 및 인물 → 공간 또는 코디 목적 → @ 장소 및 해시태그 요소",
@@ -1846,32 +1872,33 @@
       {
        "title": "샤넬 뷰티 홀리데이 성수 팝업 데이트 코스 추천",
        "url": "https://blog.naver.com/invu1657/224504396810",
-       "date": "Fri, 04 Dec 2026"
+       "date": "2026-12-04"
       },
       {
        "title": "임윤아 무스탕 여자 겨울 코디 @ 드파운드 한남 쇼룸",
        "url": "https://blog.naver.com/invu1657/224500539306",
-       "date": "Wed, 02 Dec 2026"
+       "date": "2026-12-02"
       },
       {
        "title": "앤드지 ANDZ 정혁 코트 얼죽코 남자 발마칸 아우터 추천 남성 첫눈코디",
        "url": "https://blog.naver.com/invu1657/224495011095",
-       "date": "Sat, 28 Nov 2026"
+       "date": "2026-11-28"
       },
       {
        "title": "탑텐 여성패딩 볼륨파카 베이지 컬러 겨울잠바 코디",
        "url": "https://blog.naver.com/invu1657/224493108421",
-       "date": "Thu, 26 Nov 2026"
+       "date": "2026-11-26"
       },
       {
        "title": "MLB키즈 아이신발 편안한 착화감의 유아방한부츠",
        "url": "https://blog.naver.com/invu1657/224491727290",
-       "date": "Wed, 25 Nov 2026"
+       "date": "2026-11-25"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:36",
+     "updated_at": "2026-12-19 01:36"
     },
     {
      "id": "naver-kuroinu92",
@@ -1879,11 +1906,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/kuroinu92",
      "rank": 2,
-     "visitors": "일평균 4,037 (오늘 372)",
-     "visitor_today": 372,
-     "visitor_avg": 4037,
+     "visitors": "일평균 4,473 (오늘 265)",
+     "visitor_today": 265,
+     "visitor_avg": 4473,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:59",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "마른체형 남자 코디 아카이브 채널은 실용적인 패션 정보와 가성비 아이템 리뷰를 솔직하고 친근한 태도로 제공하여 패션 입문자에게 유용한 지침을 준다.",
      "title_formula": "[카테고리] + 가격·상황적 소구 포인트 + 제품명 + 솔직한 사용 후기 및 장단점 요약",
@@ -1909,34 +1936,35 @@
      "channel_reason": "일상 속 취향과 아이템을 직접 사용해보고 장단점을 솔직하게 리뷰하는 방식이 내 채널의 시음 및 사용 후기 중심 리뷰와 직접적인 참고 관계이기 때문이다.",
      "latest_posts": [
       {
-       "title": "천 원으로 해결한 자외선 차단 다이소 선글라스 솔직한 사용 후기, 등산부터 운동까지 압도적 가성비",
-       "url": "https://blog.naver.com/kuroinu92/224513527432",
-       "date": "Sat, 12 Dec 2026"
+       "title": "아이더 그래티넘 푸퍼 구스다운, 가볍고 따뜻한 30만원대 겨울 패딩 마른 체형 남자 XL 사이즈 후기",
+       "url": "https://blog.naver.com/kuroinu92/224522111964",
+       "date": "2026-12-18"
       },
       {
-       "title": "집에서 종이와 실로 내 손가락 둘레 반지 사이즈 재는 법과 표준 호수표 확인하기",
-       "url": "https://blog.naver.com/kuroinu92/224513518264",
-       "date": "Sat, 12 Dec 2026"
+       "title": "블랙야크 스톤마스터 다운 자켓 후기, 갑자기 찾아온 한파에 입기 좋은 남자 숏 패딩",
+       "url": "https://blog.naver.com/kuroinu92/224521945324",
+       "date": "2026-12-18"
       },
       {
-       "title": "롱주름치마 코디 노하우 상의 매치부터 플리츠 스커트 색상 선택으로 체형 보완법",
-       "url": "https://blog.naver.com/kuroinu92/224513508821",
-       "date": "Sat, 12 Dec 2026"
+       "title": "노스페이스 온도라 다운 자켓 매력 분석, 화이트라벨 명동 라운지에서 직접 착용해 본 남녀 공용 숏패딩 남다른 실루엣과 코디 후기 정보",
+       "url": "https://blog.naver.com/kuroinu92/224521807790",
+       "date": "2026-12-18"
       },
       {
-       "title": "르메르 하모니카 목걸이 5만원으로 만들기, 금새록도 반한 리틀레이디 펜던트 정보 총정리",
-       "url": "https://blog.naver.com/kuroinu92/224513179476",
-       "date": "Sat, 12 Dec 2026"
+       "title": "아이쇼스피드 신발 브랜드 Balun SPD-01, 한국에서 사는 법 쿠팡 vs 공식몰 비교",
+       "url": "https://blog.naver.com/kuroinu92/224521195532",
+       "date": "2026-12-18"
       },
       {
-       "title": "신세계 강남 데상트 팝업 후기, 미즈사와 부터 네오아카이브까지 남자 겨울 패딩 아우터 추천",
-       "url": "https://blog.naver.com/kuroinu92/224513018489",
-       "date": "Fri, 11 Dec 2026"
+       "title": "남자 머플러 추천, 던이 두른 아크네 스튜디오 캐시미어 머플러 정보와 목도리 매는 법",
+       "url": "https://blog.naver.com/kuroinu92/224519799474",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:59",
-     "updated_at": "2026-12-13 01:59"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-cocoleenice",
@@ -1944,11 +1972,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/cocoleenice",
      "rank": 3,
-     "visitors": "일평균 3,081 (오늘 285)",
-     "visitor_today": 285,
-     "visitor_avg": 3081,
+     "visitors": "일평균 3,207 (오늘 205)",
+     "visitor_today": 205,
+     "visitor_avg": 3207,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "연예인과 인플루언서의 최신 패션 및 스타일링을 분석하고 트렌드를 기록하는 취향 중심 리뷰 채널",
      "title_formula": "나이·특징 강조 → 독자 감탄사·질문형 서술 → 대상의 스타일·이슈 조합",
@@ -1974,34 +2002,35 @@
      "channel_reason": "스타일과 착장을 세밀하게 관찰하고 솔직한 감상을 기록하는 취향 기록 및 리뷰 톤이 일치한다.",
      "latest_posts": [
       {
-       "title": "48세라는 나이가 무색한 파격 변신, 배우 이지아의 MZ 감성 스트리트 패션",
-       "url": "https://blog.naver.com/cocoleenice/224505438813",
-       "date": "Sun, 06 Dec 2026"
+       "title": "\"40만원대\" 혜리 사복 패션아이템",
+       "url": "https://blog.naver.com/cocoleenice/224521842749",
+       "date": "2026-12-18"
       },
       {
-       "title": "웹툰과 똑같아 '수지' 단발컷 싱크로율 실화?",
-       "url": "https://blog.naver.com/cocoleenice/224505435917",
-       "date": "Sun, 06 Dec 2026"
+       "title": "'52세' 시간을 역주행중인 한고은 근황 패션",
+       "url": "https://blog.naver.com/cocoleenice/224521670178",
+       "date": "2026-12-18"
       },
       {
-       "title": "'요즘패션' 배럴팬츠에 노스페이스눕시",
-       "url": "https://blog.naver.com/cocoleenice/224505418482",
-       "date": "Sun, 06 Dec 2026"
+       "title": "장희령 데일리룩 아이템 조합: 연청 와이드 데님에 어그 부츠 넣는 팁과 포인트 컬러 매치",
+       "url": "https://blog.naver.com/cocoleenice/224520230640",
+       "date": "2026-12-18"
       },
       {
-       "title": "6년째 잘 신고있는 살로몬신발 후기, 사이즈 추천",
-       "url": "https://blog.naver.com/cocoleenice/224505414528",
-       "date": "Sun, 06 Dec 2026"
+       "title": "아침마다 고민되는 겨울코디 기은세처럼",
+       "url": "https://blog.naver.com/cocoleenice/224521281204",
+       "date": "2026-12-18"
       },
       {
-       "title": "박서준 심플하지만 힘이 있는 가죽자켓 스타일",
-       "url": "https://blog.naver.com/cocoleenice/224505425131",
-       "date": "Sun, 06 Dec 2026"
+       "title": "사복 패션장인 '차정원' 본식 웨딩드레스 가장 궁금했다!",
+       "url": "https://blog.naver.com/cocoleenice/224521635479",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:36",
-     "updated_at": "2026-12-06 14:36"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-gozimozi",
@@ -2009,11 +2038,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/gozimozi",
      "rank": 4,
-     "visitors": "일평균 2,554 (오늘 255)",
-     "visitor_today": 255,
-     "visitor_avg": 2554,
+     "visitors": "일평균 2,885 (오늘 164)",
+     "visitor_today": 164,
+     "visitor_avg": 2885,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "셀럽들의 착용 제품과 가격 정보를 친근한 톤으로 빠르게 정리해 주는 패션 정보 블로그",
      "title_formula": "인용구 속 독자 반응 → 셀럽 이름 + 아이템 + 가격대 포인트 → 감탄사(ㄷㄷ)",
@@ -2038,34 +2067,35 @@
      "channel_reason": "셀럽들의 패션 아이템과 취향을 기록하고 솔직한 호불호와 디테일을 전달하는 점에서 취향·리뷰 채널과 가장 가깝다.",
      "latest_posts": [
       {
-       "title": "\"체포하겠어\" 아일릿 민주 8만원대 니트 ㄷㄷ",
-       "url": "https://blog.naver.com/gozimozi/224505375219",
-       "date": "Sat, 05 Dec 2026"
+       "title": "로에베 가방, 탑 입은 지젤 이건 귀해..",
+       "url": "https://blog.naver.com/gozimozi/224519466023",
+       "date": "2026-12-18"
       },
       {
-       "title": "요즘 셀럽들이 선택하는 명품 목도리 브랜드",
-       "url": "https://blog.naver.com/gozimozi/224505365026",
-       "date": "Sat, 05 Dec 2026"
+       "title": "미모 레전드였던 샤넬 카리나",
+       "url": "https://blog.naver.com/gozimozi/224519174600",
+       "date": "2026-12-18"
       },
       {
-       "title": "남자 명품지갑 계급도 정리 루이비통, 샤넬, 고야드 지갑은 어디쯤?",
-       "url": "https://blog.naver.com/gozimozi/224505358344",
-       "date": "Sat, 05 Dec 2026"
+       "title": "샤넬 머플러도 김고은이 하니 다르네..",
+       "url": "https://blog.naver.com/gozimozi/224520539825",
+       "date": "2026-12-18"
       },
       {
-       "title": "리센느 원이의 10만원대 가방? 어그부츠 정보까지",
-       "url": "https://blog.naver.com/gozimozi/224505307396",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"송혜교보다 예쁘다 할 남자\" 연애의 조건 투어스 경민의 오피스룩",
+       "url": "https://blog.naver.com/gozimozi/224520530149",
+       "date": "2026-12-17"
       },
       {
-       "title": "100만원이 안돼? 비교적 저렴한 효연 버버리 목도리 머플러ㄷㄷ",
-       "url": "https://blog.naver.com/gozimozi/224504348452",
-       "date": "Fri, 04 Dec 2026"
+       "title": "닥스 DAKS 구두 남자 더비슈즈 추천 실착 후기 클래식 코디까지",
+       "url": "https://blog.naver.com/gozimozi/224520449840",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:36",
-     "updated_at": "2026-12-06 14:36"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-lovekra88",
@@ -2073,11 +2103,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/lovekra88",
      "rank": 5,
-     "visitors": "일평균 2,339 (오늘 170)",
-     "visitor_today": 170,
-     "visitor_avg": 2339,
+     "visitors": "일평균 2,900 (오늘 146)",
+     "visitor_today": 146,
+     "visitor_avg": 2900,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "부산오지상은 니혼슈, 식재료, 여행지 정보를 직접 경험하고 꼼꼼하게 정리하는 태도로 독자에게 전달한다.",
      "title_formula": "[분류] → 대상 이름(풀네임) → 구매·이용 후기 및 추천",
@@ -2102,34 +2132,35 @@
      "channel_reason": "니혼슈와 사케, 제주도 칵테일바 등 취향에 맞는 주류와 미식 리뷰를 솔직하게 기록하는 면모가 일치한다.",
      "latest_posts": [
       {
-       "title": "일본 사케 추천 미생 준마이긴죠 겐슈 키햐 구매 후기",
-       "url": "https://blog.naver.com/lovekra88/224505815153",
-       "date": "Sun, 06 Dec 2026"
+       "title": "바나바잎추출물 효능은? 식후 혈당관리 당쉼 혈당컷 오리지널 레몬",
+       "url": "https://blog.naver.com/lovekra88/224521776388",
+       "date": "2026-12-18"
       },
       {
-       "title": "연근 갈변 이유와 손질법, 식초물에 담그는 이유는?",
-       "url": "https://blog.naver.com/lovekra88/224505009514",
-       "date": "Sat, 05 Dec 2026"
+       "title": "[2026 마이 블로그 리포트] 데이터로 엮어보는 내 블로그 책",
+       "url": "https://blog.naver.com/lovekra88/224521161296",
+       "date": "2026-12-18"
       },
       {
-       "title": "후쿠오카 로얄호스트 조식 일본 패밀리레스토랑 추천",
-       "url": "https://blog.naver.com/lovekra88/224504801257",
-       "date": "Sat, 05 Dec 2026"
+       "title": "서귀포엔 갈 곳이 없다? 프레드허쉬 분위기 좋은 LP바 추천",
+       "url": "https://blog.naver.com/lovekra88/224521156844",
+       "date": "2026-12-18"
       },
       {
-       "title": "섬초란? 일반 시금치와 차이, 겨울 시금치가 달콤한 이유",
-       "url": "https://blog.naver.com/lovekra88/224504197470",
-       "date": "Fri, 04 Dec 2026"
+       "title": "제주 애월 브런치 카페 추천 베이크하우스 운포피우",
+       "url": "https://blog.naver.com/lovekra88/224520547652",
+       "date": "2026-12-17"
       },
       {
-       "title": "고결 고등어 숯불 반상 제주도 오션뷰 맛집 추천 예약, 웨이팅, 주차",
-       "url": "https://blog.naver.com/lovekra88/224503516923",
-       "date": "Fri, 04 Dec 2026"
+       "title": "지평약주 16도, 화이트 와인처럼 산미가 매력적인 전통주 회 페어링 후기",
+       "url": "https://blog.naver.com/lovekra88/224520075665",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:36",
-     "updated_at": "2026-12-06 14:36"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     }
    ]
   },
@@ -2202,11 +2233,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/kimwh253967",
      "rank": 1,
-     "visitors": "일평균 8,540 (오늘 305)",
-     "visitor_today": 305,
-     "visitor_avg": 8540,
+     "visitors": "일평균 6,197 (오늘 295)",
+     "visitor_today": 295,
+     "visitor_avg": 6197,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:56",
+     "visitor_at": "2026-12-19 01:36",
      "target_channel": "",
      "summary": "생활금융 정보를 다루는 이 채널은 생활자의 구체적인 이익과 손실을 자극하는 문장과 표 중심의 정리로 독자에게 실질적인 세테크 가이드를 제공하는 태도를 취한다.",
      "title_formula": "인용구 속 독자의 불만·속마음 → 구체적 수치·금액 제시 → '~라는데'로 호기심 유발",
@@ -2231,34 +2262,35 @@
      "channel_reason": "연금, 세금, 정부지원금 등 실생활과 직결된 금융 정보를 조건과 한도 중심으로 풀어내는 방식을 벤치마킹하기에 가장 적합하다.",
      "latest_posts": [
       {
-       "title": "최대 148.5만원 세액공제에 상품권까지? 우리투자증권 IRP 계좌로 연말정산 한 번에",
-       "url": "https://blog.naver.com/kimwh253967/224513527865",
-       "date": "Sat, 12 Dec 2026"
+       "title": "청담동소고기 한우 청담백송, 뭉티기에 룸식당까지 편한 강남구청 맛집",
+       "url": "https://blog.naver.com/kimwh253967/224522142195",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"평생 모은 10억..\" 정기예금 이자가 꼴랑 이거? 60대 은퇴 부부의 한숨",
-       "url": "https://blog.naver.com/kimwh253967/224512797993",
-       "date": "Fri, 11 Dec 2026"
+       "title": "앱만 써도 코인 5,000만 개 에어드랍, 캔코어 CNRX 토큰 분석",
+       "url": "https://blog.naver.com/kimwh253967/224521624897",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"평생 낸 돈에 또 세금?\" 국민연금 세금만 1년에 100만원 넘는 사람들",
-       "url": "https://blog.naver.com/kimwh253967/224512067460",
-       "date": "Fri, 11 Dec 2026"
+       "title": "\"8배 올랐는데 매도하라고?\" 모더나 주가, 다음 카드는 따로 있다는데",
+       "url": "https://blog.naver.com/kimwh253967/224520957707",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"내 몸값이 주차장 1칸만도 못하다\" 서울 주차비, 최저시급 뚫었다는데",
-       "url": "https://blog.naver.com/kimwh253967/224511693077",
-       "date": "Thu, 10 Dec 2026"
+       "title": "\"월급 다 뺏기겠네..\" 건강보험료, 20%까지 인상된다는 소름 돋는 전망",
+       "url": "https://blog.naver.com/kimwh253967/224520584128",
+       "date": "2026-12-17"
       },
       {
-       "title": "블루리본 받은 서울한정식맛집 수담한정식, 크리스마스 가족식사장소 추천",
-       "url": "https://blog.naver.com/kimwh253967/224511590030",
-       "date": "Thu, 10 Dec 2026"
+       "title": "\"이러려고 국장 버텼나\" 주식 양도소득세, 1억 벌면 '이만큼' 뜯긴다는데",
+       "url": "https://blog.naver.com/kimwh253967/224520534064",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:36",
+     "updated_at": "2026-12-19 01:36"
     },
     {
      "id": "naver-ekdud0706",
@@ -2266,11 +2298,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/ekdud0706",
      "rank": 2,
-     "visitors": "일평균 3,402 (오늘 169)",
-     "visitor_today": 169,
-     "visitor_avg": 3402,
+     "visitors": "일평균 3,890 (오늘 178)",
+     "visitor_today": 178,
+     "visitor_avg": 3890,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:59",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "실생활에서 마주하는 금융·지원금 정보를 구체적인 수치와 혜택 중심으로 친근하게 전달하는 채널",
      "title_formula": "독자 궁금증·혜택 수치 따옴표 → 대상+구체적 이슈·조건명 → 요약·결과 제시",
@@ -2295,34 +2327,35 @@
      "channel_reason": "정부지원금, 예적금, 절세 등 생활 밀착형 금융 정보를 독자의 이익 중심(수치·조건)으로 풀어내는 방식이 동일하다.",
      "latest_posts": [
       {
-       "title": "인천 남동구 맛집 '비 오는 날 더 예뻤던 한옥레스토랑' 데이트코스, 이당비스트로 인천점",
-       "url": "https://blog.naver.com/ekdud0706/224512761293",
-       "date": "Fri, 11 Dec 2026"
+       "title": "148.5만원 절세 막차? \"연금저축 vs IRP 퇴직연금 계좌\" 연말정산 세액공제 한도 얼마까지",
+       "url": "https://blog.naver.com/ekdud0706/224521948078",
+       "date": "2026-12-18"
       },
       {
-       "title": "연 5%면 대박? 환차손이.. \"미국채 10년물\" 금리 전망과 미국 채권 투자 방법",
-       "url": "https://blog.naver.com/ekdud0706/224512598604",
-       "date": "Fri, 11 Dec 2026"
+       "title": "혹시 또 주나? \"2027 설날 전국민 민생지원금\" 19% 지역화폐 할인과 지급 지역 어디?",
+       "url": "https://blog.naver.com/ekdud0706/224521553183",
+       "date": "2026-12-18"
       },
       {
-       "title": "17만원 아낀다고? \"디지털 온누리상품권\" 10% 특별할인 시작, 사용처 어디?",
-       "url": "https://blog.naver.com/ekdud0706/224511508075",
-       "date": "Thu, 10 Dec 2026"
+       "title": "주가는 반토막인데 배당수익률 10%? \"삼성전자 배당금\" 전망과 지급일",
+       "url": "https://blog.naver.com/ekdud0706/224520619919",
+       "date": "2026-12-17"
       },
       {
-       "title": "파킹통장 \"매일 이자 붙는다?\" 한국증권금융 증금 매일모아 통장 걷기이벤트까지",
-       "url": "https://blog.naver.com/ekdud0706/224510894103",
-       "date": "Thu, 10 Dec 2026"
+       "title": "청년 취업지원금 65만원으로 인상? \"국민취업지원제도 1유형 구직촉진수당\" 신청 조건 봤더니",
+       "url": "https://blog.naver.com/ekdud0706/224520278529",
+       "date": "2026-12-17"
       },
       {
-       "title": "올해도 챙겼다! \"연말정산 기부금 세액공제\" 고향사랑기부제 네이버페이 2.2만원·답례품 추천 후기",
-       "url": "https://blog.naver.com/ekdud0706/224510208446",
-       "date": "Wed, 09 Dec 2026"
+       "title": "해외선물·옵션 초보를 위한 키움증권 영웅문 사용법",
+       "url": "https://blog.naver.com/ekdud0706/224520184141",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:59",
-     "updated_at": "2026-12-13 01:59"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-bigtiger001",
@@ -2330,11 +2363,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/bigtiger001",
      "rank": 3,
-     "visitors": "일평균 1,662 (오늘 73)",
-     "visitor_today": 73,
-     "visitor_avg": 1662,
+     "visitors": "일평균 1,613 (오늘 34)",
+     "visitor_today": 34,
+     "visitor_avg": 1613,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "5060 시니어와 은퇴자를 대상으로 연금·세금·복지 제도의 수령액과 개정 내용을 구체적인 숫자와 표로 분석해주는 태도",
      "title_formula": "대상+목표+연도 → 핵심 이슈·제도명 총정리 → 세부 지급액·적용 시점·기간 명시",
@@ -2360,34 +2393,35 @@
      "channel_reason": "기초연금, 개정세법, 건보료 등 생활자의 '나는 얼마 받나/내나'에 대한 질문을 조건·한도·금액 중심으로 풀어내는 방식이 정확히 일치함",
      "latest_posts": [
       {
-       "title": "2027년 기초연금 수령액 총정리｜1~3월 지급액·소급분·4월 개편안 반영",
-       "url": "https://blog.naver.com/bigtiger001/224505699505",
-       "date": "Sun, 06 Dec 2026"
+       "title": "2027년 공무원연금 연말정산과 종합소득세 신고 총정리 : 과세대상·소득공제·세액공제·환급 계산법",
+       "url": "https://blog.naver.com/bigtiger001/224521607657",
+       "date": "2026-12-18"
       },
       {
-       "title": "2027년 개정세법｜50·60대와 은퇴자가 알아둘 14가지",
-       "url": "https://blog.naver.com/bigtiger001/224504720620",
-       "date": "Sat, 05 Dec 2026"
+       "title": "2027년 국민연금 연말정산과 종합소득세 신고 총정리 : 원천징수·소득공제·세액공제·신고대상",
+       "url": "https://blog.naver.com/bigtiger001/224521119427",
+       "date": "2026-12-18"
       },
       {
-       "title": "국민연금 건보료, 과세되는 금액에만 붙을까? 실제 지급내역서로 확인",
-       "url": "https://blog.naver.com/bigtiger001/224502375290",
-       "date": "Fri, 04 Dec 2026"
+       "title": "삼성생명에서 보내온 1·2세대 실손보험료 부담 줄이는 두 가지 방법｜선택형 할인특약·5세대 계약전환 할인",
+       "url": "https://blog.naver.com/bigtiger001/224520191191",
+       "date": "2026-12-17"
       },
       {
-       "title": "IRP 5,000만원, 수수료로 매년 얼마 내고 있나요? 영업점·온라인 연 11만원 차이",
-       "url": "https://blog.naver.com/bigtiger001/224503435683",
-       "date": "Fri, 04 Dec 2026"
+       "title": "12월 15일 국민연금 조치 대환영하며 : 소득공제 받지 않은 보험료 자동과세 제외, 2027년 1월 세금 환급",
+       "url": "https://blog.naver.com/bigtiger001/224519726661",
+       "date": "2026-12-17"
       },
       {
-       "title": "2027 종부세 확정,12월 2일 국회 본회의 통과 : 무엇이 달라졌나?",
-       "url": "https://blog.naver.com/bigtiger001/224502091317",
-       "date": "Thu, 03 Dec 2026"
+       "title": "2027년 공적연금 보험료율 총정리 : 국민연금 10%·공무원연금·사학연금 18%·군인연금 14%",
+       "url": "https://blog.naver.com/bigtiger001/224519686946",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:36",
-     "updated_at": "2026-12-06 14:36"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-perhaps6",
@@ -2395,11 +2429,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/perhaps6",
      "rank": 4,
-     "visitors": "일평균 1,571 (오늘 63)",
-     "visitor_today": 63,
-     "visitor_avg": 1571,
+     "visitors": "일평균 1,944 (오늘 79)",
+     "visitor_today": 79,
+     "visitor_avg": 1944,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "",
      "summary": "생활자의 질문에 답하며 통계와 세금·복지 제도를 꼼꼼히 정리하는 경제·투자 블로그",
      "title_formula": "따옴표 속 독자 속마음 → 대상+핵심 이슈·제도명 → '총정리/결산'으로 마무리",
@@ -2424,34 +2458,35 @@
      "channel_reason": "연말정산, 주거급여, 연금 등 생활자 중심의 금융·정책 제도를 질문과 조건·한도로 정리하는 톤이 정확히 일치한다.",
      "latest_posts": [
       {
-       "title": "\"서울 집값 상승세 꺾이나?\" 이런 세금, 이런 셈법 (KB주간시계열 11월 5주)",
-       "url": "https://blog.naver.com/perhaps6/224505717690",
-       "date": "Sun, 06 Dec 2026"
+       "title": "\"이 조건이면 10만 원 받습니다\" 2027년 산림복지바우처 신청 시작",
+       "url": "https://blog.naver.com/perhaps6/224521453520",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"네이버메이트 12월에도 선정\" 5번 연속 AI한테 선택받은 이유",
-       "url": "https://blog.naver.com/perhaps6/224504712474",
-       "date": "Sat, 05 Dec 2026"
+       "title": "\"자녀가 있다면 알아야 할\" 2026년 귀속 연말정산 개편 내용 7가지",
+       "url": "https://blog.naver.com/perhaps6/224521073268",
+       "date": "2026-12-18"
       },
       {
-       "title": "\"연말정산 12월까지 끝내야 하는\" 절세 준비 3가지",
-       "url": "https://blog.naver.com/perhaps6/224503493418",
-       "date": "Fri, 04 Dec 2026"
+       "title": "[ 안심신탁-주택연금 연계 ] 2027년 노후 소득 400만원 넘게 받는 방법",
+       "url": "https://blog.naver.com/perhaps6/224520379426",
+       "date": "2026-12-17"
       },
       {
-       "title": "\"월세 따박따박 나오는\" 주거급여 대상·소득기준·신청방법 총정리",
-       "url": "https://blog.naver.com/perhaps6/224502137146",
-       "date": "Thu, 03 Dec 2026"
+       "title": "자동차 수리비 무이자 할부라더니 수수료 10만원 내게 된 이야기",
+       "url": "https://blog.naver.com/perhaps6/224520176121",
+       "date": "2026-12-17"
       },
       {
-       "title": "\"150만원 증발?\" 26년 11월 부수입 결산",
-       "url": "https://blog.naver.com/perhaps6/224499748357",
-       "date": "Wed, 02 Dec 2026"
+       "title": "\"1월에 태어나도 받는다!\" 아동기본수당·아이맞이지원금 소급 적용",
+       "url": "https://blog.naver.com/perhaps6/224519613716",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "updated_at": "2026-12-06 14:37"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     }
    ]
   },
@@ -2524,11 +2559,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/merry_log",
      "rank": 1,
-     "visitors": "일평균 1.8만 (오늘 1,758)",
-     "visitor_today": 1758,
-     "visitor_avg": 18494,
+     "visitors": "일평균 2.2만 (오늘 1,319)",
+     "visitor_today": 1319,
+     "visitor_avg": 21575,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:56",
+     "visitor_at": "2026-12-19 01:36",
      "target_channel": "WITH",
      "summary": "일상 속 생활용품과 소형가전의 스펙과 사용 팁을 꼼꼼하게 비교하여 실속 있는 구매 정보를 친근한 톤으로 전달한다.",
      "title_formula": "상황 공감형 질문·고민 → 대상 분류 및 핵심 스펙 요약 → '추천/후기'로 마무리",
@@ -2553,34 +2588,35 @@
      "channel_reason": "생활용품과 가전, 육아용품 등 집관리와 살림 실험을 다루어 내 채널의 'WITH' 영역과 직접 겹치는 참고 대상이다.",
      "latest_posts": [
       {
-       "title": "건전지 종류 비교, 가성비 좋은 에버레디 골드 건전지 추천",
-       "url": "https://blog.naver.com/merry_log/224513596795",
-       "date": "Sat, 12 Dec 2026"
+       "title": "조니워커 블루라벨 커스텀 각인으로 더 특별한 연말연초 기프트",
+       "url": "https://blog.naver.com/merry_log/224521348844",
+       "date": "2026-12-18"
       },
       {
-       "title": "겨울철 집습도 스테나 하토 레인 초음파 가습기 2L로 간편하게 관리!",
-       "url": "https://blog.naver.com/merry_log/224513586721",
-       "date": "Sat, 12 Dec 2026"
+       "title": "대용량 보온보냉 텀블러 세척 편한 하이프온 스텐 보온병 텀블러 추천",
+       "url": "https://blog.naver.com/merry_log/224520712724",
+       "date": "2026-12-17"
       },
       {
-       "title": "모유 이유식 중탕 데우기 간편한 중탕기 스펙트라 보틀워머 후기",
-       "url": "https://blog.naver.com/merry_log/224513575223",
-       "date": "Sat, 12 Dec 2026"
+       "title": "장에 좋은 다이어트 영양제 위세론 헬리코부스터 프로바이오틱스로 챙긴 장건강",
+       "url": "https://blog.naver.com/merry_log/224520383605",
+       "date": "2026-12-17"
       },
       {
-       "title": "차량용 맥세이프거치대 각도 조절 가능한 올거치 마그네틱 거치대 후기",
-       "url": "https://blog.naver.com/merry_log/224513565172",
-       "date": "Sat, 12 Dec 2026"
+       "title": "오마이무드 달항아리 캔버스 액자로 완성한 인테리어 못없이 액자 걸기",
+       "url": "https://blog.naver.com/merry_log/224520270227",
+       "date": "2026-12-17"
       },
       {
-       "title": "꽃선물 고민이라면? 전국 꽃배송 가능한 플로버 꽃바구니 택배 추천",
-       "url": "https://blog.naver.com/merry_log/224513557452",
-       "date": "Sat, 12 Dec 2026"
+       "title": "제주고향사랑기부제 제주흑우선물세트로 연말정산 세액공제 챙기기",
+       "url": "https://blog.naver.com/merry_log/224519660637",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:36",
+     "updated_at": "2026-12-19 01:36"
     },
     {
      "id": "naver-dennis0525",
@@ -2588,11 +2624,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/dennis0525",
      "rank": 1,
-     "visitors": "일평균 1.8만 (오늘 711)",
-     "visitor_today": 711,
-     "visitor_avg": 17500,
+     "visitors": "일평균 1.3만 (오늘 595)",
+     "visitor_today": 595,
+     "visitor_avg": 12923,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:36",
      "target_channel": "DAY",
      "summary": "해외 및 국내 여행지의 일정, 맛집, 날씨, 숙소 정보를 꼼꼼하게 총정리하여 독자에게 실질적인 여행 가이드를 제공하는 채널",
      "title_formula": "[지역명] + 대상 및 테마 → 추천 맛집/숙소 명칭 + 코스 후기",
@@ -2618,34 +2654,35 @@
      "channel_reason": "여행 일정, 장소 정보, 비용 및 날씨 준비물을 총정리하고 실제 방문 후기를 제공하는 구조가 정확히 일치함",
      "latest_posts": [
       {
-       "title": "삿포로 맛집 추천 숯불 야키니쿠 니쿠시키 스스키노점 노미호다이 코스 후기",
-       "url": "https://blog.naver.com/dennis0525/224505988978",
-       "date": "Sun, 06 Dec 2026"
+       "title": "덕구온천 콘도 호텔 차이 패밀리스파 조식 26평 스탠다드",
+       "url": "https://blog.naver.com/dennis0525/224522047104",
+       "date": "2026-12-18"
       },
       {
-       "title": "인체공학의자 추천 호미내스트 사무용의자 풀메쉬의자 사용 후기",
-       "url": "https://blog.naver.com/dennis0525/224505930351",
-       "date": "Sun, 06 Dec 2026"
+       "title": "베트남 나트랑 1월 날씨 건기 우기 여행 준비물",
+       "url": "https://blog.naver.com/dennis0525/224521768209",
+       "date": "2026-12-18"
       },
       {
-       "title": "일본 오키나와 1월 2월 날씨 여행 준비물 총정리",
-       "url": "https://blog.naver.com/dennis0525/224505510721",
-       "date": "Sat, 05 Dec 2026"
+       "title": "인천공항 2터미널 주차장 예약 현황 요금 셔틀버스 총정리",
+       "url": "https://blog.naver.com/dennis0525/224521739981",
+       "date": "2026-12-18"
       },
       {
-       "title": "삿포로 징기스칸 맛집 라무구치 카즈야 2ND 노미호다이 후기",
-       "url": "https://blog.naver.com/dennis0525/224505485345",
-       "date": "Sat, 05 Dec 2026"
+       "title": "덕산 스플라스리솜 조식 뷔페 온천 워터파크 사우나 스파 총정리",
+       "url": "https://blog.naver.com/dennis0525/224521673057",
+       "date": "2026-12-18"
       },
       {
-       "title": "국내에도 이런 곳이? 서울 근교 온천 숙소 호텔 추천 TOP3",
-       "url": "https://blog.naver.com/dennis0525/224505478975",
-       "date": "Sat, 05 Dec 2026"
+       "title": "강릉 숙소 추천 호텔 리조트 TOP 5 강릉 가볼만한곳",
+       "url": "https://blog.naver.com/dennis0525/224521581587",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "updated_at": "2026-12-06 14:37"
+     "posts_at": "2026-12-19 01:36",
+     "updated_at": "2026-12-19 01:36"
     },
     {
      "id": "naver-dongi0508",
@@ -2653,11 +2690,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/dongi0508",
      "rank": 2,
-     "visitors": "일평균 1.6만 (오늘 843)",
-     "visitor_today": 843,
-     "visitor_avg": 15932,
+     "visitors": "일평균 1.1만 (오늘 213)",
+     "visitor_today": 213,
+     "visitor_avg": 11111,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:59",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "DAY",
      "summary": "여행과 대중문화 콘텐츠의 일정, 비용, 예약 팁을 실용적으로 정리해주는 블로그 채널이다.",
      "title_formula": "[지역명 또는 장르] + 핵심 타겟 및 장소 → 구체적 정보(가격·시간·예약) 나열",
@@ -2683,34 +2720,35 @@
      "channel_reason": "여행지 정보와 일정, 비용, 할인 팁을 직접 다루어 내 여행·생활 채널과 직접적인 참고 관계에 있다.",
      "latest_posts": [
       {
-       "title": "여수 아이와 가볼만한곳? 아이랑 아쿠아리움 실내 데이트 놀거리",
-       "url": "https://blog.naver.com/dongi0508/224513940720",
-       "date": "Sat, 12 Dec 2026"
+       "title": "거제 여행코스 겨울 가볼만한곳 거제도 바람의언덕 주차장 볼거리",
+       "url": "https://blog.naver.com/dongi0508/224521212323",
+       "date": "2026-12-18"
       },
       {
-       "title": "시크리츠 영화 평점 줄거리 결말? 넷플릭스 청불 19 스릴러 추천",
-       "url": "https://blog.naver.com/dongi0508/224513763158",
-       "date": "Sat, 12 Dec 2026"
+       "title": "나솔 35기 영자 인스타 영수 영숙 순자 옥순 직업 촬영지 나는솔로",
+       "url": "https://blog.naver.com/dongi0508/224520101243",
+       "date": "2026-12-17"
       },
       {
-       "title": "나고야 시라카와고 버스투어 1월 후기 점심 추천 가격 시간 예약!",
-       "url": "https://blog.naver.com/dongi0508/224513439190",
-       "date": "Sat, 12 Dec 2026"
+       "title": "나고야 메이테츠 특급 티켓 열차 시간표 예매 공항에서 시내 철도",
+       "url": "https://blog.naver.com/dongi0508/224519535367",
+       "date": "2026-12-16"
       },
       {
-       "title": "라이어니스 넷플릭스 ott 후기 몇부작 시즌3 결말 시즌4 공개일!",
-       "url": "https://blog.naver.com/dongi0508/224512986934",
-       "date": "Fri, 11 Dec 2026"
+       "title": "우메다 공중정원 오사카 전망대 추천 티켓 가는법 입장료 시간 굿",
+       "url": "https://blog.naver.com/dongi0508/224519342301",
+       "date": "2026-12-16"
       },
       {
-       "title": "상하이 토이스토리 호텔 후기 조식 추천 놀이공원 조기입장 숙소!",
-       "url": "https://blog.naver.com/dongi0508/224512707211",
-       "date": "Fri, 11 Dec 2026"
+       "title": "어벤져스 둠스데이 후기 평점 쿠키 몇개? 특전 결말 굿즈 보기전!",
+       "url": "https://blog.naver.com/dongi0508/224517965482",
+       "date": "2026-12-16"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 02:00",
-     "updated_at": "2026-12-13 02:00"
+     "posts_at": "2026-12-19 01:36",
+     "updated_at": "2026-12-19 01:36"
     },
     {
      "id": "naver-gasina5508",
@@ -2718,11 +2756,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/gasina5508",
      "rank": 2,
-     "visitors": "일평균 1.3만 (오늘 532)",
-     "visitor_today": 532,
-     "visitor_avg": 13403,
+     "visitors": "일평균 1.0만 (오늘 442)",
+     "visitor_today": 442,
+     "visitor_avg": 10003,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "WITH",
      "summary": "집 꾸미기 홀릭 채널은 인테리어와 살림 팁을 찾는 독자에게 실제 사례와 구체적인 배출·배치 노하우를 친근하고 꼼꼼한 태도로 전달한다.",
      "title_formula": "상황 제시하기 → 대상+인테리어·살림 팁 → 구체적 숫자·방법 명시",
@@ -2748,34 +2786,35 @@
      "channel_reason": "인테리어·집관리·살림 실험이라는 'WITH' 영역과 정확히 일치하며, 실제 해본 후기와 구체적인 방법을 다룬다.",
      "latest_posts": [
       {
-       "title": "연말 묵은 살림 정리, 헌 칼 가위 버리는법",
-       "url": "https://blog.naver.com/gasina5508/224505874381",
-       "date": "Sun, 06 Dec 2026"
+       "title": "38년 된 19평 아파트의 변신, 유리블럭 리노베이션",
+       "url": "https://blog.naver.com/gasina5508/224522191174",
+       "date": "2026-12-19"
       },
       {
-       "title": "공간을 이렇게 쓰네? 30평대 화이트 우드 인테리어",
-       "url": "https://blog.naver.com/gasina5508/224505443876",
-       "date": "Sun, 06 Dec 2026"
+       "title": "겨울철 난방비 절약, 이불속에 이거 하나!",
+       "url": "https://blog.naver.com/gasina5508/224521777214",
+       "date": "2026-12-18"
       },
       {
-       "title": "김해가구단지 가구탑김해 식탁 소파 예산 안으로 다 해결한 가구할인매장 후기",
-       "url": "https://blog.naver.com/gasina5508/224505404016",
-       "date": "Sun, 06 Dec 2026"
+       "title": "살림에 지친 50대가 꿈꾸는 17평 아파트 인테리어",
+       "url": "https://blog.naver.com/gasina5508/224521638957",
+       "date": "2026-12-18"
       },
       {
-       "title": "접거나 당기거나, 좁은 주방을 넓게 쓰는 5가지 아이디어",
-       "url": "https://blog.naver.com/gasina5508/224505211263",
-       "date": "Sat, 05 Dec 2026"
+       "title": "노후엔 본채 21평, 손님은 6평 별채 이동식 모듈주택",
+       "url": "https://blog.naver.com/gasina5508/224520658809",
+       "date": "2026-12-18"
       },
       {
-       "title": "나이들면 귀찮으니까, 미니멀리즘 2층집",
-       "url": "https://blog.naver.com/gasina5508/224504356052",
-       "date": "Sat, 05 Dec 2026"
+       "title": "부산가구단지 바우가구 비교할수록 만족스러운 부산가구백화점",
+       "url": "https://blog.naver.com/gasina5508/224520659520",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "updated_at": "2026-12-06 14:37"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-hanke",
@@ -2783,11 +2822,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/hanke",
      "rank": 3,
-     "visitors": "일평균 1.3만 (오늘 969)",
-     "visitor_today": 969,
-     "visitor_avg": 12641,
+     "visitors": "일평균 1.6만 (오늘 783)",
+     "visitor_today": 783,
+     "visitor_avg": 15721,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "DAY",
      "summary": "이 채널은 여행을 준비하는 가족 단위 독자에게 생생한 일정과 이동·예약 꿀팁을 친근하고 상세한 태도로 전달한다.",
      "title_formula": "[지역] + 핵심 장소·이용 수단 + 목적·대상 + 후기·꿀팁",
@@ -2813,34 +2852,35 @@
      "channel_reason": "여행 일정과 장소별 특징, 이동 비용과 예약 꿀팁을 실제 체험 후기와 함께 총정리하는 구조가 일치한다.",
      "latest_posts": [
       {
-       "title": "인천공항 택시 콜밴 가격 예약 꿀팁",
-       "url": "https://blog.naver.com/hanke/224505736023",
-       "date": "Sun, 06 Dec 2026"
+       "title": "경산 가볼만한곳 다솜생태체험관 경상도 여행",
+       "url": "https://blog.naver.com/hanke/224522046058",
+       "date": "2026-12-18"
       },
       {
-       "title": "시모노세키 여행 3곳 기타큐슈 기타규슈 여행",
-       "url": "https://blog.naver.com/hanke/224505211248",
-       "date": "Sun, 06 Dec 2026"
+       "title": "대구 크리스마스 이월드 대구 아이와 가볼만한곳 눈썰매장",
+       "url": "https://blog.naver.com/hanke/224522009318",
+       "date": "2026-12-18"
       },
       {
-       "title": "홍천 비발디파크 렌탈 스키장 후기",
-       "url": "https://blog.naver.com/hanke/224505125438",
-       "date": "Sat, 05 Dec 2026"
+       "title": "서귀포 아침식사 대신 제주 중문 맛집 불판 앞에 앉은 후기",
+       "url": "https://blog.naver.com/hanke/224521992915",
+       "date": "2026-12-18"
       },
       {
-       "title": "천안 가볼만한곳 천안 독립기념관 후기",
-       "url": "https://blog.naver.com/hanke/224505006759",
-       "date": "Sat, 05 Dec 2026"
+       "title": "가평 가볼만한곳 3곳 추천 가평 여행 코스",
+       "url": "https://blog.naver.com/hanke/224521961328",
+       "date": "2026-12-18"
       },
       {
-       "title": "평창 켄싱턴 호텔 평창 켄싱턴 리조트 호캉스 추천",
-       "url": "https://blog.naver.com/hanke/224504851294",
-       "date": "Sat, 05 Dec 2026"
+       "title": "제주도 여행 카멜리아힐 제주도 동백꽃 명소",
+       "url": "https://blog.naver.com/hanke/224521943564",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "updated_at": "2026-12-06 14:37"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-ulsune",
@@ -2848,11 +2888,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/ulsune",
      "rank": 3,
-     "visitors": "일평균 5,492 (오늘 329)",
-     "visitor_today": 329,
-     "visitor_avg": 5492,
+     "visitors": "일평균 5,773 (오늘 265)",
+     "visitor_today": 265,
+     "visitor_avg": 5773,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "WITH",
      "summary": "울수네 신혼집 이야기는 건강, 살림, 육아 등 일상생활의 궁금증과 유용한 정보를 친근하고 꼼꼼하게 정리하는 태도로 독자에게 전달한다.",
      "title_formula": "분류 표기 → 대상 속마음 짚어주기(따옴표) → 문제점 및 해결 방법 제시",
@@ -2878,34 +2918,35 @@
      "channel_reason": "살림 실험, 육아 제품 후기, 일상 정보 등 생활 밀착형 노하우를 총정리하여 공유하는 면에서 여행·생활(DAY·WITH) 채널과 가장 가깝다.",
      "latest_posts": [
       {
-       "title": "무릎 안쪽 뒤쪽 통증, “단순 근육통인 줄 알았는데?” 통증 위치별 원인과 증상",
-       "url": "https://blog.naver.com/ulsune/224504906602",
-       "date": "Sun, 06 Dec 2026"
+       "title": "보이차 효능, “마시기만 해도 살이 빠진다고?” 체중 감량에 관한 오해와 진실",
+       "url": "https://blog.naver.com/ulsune/224520864700",
+       "date": "2026-12-18"
       },
       {
-       "title": "신생아 힙시트 추천 걷기 시작한 13개월아기 디망디 사이드 힙시트 후기",
-       "url": "https://blog.naver.com/ulsune/224503400263",
-       "date": "Sun, 06 Dec 2026"
+       "title": "베이비로션 사용 후기 건조한 겨울 필수템 닥터바이오 센시티브 아기바디로션",
+       "url": "https://blog.naver.com/ulsune/224520851915",
+       "date": "2026-12-18"
       },
       {
-       "title": "나무도마 오일 관리 방법, “물로 씻고 말리면 끝인 줄 알았는데?”",
-       "url": "https://blog.naver.com/ulsune/224504896686",
-       "date": "Sun, 06 Dec 2026"
+       "title": "배에서 꼬르륵 소리 나는 이유, “배고프지도 않은데?” 장에서 소리가 나는 원리",
+       "url": "https://blog.naver.com/ulsune/224520842465",
+       "date": "2026-12-18"
       },
       {
-       "title": "패딩 세탁법, “세탁소에 맡기지 마세요” 세탁기·건조기로 집에서 관리하는 방법",
-       "url": "https://blog.naver.com/ulsune/224504894110",
-       "date": "Sun, 06 Dec 2026"
+       "title": "14개월 유아식 반찬 추천, 베리쿡 아기반찬 4종 후기",
+       "url": "https://blog.naver.com/ulsune/224520815975",
+       "date": "2026-12-18"
       },
       {
-       "title": "냄비 오래 쓰면 안 될까? 계속 사용해도 되는지 확인할 3가지",
-       "url": "https://blog.naver.com/ulsune/224504858036",
-       "date": "Sun, 06 Dec 2026"
+       "title": "니트 옷걸이 자국 없애기, “어깨가 툭 튀어나왔다면?” 늘어난 니트 복구 꿀팁",
+       "url": "https://blog.naver.com/ulsune/224520725232",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "updated_at": "2026-12-06 14:37"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-selxy",
@@ -2913,11 +2954,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/selxy",
      "rank": 4,
-     "visitors": "일평균 5,548 (오늘 431)",
-     "visitor_today": 431,
-     "visitor_avg": 5548,
+     "visitors": "일평균 5,106 (오늘 227)",
+     "visitor_today": 227,
+     "visitor_avg": 5106,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "DAY",
      "summary": "여행자들에게 필요한 숙소와 맛집 정보를 지역별·인원별로 철저히 비교하고 총정리해 주는 채널",
      "title_formula": "[으너니 유투브] + 지역명 + 대상 + 추천/순위 + 세부 조건(인원·위치) 총정리",
@@ -2943,34 +2984,35 @@
      "channel_reason": "여행 일정과 숙소·맛집 정보를 꼼꼼하게 비교하고 실제 해본 후기를 총정리하는 톤이 정확히 일치하기 때문",
      "latest_posts": [
       {
-       "title": "코타키나발루 숙소 추천 4인 가족 풀빌라 리조트 5곳 (보르네오 비치 빌라 힐튼 그랜디스)",
-       "url": "https://blog.naver.com/selxy/224505293600",
-       "date": "Sat, 05 Dec 2026"
+       "title": "뷰가 미쳐버린 삿포로 호텔 스트림 호텔 12월 1월 가격  예약가능한방 찾기",
+       "url": "https://blog.naver.com/selxy/224515373958",
+       "date": "2026-12-14"
       },
       {
-       "title": "여행 앱 추천  , 여행사진 찾는거 이것보다 쉬운 방법 없음",
-       "url": "https://blog.naver.com/selxy/224504696808",
-       "date": "Sat, 05 Dec 2026"
+       "title": "메타 뮤즈 데스크탑도 가능함 맥앱도있다 !",
+       "url": "https://blog.naver.com/selxy/224515272548",
+       "date": "2026-12-14"
       },
       {
-       "title": "후쿠오카 텐진 맛집 추천 야키니쿠 야키토리 타베로그 구글 평점 좋은 곳 2탄",
-       "url": "https://blog.naver.com/selxy/224504591807",
-       "date": "Sat, 05 Dec 2026"
+       "title": "메타 뮤즈 초대코드10억 토큰 무료  초대코드 사용방법",
+       "url": "https://blog.naver.com/selxy/224515229182",
+       "date": "2026-12-14"
       },
       {
-       "title": "후쿠오카 텐진 맛집 추천 라멘 모츠나베 타베로그 구글 평점 좋은 곳 1탄",
-       "url": "https://blog.naver.com/selxy/224504444628",
-       "date": "Fri, 04 Dec 2026"
+       "title": "마카오 파리지앵 호텔 내돈내산 후기 수영장 맛집 셔틀 (런더너 포시즌 비교)",
+       "url": "https://blog.naver.com/selxy/224514718679",
+       "date": "2026-12-13"
       },
       {
-       "title": "후쿠오카 하카타 맛집 추천 야키니쿠 야키토리 타베로그 구글 평점 좋은 곳 2탄",
-       "url": "https://blog.naver.com/selxy/224504440531",
-       "date": "Fri, 04 Dec 2026"
+       "title": "다낭 여행코스 4박5일 일정 호이안 가족여행 (바나힐 바구니배 올드타운)",
+       "url": "https://blog.naver.com/selxy/224513695623",
+       "date": "2026-12-12"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "updated_at": "2026-12-06 14:37"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-malifo",
@@ -2978,11 +3020,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/malifo",
      "rank": 4,
-     "visitors": "일평균 4,088 (오늘 272)",
-     "visitor_today": 272,
-     "visitor_avg": 4088,
+     "visitors": "일평균 4,025 (오늘 192)",
+     "visitor_today": 192,
+     "visitor_avg": 4025,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "WITH",
      "summary": "여행과 일상의 유용한 정보와 살림 팁을 다정하고 꼼꼼한 태도로 전달하는 채널",
      "title_formula": "시리즈명 → 독자의 궁금증·상황 제기 → 구체적 기준 및 해결책 제시",
@@ -3008,34 +3050,35 @@
      "channel_reason": "인테리어, 집관리, 생활 속 궁금증 해결 등 살림 실험과 실용 정보를 다루는 내용이 일치하기 때문",
      "latest_posts": [
       {
-       "title": "잊지 않도록, 매일 쓰는 것들을 현관에 걸어두는 집",
-       "url": "https://blog.naver.com/malifo/224506006489",
-       "date": "Sun, 06 Dec 2026"
+       "title": "전기모기채 버리기 헷갈릴 때 일반쓰레기와 분리배출 기준",
+       "url": "https://blog.naver.com/malifo/224522287322",
+       "date": "2026-12-19"
       },
       {
-       "title": "휴대용 다리미 기내반입 가능할까? 기내 수하물 판단 기준",
-       "url": "https://blog.naver.com/malifo/224505599207",
-       "date": "Sun, 06 Dec 2026"
+       "title": "에탄올 난로 환기, 작은 방에서 사용할 때의 주의점",
+       "url": "https://blog.naver.com/malifo/224522263622",
+       "date": "2026-12-19"
       },
       {
-       "title": "아글레오네마 키우기 겨울철에 물을 줄일 때 확인할 점",
-       "url": "https://blog.naver.com/malifo/224505593940",
-       "date": "Sun, 06 Dec 2026"
+       "title": "성경책 리폼 셀프, 초보도 깔끔하게 마감하는 작업 순서",
+       "url": "https://blog.naver.com/malifo/224522232429",
+       "date": "2026-12-19"
       },
       {
-       "title": "저녁을 천천히 준비하는 집, 도구도 그릇도 숨기지 않는 주방",
-       "url": "https://blog.naver.com/malifo/224505587809",
-       "date": "Sun, 06 Dec 2026"
+       "title": "부겐베리아 키우기, 꽃을 오래 보려면 햇빛부터 살펴보세요",
+       "url": "https://blog.naver.com/malifo/224521603278",
+       "date": "2026-12-18"
       },
       {
-       "title": "작은 거실에 들인 벽난로, 파란 의자와 주황빛 카펫이 만났어요",
-       "url": "https://blog.naver.com/malifo/224505506997",
-       "date": "Sat, 05 Dec 2026"
+       "title": "수선화 꽃말에 얽힌 그리스 신화, 나르키소스 이야기",
+       "url": "https://blog.naver.com/malifo/224521547679",
+       "date": "2026-12-18"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "updated_at": "2026-12-06 14:37"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-sarah6612",
@@ -3043,11 +3086,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/sarah6612",
      "rank": 5,
-     "visitors": "일평균 3,515 (오늘 210)",
-     "visitor_today": 210,
-     "visitor_avg": 3515,
+     "visitors": "일평균 4,158 (오늘 134)",
+     "visitor_today": 134,
+     "visitor_avg": 4158,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "WITH",
      "summary": "인테리어와 살림, 홈파티 등 일상 속 공간과 취향을 직접 경험하고 친근한 말투로 기록하는 채널.",
      "title_formula": "분류 태그 → 구체적인 상황·고민 → 추천 및 솔루션 제시",
@@ -3072,34 +3115,35 @@
      "channel_reason": "인테리어, 가구, 살림 및 홈파티 등 집과 일상에 관련된 실제 경험과 정보를 친근하게 다루고 있어 여행·생활(DAY·WITH) 카테고리와 정확히 일치합니다.",
      "latest_posts": [
       {
-       "title": "연말 홈파티 음식부터 맥주까지, 취향대로 준비한 칭따오 3종",
-       "url": "https://blog.naver.com/sarah6612/224505084333",
-       "date": "Sun, 06 Dec 2026"
+       "title": "천안가구단지 신혼가구 전문점 방문 후기",
+       "url": "https://blog.naver.com/sarah6612/224522123852",
+       "date": "2026-12-19"
       },
       {
-       "title": "원목마루 시공 고민될 때 보는 그윽한 21평 아파트인테리어",
-       "url": "https://blog.naver.com/sarah6612/224505075350",
-       "date": "Sun, 06 Dec 2026"
+       "title": "겨울방학 전에 쟁여둘 코스트코 과자 추천 간식 9가지",
+       "url": "https://blog.naver.com/sarah6612/224521462645",
+       "date": "2026-12-18"
       },
       {
-       "title": "리클라이너 소파 침대프레임 다양한 곳",
-       "url": "https://blog.naver.com/sarah6612/224505073199",
-       "date": "Sun, 06 Dec 2026"
+       "title": "이건 꼭 기억하세요! 식용유 버리는법, 수육 삼겹살 기름 버리는법",
+       "url": "https://blog.naver.com/sarah6612/224520525157",
+       "date": "2026-12-18"
       },
       {
-       "title": "파주 특수청소 집주인도 난감한 원룸 쓰레기집청소 해결",
-       "url": "https://blog.naver.com/sarah6612/224504975678",
-       "date": "Sat, 05 Dec 2026"
+       "title": "친정아빠께 지어드리고 싶은 마당 있는 단층주택",
+       "url": "https://blog.naver.com/sarah6612/224520523191",
+       "date": "2026-12-18"
       },
       {
-       "title": "꽃병 하나만 들여도 크리스마스! 모던하우스 화병 포인세티아 조화꽃",
-       "url": "https://blog.naver.com/sarah6612/224504942419",
-       "date": "Sat, 05 Dec 2026"
+       "title": "침대 매트리스 고르는법 가격보다 먼저 확인해야 할 3가지",
+       "url": "https://blog.naver.com/sarah6612/224520159473",
+       "date": "2026-12-17"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:38",
-     "updated_at": "2026-12-06 14:38"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "naver-ay5870",
@@ -3107,11 +3151,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/ay5870",
      "rank": 5,
-     "visitors": "일평균 5,349 (오늘 380)",
-     "visitor_today": 380,
-     "visitor_avg": 5349,
+     "visitors": "일평균 5,351 (오늘 419)",
+     "visitor_today": 419,
+     "visitor_avg": 5351,
      "visitor_total": null,
-     "visitor_at": "2026-12-13 01:55",
+     "visitor_at": "2026-12-19 01:37",
      "target_channel": "DAY",
      "summary": "국내외 여행지와 숙소·쇼핑·맛집 정보를 상세한 일정과 비용·스펙으로 정리해주는 여행·생활 채널",
      "title_formula": "[기수/카테고리] → 지역명+목적(숙소/쇼핑/맛집) → 핵심 장소명 및 세부 특징",
@@ -3137,34 +3181,35 @@
      "channel_reason": "여행 일정, 장소, 비용, 숙소 정보를 총정리하고 실제 방문한 후기를 제공하는 구조가 일치하기 때문",
      "latest_posts": [
       {
-       "title": "일본 교토 여행 교토 호텔 추천 가와라마치 숙소 포르자",
-       "url": "https://blog.naver.com/ay5870/224505539043",
-       "date": "Sat, 05 Dec 2026"
+       "title": "고양 스타필드 고양 아쿠아필드 놀거리 찜질방 데이트 추천",
+       "url": "https://blog.naver.com/ay5870/224522234795",
+       "date": "2026-12-19"
       },
       {
-       "title": "GU 3만엔 쇼핑! 일본 여행 추천 도쿄 쇼핑리스트 지유 긴자 쇼핑 일본 면세",
-       "url": "https://blog.naver.com/ay5870/224505363342",
-       "date": "Sat, 05 Dec 2026"
+       "title": "제주도 여행 가성비 호텔 추천 서귀포 숙소 골든데이지호텔",
+       "url": "https://blog.naver.com/ay5870/224522215934",
+       "date": "2026-12-18"
       },
       {
-       "title": "오사카 야키니쿠 맛집 우메다 가성비 무한리필 야끼니꾸 에이토",
-       "url": "https://blog.naver.com/ay5870/224504566732",
-       "date": "Fri, 04 Dec 2026"
+       "title": "일본 삿포로 호텔 추천 삿포로 온천 숙소 비아인 호텔 오도리",
+       "url": "https://blog.naver.com/ay5870/224520918745",
+       "date": "2026-12-17"
       },
       {
-       "title": "국내 온천 여행 화성 율암온천 경기도 온천 추천 숯가마 삼겹살",
-       "url": "https://blog.naver.com/ay5870/224503313985",
-       "date": "Thu, 03 Dec 2026"
+       "title": "나트랑 맛집 해산물 추천 차원이 다른 쿠우쿠우 예약",
+       "url": "https://blog.naver.com/ay5870/224520774683",
+       "date": "2026-12-17"
       },
       {
-       "title": "오사카 난바 맛집 글리코상 난바역 근처 와규 스키야키 교토고텐고",
-       "url": "https://blog.naver.com/ay5870/224501924387",
-       "date": "Wed, 02 Dec 2026"
+       "title": "제주도 가볼만한곳 실내 놀거리 제주 헬로키티아일랜드 굿즈 할인",
+       "url": "https://blog.naver.com/ay5870/224519541338",
+       "date": "2026-12-16"
       }
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "updated_at": "2026-12-06 14:37"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     }
    ]
   },
@@ -3240,22 +3285,22 @@
       },
       {
        "name": "테크몽 Techmong",
-       "visitors": "95.6만",
+       "visitors": "95.8만",
        "url": "https://www.youtube.com/@techmong"
       },
       {
        "name": "주연 ZUYONI",
-       "visitors": "84.7만",
+       "visitors": "84.9만",
        "url": "https://www.youtube.com/@zuyoni1"
       },
       {
        "name": "노써치",
-       "visitors": "49.2만",
+       "visitors": "49.3만",
        "url": "https://www.youtube.com/@nosearch_official"
       },
       {
        "name": "살림남 The Life",
-       "visitors": "48.4만",
+       "visitors": "48.5만",
        "url": "https://www.youtube.com/channel/UCkEWsTetbUuGDg_O1S5UVBg"
       }
      ]
@@ -3270,17 +3315,17 @@
       },
       {
        "name": "소개팁 IntroTip",
-       "visitors": "75.8만",
+       "visitors": "76.4만",
        "url": "https://www.youtube.com/channel/UC3CELODQnl5pGSWyS3OmMOA"
       },
       {
        "name": "꿀팁한입",
-       "visitors": "49.1만",
+       "visitors": "49.2만",
        "url": "https://www.youtube.com/@ggtip19"
       },
       {
        "name": "쇼맛",
-       "visitors": "40.9만",
+       "visitors": "44.7만",
        "url": "https://www.youtube.com/channel/UCP4DH3uz8-pyIj51pM-XbwQ"
       },
       {
@@ -3305,7 +3350,7 @@
       },
       {
        "name": "슈카월드",
-       "visitors": "144만",
+       "visitors": "375만",
        "url": "https://www.youtube.com/@syukaworld"
       },
       {
@@ -3320,7 +3365,7 @@
       },
       {
        "name": "절세미녀 김희연 회계사",
-       "visitors": "20.8만",
+       "visitors": "20.9만",
        "url": "https://www.youtube.com/channel/UC2ByczqyZtt0Lj2DCkQuXJA"
       }
      ]
@@ -3340,12 +3385,12 @@
       },
       {
        "name": "서재로36",
-       "visitors": "134만",
+       "visitors": "135만",
        "url": "https://www.youtube.com/channel/UCf-k_BU6RbS42L7MJXzovaA"
       },
       {
        "name": "원지의하루",
-       "visitors": "92.8만",
+       "visitors": "92.9만",
        "url": "https://www.youtube.com/@im1G"
       }
      ]
@@ -3355,12 +3400,12 @@
      "channels": [
       {
        "name": "술익는집",
-       "visitors": "88.5만",
+       "visitors": "88.7만",
        "url": "https://www.youtube.com/channel/UCR93_qwfgePfdrJVyqYvVCg"
       },
       {
        "name": "생명의물-위스키를 즐겁게",
-       "visitors": "30만",
+       "visitors": "30.2만",
        "url": "https://www.youtube.com/@whiskyguide"
       },
       {
@@ -3417,34 +3462,35 @@
      "channel_reason": "대중적 IT 기기 리뷰와 꿀팁 중심의 콘텐츠 포맷이 '변신연구소'의 가전·제품비교 채널과 직접적인 참고 관계가 되기 때문이다.",
      "latest_posts": [
       {
-       "title": "진짜 5G를 쓰려면 이걸 꼭 켜야한다고? 12월부터 강제로 시작된 단독모드 ㄷㄷ",
-       "url": "https://www.youtube.com/@ITSUB",
+       "title": "논란의 아이폰 듀오 업데이트가 드디어? ㄷㄷ iOS 27.3 새로 추가된 기능 총정리!",
+       "url": "https://www.youtube.com/watch?v=td4fJruC600",
        "date": "5시간 전"
       },
       {
-       "title": "플스 없이 GTA6 게임하는 법? 소니에서 드디어 국내 출시한 '이것' ㄷㄷ",
-       "url": "https://www.youtube.com/@ITSUB",
-       "date": "2일 전"
+       "title": "드디어 오늘 오픈된 \"모두의 AI\".. 솔직하게 어떻냐구요?",
+       "url": "https://www.youtube.com/watch?v=5EFodH2XbwM",
+       "date": "3일 전"
       },
       {
-       "title": "테크충이 좋아하는 토스터 떴다 ㅋㅋㅋ 용지 없어도 무한으로 쓰는 포토프린터?",
-       "url": "https://www.youtube.com/@ITSUB",
+       "title": "비행기 안에서 게임까지 쌉가능 ㅋㅋㅋ 화제의 대한항공 스타링크 써봤습니다;;",
+       "url": "https://www.youtube.com/watch?v=U-Equ8LHAZ8",
        "date": "4일 전"
       },
       {
-       "title": "4만원에 이걸 살 수 있다고요?? 요즘 유행(?) 한다는 토스 단말기 마개조하기 ㅋㅋ",
-       "url": "https://www.youtube.com/@ITSUB",
-       "date": "7일 전"
+       "title": "진짜 5G를 쓰려면 이걸 꼭 켜야한다고? 12월부터 강제로 시작된 단독모드 ㄷㄷ",
+       "url": "https://www.youtube.com/watch?v=A1grLLd7rz0",
+       "date": "6일 전"
       },
       {
-       "title": "저.. 버튜버 데뷔 가능할까요? 성별도 바꿔주는 AI 음성 변조 마이크ㅋㅋㅋ | 요청리뷰",
-       "url": "https://www.youtube.com/@ITSUB",
-       "date": "9일 전"
+       "title": "플스 없이 GTA6 게임하는 법? 소니에서 드디어 국내 출시한 '이것' ㄷㄷ",
+       "url": "https://www.youtube.com/watch?v=P3_SPfOeXAg",
+       "date": "8일 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-sinsaimdang",
@@ -3480,34 +3526,35 @@
      "channel_reason": "실제 경제 전문가들을 인터뷰하여 거시경제와 투자 정보를 다루는 채널이기 때문이다.",
      "latest_posts": [
       {
-       "title": "\"지금 한국만 모르고 있어요\", 리플 곧 난리날 겁니다 (김동환 대표 / 3부)",
-       "url": "https://www.youtube.com/channel/UCaJdckl6MBdDPDf75Ec_bJA",
+       "title": "마침내 들통난 미국의 속내 전시작전권 전환에 북한 발칵 (조의준 대표 / 1부)",
+       "url": "https://www.youtube.com/watch?v=0LuCi-2G_FE",
+       "date": "3시간 전"
+      },
+      {
+       "title": "뜻밖의 호재 터진 금값 상황. 100년 만에 부자 될 기회 왔다 (금남일 대표 / 4부)",
+       "url": "https://www.youtube.com/watch?v=XcqPPhnWQBQ",
        "date": "4시간 전"
       },
       {
-       "title": "월요일 아침 코스피 대폭락 온다? 곧 무시무시한 일 터질 겁니다 (이창대 대표 / 풀버전)",
-       "url": "https://www.youtube.com/channel/UCaJdckl6MBdDPDf75Ec_bJA",
+       "title": "\"예전 5060대랑 완전 딴판이다\" 한국도 얼마 안 남았습니다. 5060세대 사이에서 번지는 이상 현상 (조현승 박사 / 1부)",
+       "url": "https://www.youtube.com/watch?v=6PSzFTWSX7k",
        "date": "4시간 전"
       },
       {
-       "title": "\"중국 배터리 전부 결함\" 중국 충국 배터리 패배 선언에 한국 2차전지 대박 터졌습니다  (윤석천 경제평론가 / 4부)",
-       "url": "https://www.youtube.com/channel/UCaJdckl6MBdDPDf75Ec_bJA",
+       "title": "부모님 재산 10억원까지 상속세 안내도 된다? (이미정 세무사 / 2부)",
+       "url": "https://www.youtube.com/watch?v=aBLdtkjqaKU",
        "date": "4시간 전"
       },
       {
-       "title": "다음주 아침 코스피 심상치 않다. 삼전닉스 싹다 '이렇게' 하세요 (이지환 대표 / 풀버전)",
-       "url": "https://www.youtube.com/channel/UCaJdckl6MBdDPDf75Ec_bJA",
-       "date": "4시간 전"
-      },
-      {
-       "title": "엔화 700원대까지 무너지나 일본 돈 결국 휴지조각 된다 (김태형 소장 / 4부)",
-       "url": "https://www.youtube.com/channel/UCaJdckl6MBdDPDf75Ec_bJA",
+       "title": "\"내년엔 반드시 땅 사세요\"평생 돈 걱정 없이 살 수 있다 (보상왕, 김고은 아나운서 / 풀버전)",
+       "url": "https://www.youtube.com/watch?v=tI-jpRoC0ps",
        "date": "5시간 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:58",
-     "updated_at": "2026-12-13 01:58"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-1bunman",
@@ -3544,34 +3591,35 @@
      "channel_reason": "30~40초 숏폼 포맷에서 첫 3초 훅과 직관적인 메시지 전달 방식을 벤치마킹하기 가장 적합한 채널이기 때문입니다.",
      "latest_posts": [
       {
-       "title": "와..이X들은 112도 안먹힙니다! 당하기 전에 무조건 미리 보세요",
-       "url": "https://www.youtube.com/channel/UC2xkO7XCiStWfR3fKbzkbqw",
-       "date": "1일 전"
-      },
-      {
-       "title": "와..이건 모르는 사람만 손해네요ㄷㄷ (1월 1일부터 전국에 즉시 적용하기로 결정됐습니다)",
-       "url": "https://www.youtube.com/channel/UC2xkO7XCiStWfR3fKbzkbqw",
+       "title": "받아보면 이상한게 기분탓이 아니었습니다! 업자들이 기를쓰고 숨기는 이유가 있었네요",
+       "url": "https://www.youtube.com/watch?v=bZJugm-EjIw",
        "date": "4일 전"
       },
       {
+       "title": "와..이X들은 112도 안먹힙니다! 당하기 전에 무조건 미리 보세요",
+       "url": "https://www.youtube.com/watch?v=1KvDevdNwgU",
+       "date": "7일 전"
+      },
+      {
+       "title": "와..이건 모르는 사람만 손해네요ㄷㄷ (1월 1일부터 전국에 즉시 적용하기로 결정됐습니다)",
+       "url": "https://www.youtube.com/watch?v=TvzO1gXhDDg",
+       "date": "10일 전"
+      },
+      {
        "title": "내 몸이 이상한게 아니었습니다! 관계자들이 입에도 안댄 이유가 있었네요",
-       "url": "https://www.youtube.com/channel/UC2xkO7XCiStWfR3fKbzkbqw",
-       "date": "8일 전"
+       "url": "https://www.youtube.com/watch?v=2r0Kxi9HCiY",
+       "date": "2주 전"
       },
       {
        "title": "결국 다 막힙니다! (지금 민증 1개밖에 없는 분들 꼭 보세요)",
-       "url": "https://www.youtube.com/channel/UC2xkO7XCiStWfR3fKbzkbqw",
-       "date": "12일 전"
-      },
-      {
-       "title": "대박..지금 갤럭시 쓰면 이거 당장 누르세요! 드디어 삼성이 해냈습니다ㅋㅋㅋ",
-       "url": "https://www.youtube.com/channel/UC2xkO7XCiStWfR3fKbzkbqw",
+       "url": "https://www.youtube.com/watch?v=G67xnEpBTfw",
        "date": "2주 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 02:00",
-     "updated_at": "2026-12-13 02:00"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-panibottle",
@@ -3608,33 +3656,34 @@
      "latest_posts": [
       {
        "title": "어두운 곳만 골라가는 유럽 다크투어【폴란드】",
-       "url": "https://www.youtube.com/@PaniBottle",
-       "date": "12일 전"
+       "url": "https://www.youtube.com/watch?v=O1Kj3hcPjw0",
+       "date": "2주 전"
       },
       {
        "title": "한국인이 이해하기 어려운 초대형 미국 축제【네바다】",
-       "url": "https://www.youtube.com/@PaniBottle",
+       "url": "https://www.youtube.com/watch?v=J543v1EnWGI",
        "date": "1개월 전"
       },
       {
        "title": "세계 최대 크기 크루즈 타고 신혼여행 가기【지중해】",
-       "url": "https://www.youtube.com/@PaniBottle",
+       "url": "https://www.youtube.com/watch?v=oOEvHsbO02c",
        "date": "3개월 전"
       },
       {
        "title": "인구밀도 최고 나라에서의 뱃길 여행기【방글라데시2】",
-       "url": "https://www.youtube.com/@PaniBottle",
+       "url": "https://www.youtube.com/watch?v=qfa68Qxfekc",
        "date": "4개월 전"
       },
       {
        "title": "여행 난이도 최상급 나라【방글라데시1】",
-       "url": "https://www.youtube.com/@PaniBottle",
+       "url": "https://www.youtube.com/watch?v=Axghk4p6Qq8",
        "date": "5개월 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-kwaktube",
@@ -3670,34 +3719,35 @@
      "channel_reason": "감정·서사 중심 여행 화법이 떠나고 싶은 날의 감성 편에 맞는다.",
      "latest_posts": [
       {
-       "title": "세계에서 가장 부유한 도시에서 1년 만에 재회 - 두바이(1)",
+       "title": "남자셋이 한겨울에 레이에서 살아남기",
+       "url": "https://www.youtube.com/watch?v=ur8APKhYr8I",
+       "date": "6시간 전"
+      },
+      {
+       "title": "모든것이 처음인 우즈벡 형님들의 여행가이드 - 두바이(下)",
+       "url": "https://www.youtube.com/watch?v=OlgIUsBLyuo",
+       "date": "7일 전"
+      },
+      {
+       "title": "세계에서 가장 부유한 도시에서 1년 만에 재회 - 두바이(上)",
        "url": "https://www.youtube.com/watch?v=rE-WSpTuhKU",
-       "date": "2026-12-03 · 220만회"
+       "date": "2주 전"
       },
       {
        "title": "무한으로 밥이 나오는 초특급 런던기차 - 영국(下)",
        "url": "https://www.youtube.com/watch?v=cMoXXop-NQQ",
-       "date": "2026-11-20 · 281만회"
-      },
-      {
-       "title": "발롱도르에서 만난 호나우두",
-       "url": "https://www.youtube.com/shorts/Wbiln5lUObM",
-       "date": "2026-11-06 · 22만회"
-      },
-      {
-       "title": "한국 유튜버 최초 발롱도르 초청",
-       "url": "https://www.youtube.com/shorts/vIuI7pyxTTo",
-       "date": "2026-11-06 · 39만회"
+       "date": "4주 전"
       },
       {
        "title": "세계에서 가장 유명한 시상식에 초대된 사연 - 영국(上)",
        "url": "https://www.youtube.com/watch?v=HSSSd3kz8LE",
-       "date": "2026-11-06 · 211만회"
+       "date": "1개월 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-moneycomics",
@@ -3733,34 +3783,35 @@
      "channel_reason": "금융 숏폼에서 '웃긴 재현' 포맷이 이지안의 공감형 스토리텔링과 접점이 크다.",
      "latest_posts": [
       {
-       "title": "니니 청문회",
-       "url": "https://www.youtube.com/watch?v=XvV_bU6kT3M",
-       "date": "2026-12-05 · 25만회"
+       "title": "\"너희는 전혀 코스피하고 있지 않아\"",
+       "url": "https://www.youtube.com/watch?v=7h0sL9CHy5U",
+       "date": "7시간 전"
       },
       {
-       "title": "니니 찐친 등장",
-       "url": "https://www.youtube.com/shorts/UINICihUAnU",
-       "date": "2026-12-05 · 26만회"
+       "title": "미장의 시대가 온다 I 여의도 엿듣기",
+       "url": "https://www.youtube.com/watch?v=zCU2QmHdnbE",
+       "date": "1일 전"
       },
       {
-       "title": "주식 고점일 때 난 이런 선택을 해버려",
-       "url": "https://www.youtube.com/watch?v=MxZF8QMDqB4",
-       "date": "2026-12-04 · 33만회"
+       "title": "금 떨어졌는데 사요?",
+       "url": "https://www.youtube.com/watch?v=Lkgq_3S1I0I",
+       "date": "2일 전"
       },
       {
-       "title": "너 지금 뭐라고 했어?",
-       "url": "https://www.youtube.com/shorts/IslNjbjGlsY",
-       "date": "2026-12-04 · 16만회"
+       "title": "숫자로 이야기하시라고요",
+       "url": "https://www.youtube.com/watch?v=6fOBESWz47E",
+       "date": "3일 전"
       },
       {
-       "title": "🔴 LIVE [니황의 시황방송] 12월4일ㅣ갑자기 폭락... 장난해?",
-       "url": "https://www.youtube.com/watch?v=wTEH0Xyk_WA",
-       "date": "2026-12-04 · 14만회"
+       "title": "그 많은 종목을 공부해서 알아서 투자하겠다고?",
+       "url": "https://www.youtube.com/watch?v=IFvr6qy9Hng",
+       "date": "6일 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-syukaworld",
@@ -3768,7 +3819,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/@syukaworld",
      "rank": 27,
-     "visitors": "144만",
+     "visitors": "375만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -3796,34 +3847,35 @@
      "channel_reason": "대중적인 사회·경제 이슈를 트렌디하고 몰입감 있게 다루는 스토리텔링 방식을 숏폼과 카드뉴스에 벤치마킹할 수 있기 때문",
      "latest_posts": [
       {
-       "title": "확실하게 망한 것 같은 글로벌 조별과제",
-       "url": "https://www.youtube.com/@syukaworld",
-       "date": "5시간 전"
+       "title": "띄울 수록 손해다. 급속도로 어려워지는 저가항공사들",
+       "url": "https://www.youtube.com/watch?v=WEfJhskBwx0",
+       "date": "6시간 전"
       },
       {
-       "title": "나도 65세까지 다닐 수 있을까?",
-       "url": "https://www.youtube.com/@syukaworld",
+       "title": "AI 안경은 돌파구가 될 수 있을까?",
+       "url": "https://www.youtube.com/watch?v=qP4qddEBSBg",
        "date": "1일 전"
       },
       {
-       "title": "'생존매수' 열풍의 결과 급등한 지역들",
-       "url": "https://www.youtube.com/@syukaworld",
+       "title": "아시아 이민자 사망사건으로 도마 위에 오른 촉법소년 제도",
+       "url": "https://www.youtube.com/watch?v=9hx55f67KIE",
        "date": "2일 전"
       },
       {
-       "title": "가치투자의 대가 워런 버핏 96세로 별세",
-       "url": "https://www.youtube.com/@syukaworld",
+       "title": "19년 권력에서 내려간 네타냐후 전 총리",
+       "url": "https://www.youtube.com/watch?v=eWecZQo_Hsw",
        "date": "3일 전"
       },
       {
-       "title": "반토막난 비트코인, 시장이 무서워하는 시나리오는 무엇인가",
-       "url": "https://www.youtube.com/@syukaworld",
+       "title": "머스크가 K-주식시장에서 배워야 하는 것",
+       "url": "https://www.youtube.com/watch?v=8v6IGo-qLr8",
        "date": "4일 전"
       }
      ],
      "source": "2026-12-05 유튜브 채널 페이지 실측(구독자·최근 영상)",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-seojae36",
@@ -3831,7 +3883,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/channel/UCf-k_BU6RbS42L7MJXzovaA",
      "rank": 28,
-     "visitors": "134만",
+     "visitors": "135만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -3859,34 +3911,35 @@
      "channel_reason": "여행 정보형 숏폼에서 비교 프레임을 쓰는 방식이 떠나고 싶은 날의 정보 편에 직접 쓸 수 있다.",
      "latest_posts": [
       {
+       "title": "한국인들이 기피했던 그 나라, 캄보디아",
+       "url": "https://www.youtube.com/watch?v=0tUdENdczYk",
+       "date": "7시간 전"
+      },
+      {
+       "title": "자본주의보다 더 자본주의 같은 공산주의 국가",
+       "url": "https://www.youtube.com/watch?v=H6pmuC75bsQ",
+       "date": "6일 전"
+      },
+      {
        "title": "물가 천국 베트남에서 한달 월급으로 사치해보기",
        "url": "https://www.youtube.com/watch?v=mZ6GzV7mMSo",
-       "date": "2026-12-04 · 106만회"
+       "date": "2주 전"
       },
       {
        "title": "중국에서 태어나도 살 수 없는 중국의 부자 도시",
        "url": "https://www.youtube.com/watch?v=d-aSbgbOJsg",
-       "date": "2026-11-27 · 140만회"
+       "date": "3주 전"
       },
       {
-       "title": "한국을 이겼는데 평균 월급은 169만 원인 나라의 현실",
+       "title": "한국보다 잘 사는 대만, 서민의 하루 일당으로 할 수 있는 것들",
        "url": "https://www.youtube.com/watch?v=ZDwjw05NOeQ",
-       "date": "2026-11-20 · 179만회"
-      },
-      {
-       "title": "인구 98%가 한쪽에 몰려사는 나라",
-       "url": "https://www.youtube.com/watch?v=nCKWqFucfjk",
-       "date": "2026-11-13 · 190만회"
-      },
-      {
-       "title": "한국인도 모르는 '한국의 숨겨진 장소'",
-       "url": "https://www.youtube.com/watch?v=6UJqL8wj5pg",
-       "date": "2026-11-06 · 68만회"
+       "date": "4주 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-junkr",
@@ -3922,34 +3975,35 @@
      "channel_reason": "금융·세금·절세·생활정보 및 경제 전반을 다루는 내 채널(이지안, 변신연구소 등)에서 시의성 있는 경제 이슈와 전문가 인터뷰 포맷을 벤치마킹하기 좋은 참고 관계임",
      "latest_posts": [
       {
-       "title": "납입 끝난 옛날 종신보험, 손해 없이 상속세 줄이는 리모델링 전략 (ft.김봉옥 이사)",
-       "url": "https://www.youtube.com/@moneydo",
+       "title": "삼전, 닉스 자사주 매수 올해 많이 못 한 이유(ft.최윤정 회계사 1부)",
+       "url": "https://www.youtube.com/watch?v=9KWpPGK6VnE",
        "date": "6시간 전"
       },
       {
-       "title": "AI의 세 번째 병목 ‘연결’ SOL 미국AI광통신TOP2플러스가 나왔습니다!(ft.SOL 미국AI광통신TOP2플러스)",
-       "url": "https://www.youtube.com/@moneydo",
-       "date": "15시간 전"
+       "title": "AI 시대 우리 아이 미래가 위기입니다(ft.김상윤 교수)",
+       "url": "https://www.youtube.com/watch?v=-pDkzK4U5uA",
+       "date": "10시간 전"
       },
       {
-       "title": "(멤버십)12월 1주차 사야할 업종 채권투자법",
-       "url": "https://www.youtube.com/@moneydo",
-       "date": ""
-      },
-      {
-       "title": "어쩌다 코스피는 검은금요일이 된 걸까? (ft.유동성)",
-       "url": "https://www.youtube.com/@moneydo",
+       "title": "초보자도 평생 써먹는 배당주 포트폴리오(ft.김찬미 작가 2부)",
+       "url": "https://www.youtube.com/watch?v=QlTfg5YARP8",
        "date": "1일 전"
       },
       {
-       "title": "너도나도 금리 인상, 증시가 버텨낼 수 있을까?(ft.신환종 고문 1부)",
-       "url": "https://www.youtube.com/@moneydo",
-       "date": "2일 전"
+       "title": "내년 부동산 결국 오르는 이유(ft.윤지해 부동산 평론가 1부)",
+       "url": "https://www.youtube.com/watch?v=wezPwhHLduE",
+       "date": "1일 전"
+      },
+      {
+       "title": "체코 원전 협상 결렬 누구 책임인가(ft.정범진 교수 2부)",
+       "url": "https://www.youtube.com/watch?v=Mb7_VBNDNxs",
+       "date": "1일 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:58",
-     "updated_at": "2026-12-13 01:58"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-sosumonkey",
@@ -3985,34 +4039,35 @@
      "channel_reason": "질문형 훅이 이지안의 '생활자의 질문' 구조와 같다.",
      "latest_posts": [
       {
-       "title": "급등 급락 증시 고변동에도 걱정 없다? 고배당 반도체 투자법",
-       "url": "https://www.youtube.com/watch?v=QT9ED8rawtQ",
-       "date": "2026-12-04 · 2.3만회"
+       "title": "'올해의 인물'로 선정되면 조심할 신호? 타임지의 저주 이번엔 깨질까",
+       "url": "https://www.youtube.com/watch?v=UeNAZmuubQ8",
+       "date": "2일 전"
       },
       {
-       "title": "AI발 사이버 팬데믹 임박? 월가 천재 레오폴드의 섬뜩한 경고, 현실될까",
-       "url": "https://www.youtube.com/watch?v=QA44lGfgc1s",
-       "date": "2026-12-01 · 43만회"
+       "title": "결국 무언가 부러져야 이번 하락장 끝난다? 연준의 실수 반복될까",
+       "url": "https://www.youtube.com/watch?v=qrFvVRiT7BY",
+       "date": "3일 전"
       },
       {
-       "title": "최종 공포 테스트에 팔 사람은 다 팔았다? 조용한 산타랠리 시작될까",
-       "url": "https://www.youtube.com/watch?v=9L_pZIdg0B0",
-       "date": "2026-11-30 · 32만회"
+       "title": "엔비디아 자금줄 뚝 끊긴다?  AI 약한고리 문제 결국 터질까",
+       "url": "https://www.youtube.com/watch?v=j20BI5jMd7I",
+       "date": "4일 전"
       },
       {
-       "title": "다음 상승장은 이 주식들이 이끈다? 돈 버는 AI 주식들 한 번에 투자하는 법",
-       "url": "https://www.youtube.com/watch?v=j8EaDcK7Hc4",
-       "date": "2026-11-28 · 4.8만회"
+       "title": "빌게이츠가 쇼크 시점까지 찍었다? 섬뜩한 경고의 숨은 수혜주들",
+       "url": "https://www.youtube.com/watch?v=P_W08C0kiOc",
+       "date": "10일 전"
       },
       {
-       "title": "미국주식 적립식 투자 이걸로 고민 끝? 미국 주요 지수 한번에 투자하는 법",
-       "url": "https://www.youtube.com/watch?v=8WXUg04sqKg",
-       "date": "2026-11-27 · 6.2만회"
+       "title": "AI 때문에 기존 보안 다 무용지물? AI발 보안 대교체 사이클의 수혜주들",
+       "url": "https://www.youtube.com/watch?v=DiU9UPPbcgE",
+       "date": "11일 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-techmong",
@@ -4020,7 +4075,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/@techmong",
      "rank": 31,
-     "visitors": "95.6만",
+     "visitors": "95.8만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4048,34 +4103,35 @@
      "channel_reason": "비교·검증형 실험 포맷이 변신연구소의 제품 비교 콘텐츠와 같은 결이다.",
      "latest_posts": [
       {
+       "title": "맥세이프 그립톡 붙였다 뗐다하기 더럽게 귀찮네",
+       "url": "https://www.youtube.com/watch?v=y8XVSd-UgPE",
+       "date": "1일 전"
+      },
+      {
+       "title": "통역에 카톡 답장까지? 젠틀몬스터 AI 안경, 이건 진짜 미쳤습니다. [젠틀몬스터 인텔리전트 아이웨어]",
+       "url": "https://www.youtube.com/watch?v=WibWrLcy_30",
+       "date": "6일 전"
+      },
+      {
+       "title": "아직도 사진 찾을 때마다 헤매세요? 갤럭시 갤러리 제발 이렇게 쓰세요!",
+       "url": "https://www.youtube.com/watch?v=iKMLMUR2DPQ",
+       "date": "8일 전"
+      },
+      {
+       "title": "이거 정말 위험합니다.. 현대 기아차가 시속 80km까지만 멈추는 이유 [크루즈 긴급제동]",
+       "url": "https://www.youtube.com/watch?v=MVIDO49x1Aw",
+       "date": "10일 전"
+      },
+      {
        "title": "현대 기아차는 정말 멈춰있는 차를 못 피할까? [VS 테슬라 긴급제동 비교 테스트]",
        "url": "https://www.youtube.com/watch?v=73o0zE-gw_Q",
-       "date": "2026-12-04 · 74만회"
-      },
-      {
-       "title": "이 안경만 있으면 어디든 갈 수 있어...",
-       "url": "https://www.youtube.com/shorts/thJ9f5d23XI",
-       "date": "2026-11-29 · 1.6만회"
-      },
-      {
-       "title": "현대차 대신 결국 테슬라를 선택한 이유 [모델 YL]",
-       "url": "https://www.youtube.com/watch?v=ZC2HFLX7FK8",
-       "date": "2026-11-28 · 51만회"
-      },
-      {
-       "title": "안경 끼고 누워서 GTA 200인치로 하기ㅋㅋ",
-       "url": "https://www.youtube.com/shorts/Y8J8mIR7RLw",
-       "date": "2026-11-27 · 4.1만회"
-      },
-      {
-       "title": "드디어 안경이 이 정도까지 왔네요. GTA 6에 VR 게임까지 된다고? [엑스리얼 아우라]",
-       "url": "https://www.youtube.com/watch?v=ry5sUEIsPNs",
-       "date": "2026-11-26 · 26만회"
+       "date": "2주 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-wonji",
@@ -4083,7 +4139,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/@im1G",
      "rank": 32,
-     "visitors": "92.8만",
+     "visitors": "92.9만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4111,34 +4167,35 @@
      "channel_reason": "떠나고 싶은 날의 감성형 숏폼 문체 기준으로 삼는다.",
      "latest_posts": [
       {
+       "title": "기분 째지는 동남아식 럭셔리 기차여행 🚂",
+       "url": "https://www.youtube.com/watch?v=2r1XVALxos0",
+       "date": "1일 전"
+      },
+      {
+       "title": "결국,, 신종 다이어트법을 개발해버린 여성",
+       "url": "https://www.youtube.com/watch?v=8oFjdG4ZgnA",
+       "date": "9일 전"
+      },
+      {
        "title": "겪어보니 차원이 다른 스웨덴식 여유",
        "url": "https://www.youtube.com/watch?v=Xxlsh7PkTzs",
-       "date": "2026-12-03 · 42만회"
+       "date": "2주 전"
       },
       {
        "title": "모든게 멈춘 조지아,, 그리고 남은 단 며칠",
        "url": "https://www.youtube.com/watch?v=H8oqiQ7n9m8",
-       "date": "2026-11-26 · 66만회"
+       "date": "3주 전"
       },
       {
        "title": "사라졌던 아제르바이잔의 심야 열차🚂 (조지아를 향해)",
        "url": "https://www.youtube.com/watch?v=B9KHr-z2xAU",
-       "date": "2026-11-19 · 84만회"
-      },
-      {
-       "title": "반전의 연속인 중앙아시아,, 흥망진창 48시간ㅋㅋ",
-       "url": "https://www.youtube.com/watch?v=xsEybeEp5t0",
-       "date": "2026-11-11 · 123만회"
-      },
-      {
-       "title": "부산 최고의 맛도리를 찾아서",
-       "url": "https://www.youtube.com/watch?v=Td7KfR0_2lI",
-       "date": "2026-11-05 · 64만회"
+       "date": "4주 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-soolhouse",
@@ -4146,7 +4203,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/channel/UCR93_qwfgePfdrJVyqYvVCg",
      "rank": 33,
-     "visitors": "88.5만",
+     "visitors": "88.7만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4176,33 +4233,34 @@
      "latest_posts": [
       {
        "title": "와인 전문가가 말아주는 코스트코 초가성비 와인 리스트",
-       "url": "https://www.youtube.com/channel/UCR93_qwfgePfdrJVyqYvVCg",
-       "date": "및 와인디렉터 양갱 Yangg"
-      },
-      {
-       "title": "한국은 정말 특이하다. 이걸 바꾸라는 OECD 보고서, 국회에서 이야기 하고 왔습니다.",
-       "url": "https://www.youtube.com/channel/UCR93_qwfgePfdrJVyqYvVCg",
+       "url": "https://www.youtube.com/watch?v=uR0_hohbFiQ",
        "date": "8일 전"
       },
       {
-       "title": "소주를 오픈런 한다고? 도대체 무슨 술이길래 (모곡53)",
-       "url": "https://www.youtube.com/channel/UCR93_qwfgePfdrJVyqYvVCg",
-       "date": "11일 전"
-      },
-      {
-       "title": "막걸리의 신세계 '숙성 막걸리'! 처음부터 끝까지 다 알려드립니다",
-       "url": "https://www.youtube.com/channel/UCR93_qwfgePfdrJVyqYvVCg",
+       "title": "한국은 정말 특이하다. 이걸 바꾸라는 OECD 보고서, 국회에서 이야기 하고 왔습니다.",
+       "url": "https://www.youtube.com/watch?v=RK212aVJsaw",
        "date": "2주 전"
       },
       {
-       "title": "기왓장에 배를 갈아서 만드는 조선 최고의 명주 '이강주' 따라 만들기",
-       "url": "https://www.youtube.com/channel/UCR93_qwfgePfdrJVyqYvVCg",
+       "title": "소주를 오픈런 한다고? 도대체 무슨 술이길래 (모곡53)",
+       "url": "https://www.youtube.com/watch?v=joc5M_QhOXo",
+       "date": "2주 전"
+      },
+      {
+       "title": "막걸리의 신세계 '숙성 막걸리'! 처음부터 끝까지 다 알려드립니다",
+       "url": "https://www.youtube.com/watch?v=1mFhj4vR2UY",
        "date": "3주 전"
+      },
+      {
+       "title": "기왓장에 배를 갈아서 만드는 조선 최고의 명주 '이강주' 따라 만들기",
+       "url": "https://www.youtube.com/watch?v=aKjg5Cw0mwk",
+       "date": "4주 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 02:00",
-     "updated_at": "2026-12-13 02:00"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-zuyoni",
@@ -4210,7 +4268,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/@zuyoni1",
      "rank": 34,
-     "visitors": "84.7만",
+     "visitors": "84.9만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4239,34 +4297,35 @@
      "channel_reason": "제품을 일상 장면에 붙여 말하는 방식이 변신연구소의 생활 밀착형 비교와 맞는다.",
      "latest_posts": [
       {
-       "title": "저의 출근길 필수템이 된 통화품질 미친 이어폰",
+       "title": "지금 전 세계가 난리 난 ChatGPT 신기능. 직접 써보고 소름 돋았습니다...",
+       "url": "https://www.youtube.com/watch?v=ZMH5i2ICP3Q",
+       "date": "1일 전"
+      },
+      {
+       "title": "결국 미니를 제일 많이 쓰게 되더라… 아이패드 미니 8세대 한 달 후기",
+       "url": "https://www.youtube.com/watch?v=0qhK8RAsbyY",
+       "date": "3일 전"
+      },
+      {
+       "title": "생각해보니 우리집에 카메라가 너무 많다;",
+       "url": "https://www.youtube.com/watch?v=rMoh0UF4uf0",
+       "date": "8일 전"
+      },
+      {
+       "title": "우리가 기대하던 S27 울트라와 프로가 아닌것 같은데요..?",
+       "url": "https://www.youtube.com/watch?v=CessLvEetFU",
+       "date": "10일 전"
+      },
+      {
+       "title": "통화성능으로 기네스 기록 세운 미친 이어폰ㅋㅋㅋ 음질은!?",
        "url": "https://www.youtube.com/watch?v=O-0NWyLwr1g",
-       "date": "2026-12-05 · 16만회"
-      },
-      {
-       "title": "1000평짜리 테크 쇼핑지옥ㅋㅋㅋ 구경만 5시간 쌉가능 [미국 마이크로센터]",
-       "url": "https://www.youtube.com/watch?v=kqyrwg2nE7U",
-       "date": "2026-12-04 · 35만회"
-      },
-      {
-       "title": "애플이 기계식 키보드를 만든다면..? 딱 이런 느낌이려나",
-       "url": "https://www.youtube.com/shorts/1Q4Prb2frsY",
-       "date": "2026-12-02 · 7,195회"
-      },
-      {
-       "title": "출국 전날 밤에 짐 싸는 P vs 일주일 전부터 싸는 J",
-       "url": "https://www.youtube.com/shorts/yV3Y_V94bck",
-       "date": "2026-12-02 · 2.3만회"
-      },
-      {
-       "title": "이거 없으면 여행 못감.. 필수 여행 꿀템 26가지 추천!",
-       "url": "https://www.youtube.com/watch?v=HaTr_RciP0A",
-       "date": "2026-12-01 · 15만회"
+       "date": "13일 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-introtip",
@@ -4274,7 +4333,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/channel/UC3CELODQnl5pGSWyS3OmMOA",
      "rank": 35,
-     "visitors": "75.8만",
+     "visitors": "76.4만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4303,33 +4362,34 @@
      "latest_posts": [
       {
        "title": "일본 현지인들은 편의점에서 뭘 사먹을까?",
-       "url": "https://www.youtube.com/channel/UC3CELODQnl5pGSWyS3OmMOA",
-       "date": "1개월 전"
+       "url": "https://www.youtube.com/watch?v=NTOTJVWhlec",
+       "date": "2개월 전"
       },
       {
        "title": "4일동안 일본 편의점 음식 42가지 털었습니다",
-       "url": "https://www.youtube.com/channel/UC3CELODQnl5pGSWyS3OmMOA",
+       "url": "https://www.youtube.com/watch?v=gt2aXGmFuCE",
        "date": "2개월 전"
       },
       {
        "title": "여행갈 때 진작 챙길걸..",
-       "url": "https://www.youtube.com/channel/UC3CELODQnl5pGSWyS3OmMOA",
+       "url": "https://www.youtube.com/watch?v=HbPCXc0vNVQ",
        "date": "3개월 전"
       },
       {
        "title": "남자들의 로망 고기집테이블ㅋㅋ",
-       "url": "https://www.youtube.com/channel/UC3CELODQnl5pGSWyS3OmMOA",
-       "date": "3개월 전"
+       "url": "https://www.youtube.com/watch?v=h5DcwaVfvQw",
+       "date": "4개월 전"
       },
       {
        "title": "62kg에서 90kg까지? 🐟멸치들을 위한 초간단 벌크업 꿀팁",
-       "url": "https://www.youtube.com/channel/UC3CELODQnl5pGSWyS3OmMOA",
-       "date": ""
+       "url": "https://www.youtube.com/watch?v=3GMomrkOD4c",
+       "date": "6개월 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 02:00",
-     "updated_at": "2026-12-13 02:00"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-nosearch_official",
@@ -4337,7 +4397,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/@nosearch_official",
      "rank": 36,
-     "visitors": "49.2만",
+     "visitors": "49.3만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4367,33 +4427,34 @@
      "latest_posts": [
       {
        "title": "가열식 가습기, 가격 차이만큼 성능 차이도 정말 컸을까요? 가열식 가습기 7종 비교!",
-       "url": "https://www.youtube.com/@nosearch_official",
-       "date": "4일 전"
+       "url": "https://www.youtube.com/watch?v=aL8BOn5J77Q",
+       "date": "10일 전"
       },
       {
        "title": "건조 용량이 21kg까지 늘어난 올인원 세탁기. 이제 진짜 사도 되는걸까? (세트형, 타워형, 올인원 완벽 비교)",
-       "url": "https://www.youtube.com/@nosearch_official",
+       "url": "https://www.youtube.com/watch?v=Sc_v8cB8CJ8",
        "date": "1개월 전"
       },
       {
        "title": "10만 원대에 파는 무선청소기 진짜 괜찮은거 맞을까? 하나부터 열까지 직접 테스트 해 봤습니다 (청소성능, 사용시간, 사용편의성, 안전기능과 A/S까지 비교해 봄)",
-       "url": "https://www.youtube.com/@nosearch_official",
-       "date": "2개월 전"
+       "url": "https://www.youtube.com/watch?v=aP-HUlMs6mQ",
+       "date": "3개월 전"
       },
       {
        "title": "건조기 고르는 기준, 이번에 또! 바뀌었습니다. (26년 라인업 비교와 브랜드별 추천 제품까지 싹!)",
-       "url": "https://www.youtube.com/@nosearch_official",
+       "url": "https://www.youtube.com/watch?v=aZFHsnZ0A6w",
        "date": "3개월 전"
       },
       {
        "title": "인덕션, 이젠 출력이 중요한 게 아닙니다. 가격 차이가 나는 이유는 따로 있습니다. (26년 인덕션 완벽 가이드)",
-       "url": "https://www.youtube.com/@nosearch_official",
+       "url": "https://www.youtube.com/watch?v=b0kMZpSW9yg",
        "date": "4개월 전"
       }
      ],
      "source": "2026-12-05 유튜브 채널 페이지 실측(구독자·최근 영상)",
      "analyzed_at": "2026-12-13 01:56",
-     "updated_at": "2026-12-13 01:56"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-kkulhanip",
@@ -4401,7 +4462,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/@ggtip19",
      "rank": 37,
-     "visitors": "49.1만",
+     "visitors": "49.2만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4429,34 +4490,35 @@
      "channel_reason": "하루의 발견의 트렌드·공감 소재를 가장 싸게 실험할 수 있는 포맷이다.",
      "latest_posts": [
       {
+       "title": "거인이 된 파인애플",
+       "url": "https://www.youtube.com/watch?v=DnwcR4I8Wx8",
+       "date": "1일 전"
+      },
+      {
+       "title": "요즘 번아웃 온 사람의 하루",
+       "url": "https://www.youtube.com/watch?v=JqBvHz-x1aU",
+       "date": "6일 전"
+      },
+      {
        "title": "새벽에 깼을  때 국룰",
        "url": "https://www.youtube.com/watch?v=LNl75jmeSxc",
-       "date": "2026-12-05 · 21만회"
+       "date": "13일 전"
       },
       {
        "title": "지금 지능 그대로 10살로 돌아가보기 90탄 - 급식차",
        "url": "https://www.youtube.com/watch?v=rbUS7TUlvEA",
-       "date": "2026-11-29 · 18만회"
+       "date": "2주 전"
       },
       {
        "title": "요즘 한국 평균의 상황",
        "url": "https://www.youtube.com/watch?v=GF_uD4bhArg",
-       "date": "2026-11-21 · 37만회"
-      },
-      {
-       "title": "술 취했을 때",
-       "url": "https://www.youtube.com/watch?v=i7rcJTj5flA",
-       "date": "2026-11-14 · 26만회"
-      },
-      {
-       "title": "요즘 한국 평균의 삶 몰아보기",
-       "url": "https://www.youtube.com/watch?v=Do12TsV2ZJY",
-       "date": "2026-11-08 · 21만회"
+       "date": "3주 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-salimnam",
@@ -4464,7 +4526,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/channel/UCkEWsTetbUuGDg_O1S5UVBg",
      "rank": 38,
-     "visitors": "48.4만",
+     "visitors": "48.5만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4493,34 +4555,35 @@
      "channel_reason": "생활 꿀템을 숫자 묶음·1인칭 출처로 파는 방식이 변신연구소·하루의 발견 숏폼에 바로 쓸 수 있다.",
      "latest_posts": [
       {
-       "title": "한겨울에도 반팔 입게 만든 난방템 3가지",
-       "url": "https://www.youtube.com/shorts/JLRY3zZuA8I",
-       "date": "2026-12-04 · 2.7만회"
+       "title": "알리익스프레스 16주년 그랜드 세일, 100개 써보고 고른 알리 가성비템 TOP 14",
+       "url": "https://www.youtube.com/watch?v=Uw1t5X68Xf0",
+       "date": "9개월 전"
       },
       {
-       "title": "현직 승무원이 꼭 챙겨가는 여행 꿀템 3가지",
-       "url": "https://www.youtube.com/shorts/js4PhC38RPM",
-       "date": "2026-12-02 · 13만회"
+       "title": "알리 이건 고민 말고 사세요! 생활 용품부터 가전까지 가성비로 무장한 광군제 특가 BEST17",
+       "url": "https://www.youtube.com/watch?v=YfRvsbK9nvw",
+       "date": "1년 전"
       },
       {
-       "title": "현관문 냉기가 너무 심해서 이걸 붙여봤는데..?",
-       "url": "https://www.youtube.com/shorts/6drmF4d1fpk",
-       "date": "2026-12-01 · 4.7만회"
+       "title": "알리익스프레스 이걸 만 원이면 산다고? 80% 초특가 할인! 핫딜템 17가지 / 로봇 청소기부터 공기 청정기까지! 알리 싹 털어왔다!🔥",
+       "url": "https://www.youtube.com/watch?v=D2H0zzOSd28",
+       "date": "1년 전"
       },
       {
-       "title": "다이소에 대박 신상이 떴다길래 직접 써봤는데",
-       "url": "https://www.youtube.com/shorts/kDx-pt98IkA",
-       "date": "2026-11-30 · 31만회"
+       "title": "30년 된 아파트를 신축처럼! ‘호텔 같이 아늑한 집? 어렵지 않아요‘ 이렇게 정리해 보세요!",
+       "url": "https://www.youtube.com/watch?v=W3Q6gbqqvBQ",
+       "date": "2년 전"
       },
       {
-       "title": "승무원 캐리어에서 발견한 신기한 여행템 2가지",
-       "url": "https://www.youtube.com/shorts/i3iGG37c6YM",
-       "date": "2026-11-28 · 37만회"
+       "title": "알리익스프레스 광군제! / 11월 11일 역대급 초특가 선착순 프로모션 주방, 생활 용품, 가전까지 미친 가성비로 싹 털었다! / 알리 삶의 질 수식 상승템 BEST 27가지 ❤",
+       "url": "https://www.youtube.com/watch?v=JWhTUnhODhE",
+       "date": "2년 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-shomat",
@@ -4528,7 +4591,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/channel/UCP4DH3uz8-pyIj51pM-XbwQ",
      "rank": 39,
-     "visitors": "40.9만",
+     "visitors": "44.7만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4556,34 +4619,35 @@
      "channel_reason": "생활 제품 숏폼에서 가장 낮은 비용으로 제목 실험을 하는 사례다.",
      "latest_posts": [
       {
-       "title": "겨울 텐트 대신 방풍 파라솔",
-       "url": "https://www.youtube.com/shorts/NBpbEVWaFeg",
-       "date": "2026-12-06 · 1.2만회"
+       "title": "쇼핑의 맛 꿀템 모음.zip",
+       "url": "https://www.youtube.com/watch?v=T2P8RVEiHn0",
+       "date": "1년 전"
       },
       {
-       "title": "세기의 효자템 4륜 리컴번트",
-       "url": "https://www.youtube.com/shorts/dWcIEv797lM",
-       "date": "2026-12-05 · 2.3만회"
+       "title": "경추베개 목디스크 이젠안녕 추천템",
+       "url": "https://www.youtube.com/watch?v=KAaSg_WwkOc",
+       "date": "2년 전"
       },
       {
-       "title": "지붕재 종결 넥산 패널",
-       "url": "https://www.youtube.com/shorts/w537tXxS2-U",
-       "date": "2026-12-05 · 6.0만회"
+       "title": "안신은것같은 르무통류 운동화 추천 TOP3",
+       "url": "https://www.youtube.com/watch?v=OJJR0T6-NVs",
+       "date": "2년 전"
       },
       {
-       "title": "임시 비닐 방풍쉼터",
-       "url": "https://www.youtube.com/shorts/VWiNDQeYNEU",
-       "date": "2026-12-05 · 23만회"
+       "title": "부쉐론은 너무 비싸다? 가성비 부쉐론 느낌 반지 추천",
+       "url": "https://www.youtube.com/watch?v=S_1O3es-acw",
+       "date": "2년 전"
       },
       {
-       "title": "이정도는 써야 대형 건조대",
-       "url": "https://www.youtube.com/shorts/UbpxNo8r80g",
-       "date": "2026-12-05 · 4.6만회"
+       "title": "오버더바이크 실내자전거 너무 비싸다고? 대체품 추천 Top3",
+       "url": "https://www.youtube.com/watch?v=fLoA45l_E9w",
+       "date": "2년 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-살림연구소오클",
@@ -4620,34 +4684,35 @@
      "channel_reason": "생활 꿀팁과 유통사 추천템이라는 공통 주제를 다루므로 내 채널의 트렌드·정보형 콘텐츠와 직접적인 벤치마킹 대상이 됨",
      "latest_posts": [
       {
+       "title": "눈에 보이면 최소 5개 이상은 집어와야 하는 '상습 품절' 다이소 추천템 10가지",
+       "url": "https://www.youtube.com/watch?v=oj7IGtxS3m4",
+       "date": "1일 전"
+      },
+      {
+       "title": "겨울에 오히려 잘 팔리는 이유가 있었습니다. 씻기 싫은 날도 마음 바꾸게 하는 다이소 추천템 10가지",
+       "url": "https://www.youtube.com/watch?v=H5eRfjRMjpE",
+       "date": "5일 전"
+      },
+      {
        "title": "\"이걸보니 내년 정말 기대됩니다\" 2027년을 한 달 앞두고 선공개한 신상 다이소 추천템 10가지",
-       "url": "https://www.youtube.com/channel/UCB9a8WTj8xN-Kg9t0x9Zr-g",
-       "date": "2일 전"
+       "url": "https://www.youtube.com/watch?v=x_hKCSqGWCM",
+       "date": "8일 전"
       },
       {
        "title": "국내 아웃도어 브랜드들 초긴장 시킨 의류 코너 5천원 이하 다이소 추천템 10가지",
-       "url": "https://www.youtube.com/channel/UCB9a8WTj8xN-Kg9t0x9Zr-g",
-       "date": "3일 전"
-      },
-      {
-       "title": "심지어 블프가 끝났는데도 아직도 세일 중이라는 연말 할인 코스트코 추천템 10가지",
-       "url": "https://www.youtube.com/channel/UCB9a8WTj8xN-Kg9t0x9Zr-g",
-       "date": "6일 전"
-      },
-      {
-       "title": "이건 무조건 백화점에서만 파는거였는데 어느새 입점해버린 다이소 추천템 10가지",
-       "url": "https://www.youtube.com/channel/UCB9a8WTj8xN-Kg9t0x9Zr-g",
+       "url": "https://www.youtube.com/watch?v=P0C-bubpX6s",
        "date": "9일 전"
       },
       {
-       "title": "연말 되자마자 긴급하게 재고 땡처리 세일 진행한다는 초특가 다이소 추천템 10가지",
-       "url": "https://www.youtube.com/channel/UCB9a8WTj8xN-Kg9t0x9Zr-g",
+       "title": "심지어 블프가 끝났는데도 아직도 세일 중이라는 연말 할인 코스트코 추천템 10가지",
+       "url": "https://www.youtube.com/watch?v=9nVcB8A148Y",
        "date": "12일 전"
       }
      ],
      "source": "2026-12-05 유튜브 채널 페이지 실측(구독자·최근 영상)",
      "analyzed_at": "2026-12-13 02:00",
-     "updated_at": "2026-12-13 02:00"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-whiskyguide",
@@ -4655,7 +4720,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/@whiskyguide",
      "rank": 41,
-     "visitors": "30만",
+     "visitors": "30.2만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4683,34 +4748,35 @@
      "channel_reason": "취향 숏폼에서 사건 훅을 쓰는 가장 직접적인 사례다.",
      "latest_posts": [
       {
-       "title": "구독자 30만 기념 약속 지키겠습니다",
-       "url": "https://www.youtube.com/shorts/1Qrgz4-5IqE",
-       "date": "2026-12-05 · 4.0만회"
+       "title": "진짜 맥캘란 30년 vs 맥캘란 30년 그림, 당신이라면?",
+       "url": "https://www.youtube.com/watch?v=vx21rwkUxUU",
+       "date": "10일 전"
       },
       {
-       "title": "연말에 선물하기 귀여운 위스키잔",
-       "url": "https://www.youtube.com/shorts/Hb4ZiHrkHP8",
-       "date": "2026-12-05 · 1.7만회"
+       "title": "사장님 이 가격 맞아요?? 역대급 가성비 위스키 \"티처스 하이랜드 크림\"",
+       "url": "https://www.youtube.com/watch?v=82MtMleoH_Q",
+       "date": "1개월 전"
       },
       {
-       "title": "일본 위스키 매니아들의 독병 칸파이카이 글랜카담20년 풍신",
-       "url": "https://www.youtube.com/shorts/hMUdRdpNDbU",
-       "date": "2026-12-05 · 1.9만회"
+       "title": "와인은 공부하면 더욱 재미있습니다♡ 포도 재배와 양조 ♡",
+       "url": "https://www.youtube.com/watch?v=Hy89Y9j4v9E",
+       "date": "3개월 전"
       },
       {
-       "title": "시가태울때 마시기 좋은 술",
-       "url": "https://www.youtube.com/shorts/MBNA_e55JnI",
-       "date": "2026-12-04 · 1.8만회"
+       "title": "출시하자마자 가격 2배 폭등! 60도 켄터키 버번의 정체｜태어나보니 버번왕의 손주.. 비밀창고의 위스키",
+       "url": "https://www.youtube.com/watch?v=1THxZ5Z8oT4",
+       "date": "3개월 전"
       },
       {
-       "title": "100만원 넘는 술을 쏟았습니다",
-       "url": "https://www.youtube.com/shorts/B8v4jFqyjxc",
-       "date": "2026-12-03 · 3.6만회"
+       "title": "유명온천관광지에서 사온 사케는 과연 맛있을까??",
+       "url": "https://www.youtube.com/watch?v=QVztHYkQoU4",
+       "date": "4개월 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-taxgirl",
@@ -4718,7 +4784,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/channel/UC2ByczqyZtt0Lj2DCkQuXJA",
      "rank": 42,
-     "visitors": "20.8만",
+     "visitors": "20.9만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4747,34 +4813,35 @@
      "channel_reason": "금융 및 절세 정보를 다루는 '이지안' 채널의 타겟과 콘텐츠 내용이 직접적으로 겹쳐 벤치마킹하기 좋음",
      "latest_posts": [
       {
-       "title": "콜드플레이가 묵은 2억 원대 리조트 회원권, 회계사가 직접 자보고 따져봤습니다 | 절세미녀",
-       "url": "https://www.youtube.com/channel/UC2ByczqyZtt0Lj2DCkQuXJA",
-       "date": "8시간 전"
+       "title": "사채 끌어서라도 넣어라 당첨되면 30억 버는 반포 마지막 청약 대어 | 디에이치 반포 124 모델하우스 | 절세미녀",
+       "url": "https://www.youtube.com/watch?v=0FNvFzP-8Lw",
+       "date": "7시간 전"
       },
       {
-       "title": "55세부터 연금 1만 원씩 받는 이유, 이거 모르시는 분들 은근 많습니다 | 절세미녀",
-       "url": "https://www.youtube.com/channel/UC2ByczqyZtt0Lj2DCkQuXJA",
+       "title": "집 팔려는 집주인들 비상, 지금 서울 집 팔려는 사람들한테 벌어지는 일 | 절세미녀",
+       "url": "https://www.youtube.com/watch?v=Hi-E-YB9c8k",
        "date": "1일 전"
       },
       {
-       "title": "성과급 1억, 통장으로 받지 말고 이것부터 바꾸세요 (퇴직연금 DB vs DC 완벽 정리) | 절세미녀",
-       "url": "https://www.youtube.com/channel/UC2ByczqyZtt0Lj2DCkQuXJA",
+       "title": "[풀버전]  연금은 넣는 것보다 꺼내는 게 중요합니다. 성과급·퇴직금·자녀 연금까지 세금 줄이는 순서 | 절세미녀",
+       "url": "https://www.youtube.com/watch?v=mw8JdWYLNVo",
        "date": "2일 전"
       },
       {
-       "title": "아빠한테 이걸 배워서 매달 월급으로 투자했더니 7년 뒤 6억이 되어 있었습니다. | 절세미녀",
-       "url": "https://www.youtube.com/channel/UC2ByczqyZtt0Lj2DCkQuXJA",
-       "date": "및 🍚밥투교TV | 밥상머리투"
+       "title": "자녀에게 2천만 원 줄 거라면, 주식계좌 말고 이 계좌에 넣으세요 | 절세미녀",
+       "url": "https://www.youtube.com/watch?v=TQOGgton7so",
+       "date": "2일 전"
       },
       {
-       "title": "월 50만 원으로 평생 연금 500만 원, 부부 연금 황금 비율 | 절세미녀",
-       "url": "https://www.youtube.com/channel/UC2ByczqyZtt0Lj2DCkQuXJA",
-       "date": "4일 전"
+       "title": "맞벌이 부부 연금 월 1,022만원 계산 공개｜마흔에 시작하면 이렇게 됩니다 | 절세미녀",
+       "url": "https://www.youtube.com/watch?v=BEDKhEjWIq8",
+       "date": "3일 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 02:00",
-     "updated_at": "2026-12-13 02:00"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-miji",
@@ -4810,34 +4877,35 @@
      "channel_reason": "향을 언어로 번역하는 방식이 AFTER NOTE 향수 리뷰의 톤과 가장 가깝다.",
      "latest_posts": [
       {
-       "title": "\"한계까지 끌어올렸다\"는 디올의 초고농축 향수",
-       "url": "https://www.youtube.com/shorts/urlrcpNalx4",
-       "date": "2026-12-03 · 8,862회"
-      },
-      {
-       "title": "향수계의 테슬라는?",
-       "url": "https://www.youtube.com/shorts/7LmdbY5HOTg",
-       "date": "2026-12-02 · 2.7만회"
+       "title": "광기의 향수 위시리스트",
+       "url": "https://www.youtube.com/watch?v=OLC5-v6_7bc",
+       "date": "10일 전"
       },
       {
        "title": "이 가격 말이 되나..;;미친 기세의 중동 향수들 리뷰",
        "url": "https://www.youtube.com/watch?v=NVH0BkP0BwE",
-       "date": "2026-11-27 · 3.8만회"
+       "date": "3주 전"
       },
       {
-       "title": "마운자로가 향수 취향도 바꾼다?",
-       "url": "https://www.youtube.com/shorts/4rMakgHAfOU",
-       "date": "2026-11-25 · 1.2만회"
+       "title": "자라X조말론 최초의 남성 향수?! 더 딥해진 자말론 리뷰",
+       "url": "https://www.youtube.com/watch?v=bWoyTadqK5w",
+       "date": "1개월 전"
       },
       {
-       "title": "다낭가는 향덕이라면, 여기 꼭 가보세요",
-       "url": "https://www.youtube.com/shorts/a6TODgkSFkw",
-       "date": "2026-11-23 · 9,125회"
+       "title": "찬바람 불 때 뿌릴 향수! 고급 니치부터 부담없는 향까지 추천🩵",
+       "url": "https://www.youtube.com/watch?v=FW1xGmGh7_k",
+       "date": "1개월 전"
+      },
+      {
+       "title": "송지오가 만든 최초의 향수｜SONGZIO PARFUM 메인 향수 5종 리뷰",
+       "url": "https://www.youtube.com/watch?v=I_gcu8yxsTg",
+       "date": "1개월 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-ssensefragrance",
@@ -4875,33 +4943,34 @@
      "latest_posts": [
       {
        "title": "무신사가 향수를 이렇게 만들 줄은 몰랐습니다 | 번트 시에나, 콘크리투스",
-       "url": "https://www.youtube.com/@ssensefragrance",
-       "date": "5시간 전"
+       "url": "https://www.youtube.com/watch?v=vaTUwm1riZw",
+       "date": "6일 전"
       },
       {
        "title": "겨울철 실내 생활이 많다면 꼭 써봤으면 하는 향수 3가지",
-       "url": "https://www.youtube.com/@ssensefragrance",
-       "date": "7일 전"
+       "url": "https://www.youtube.com/watch?v=YUH3uLMEqx0",
+       "date": "13일 전"
       },
       {
        "title": "겨울에 쓰기 좋은 섹시한 향수 6가지 - 추워도 달림을 멈추지 않는 달리머들에게 추천",
-       "url": "https://www.youtube.com/@ssensefragrance",
-       "date": "11일 전"
+       "url": "https://www.youtube.com/watch?v=Pto7lliBKxo",
+       "date": "2주 전"
       },
       {
        "title": "향수 편집숍 7년 차, 지금 사면 좋은 향수들",
-       "url": "https://www.youtube.com/@ssensefragrance",
+       "url": "https://www.youtube.com/watch?v=Z1eY_FPpOCk",
        "date": "2주 전"
       },
       {
        "title": "출시 10분 만에 품절된 도브 향수! 진짜 도브 비누 냄새가 날까? dove original fragrance",
-       "url": "https://www.youtube.com/@ssensefragrance",
-       "date": "4주 전"
+       "url": "https://www.youtube.com/watch?v=LtRv6HQJx_Q",
+       "date": "1개월 전"
       }
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:58",
-     "updated_at": "2026-12-13 01:58"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     },
     {
      "id": "yt-onnaeeum",
@@ -4938,34 +5007,35 @@
      "channel_reason": "나의 꼼꼼 라이프 숏폼 채널과 동일하게 한 가지 주제를 깊이 있게 정리해 주는 큐레이션 구조를 가져 벤치마킹하기 좋다.",
      "latest_posts": [
       {
-       "title": "겨울 향수 추천 ❄️ | 지금부터 1월 중순까진 여기서 고르세요 [Season ONE] (르 라보, 메종 마르지엘라, 탬버린즈, 논픽션, 킬리안, 조 말론, 셀린느)",
-       "url": "https://www.youtube.com/@onnaeeum",
+       "title": "본투스탠드아웃 필티 머스크 리뷰 🦌 | 깊고 본능적인 잔향의 정석, 바닐라 머스크 향수로 강력 추천하는 BTSO 필티 머스크 (vs 셀린느, 르 라보) [ONE & 온리]",
+       "url": "https://www.youtube.com/watch?v=ydxd0gvxahM",
+       "date": "6시간 전"
+      },
+      {
+       "title": "무신사 남자 향수 추천 🙋🏻‍♂️ | 무신사 뷰티 홍대에서 시향 해야 할 남자 향수 [ONE pick] (에따 리브르 도랑쥬, 에센셜 퍼퓸, 골드필드 뱅크스, 아디다스 등)",
+       "url": "https://www.youtube.com/watch?v=KZFvB2_i2R8",
        "date": "6일 전"
       },
       {
+       "title": "무신사 여자 향수 추천 🙋🏻‍♀️ | 무신사 뷰티 홍대에서 시향 해야 할 여자 향수 [ONE pick] (에따 리브르 도랑쥬, 에센셜 퍼퓸, 몽탈, 아디다스, 만세라 등)",
+       "url": "https://www.youtube.com/watch?v=D4xHo4GnFMI",
+       "date": "11일 전"
+      },
+      {
+       "title": "겨울 향수 추천 ❄️ | 지금부터 1월 중순까진 여기서 고르세요 [Season ONE] (르 라보, 메종 마르지엘라, 탬버린즈, 논픽션, 킬리안, 조 말론, 셀린느)",
+       "url": "https://www.youtube.com/watch?v=nZX8ffVTmf4",
+       "date": "2주 전"
+      },
+      {
        "title": "프리지아 향수 추천 🌼 | 코끝이 상쾌해지는 부드럽고 매혹적인 꽃향기, 프리지어 [ONE note] (산타 마리아 노벨라, 딥티크, 바이레도, 조 말론, 본드 넘버 나인)",
-       "url": "https://www.youtube.com/@onnaeeum",
-       "date": "12일 전"
-      },
-      {
-       "title": "아이리스 향수 추천 🌸 | 부드럽고 세련되면서 따뜻한 꽃 내음, 아이리스 [ONE note] (프라다, 겔랑, 발렌시아가, 까르띠에, 엑스 니힐로)",
-       "url": "https://www.youtube.com/@onnaeeum",
+       "url": "https://www.youtube.com/watch?v=MSAH0L8Gxf0",
        "date": "3주 전"
-      },
-      {
-       "title": "조 말론 향수 한정판 🎄 | 스코틀랜드 위스키 향을 담은 크리스마스 컬렉션 2종, 탠저린 앤 허니, 바닐라 스카치 (vs 앰버 라다넘, 머르 앤 통카) [Limited ONE]",
-       "url": "https://www.youtube.com/@onnaeeum",
-       "date": "1개월 전"
-      },
-      {
-       "title": "본투스탠드아웃 더티 밀크 리뷰 🥛 | “대체 어디 거에요?” 뻔한 향 절대 싫어하는 마니아들의 인생 우유 향수, BTSO 더티 밀크 (vs 몽탈, 루이 비통) [ONE & 온리]",
-       "url": "https://www.youtube.com/@onnaeeum",
-       "date": "1개월 전"
       }
      ],
      "source": "2026-12-05 유튜브 채널 페이지 실측(구독자·최근 영상)",
      "analyzed_at": "2026-12-05",
-     "updated_at": "2026-12-06 15:10"
+     "posts_at": "2026-12-19 01:37",
+     "updated_at": "2026-12-19 01:37"
     }
    ]
   }
