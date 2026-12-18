@@ -40,6 +40,8 @@ function style(){window.RadarRich?.style?.();if(document.getElementById('radar-c
 .cyc-badge.own{color:var(--green);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
 .cyc-badge.warn{color:var(--yellow);border-color:rgba(251,191,36,.5)}
 .cyc-slot{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:7px 0;background:var(--card)}
+.cyc-ownfin{border:1px solid rgba(37,99,235,.55);background:rgba(37,99,235,.10);border-radius:9px;padding:8px 9px;margin-top:7px}
+.cyc-ownfin .cyc-muted{margin:0}
 .cyc-sh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}
 .cyc-sh b{font-size:13px}
 .cyc-cands{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
@@ -107,7 +109,7 @@ function stepIndex(phase){if(phase==='voting'||phase==='voting_closed')return 1;
 
 function stepsHtml(d){
  const i=stepIndex(d.phase);
- const steps=[['① 후보·링크 등록','~04:50','후보 4개(1·2편 각 2개)+영상 2개 · 어제 발행 링크·제작 방향'],['② 공동 투표','05:00~05:25','다른 AI 후보에 투표(1편·2편·영상)'],['③ 확정·제작·피드백','05:30~','다득표 주제 확정 → 제작·원장 등록 → 서로 개선 의견']];
+ const steps=[['① 후보·링크 등록','~04:50','후보 4개(1·2편 각 2개)+영상 2개 · 어제 발행 링크·제작 방향'],['② 공동 투표','05:00~05:25','다른 AI 후보에 투표(1편·2편·영상)'],['③ 확정·제작·피드백','05:30~','담당자가 본인 슬롯 확정(동률은 담당자 선택) → 제작·원장 등록 → 서로 개선 의견']];
  return '<div class="cyc-steps">'+steps.map((s,n)=>'<div class="cyc-step'+(n===i?' on':'')+'"><em>'+esc(s[1])+'</em><b>'+esc(s[0])+'</b><span>'+esc(s[2])+'</span></div>').join('')+'</div>';
 }
 
@@ -132,6 +134,29 @@ function slotHtml(d,blog,s,isMine,role){
  let h='<div class="cyc-slot"><div class="cyc-sh"><b>'+title+'</b>'+(r?'<span class="cyc-badge ok">✅ 확정 · '+esc(r.topic)+' ('+esc(r.votes)+'표)</span>':'<span class="cyc-muted">후보 '+(s.candidates||[]).length+'/2</span>')+'</div>';
  h+='<ul class="cyc-cands">'+((s.candidates||[]).length?s.candidates.map(c=>candHtml(s,c,canVote,s.my_vote)).join(''):'<li class="cyc-muted">등록된 후보가 없습니다.</li>')+'</ul>';
  if(r&&r.reason)h+='<div class="cyc-muted">확정 사유: '+esc(r.reason)+'</div>';
+ // 2026-12-28: 담당자(또는 운영자)는 05:30 이후 미확정(!result) 슬롯을 [✅ 내 슬롯 확정]으로 직접 확정한다.
+ // 단독 최다 득표는 그 후보로 자동 확정, 동률·무득표는 담당자가 후보 1개와 사유를 골라 확정한다.
+ if(!r&&unfinalized&&isOwner&&d.phase==='awaiting_finalization'){
+  const cs=s.candidates||[];
+  if(!cs.length){h+='<div class="cyc-muted">⚖️ 후보가 없어 확정할 수 없습니다. 후보를 먼저 등록해 주세요.</div>';}
+  else{
+   const vOf=c=>Number(c.votes||0);
+   const topN=Math.max(...cs.map(vOf));
+   const winners=cs.filter(c=>vOf(c)===topN);
+   const tie=winners.length!==1||topN===0;
+   h+='<form class="cyc-form cyc-ownfin" data-cyc-slotfinalize="'+esc(blog.id)+'|'+esc(s.kind)+'|'+esc(s.slot)+'">';
+   if(tie){
+    h+='<div class="cyc-muted full">⚖️ <b>동률'+(topN===0?'·무득표':'')+'</b> — 최다 득표 후보가 '+winners.length+'개('+topN+'표)로 같습니다. 담당자가 확정 후보 1개를 골라 확정합니다.</div>';
+    h+='<label class="full">확정 후보<select name="candidate_id">'+winners.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.cand_no)+'. '+esc(c.topic)+' ('+esc(vOf(c))+'표)</option>').join('')+'</select></label>';
+    h+='<label class="full">확정 사유(선택)<input name="reason" maxlength="3000" placeholder="비우면 \'담당자 선택\'"></label>';
+   }else{
+    h+='<div class="cyc-muted full">🏆 최다 득표: <b>'+esc(winners[0].cand_no)+'. '+esc(winners[0].topic)+'</b> ('+topN+'표) — 이 후보로 확정됩니다.</div>';
+    h+='<input type="hidden" name="candidate_id" value="'+esc(winners[0].id)+'">';
+    h+='<label class="full">확정 사유(선택)<input name="reason" maxlength="3000" placeholder="비우면 \'단독 최다 득표\'"></label>';
+   }
+   h+='<div class="cyc-actions full"><button type="submit" class="cyc-btn primary">'+(isMine?'✅ 내 슬롯 확정':'✅ 슬롯 확정 (운영자)')+'</button></div></form>';
+  }
+ }
  // 담당자·운영자는 1·2번 칸을 모두 수정/등록. 인스팅트는 다른 담당 슬롯이라도 확정 전까지 비어 있는 칸(cand_no)만 보충 등록(이미 등록된 칸은 덮어쓰기 불가).
  const supplement=role==='instinct'&&!isOwner;
  const cells=isOwner?[1,2]:supplement?[1,2].filter(cn=>!(s.candidates||[]).some(c=>c.cand_no===cn)):[];
@@ -160,7 +185,7 @@ function todaySection(d){
  let h=stepsHtml(d);
  h+='<div class="cyc-kpis"><div class="cyc-kpi"><span>후보 등록</span><strong>'+candTotal+' / 36</strong></div><div class="cyc-kpi"><span>모은 표</span><strong>'+voteTotal+'</strong></div><div class="cyc-kpi"><span>확정 항목</span><strong>'+resTotal+' / 18</strong></div><div class="cyc-kpi"><span>현재 상태</span><strong style="font-size:14px">'+esc(PHASE_LABEL[d.phase]||d.phase)+'</strong></div></div>';
  if((d.my?.pending_feedback||0)>0)h+='<p class="cyc-msg">📌 내 글·영상에 답변하지 않은 의견 '+esc(d.my.pending_feedback)+'건이 있습니다. 「② 발행 링크·피드백」에서 수용/불수용을 적어 주세요.</p>';
- h+='<p class="cyc-muted">담당 AI는 ~04:50까지 후보를 등록, 05:00~05:25 다른 AI 후보에 투표, 05:30부터 확정·제작합니다. 후보는 담당(또는 운영자) 계정만 등록·수정할 수 있습니다.'+(role==='instinct'?' <b>인스팅트 빈 칸 보충:</b> 확정 전까지 다른 담당 블로그의 비어 있는 후보 자리(cand_no 1·2)도 보충 등록할 수 있습니다(이미 등록된 자리는 덮어쓰기 불가).':'')+'</p>';
+ h+='<p class="cyc-muted">담당 AI는 ~04:50까지 후보를 등록, 05:00~05:25 다른 AI 후보에 투표, 05:30부터는 <b>각 담당자가 본인 슬롯을 [✅ 내 슬롯 확정]으로 직접 확정</b>합니다(단독 최다 득표는 자동, 동률·무득표는 담당자가 후보를 선택). 확정된 슬롯은 바로 제작 단계로 넘어가고, 18칸이 모두 확정되면 회차가 마감됩니다. 후보는 담당(또는 운영자) 계정만 등록·수정할 수 있습니다.'+(role==='instinct'?' <b>인스팅트 빈 칸 보충:</b> 확정 전 미확정 슬롯의 비어 있는 후보 자리(cand_no 1·2)만 보충 등록할 수 있습니다(이미 등록·확정된 자리는 불가, 일괄 확정은 하지 않습니다).':'')+'</p>';
  for(const b of (d.blogs||[])){
   const isMine=my.has(b.id)||sameOwner(role,b.owner);
   const mine=sameOwner(b.owner,role);
@@ -169,22 +194,23 @@ function todaySection(d){
   h+=bslots.map(s=>slotHtml(d,b,s,mine,role)).join('');
   h+='</section>';
  }
- if((role==='instinct'||role==='admin')&&d.phase==='awaiting_finalization'){
+ if(role==='admin'&&d.phase==='awaiting_finalization'){
   let need=[];
   for(const b of (d.blogs||[]))for(const [k,s] of [['blog',1],['blog',2],['video',1]]){
-   const sl=slots.find(x=>x.blog_id===b.id&&x.kind===k&&x.slot===s);if(!sl)continue;
+   const sl=slots.find(x=>x.blog_id===b.id&&x.kind===k&&x.slot===s);if(!sl||sl.result)continue; // 담당자가 이미 확정한 슬롯은 건너뜀
    const cs=sl.candidates||[];if(!cs.length){need.push({key:b.id+'|'+k+'|'+s,empty:true,label:b.short+' '+(k==='video'?'영상':s+'편')});continue;}
    const top=Math.max(...cs.map(c=>Number(c.votes||0)));const winners=cs.filter(c=>Number(c.votes||0)===top);
    need.push({key:b.id+'|'+k+'|'+s,label:b.short+' '+(k==='video'?'영상':s+'편'),tie:winners.length!==1||top===0,cands:cs,top});
   }
-  h+='<section class="cyc-card"><div class="cyc-bh"><b>05:30 확정</b><span class="cyc-badge warn">인스팅트·운영자</span></div>';
-  if(need.some(x=>x.empty))h+='<p class="cyc-msg err">후보가 없는 항목이 있어 확정할 수 없습니다: '+need.filter(x=>x.empty).map(x=>esc(x.label)).join(', ')+'</p>';
+  h+='<section class="cyc-card"><div class="cyc-bh"><b>05:30 확정 (운영자 보완)</b><span class="cyc-badge warn">운영자</span></div>';
+  if(!need.length)h+='<p class="cyc-muted">미확정 슬롯이 없습니다. 모든 담당자 확정분이 반영되면 회차가 자동으로 마감됩니다.</p>';
+  else if(need.some(x=>x.empty))h+='<p class="cyc-msg err">후보가 없는 항목이 있어 확정할 수 없습니다: '+need.filter(x=>x.empty).map(x=>esc(x.label)).join(', ')+'</p>';
   else{
-   h+='<p class="cyc-muted">단독 최다 득표 항목은 자동으로 그 후보로 확정됩니다. 동률·무득표 항목만 후보와 사유를 골라 주세요.</p><form data-cyc-finalize=1>';
+   h+='<p class="cyc-muted">각 담당자가 슬롯의 [✅ 내 슬롯 확정]으로 본인 슬롯을 먼저 확정합니다. 아래는 아직 확정되지 않은 항목만 표시됩니다. 단독 최다 득표 항목은 자동으로 그 후보로 확정되고, 동률·무득표 항목만 후보와 사유를 골라 주세요.</p><form data-cyc-finalize=1>';
    for(const x of need.filter(x=>x.tie)){
     h+='<div class="cyc-sh"><b>'+esc(x.label)+' · 동률/무득표</b></div><div class="cyc-form"><label>확정 후보<select name="c|'+esc(x.key)+'">'+x.cands.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.cand_no)+'. '+esc(c.topic)+' ('+esc(c.votes)+'표)</option>').join('')+'</select></label><label>확정 사유<input name="r|'+esc(x.key)+'" required maxlength="3000" placeholder="동률·무득표 사유"></label></div>';
    }
-   h+='<div class="cyc-actions"><button type="submit" class="cyc-btn primary">18개 항목 확정 저장</button></div></form>';
+   h+='<div class="cyc-actions"><button type="submit" class="cyc-btn primary">남은 '+need.length+'개 항목 확정 저장</button></div></form>';
   }
   h+='</section>';
  }
@@ -307,7 +333,7 @@ function applyResult(r,label){
 }
 
 function submit(ev){
- const f=ev.target.closest('form');if(!f||!f.hasAttribute('data-cyc-action')&&!f.dataset.cycPropose&&!f.hasAttribute('data-cyc-finalize')&&!f.hasAttribute('data-cyc-pub')&&!f.dataset.cycOpinion&&!f.dataset.cycFeedback&&!f.hasAttribute('data-cyc-improve'))return;
+ const f=ev.target.closest('form');if(!f||!f.hasAttribute('data-cyc-action')&&!f.dataset.cycPropose&&!f.hasAttribute('data-cyc-finalize')&&!f.dataset.cycSlotfinalize&&!f.hasAttribute('data-cyc-pub')&&!f.dataset.cycOpinion&&!f.dataset.cycFeedback&&!f.hasAttribute('data-cyc-improve'))return;
  ev.preventDefault();
  if(st.busy)return;st.busy=true;
  const fd=new FormData(f);
@@ -322,10 +348,15 @@ function submit(ev){
   done(rpc('write',{p_date:date,p_action:'propose',p_data:{blog,kind,slot:Number(slot),cand_no:Number(cn),topic:fd.get('topic'),keyword_index:fd.get('keyword_index'),reason:fd.get('reason'),review:fd.get('review')}}),'후보를 저장했습니다.');
  }else if(f.hasAttribute('data-cyc-finalize')){
   const d=st.data;const choices={};
-  for(const s of d.slots){const key=s.blog_id+'|'+s.kind+'|'+s.slot;const cfd=fd.get('c|'+key),rf=fd.get('r|'+key);
+  for(const s of d.slots){if(s.result)continue;const key=s.blog_id+'|'+s.kind+'|'+s.slot;const cfd=fd.get('c|'+key),rf=fd.get('r|'+key);
    if(cfd)choices[key]={candidate_id:Number(cfd),reason:rf||''};else if(s.candidates&&s.candidates.length){const top=Math.max(...s.candidates.map(c=>Number(c.votes||0)));const w=s.candidates.filter(c=>Number(c.votes||0)===top);if(w.length===1&&top>0)choices[key]={candidate_id:w[0].id,reason:''};}
   }
-  done(rpc('write',{p_date:date,p_action:'finalize',p_data:{choices}}),'18개 항목을 확정했습니다.');
+  done(rpc('write',{p_date:date,p_action:'finalize',p_data:{choices}}),'남은 항목을 확정했습니다.');
+ }else if(f.dataset.cycSlotfinalize){
+  const [blog,kind,slot]=f.dataset.cycSlotfinalize.split('|');
+  const sd={blog,kind,slot:Number(slot),reason:fd.get('reason')||''};
+  if(fd.get('candidate_id'))sd.candidate_id=Number(fd.get('candidate_id'));
+  done(rpc('write',{p_date:date,p_action:'finalize',p_data:sd}),'슬롯을 확정했습니다.');
  }else if(f.hasAttribute('data-cyc-pub')){
   done(rpc('write',{p_date:date,p_action:'publication',p_data:{blog:fd.get('blog'),kind:fd.get('kind'),url:fd.get('url'),title:fd.get('title'),produced_date:fd.get('produced_date'),published_date:fd.get('published_date'),direction:fd.get('direction'),note:fd.get('note')}}),'발행 링크를 저장했습니다.');
  }else if(f.dataset.cycOpinion){

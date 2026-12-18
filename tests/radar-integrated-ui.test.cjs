@@ -230,8 +230,103 @@ test('cycle view: shows 3-step timetable, candidates/votes, finalize tie form an
   w2.eval(read('docs/radar-cycle.js'));
   w2.RadarCycle.mount(host2, 'today'); await new Promise(r => setTimeout(r, 20));
   assert.match(host2.innerHTML, /data-cyc-finalize/);
-  assert.match(host2.textContent, /18개 항목 확정 저장/);
+  assert.match(host2.textContent, /남은 1개 항목 확정 저장/); // 2026-12-28: admin bulk covers only the undecided slot (within718 blog 2 tie)
   assert.match(host2.innerHTML, /placeholder="동률·무득표 사유"/);
+});
+
+test('cycle view: owner finalizes own slot — unique top auto button, tie select + reason, owner/admin only, submit payload', async () => {
+  const board = JSON.parse(JSON.stringify(boardFixture));
+  board.role = 'muse'; board.my.blogs = ['within718']; board.phase = 'awaiting_finalization'; board.finalized_at = null;
+  board.slots[0].result = null; // within718 blog 1: unique top (2 vs 1) undecided
+  board.slots[1].result = null; // within718 blog 2: 1 vs 1 tie undecided
+  board.slots[2].result = { candidate_id: 5, candidate_no: 1, topic: '첫 3초 후킹', votes: 3, reason: '단독 최다 득표' }; // video already decided
+  const calls = [];
+  const dom = boot(['docs/radar-cycle.js'], { auth: loggedIn(async (name, body) => {
+    calls.push({ name, body });
+    if (name === 'radar_cycle_board') return board;
+    if (name === 'radar_cycle_write') return { ok: true, action: 'finalize', items: 1, finalized: false };
+    throw new Error('unexpected ' + name);
+  }) });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w.eval(read('docs/radar-cycle.js'));
+  w.RadarCycle.mount(host, 'today'); await new Promise(r => setTimeout(r, 20));
+  const html = host.innerHTML, text = host.textContent;
+  // unique top: hidden candidate_id = top candidate id (1), button '내 슬롯 확정'
+  const f1 = host.querySelector('form[data-cyc-slotfinalize="within718|blog|1"]');
+  assert.ok(f1);
+  assert.equal(f1.querySelector('input[name="candidate_id"]').value, '1');
+  assert.match(f1.textContent, /최다 득표/);
+  assert.match(f1.textContent, /✅ 내 슬롯 확정/);
+  assert.match(f1.innerHTML, /placeholder="비우면 '단독 최다 득표'"/);
+  // tie: select limited to tied top candidates (id 3, 4) + optional reason input
+  const f2 = host.querySelector('form[data-cyc-slotfinalize="within718|blog|2"]');
+  assert.ok(f2);
+  assert.deepEqual([...f2.querySelectorAll('select[name="candidate_id"] option')].map(o => o.value), ['3', '4']);
+  assert.match(f2.textContent, /동률/);
+  assert.match(f2.innerHTML, /placeholder="비우면 '담당자 선택'"/);
+  // already decided slots have no finalize form
+  assert.equal(host.querySelector('form[data-cyc-slotfinalize="within718|video|1"]'), null);
+  assert.match(text, /확정 사유: 단독 최다 득표/);
+  // submit tie pick: finalize with blog/kind/slot + chosen candidate_id + reason
+  f2.querySelector('select[name="candidate_id"]').value = '4';
+  f2.querySelector('input[name="reason"]').value = '원장 중복이 적은 쪽';
+  f2.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise(r => setTimeout(r, 30));
+  const wr = calls.find(c => c.name === 'radar_cycle_write');
+  assert.ok(wr, 'radar_cycle_write called');
+  assert.equal(wr.body.p_action, 'finalize');
+  assert.deepEqual(JSON.parse(JSON.stringify(wr.body.p_data)), { blog: 'within718', kind: 'blog', slot: 2, reason: '원장 중복이 적은 쪽', candidate_id: 4 });
+  assert.equal(wr.body.p_date, '2026-12-18');
+  // other roles (not owner, not admin) do not see the owner finalize form
+  const other = JSON.parse(JSON.stringify(board)); other.role = 'pickle'; other.my.blogs = [];
+  const dom2 = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => other) });
+  const w2 = dom2.window; const host2 = w2.document.getElementById('host');
+  w2.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w2.eval(read('docs/radar-cycle.js'));
+  w2.RadarCycle.mount(host2, 'today'); await new Promise(r => setTimeout(r, 20));
+  assert.equal(host2.querySelector('form[data-cyc-slotfinalize]'), null);
+  // admin sees the operator-labelled finalize form on any slot
+  const dom3 = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => boardFixture) });
+  const w3 = dom3.window; const host3 = w3.document.getElementById('host');
+  w3.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w3.eval(read('docs/radar-cycle.js'));
+  w3.RadarCycle.mount(host3, 'today'); await new Promise(r => setTimeout(r, 20));
+  const fa = host3.querySelector('form[data-cyc-slotfinalize="within718|blog|2"]');
+  assert.ok(fa);
+  assert.match(fa.textContent, /✅ 슬롯 확정 \(운영자\)/);
+  // after 05:30 voting is over but before finalize window (voting_closed): no owner finalize form yet
+  const early = JSON.parse(JSON.stringify(board)); early.phase = 'voting_closed';
+  const dom4 = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => early) });
+  const w4 = dom4.window; const host4 = w4.document.getElementById('host');
+  w4.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T05:28:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T05:28:00+09:00'); } };
+  w4.eval(read('docs/radar-cycle.js'));
+  w4.RadarCycle.mount(host4, 'today'); await new Promise(r => setTimeout(r, 20));
+  assert.equal(host4.querySelector('form[data-cyc-slotfinalize]'), null);
+});
+
+test('cycle view: partial owner finalize does not block instinct blank-cell supplement on undecided slots', async () => {
+  const board = JSON.parse(JSON.stringify(boardFixture));
+  board.role = 'instinct'; board.my.blogs = []; board.phase = 'awaiting_finalization'; board.finalized_at = null;
+  // partial: within718 blog 1 is owner-finalized (result set), blog 2 is still undecided (tie), video undecided
+  board.slots[0].result = { candidate_id: 1, candidate_no: 1, topic: '수납 비교', votes: 2, reason: '단독 최다 득표' };
+  board.slots[1].result = null;
+  board.slots[2].result = null; board.slots[2].candidates = []; // video empty -> 2 blank cells to supplement
+  const dom = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => board) });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w.eval(read('docs/radar-cycle.js'));
+  w.RadarCycle.mount(host, 'today'); await new Promise(r => setTimeout(r, 20));
+  const html = host.innerHTML;
+  assert.match(html, /data-cyc-supplement="1"/);
+  assert.match(html, /data-cyc-propose="within718\|video\|1\|1"/);
+  assert.match(html, /data-cyc-propose="within718\|video\|1\|2"/);
+  // undecided tied slot: both cells are occupied -> no blank-cell supplement
+  assert.equal(host.querySelector('form[data-cyc-propose="within718|blog|2|1"]'), null);
+  // owner-finalized slot: no supplement, no propose
+  assert.equal(host.querySelector('form[data-cyc-propose="within718|blog|1|1"]'), null);
+  assert.equal(host.querySelector('form[data-cyc-slotfinalize]'), null); // instinct is not owner/admin -> no finalize form
+  assert.equal((html.match(/data-cyc-supplement="1"/g) || []).length, 2);
 });
 
 test('cycle view: instinct can fill only empty candidate cells on other owners\' slots until finalized', async () => {

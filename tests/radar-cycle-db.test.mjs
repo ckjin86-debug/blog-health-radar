@@ -26,6 +26,7 @@ test('unified cycle: registration, vote, finalize, publications, feedback, impro
   insert into production_private.members(user_id,role) values ${Object.entries(ids).map(([r,id])=>`('${id}','${r}')`).join(',')};
   create or replace function radar_meeting_private.slot_now() returns timestamp language sql stable set search_path='' as $$ select current_setting('test.clock')::timestamp $$;`);
   await db.exec(read('supabase/migrations/20261223_radar_cycle_hub.sql','utf8'));
+  await db.exec(read('supabase/migrations/20261228_owner_slot_finalize.sql','utf8'));
 
   const role=async(name,clock)=>{await db.exec('reset role');await db.query("select set_config('test.uid',$1,false),set_config('test.clock',$2,false)",[ids[name],clock]);await db.exec('set role authenticated');};
   const call=async(fn,args=[])=>(await db.query('select public.'+fn+'('+args.map((_,i)=>'$'+(i+1)).join(',')+') as v',args)).rows[0].v;
@@ -96,16 +97,37 @@ test('unified cycle: registration, vote, finalize, publications, feedback, impro
    const s=(await board()).slots.find(x=>x.blog_id==='within718'&&x.kind==='blog'&&x.slot===2);
    await write('vote',{candidate_id:s.candidates.find(c=>c.cand_no===2).id});
   }
-  await role('instinct','2026-12-19 05:20');
-  await assert.rejects(write('finalize',{}),/05:30/);
-  await role('muse','2026-12-19 05:35');
-  await assert.rejects(write('finalize',{}),/인스팅트 또는 운영자/);
-
-  // --- 05:35 finalize by instinct: tie on within718 blog slot 2 requires a stated reason ---
+  // 2026-12-28: each owner finalizes their own slots; instinct no longer bulk-finalizes.
+  await role('muse','2026-12-19 05:20');
+  await assert.rejects(write('finalize',{blog:'within718',kind:'blog',slot:1}),/05:30/);
   await role('instinct','2026-12-19 05:35');
-  await assert.rejects(write('finalize',{}),/동률/);
-  const res=await write('finalize',{choices:{'within718|blog|2':{cand_no:2,reason:'동률 — 최신성·원장 중복 없음으로 결정'}}});
-  assert.equal(res.ok,true); assert.equal(res.items,18);
+  await assert.rejects(write('finalize',{}),/일괄 확정은 운영자/);
+  await assert.rejects(write('finalize',{blog:'within718',kind:'blog',slot:1}),/본인 담당 슬롯만/);
+
+  // --- 05:35 owner-by-owner finalize: tie on within718 blog slot 2 is picked by its owner (muse) ---
+  await role('muse','2026-12-19 05:35');
+  await assert.rejects(write('finalize',{blog:'within718',kind:'blog',slot:2}),/확정 후보를 선택/);
+  let res=await write('finalize',{blog:'within718',kind:'blog',slot:1});
+  assert.equal(res.ok,true); assert.equal(res.reason,'단독 최다 득표'); assert.equal(res.finalized,false);
+  res=await write('finalize',{blog:'within718',kind:'blog',slot:2,cand_no:2,reason:'동률 — 최신성·원장 중복 없음으로 결정'});
+  assert.equal(res.ok,true); assert.equal(res.candidate_no,2);
+  res=await write('finalize',{blog:'within718',kind:'video',slot:1});
+  assert.equal(res.ok,true);
+  // partial finalize: within718 has decided slots while cycle_days.finalized_at is still null
+  let bdPart=await board();
+  assert.equal(bdPart.phase,'awaiting_finalization');
+  assert.equal(bdPart.finalized_at,null);
+  assert.equal(bdPart.slots.filter(s=>s.blog_id==='within718'&&s.result).length,3);
+  await assert.rejects(write('propose',{kind:'blog',blog:'within718',slot:1,cand_no:1,topic:'확정 후 수정'}),/이미 확정된 항목/);
+  await write('production',{blog:'within718',kind:'blog',slot:1,stage:'topic_fixed'});
+
+  for(const [owner,blog] of [['gemini','bbinvest_'],['gemini','ckjin86'],['keyring','day_of_mylife'],['pickle','in2man'],['click','leejian-']]){
+   await role(owner,'2026-12-19 05:35');
+   for(const [k,s] of [['blog',1],['blog',2],['video',1]]){
+    const r=await write('finalize',{blog,kind:k,slot:s});
+    assert.equal(r.ok,true);
+   }
+  }
   const bdFin=await board();
   assert.equal(bdFin.phase,'finalized');
   assert.equal(bdFin.slots.find(s=>s.blog_id==='within718'&&s.kind==='blog'&&s.slot===2).result.candidate_no,2);
