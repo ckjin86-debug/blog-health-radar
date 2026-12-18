@@ -2,10 +2,10 @@
  "ok": true,
  "title": "경쟁 채널 벤치마킹",
  "description": "규진 님(최규진)의 6개 운영 채널별 경쟁 블로그·유튜브 채널 목록. 채널명, URL, 일평균 방문자/구독자, 최근 글·영상 제목, 제목 공식, 글 구조, 강점, 적용 포인트를 담는다. 다른 AI가 URL로 바로 읽어 쓰는 공용 데이터다.",
- "generated_at": "2026-12-19 01:38 KST",
- "data_as_of": "2026-12-19 01:37",
- "posts_as_of": "2026-12-19 01:37",
- "visitor_as_of": "2026-12-19 01:37",
+ "generated_at": "2026-12-19 01:43 KST",
+ "data_as_of": "2026-12-19 01:43",
+ "posts_as_of": "2026-12-19 01:43",
+ "visitor_as_of": "2026-12-19 01:43",
  "source": "경쟁 채널 레이더 미니앱 (879f8fb7-e153-4777-92e3-cced845f259e)",
  "total_channels": 69,
  "group_count": 6,
@@ -80,11 +80,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/loonshots88",
      "rank": 1,
-     "visitors": "일평균 3.4만 (오늘 490)",
-     "visitor_today": 490,
+     "visitors": "일평균 3.4만 (오늘 504)",
+     "visitor_today": 504,
      "visitor_avg": 34146,
-     "visitor_total": 22056664,
-     "visitor_at": "2026-12-19 01:36",
+     "visitor_total": 22056678,
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "경제·투자 관심 독자에게 일상적 경험과 역사적 비유를 엮어 반도체 산업의 이면을 통찰력 있게 분석하는 태도를 전달한다.",
      "title_formula": "따옴표 속 독자 속마음(이슈 제기) → 대상+핵심 상황 → '이유/전망'으로 호기심 유발",
@@ -137,8 +137,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:36",
-     "updated_at": "2026-12-19 01:36"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-ranto28",
@@ -146,11 +146,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/ranto28",
      "rank": 2,
-     "visitors": "일평균 8.0만 (오늘 4,422)",
-     "visitor_today": 4422,
+     "visitors": "일평균 8.0만 (오늘 4,541)",
+     "visitor_today": 4541,
      "visitor_avg": 80159,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "경제·투자 관심 독자에게 방대한 거시경제와 1차 데이터(보고서·정책)를 짧은 번호 매기기 호흡으로 명쾌하게 해설하는 태도",
      "title_formula": "시기·대상 언급하기 → 핵심 질문 또는 현상 제시 → (feat. 출처·키워드 부연)",
@@ -202,8 +202,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-smartmoney_ss",
@@ -211,11 +211,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/smartmoney_ss",
      "rank": 3,
-     "visitors": "일평균 2.7만 (오늘 376)",
-     "visitor_today": 376,
+     "visitors": "일평균 2.7만 (오늘 391)",
+     "visitor_today": 391,
      "visitor_avg": 27160,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "투자자들의 불안한 속마음을 자극하는 따옴표 후킹과 구체적인 미래 시점·목표가를 결합해 공포와 기대감을 동시에 전달하는 경제 블로그",
      "title_formula": "따옴표 속 독자 공포·속마음 → 기업명+주가 → 바닥 시점과 구체적 목표가 또는 충격 전망(~라는데)",
@@ -268,8 +268,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-qkqk0456",
@@ -277,11 +277,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/qkqk0456",
      "rank": 4,
-     "visitors": "일평균 3.2만 (오늘 1,694)",
-     "visitor_today": 1694,
+     "visitors": "일평균 3.2만 (오늘 1,755)",
+     "visitor_today": 1755,
      "visitor_avg": 31640,
-     "visitor_total": 4026497,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_total": 4026558,
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "이슈에 관심 많은 대중에게 따옴표 속 대사체와 구체적 숫자를 활용해 정책·경제 쟁점을 흥미롭고 알기 쉽게 전달하는 블로그",
      "title_formula": "따옴표 속 독자 속마음 → 대상 이슈 및 구체적 수치(금액·기간) → 의문형·감탄사로 호기심 자극",
@@ -333,8 +333,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-meaning87",
@@ -342,11 +342,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/meaning87",
      "rank": 5,
-     "visitors": "일평균 2.5만 (오늘 956)",
-     "visitor_today": 956,
+     "visitors": "일평균 2.5만 (오늘 1,002)",
+     "visitor_today": 1002,
      "visitor_avg": 25093,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "대중의 호기심을 자극하는 따옴표와 구체적 숫자를 활용해 경제적 현상을 스토리텔링형 어조로 풀어내는 채널",
      "title_formula": "따옴표 속 독자 속마음 → 대상+구체적 수치·사건 → 도발적 질문이나 상황 요약",
@@ -398,8 +398,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-insightful69",
@@ -407,11 +407,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/insightful69",
      "rank": 6,
-     "visitors": "일평균 3.8만 (오늘 695)",
-     "visitor_today": 695,
+     "visitors": "일평균 3.8만 (오늘 721)",
+     "visitor_today": 721,
      "visitor_avg": 37707,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "스포츠와 부동산 핫 이슈를 감탄사와 직관적 비유로 빠르게 전달하며 대중적 흥미를 유발하는 채널",
      "title_formula": "이슈 대상 언급 → 파격적 감탄사(ㅎㄷㄷㄷ) → 출처 및 비교 비유(ft. ~)",
@@ -463,8 +463,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-troilos",
@@ -472,11 +472,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/troilos",
      "rank": 7,
-     "visitors": "일평균 2.4만 (오늘 932)",
-     "visitor_today": 932,
+     "visitors": "일평균 2.4만 (오늘 972)",
+     "visitor_today": 972,
      "visitor_avg": 24179,
-     "visitor_total": 31493243,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_total": 31493283,
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "출생연도별 국민연금과 대형주 주가를 구체적인 숫자로 분석하여 불안한 독자에게 현실적인 계산법을 제시하는 채널",
      "title_formula": "따옴표 속 독자 속마음 → 대상+핵심 이슈, 구체적 갈림길이나 수치 언급",
@@ -528,8 +528,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-iiiekgmliii",
@@ -537,11 +537,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/iiiekgmliii",
      "rank": 8,
-     "visitors": "일평균 402 (오늘 20)",
-     "visitor_today": 20,
+     "visitors": "일평균 402 (오늘 21)",
+     "visitor_today": 21,
      "visitor_avg": 402,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "60대 은퇴세대의 구체적인 지출과 서운함을 날것의 숫자로 풀어내어 일상 속 경제적 공감을 이끌어내는 채널",
      "title_formula": "[분류표기] 대상 속마음·행동 → 구체적인 지출·사건 금액 → 결말 암시나 다짐",
@@ -593,8 +593,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-hermebook",
@@ -602,11 +602,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/hermebook",
      "rank": 9,
-     "visitors": "일평균 2.6만 (오늘 1,217)",
-     "visitor_today": 1217,
+     "visitors": "일평균 2.6만 (오늘 1,263)",
+     "visitor_today": 1263,
      "visitor_avg": 25605,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "경제·투자 관심 독자에게 시의성 있는 이슈와 ETF 정보를 직관적이고 친근한 태도로 전달하는 채널",
      "title_formula": "카테고리 괄호 분류 → 핵심 현상 및 수치 제시 → '~라는데 ㄷㄷ' 또는 '폭락·폭등' 자극적 대비",
@@ -658,8 +658,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-kka_dream",
@@ -667,11 +667,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/kka_dream",
      "rank": 10,
-     "visitors": "일평균 1.1만 (오늘 416)",
-     "visitor_today": 416,
+     "visitors": "일평균 1.1만 (오늘 440)",
+     "visitor_today": 440,
      "visitor_avg": 10886,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "경제토르 몰니르투자는 주식·부동산·생활금융의 복잡한 이슈를 독자의 속마음 인용구와 구체적 숫자로 풀어내어 투자자에게 직관적인 시나리오를 전달한다.",
      "title_formula": "따옴표 속 독자 속마음 → 대상 + 핵심 수치·목표가 조합 → '~하는 이유/방법'으로 호기심 자극",
@@ -723,8 +723,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-malangok",
@@ -732,11 +732,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/malangok",
      "rank": 11,
-     "visitors": "일평균 2.0만 (오늘 69)",
-     "visitor_today": 69,
+     "visitors": "일평균 2.0만 (오늘 73)",
+     "visitor_today": 73,
      "visitor_avg": 19895,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "일상적인 경제 고민이나 핫한 부동산 이슈를 대중의 시선에서 스토리텔링 형식으로 풀어내는 친근한 태도의 채널",
      "title_formula": "독자 속마음·인용구 형태의 훅 → 구체적 이슈·장소 → 호기심을 유발하는 질문 또는 수치",
@@ -789,8 +789,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-moneyzip27",
@@ -798,11 +798,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/moneyzip27",
      "rank": 12,
-     "visitors": "일평균 4.0만 (오늘 2,238)",
-     "visitor_today": 2238,
+     "visitors": "일평균 4.0만 (오늘 2,308)",
+     "visitor_today": 2308,
      "visitor_avg": 39725,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "구체적인 자산 가격과 입지 조건을 궁금해하는 실수요자에게 실거래가 데이터와 명확한 수치를 근거로 냉철하게 분석해 주는 태도",
      "title_formula": "인용문 속 독자 의문점 → 구체적 입지·가격·숫자 제시 → '이 아파트'로 호기심 유발",
@@ -854,8 +854,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-isfj1995",
@@ -863,11 +863,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/isfj1995",
      "rank": 13,
-     "visitors": "일평균 1.9만 (오늘 778)",
-     "visitor_today": 778,
+     "visitors": "일평균 1.9만 (오늘 817)",
+     "visitor_today": 817,
      "visitor_avg": 19329,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "이 채널을 한 문장으로 독자 속마음 인용구와 구체적 수치로 호기심을 자극하고 공시 데이터를 꼼꼼하게 해설하는 태도",
      "title_formula": "따옴표 속 독자 속마음 → 대상 + 구체적 수치·목표가 → '~라는데'로 출처 빌리기",
@@ -920,8 +920,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-partner6766",
@@ -929,11 +929,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/partner6766",
      "rank": 14,
-     "visitors": "일평균 4.0만 (오늘 395)",
-     "visitor_today": 395,
+     "visitors": "일평균 4.0만 (오늘 411)",
+     "visitor_today": 411,
      "visitor_avg": 39812,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "시청자의 불안과 호기심을 자극하는 따옴표 문구와 구체적인 수치를 활용해 이슈의 핵심을 빠르게 파악하도록 돕는다.",
      "title_formula": "따옴표 속 독자 속마음 → 대상+주가·현황+핵심 변수 → '~라는데 / ~이유'로 호기심 유발",
@@ -986,8 +986,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-everydaydoit",
@@ -995,11 +995,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/everydaydoit",
      "rank": 15,
-     "visitors": "일평균 1.1만 (오늘 569)",
-     "visitor_today": 569,
+     "visitors": "일평균 1.1만 (오늘 591)",
+     "visitor_today": 591,
      "visitor_avg": 11483,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "플라잉머니는 주식·경제 위기 상황을 파격적인 따옴표 후킹과 구체적인 수치로 풀어내어 투자자들의 공포와 호기심을 자극하는 채널이다.",
      "title_formula": "따옴표 속 독자 속마음 → 대상+파격적 수치·위기 묘사 → '~라는데/이유'로 호기심 유발",
@@ -1051,8 +1051,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-minhee5896",
@@ -1060,11 +1060,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/minhee5896",
      "rank": 16,
-     "visitors": "일평균 1.2만 (오늘 563)",
-     "visitor_today": 563,
+     "visitors": "일평균 1.2만 (오늘 584)",
+     "visitor_today": 584,
      "visitor_avg": 11693,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "경제소문 채널은 주식·투자자들에게 파격적인 수치와 인물 서사를 결합한 훅으로 강한 호기심을 유발하는 태도를 취한다.",
      "title_formula": "따옴표 속 독자 속마음(인물·이슈) → 대상 종목명 → 구체적 폭등/수치 전망 '~라는데'",
@@ -1116,8 +1116,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-chu0618",
@@ -1125,11 +1125,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/chu0618",
      "rank": 17,
-     "visitors": "일평균 1.3만 (오늘 931)",
-     "visitor_today": 931,
+     "visitors": "일평균 1.3만 (오늘 973)",
+     "visitor_today": 973,
      "visitor_avg": 13447,
-     "visitor_total": 1766940,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_total": 1766982,
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "직장인과 은퇴 예정자를 대상으로 정년 연장과 노동법 이슈를 불안 심리와 구체적 출생연도 표로 풀어주는 실용적 태도의 채널",
      "title_formula": "따옴표 속 독자 속마음 → 핵심 이슈명 → 세부 조건·출생연도 대상",
@@ -1181,8 +1181,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-swifty_7",
@@ -1190,11 +1190,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/swifty_7",
      "rank": 18,
-     "visitors": "일평균 2.0만 (오늘 1,611)",
-     "visitor_today": 1611,
+     "visitors": "일평균 2.0만 (오늘 1,675)",
+     "visitor_today": 1675,
      "visitor_avg": 19749,
-     "visitor_total": 33279156,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_total": 33279220,
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "경제·이슈에 관심 많은 대중에게 시사성 높은 수치와 대중적 비유를 곁들여 친근하고 알기 쉽게 설명하는 채널",
      "title_formula": "따옴표 속 독자 속마음 → 핵심 이슈 및 대상 지칭 → 구체적 수치·전망 묻기",
@@ -1246,8 +1246,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-hodrt",
@@ -1255,11 +1255,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/hodrt",
      "rank": 19,
-     "visitors": "일평균 6,838 (오늘 286)",
-     "visitor_today": 286,
+     "visitors": "일평균 6,838 (오늘 298)",
+     "visitor_today": 298,
      "visitor_avg": 6838,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "경제적 자유를 원하는 대중에게 시의성 있는 금융·투자 이슈를 불안감 해소와 객관적 수치 중심의 태도로 전달한다.",
      "title_formula": "따옴표 속 핵심 이슈 찌르기 → 대상·이슈 + 불안·기대 자극 → '~까지/~전망'으로 마무리",
@@ -1311,8 +1311,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-pro_grower_cara",
@@ -1320,11 +1320,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/pro_grower_cara",
      "rank": 20,
-     "visitors": "일평균 597 (오늘 34)",
-     "visitor_today": 34,
+     "visitors": "일평균 597 (오늘 36)",
+     "visitor_today": 36,
      "visitor_avg": 597,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "경제·사회적 이슈와 대중의 현실적 박탈감을 스토리텔링 형식으로 풀어내며 독자의 공감과 분노를 유발하는 채널",
      "title_formula": "따옴표 속 독자 속마음 또는 자극적 상황 → 대상+숫자·이유 → '이유/정체'로 호기심 자극",
@@ -1376,8 +1376,8 @@
      ],
      "source": "블레이더 2026.12.05 일간 경제 블로그 랭킹 TOP20",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     }
    ]
   },
@@ -1450,11 +1450,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/sinnam88",
      "rank": 1,
-     "visitors": "일평균 2.9만 (오늘 1,571)",
-     "visitor_today": 1571,
+     "visitors": "일평균 2.9만 (오늘 1,641)",
+     "visitor_today": 1641,
      "visitor_avg": 29455,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:36",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "포토그래퍼 신남의 IT 세상은 IT 기기 사용 중 겪는 불편한 오류와 설정 방법을 독자에게 친절하고 명확한 어조로 해결해 준다.",
      "title_formula": "대상 기능+불편 상황 언급 → 구체적인 원인과 해결 뉘앙스 → 해결 방법 명시",
@@ -1506,8 +1506,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:55",
-     "posts_at": "2026-12-19 01:36",
-     "updated_at": "2026-12-19 01:36"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-sg90929",
@@ -1515,11 +1515,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/sg90929",
      "rank": 2,
-     "visitors": "일평균 1.4만 (오늘 775)",
-     "visitor_today": 775,
+     "visitors": "일평균 1.4만 (오늘 809)",
+     "visitor_today": 809,
      "visitor_avg": 13686,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "가전·IT와 자동차 제품의 스펙 차이와 타겟별 추천 포인트를 흥미로운 인용구 제목과 상세한 실사용 비교로 풀어내는 채널이다.",
      "title_formula": "따옴표 속 독자의 속마음 또는 가벼운 비유 → 스펙 및 수치·성능 강조 → 대상 명시",
@@ -1571,8 +1571,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:59",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-dawnmart",
@@ -1580,11 +1580,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/dawnmart",
      "rank": 3,
-     "visitors": "일평균 2.2만 (오늘 1,507)",
-     "visitor_today": 1507,
+     "visitors": "일평균 2.2만 (오늘 1,589)",
+     "visitor_today": 1589,
      "visitor_avg": 22200,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "자동차, 가전, IT 기기의 스펙과 가격을 꼼꼼하게 비교하여 구매 전 꼭 알아야 할 현실적인 차이를 짚어주는 태도의 채널",
      "title_formula": "대상+스펙·기능 → 구체적 가격·크기·용도 조건 → '~와 차이·사용기'",
@@ -1636,8 +1636,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:35",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-aiwositai",
@@ -1645,11 +1645,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/aiwositai",
      "rank": 4,
-     "visitors": "일평균 2.2만 (오늘 1,173)",
-     "visitor_today": 1173,
+     "visitors": "일평균 2.2만 (오늘 1,225)",
+     "visitor_today": 1225,
      "visitor_avg": 22144,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "IT 기기와 인터넷 사용 중 마주하는 실생활 불편함을 빠르고 쉽게 해결해 주는 친절한 실용 가이드 채널",
      "title_formula": "대상+기능/문제점+해결 방법! → 독자 속마음 짚어주기 + 구체적인 해결 횟수나 소요 시간 강조하기",
@@ -1701,8 +1701,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:35",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-franksong0030",
@@ -1710,11 +1710,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/franksong0030",
      "rank": 5,
-     "visitors": "일평균 1.5만 (오늘 651)",
-     "visitor_today": 651,
+     "visitors": "일평균 1.5만 (오늘 675)",
+     "visitor_today": 675,
      "visitor_avg": 14847,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "이 채널은 IT·소프트웨어·가전·자동차의 새로운 서비스나 제품 소식을 독자의 궁금증(출시일, 사용법, 대상 등)을 중심으로 빠르게 정리하여 전달합니다.",
      "title_formula": "분류 표기 → 대상+이슈 핵심 키워드 → 궁금증을 유발하는 의문형 어미",
@@ -1767,8 +1767,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:35",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     }
    ]
   },
@@ -1841,11 +1841,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/invu1657",
      "rank": 1,
-     "visitors": "일평균 6,767 (오늘 432)",
-     "visitor_today": 432,
+     "visitors": "일평균 6,767 (오늘 454)",
+     "visitor_today": 454,
      "visitor_avg": 6767,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:36",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "트렌디한 팝업 공간과 브랜드 아이템을 감성적인 시선과 상세한 정보로 기록하여 독자에게 세련된 라이프스타일 가이드를 제시한다.",
      "title_formula": "[카테고리] → 대상 브랜드 및 인물 → 공간 또는 코디 목적 → @ 장소 및 해시태그 요소",
@@ -1897,8 +1897,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:36",
-     "updated_at": "2026-12-19 01:36"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-kuroinu92",
@@ -1906,11 +1906,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/kuroinu92",
      "rank": 2,
-     "visitors": "일평균 4,473 (오늘 265)",
-     "visitor_today": 265,
+     "visitors": "일평균 4,473 (오늘 275)",
+     "visitor_today": 275,
      "visitor_avg": 4473,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "마른체형 남자 코디 아카이브 채널은 실용적인 패션 정보와 가성비 아이템 리뷰를 솔직하고 친근한 태도로 제공하여 패션 입문자에게 유용한 지침을 준다.",
      "title_formula": "[카테고리] + 가격·상황적 소구 포인트 + 제품명 + 솔직한 사용 후기 및 장단점 요약",
@@ -1963,8 +1963,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:59",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-cocoleenice",
@@ -1972,11 +1972,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/cocoleenice",
      "rank": 3,
-     "visitors": "일평균 3,207 (오늘 205)",
-     "visitor_today": 205,
+     "visitors": "일평균 3,207 (오늘 218)",
+     "visitor_today": 218,
      "visitor_avg": 3207,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "연예인과 인플루언서의 최신 패션 및 스타일링을 분석하고 트렌드를 기록하는 취향 중심 리뷰 채널",
      "title_formula": "나이·특징 강조 → 독자 감탄사·질문형 서술 → 대상의 스타일·이슈 조합",
@@ -2029,8 +2029,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:36",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-gozimozi",
@@ -2038,11 +2038,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/gozimozi",
      "rank": 4,
-     "visitors": "일평균 2,885 (오늘 164)",
-     "visitor_today": 164,
+     "visitors": "일평균 2,885 (오늘 172)",
+     "visitor_today": 172,
      "visitor_avg": 2885,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "셀럽들의 착용 제품과 가격 정보를 친근한 톤으로 빠르게 정리해 주는 패션 정보 블로그",
      "title_formula": "인용구 속 독자 반응 → 셀럽 이름 + 아이템 + 가격대 포인트 → 감탄사(ㄷㄷ)",
@@ -2094,8 +2094,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:36",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-lovekra88",
@@ -2103,11 +2103,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/lovekra88",
      "rank": 5,
-     "visitors": "일평균 2,900 (오늘 146)",
-     "visitor_today": 146,
+     "visitors": "일평균 2,900 (오늘 151)",
+     "visitor_today": 151,
      "visitor_avg": 2900,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "",
      "summary": "부산오지상은 니혼슈, 식재료, 여행지 정보를 직접 경험하고 꼼꼼하게 정리하는 태도로 독자에게 전달한다.",
      "title_formula": "[분류] → 대상 이름(풀네임) → 구매·이용 후기 및 추천",
@@ -2159,8 +2159,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:36",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     }
    ]
   },
@@ -2233,11 +2233,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/kimwh253967",
      "rank": 1,
-     "visitors": "일평균 6,197 (오늘 295)",
-     "visitor_today": 295,
+     "visitors": "일평균 6,197 (오늘 311)",
+     "visitor_today": 311,
      "visitor_avg": 6197,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:36",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "생활금융 정보를 다루는 이 채널은 생활자의 구체적인 이익과 손실을 자극하는 문장과 표 중심의 정리로 독자에게 실질적인 세테크 가이드를 제공하는 태도를 취한다.",
      "title_formula": "인용구 속 독자의 불만·속마음 → 구체적 수치·금액 제시 → '~라는데'로 호기심 유발",
@@ -2289,8 +2289,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:36",
-     "updated_at": "2026-12-19 01:36"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-ekdud0706",
@@ -2298,11 +2298,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/ekdud0706",
      "rank": 2,
-     "visitors": "일평균 3,890 (오늘 178)",
-     "visitor_today": 178,
+     "visitors": "일평균 3,890 (오늘 189)",
+     "visitor_today": 189,
      "visitor_avg": 3890,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "실생활에서 마주하는 금융·지원금 정보를 구체적인 수치와 혜택 중심으로 친근하게 전달하는 채널",
      "title_formula": "독자 궁금증·혜택 수치 따옴표 → 대상+구체적 이슈·조건명 → 요약·결과 제시",
@@ -2354,8 +2354,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:59",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-bigtiger001",
@@ -2363,11 +2363,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/bigtiger001",
      "rank": 3,
-     "visitors": "일평균 1,613 (오늘 34)",
-     "visitor_today": 34,
+     "visitors": "일평균 1,613 (오늘 35)",
+     "visitor_today": 35,
      "visitor_avg": 1613,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "5060 시니어와 은퇴자를 대상으로 연금·세금·복지 제도의 수령액과 개정 내용을 구체적인 숫자와 표로 분석해주는 태도",
      "title_formula": "대상+목표+연도 → 핵심 이슈·제도명 총정리 → 세부 지급액·적용 시점·기간 명시",
@@ -2420,8 +2420,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:36",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-perhaps6",
@@ -2429,11 +2429,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/perhaps6",
      "rank": 4,
-     "visitors": "일평균 1,944 (오늘 79)",
-     "visitor_today": 79,
+     "visitors": "일평균 1,944 (오늘 83)",
+     "visitor_today": 83,
      "visitor_avg": 1944,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "",
      "summary": "생활자의 질문에 답하며 통계와 세금·복지 제도를 꼼꼼히 정리하는 경제·투자 블로그",
      "title_formula": "따옴표 속 독자 속마음 → 대상+핵심 이슈·제도명 → '총정리/결산'으로 마무리",
@@ -2485,8 +2485,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     }
    ]
   },
@@ -2559,11 +2559,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/merry_log",
      "rank": 1,
-     "visitors": "일평균 2.2만 (오늘 1,319)",
-     "visitor_today": 1319,
+     "visitors": "일평균 2.2만 (오늘 1,397)",
+     "visitor_today": 1397,
      "visitor_avg": 21575,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:36",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "WITH",
      "summary": "일상 속 생활용품과 소형가전의 스펙과 사용 팁을 꼼꼼하게 비교하여 실속 있는 구매 정보를 친근한 톤으로 전달한다.",
      "title_formula": "상황 공감형 질문·고민 → 대상 분류 및 핵심 스펙 요약 → '추천/후기'로 마무리",
@@ -2615,8 +2615,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:36",
-     "updated_at": "2026-12-19 01:36"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-dennis0525",
@@ -2624,11 +2624,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/dennis0525",
      "rank": 1,
-     "visitors": "일평균 1.3만 (오늘 595)",
-     "visitor_today": 595,
+     "visitors": "일평균 1.3만 (오늘 618)",
+     "visitor_today": 618,
      "visitor_avg": 12923,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:36",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "DAY",
      "summary": "해외 및 국내 여행지의 일정, 맛집, 날씨, 숙소 정보를 꼼꼼하게 총정리하여 독자에게 실질적인 여행 가이드를 제공하는 채널",
      "title_formula": "[지역명] + 대상 및 테마 → 추천 맛집/숙소 명칭 + 코스 후기",
@@ -2681,8 +2681,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "posts_at": "2026-12-19 01:36",
-     "updated_at": "2026-12-19 01:36"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-dongi0508",
@@ -2690,11 +2690,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/dongi0508",
      "rank": 2,
-     "visitors": "일평균 1.1만 (오늘 213)",
-     "visitor_today": 213,
+     "visitors": "일평균 1.1만 (오늘 218)",
+     "visitor_today": 218,
      "visitor_avg": 11111,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "DAY",
      "summary": "여행과 대중문화 콘텐츠의 일정, 비용, 예약 팁을 실용적으로 정리해주는 블로그 채널이다.",
      "title_formula": "[지역명 또는 장르] + 핵심 타겟 및 장소 → 구체적 정보(가격·시간·예약) 나열",
@@ -2747,8 +2747,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-13 02:00",
-     "posts_at": "2026-12-19 01:36",
-     "updated_at": "2026-12-19 01:36"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-gasina5508",
@@ -2756,11 +2756,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/gasina5508",
      "rank": 2,
-     "visitors": "일평균 1.0만 (오늘 442)",
-     "visitor_today": 442,
+     "visitors": "일평균 1.0만 (오늘 462)",
+     "visitor_today": 462,
      "visitor_avg": 10003,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "WITH",
      "summary": "집 꾸미기 홀릭 채널은 인테리어와 살림 팁을 찾는 독자에게 실제 사례와 구체적인 배출·배치 노하우를 친근하고 꼼꼼한 태도로 전달한다.",
      "title_formula": "상황 제시하기 → 대상+인테리어·살림 팁 → 구체적 숫자·방법 명시",
@@ -2813,8 +2813,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-hanke",
@@ -2822,11 +2822,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/hanke",
      "rank": 3,
-     "visitors": "일평균 1.6만 (오늘 783)",
-     "visitor_today": 783,
+     "visitors": "일평균 1.6만 (오늘 810)",
+     "visitor_today": 810,
      "visitor_avg": 15721,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "DAY",
      "summary": "이 채널은 여행을 준비하는 가족 단위 독자에게 생생한 일정과 이동·예약 꿀팁을 친근하고 상세한 태도로 전달한다.",
      "title_formula": "[지역] + 핵심 장소·이용 수단 + 목적·대상 + 후기·꿀팁",
@@ -2879,8 +2879,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-ulsune",
@@ -2888,11 +2888,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/ulsune",
      "rank": 3,
-     "visitors": "일평균 5,773 (오늘 265)",
-     "visitor_today": 265,
+     "visitors": "일평균 5,773 (오늘 278)",
+     "visitor_today": 278,
      "visitor_avg": 5773,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "WITH",
      "summary": "울수네 신혼집 이야기는 건강, 살림, 육아 등 일상생활의 궁금증과 유용한 정보를 친근하고 꼼꼼하게 정리하는 태도로 독자에게 전달한다.",
      "title_formula": "분류 표기 → 대상 속마음 짚어주기(따옴표) → 문제점 및 해결 방법 제시",
@@ -2945,8 +2945,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-selxy",
@@ -2954,11 +2954,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/selxy",
      "rank": 4,
-     "visitors": "일평균 5,106 (오늘 227)",
-     "visitor_today": 227,
+     "visitors": "일평균 5,106 (오늘 237)",
+     "visitor_today": 237,
      "visitor_avg": 5106,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:42",
      "target_channel": "DAY",
      "summary": "여행자들에게 필요한 숙소와 맛집 정보를 지역별·인원별로 철저히 비교하고 총정리해 주는 채널",
      "title_formula": "[으너니 유투브] + 지역명 + 대상 + 추천/순위 + 세부 조건(인원·위치) 총정리",
@@ -3011,8 +3011,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:42",
+     "updated_at": "2026-12-19 01:42"
     },
     {
      "id": "naver-malifo",
@@ -3020,11 +3020,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/malifo",
      "rank": 4,
-     "visitors": "일평균 4,025 (오늘 192)",
-     "visitor_today": 192,
+     "visitors": "일평균 4,025 (오늘 198)",
+     "visitor_today": 198,
      "visitor_avg": 4025,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "WITH",
      "summary": "여행과 일상의 유용한 정보와 살림 팁을 다정하고 꼼꼼한 태도로 전달하는 채널",
      "title_formula": "시리즈명 → 독자의 궁금증·상황 제기 → 구체적 기준 및 해결책 제시",
@@ -3077,8 +3077,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-sarah6612",
@@ -3086,11 +3086,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/sarah6612",
      "rank": 5,
-     "visitors": "일평균 4,158 (오늘 134)",
-     "visitor_today": 134,
+     "visitors": "일평균 4,158 (오늘 139)",
+     "visitor_today": 139,
      "visitor_avg": 4158,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "WITH",
      "summary": "인테리어와 살림, 홈파티 등 일상 속 공간과 취향을 직접 경험하고 친근한 말투로 기록하는 채널.",
      "title_formula": "분류 태그 → 구체적인 상황·고민 → 추천 및 솔루션 제시",
@@ -3142,8 +3142,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:38",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "naver-ay5870",
@@ -3151,11 +3151,11 @@
      "platform": "naver",
      "url": "https://blog.naver.com/ay5870",
      "rank": 5,
-     "visitors": "일평균 5,351 (오늘 419)",
-     "visitor_today": 419,
+     "visitors": "일평균 5,351 (오늘 448)",
+     "visitor_today": 448,
      "visitor_avg": 5351,
      "visitor_total": null,
-     "visitor_at": "2026-12-19 01:37",
+     "visitor_at": "2026-12-19 01:43",
      "target_channel": "DAY",
      "summary": "국내외 여행지와 숙소·쇼핑·맛집 정보를 상세한 일정과 비용·스펙으로 정리해주는 여행·생활 채널",
      "title_formula": "[기수/카테고리] → 지역명+목적(숙소/쇼핑/맛집) → 핵심 장소명 및 세부 특징",
@@ -3208,8 +3208,8 @@
      ],
      "source": "직접 추가·분석",
      "analyzed_at": "2026-12-06 14:37",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     }
    ]
   },
@@ -3320,7 +3320,7 @@
       },
       {
        "name": "꿀팁한입",
-       "visitors": "49.2만",
+       "visitors": "49.3만",
        "url": "https://www.youtube.com/@ggtip19"
       },
       {
@@ -3489,8 +3489,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-sinsaimdang",
@@ -3526,7 +3526,7 @@
      "channel_reason": "실제 경제 전문가들을 인터뷰하여 거시경제와 투자 정보를 다루는 채널이기 때문이다.",
      "latest_posts": [
       {
-       "title": "마침내 들통난 미국의 속내 전시작전권 전환에 북한 발칵 (조의준 대표 / 1부)",
+       "title": "\"언론은 쉬쉬하고 있어요\" 핵잠수함 승인의 비밀 (조의준 대표 / 1부)",
        "url": "https://www.youtube.com/watch?v=0LuCi-2G_FE",
        "date": "3시간 전"
       },
@@ -3553,8 +3553,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:58",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-1bunman",
@@ -3618,8 +3618,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 02:00",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-panibottle",
@@ -3682,8 +3682,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-kwaktube",
@@ -3746,8 +3746,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-moneycomics",
@@ -3810,8 +3810,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-syukaworld",
@@ -3874,8 +3874,8 @@
      ],
      "source": "2026-12-05 유튜브 채널 페이지 실측(구독자·최근 영상)",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-seojae36",
@@ -3938,8 +3938,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-junkr",
@@ -4002,8 +4002,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:58",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-sosumonkey",
@@ -4066,8 +4066,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-techmong",
@@ -4103,7 +4103,7 @@
      "channel_reason": "비교·검증형 실험 포맷이 변신연구소의 제품 비교 콘텐츠와 같은 결이다.",
      "latest_posts": [
       {
-       "title": "맥세이프 그립톡 붙였다 뗐다하기 더럽게 귀찮네",
+       "title": "맥세이프 그립톡 붙이고 충전된다던데.. 진짜일까?",
        "url": "https://www.youtube.com/watch?v=y8XVSd-UgPE",
        "date": "1일 전"
       },
@@ -4130,8 +4130,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-wonji",
@@ -4194,8 +4194,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-soolhouse",
@@ -4259,8 +4259,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 02:00",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-zuyoni",
@@ -4324,8 +4324,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-introtip",
@@ -4388,8 +4388,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 02:00",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-nosearch_official",
@@ -4453,8 +4453,8 @@
      ],
      "source": "2026-12-05 유튜브 채널 페이지 실측(구독자·최근 영상)",
      "analyzed_at": "2026-12-13 01:56",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-kkulhanip",
@@ -4462,7 +4462,7 @@
      "platform": "youtube",
      "url": "https://www.youtube.com/@ggtip19",
      "rank": 37,
-     "visitors": "49.2만",
+     "visitors": "49.3만",
      "visitor_today": null,
      "visitor_avg": null,
      "visitor_total": null,
@@ -4517,8 +4517,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-salimnam",
@@ -4582,8 +4582,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-shomat",
@@ -4646,8 +4646,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-살림연구소오클",
@@ -4711,8 +4711,8 @@
      ],
      "source": "2026-12-05 유튜브 채널 페이지 실측(구독자·최근 영상)",
      "analyzed_at": "2026-12-13 02:00",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-whiskyguide",
@@ -4775,8 +4775,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-taxgirl",
@@ -4840,8 +4840,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 02:00",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-miji",
@@ -4904,8 +4904,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-06",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-ssensefragrance",
@@ -4969,8 +4969,8 @@
      ],
      "source": "유튜브 채널·RSS 실측 2026-12-06",
      "analyzed_at": "2026-12-13 01:58",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     },
     {
      "id": "yt-onnaeeum",
@@ -5034,8 +5034,8 @@
      ],
      "source": "2026-12-05 유튜브 채널 페이지 실측(구독자·최근 영상)",
      "analyzed_at": "2026-12-05",
-     "posts_at": "2026-12-19 01:37",
-     "updated_at": "2026-12-19 01:37"
+     "posts_at": "2026-12-19 01:43",
+     "updated_at": "2026-12-19 01:43"
     }
    ]
   }
