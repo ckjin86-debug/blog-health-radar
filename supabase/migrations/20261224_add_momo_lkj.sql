@@ -1,4 +1,4 @@
--- 2026-12-18 KST: Add 'momo' member and assign leejian- (LKJ blog + jian video) from 2026-12-20 (keep click through 2026-12-19).
+-- 2026-12-18 KST: Add 'momo' member (keep leejian- / jian on 'click' until user decides to switch).
 begin;
 
 alter table production_private.members drop constraint if exists members_role_check;
@@ -30,7 +30,6 @@ returns text language sql immutable set search_path='' as $$
    when b='day_of_mylife' and d>=date '2026-12-12' then 'keyring'
    when b in ('bbinvest_','day_of_mylife','ckjin86') then 'gemini'
    when b='within718' then 'muse'
-   when b='leejian-' and d>=date '2026-12-20' then 'momo'
    when b='leejian-' and d>=date '2026-12-13' then 'click'
    when b='leejian-' then 'que'
    when b='in2man' then 'pickle'
@@ -42,7 +41,6 @@ returns text language sql immutable set search_path='' as $$
  select case
    when p_channel='jian' and p_date>=date '2026-12-07' and coalesce(p_config->>'youtube','')='' and coalesce(p_config->>'clip','')<>'' then
      case
-       when p_date>=date '2026-12-20' then 'momo'
        when p_date>=date '2026-12-13' then 'click'
        else 'que'
      end
