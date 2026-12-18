@@ -861,11 +861,11 @@
     if(slots.at(-1)?.minute > publishingEnd)slots = allocate(active.slice().sort(function(a,b){return b.max-a.max;}));
     var slack = publishingEnd-(slots.at(-1)?.minute ?? publishingStart);
     if(slack<0)return {entries:entries,slots:[],error:"현재 발행량으로 전체 60분·동일 블로그 5시간 간격을 확보할 수 없습니다. 발행량을 조정하세요."};
-    // Add only nondecreasing offsets so both minimum gaps remain valid.
-    var startOffset = ((day%3+3)%3)*5+15*rnd(3);
+    // Add only nondecreasing 10-minute offsets so 5-minute marks never appear and minimum gaps remain valid.
+    var startOffset = ((day%3+3)%3)*10+10*rnd(3);
     var offset = Math.min(slack,startOffset);
     slots.forEach(function(slot,index){
-      if(index) offset = Math.min(slack,offset+5*rnd(4));
+      if(index) offset = Math.min(slack,offset+10*rnd(3));
       slot.minute += offset;
     });
     // Preserve minimum spacing when rounding Naver reservations to ten-minute marks.

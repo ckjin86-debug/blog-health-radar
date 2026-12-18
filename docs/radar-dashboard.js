@@ -25,6 +25,10 @@ const DEFAULT_BLOGS=[
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;};
 const todayKST=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const tomorrowKST=()=>{const d=new Date(Date.now()+9*3600000+86400000);return d.toISOString().slice(0,10);};
+const resKey=d=>'radar-naver-reservations-v1:'+d;
+const getResSet=d=>{try{const a=JSON.parse(localStorage.getItem(resKey(d))||'[]');return new Set(Array.isArray(a)?a:[]);}catch(_){return new Set();}};
+const saveResSlot=(d,id,num,checked)=>{const set=getResSet(d),k=JSON.stringify([id,Number(num)]);if(checked)set.add(k);else set.delete(k);try{localStorage.setItem(resKey(d),JSON.stringify(Array.from(set)));}catch(_){}};
 const dayKST=iso=>{if(!iso)return '';const t=Date.parse(iso);if(!Number.isFinite(t))return '';return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));};
 const stamp=v=>{if(!v)return '';const t=Date.parse(v);if(!Number.isFinite(t))return String(v);try{return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t)}catch(_){return String(v)}};
 const md=d=>d?d.slice(5).replace('-','/'):'';
@@ -46,10 +50,11 @@ const states=new WeakMap();const activeEls=new Set();
 function stateFor(el){
  let s=states.get(el);
  if(!s){
-  s={el,health:null,board:null,error:'',boardError:'',legacy:null,videoPd:null,tasks:null,legacyState:'idle',legacyError:'',busy:false,serial:0,healthState:'idle',discuss:null};
+  s={el,health:null,board:null,error:'',boardError:'',legacy:null,videoPd:null,tasks:null,legacyState:'idle',legacyError:'',busy:false,serial:0,healthState:'idle',discuss:null,schedDay:'today'};
   states.set(el,s);activeEls.add(el);
   el.addEventListener('submit',e=>onLogin(e,s));
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-dash-go],[data-dash-reload]');if(!b||!b.closest('.dash'))return;if(b.hasAttribute('data-dash-reload')){s.healthState='idle';load(s);return;}if(b.dataset.dashPost&&window.RadarMeeting?.openPost){window.RadarMeeting.openPost(b.dataset.dashPost);return;}go(b.dataset.dashGo);});
+  el.addEventListener('change',e=>{const cb=e.target.closest('input[data-dash-res]');if(!cb||!cb.closest('.dash'))return;const [d,id,num]=cb.dataset.dashRes.split('|');saveResSlot(d,id,num,cb.checked);render(s);});
+  el.addEventListener('click',e=>{const sd=e.target.closest('[data-dash-sched-day]');if(sd&&sd.closest('.dash')){s.schedDay=sd.dataset.dashSchedDay;render(s);return;}const b=e.target.closest('[data-dash-go],[data-dash-reload]');if(!b||!b.closest('.dash'))return;if(b.hasAttribute('data-dash-reload')){s.healthState='idle';load(s);return;}if(b.dataset.dashPost&&window.RadarMeeting?.openPost){window.RadarMeeting.openPost(b.dataset.dashPost);return;}go(b.dataset.dashGo);});
  }
  return s;
 }
@@ -147,7 +152,11 @@ details.dash-fold[open]>summary::before{content:'▾'}
 .dash-etime.done{color:var(--green);border-color:rgba(52,211,153,.5);background:var(--green-bg)}
 .dash-etime.miss{color:var(--orange);border-color:rgba(251,146,60,.4);background:var(--orange-bg)}
 .dash-ts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.dash-ts{display:flex;align-items:center;gap:5px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 7px;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.dash-ts{display:flex;align-items:center;gap:5px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 7px;font-size:11.5px;white-space:nowrap;overflow:hidden;cursor:pointer}
+.dash-ts input[type="checkbox"]{margin:0;accent-color:var(--green);width:14px;height:14px;flex:0 0 auto;cursor:pointer}
+.dash-ts.res-ok{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.11)}
+.dash-sched-tabs{display:inline-flex;gap:4px;margin-left:4px}
+.dash-sched-tabs .dash-btn.on{background:rgba(96,165,250,.18);border-color:rgba(96,165,250,.55);color:var(--accent);font-weight:700}
 .dash-ts time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);font-size:12px;flex:0 0 auto}
 .dash-ts b{font-weight:750;font-size:12px;overflow:hidden;text-overflow:ellipsis}
 .dash-ts .dash-ts-n{color:var(--tx3);font-size:10.5px;flex:0 0 auto}
@@ -382,23 +391,28 @@ function topicsSection(m,b,s){
 }
 
 function scheduleSection(h,s){
- const today=todayKST();
- const pub=window.RadarPublishing&&window.RadarPublishing.planFor?window.RadarPublishing.planFor(today):null;
- const head='<h3><span class="dash-h3-l">⏰ 오늘 발행 시간표';
+ const isTom=s.schedDay==='tomorrow',targetDate=isTom?tomorrowKST():todayKST();
+ const pub=window.RadarPublishing&&window.RadarPublishing.planFor?window.RadarPublishing.planFor(targetDate):null;
+ const tabs='<span class="dash-sched-tabs"><button type="button" class="dash-btn'+(isTom?'':' on')+'" data-dash-sched-day="today">오늘 ('+esc(md(todayKST()))+')</button><button type="button" class="dash-btn'+(isTom?' on':'')+'" data-dash-sched-day="tomorrow">내일 예약 ('+esc(md(tomorrowKST()))+')</button></span>';
+ const head='<h3><span class="dash-h3-l">⏰ 네이버 발행 시간표'+tabs;
  if(!pub)return '<div class="dash-sec dash-sched">'+head+'</span><button type="button" class="dash-btn ghost" data-dash-go="home-health">시간표 자세히 →</button></h3><p class="dash-msg">발행 시간표를 불러오지 못했습니다.</p></div>';
- const nSlots=(pub.naver&&pub.naver.slots)||[],bSlots=(pub.blogspot&&pub.blogspot.slots)||[];
- const act=todayActual(h),nowM=nowMinutesKST();
+ const nSlots=((pub.naver&&pub.naver.slots)||[]).slice().sort((a,b)=>a.minute-b.minute||a.number-b.number);
+ const act=isTom?{sameDay:false,byId:{}}:todayActual(h),nowM=isTom?-1:nowMinutesKST();
  const shortMap={};for(const bl of DEFAULT_BLOGS)shortMap[bl.id]=bl.short;
  if(s.board&&s.board.blogs)for(const bl of s.board.blogs){if(bl.short)shortMap[bl.id]=bl.short;}
+ const resSet=getResSet(targetDate);
+ let checkedN=0;for(const sl of nSlots){if(resSet.has(JSON.stringify([sl.id,sl.number])))checkedN++;}
  const nSt=nSlots.map(sl=>slotStatus(sl,act,nowM));
  const doneN=nSt.filter(x=>x.key==='done').length,missN=nSt.filter(x=>x.key==='miss').length;
- const chip=act.sameDay?'<span class="dash-chip '+(missN?'warn':'ok')+'">네이버 발행 '+doneN+'/'+nSlots.length+'</span>':'<span class="dash-chip">시간표 기준</span>';
- const all=[...nSlots,...bSlots].sort((a,b)=>a.minute-b.minute||a.number-b.number);
- const grid=all.map(sl=>{const st=slotStatus(sl,act,nowM),nm=sl.platform==='블로그스팟'?(sl.name||sl.id):(shortMap[sl.id]||sl.name||sl.id);
-  const title=(sl.platform||'')+' · '+nm+' '+sl.number+'편 · '+sl.time+' '+(st.key==='done'?('발행 완료'+(st.at?' ('+st.at+')':'')):st.key==='miss'?'예정 시각 지남 · 미발행':'예정');
-  return '<div class="dash-ts '+st.key+'" title="'+esc(title)+'"><time>'+esc(sl.time)+'</time><b>'+esc(nm)+'</b><span class="dash-ts-n">'+sl.number+'편</span><em class="dash-ts-st">'+esc(st.key==='done'?'✓ 발행':st.label)+'</em></div>';}).join('');
+ const chip='<span class="dash-chip '+(checkedN===nSlots.length&&nSlots.length?'ok':'')+'">예약 체크 '+checkedN+'/'+nSlots.length+'</span>'+(act.sameDay?'<span class="dash-chip '+(missN?'warn':'ok')+'">발행 '+doneN+'/'+nSlots.length+'</span>':'');
+ const grid=nSlots.map(sl=>{const st=slotStatus(sl,act,nowM),nm=shortMap[sl.id]||sl.name||sl.id;
+  const isRes=resSet.has(JSON.stringify([sl.id,sl.number]));
+  const stText=st.key==='done'?'✓ 발행':(isRes?'✓ 예약':(isTom?'예약 대기':st.label));
+  const title='네이버 · '+nm+' '+sl.number+'편 · '+sl.time+(isRes?' · 예약 체크됨':'')+(st.key==='done'?(' · 발행 완료'+(st.at?' ('+st.at+')':'')):'');
+  const cls='dash-ts '+st.key+(isRes?' res-ok':'');
+  return '<label class="'+cls+'" title="'+esc(title)+'"><input type="checkbox" data-dash-res="'+esc(targetDate+'|'+sl.id+'|'+sl.number)+'"'+(isRes?' checked':'')+'><time>'+esc(sl.time)+'</time><b>'+esc(nm)+'</b><span class="dash-ts-n">'+sl.number+'편</span><em class="dash-ts-st">'+esc(stText)+'</em></label>';}).join('');
  return '<div class="dash-sec dash-sched">'+head+' '+chip+'</span><button type="button" class="dash-btn ghost" data-dash-go="home-health">시간표 자세히 →</button></h3>'+
-  '<p class="cap">'+esc(today)+' KST · 네이버 '+nSlots.length+'편 + 블로그스팟 '+bSlots.length+'편 · 06:30~18:45 권장 시간표'+(act.sameDay?' · 발행 상태는 마지막 점검 '+esc(stamp(h.generated_at))+' 기준':' · 오늘 점검 전')+'</p>'+
+  '<p class="cap">'+esc(targetDate)+' KST · 네이버 6곳 '+nSlots.length+'편 (블로그스팟 제외 · 10분 단위 · 블로그 간 1시간 이상 간격) · 예약 걸고 체크해 두세요</p>'+
   '<div class="dash-ts-grid">'+grid+'</div></div>';
 }
 function discussSection(s){
