@@ -15,8 +15,8 @@ const BADGE={
 };
 const DAY_ITEMS=[{kind:'blog',slot:1,label:'1편'},{kind:'blog',slot:2,label:'2편'},{kind:'video',slot:1,label:'🎬 영상'}];
 const DEFAULT_BLOGS=[
- {id:'bbinvest_',short:'BB',title:'향기로운 돈 이야기',owner:'gemini',video_channel:'bb'},
- {id:'ckjin86',short:'CK',title:'차이의 기준',owner:'gemini',video_channel:'daily'},
+ {id:'bbinvest_',short:'BB',title:'향기로운 돈 이야기',owner:'instinct',video_channel:'bb'},
+ {id:'ckjin86',short:'CK',title:'차이의 기준',owner:'instinct',video_channel:'daily'},
  {id:'within718',short:'WITH',title:'이모저모',owner:'muse',video_channel:'transform'},
  {id:'day_of_mylife',short:'DAY',title:'떠나고 싶은 날',owner:'keyring',video_channel:'travel'},
  {id:'in2man',short:'IN2MAN',title:'AFTER NOTE',owner:'pickle',video_channel:'after'},

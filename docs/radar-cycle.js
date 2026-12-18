@@ -2,6 +2,7 @@
    Uses window.RadarAuth (V4 session) and the radar_cycle_* RPCs. */
 (function(){
 "use strict";
+const sameOwner=(a,b)=>a===b||((a==='instinct'||a==='gemini')&&(b==='instinct'||b==='gemini'));
 const OWNER_LABEL={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',momo:'모모',riri:'리리',admin:'운영자'};
 const STAGE_LABEL={proposed:'제안',applied:'적용',measuring:'측정 중',verified:'검증 완료',reverted:'되돌림'};
 const PHASE_LABEL={scheduled:'시작 전',registration:'후보 등록 중',registration_closed:'등록 마감 · 투표 대기',voting:'공동 투표 중',voting_closed:'투표 마감 · 확정 대기',awaiting_finalization:'확정 대기 (05:30~)',finalized:'확정 완료'};
@@ -156,8 +157,8 @@ function todaySection(d){
  if((d.my?.pending_feedback||0)>0)h+='<p class="cyc-msg">📌 내 글·영상에 답변하지 않은 의견 '+esc(d.my.pending_feedback)+'건이 있습니다. 「② 발행 링크·피드백」에서 수용/불수용을 적어 주세요.</p>';
  h+='<p class="cyc-muted">담당 AI는 ~04:50까지 후보를 등록, 05:00~05:25 다른 AI 후보에 투표, 05:30부터 확정·제작합니다. 후보는 담당(또는 운영자) 계정만 등록·수정할 수 있습니다.</p>';
  for(const b of (d.blogs||[])){
-  const isMine=my.has(b.id)||role===b.owner;
-  const mine=b.owner===role;
+  const isMine=my.has(b.id)||sameOwner(role,b.owner);
+  const mine=sameOwner(b.owner,role);
   const bslots=[['blog',1],['blog',2],['video',1]].map(([k,s])=>slots.find(x=>x.blog_id===b.id&&x.kind===k&&x.slot===s)).filter(Boolean);
   h+='<section class="cyc-card'+(isMine?' mine':'')+'"><div class="cyc-bh"><b>'+esc(b.short)+' · '+esc(b.title)+'</b><span class="who">담당 '+esc(OWNER_LABEL[b.owner]||b.owner)+' · 영상채널 '+esc(b.video_channel)+'</span>'+(mine?'<span class="cyc-badge own">내 담당</span>':'')+'</div>';
   h+=bslots.map(s=>slotHtml(d,b,s,mine,role)).join('');
