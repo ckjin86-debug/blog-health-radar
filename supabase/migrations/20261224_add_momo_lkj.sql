@@ -10,7 +10,7 @@ alter table production_private.reports add constraint reports_owner_check
   check (owner in ('pickle','muse','instinct','gemini','keyring') or (owner in ('que','click','momo') and channel='jian'));
 
 insert into production_private.members (user_id, role, enabled)
-values ('b9a6fbb5-72ae-447a-bb42-46fc17266009', 'momo', true)
+values ('dcde6f9f-fb6b-4b48-999d-23baa2e0a2f5', 'momo', true)
 on conflict (user_id) do update set role='momo', enabled=true;
 
 create or replace function radar_meeting_private.topic_actor(p_participate boolean default true)
