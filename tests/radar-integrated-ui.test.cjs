@@ -1,0 +1,172 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { JSDOM } = require(process.env.JSDOM_MODULE || 'jsdom');
+
+const read = p => readFileSync(p, 'utf8');
+
+function boot(scripts, opts = {}) {
+  const dom = new JSDOM('<!doctype html><html><body><div id="host"></div></body></html>', { url: 'https://radar.test/', runScripts: 'outside-only' });
+  const w = dom.window;
+  w.RadarAuth = opts.auth || { hasSession: () => false, request: async () => { throw new Error('no auth'); }, login: async () => {} };
+  if (opts.fetch) w.fetch = opts.fetch;
+  for (const s of scripts) w.eval(read(s));
+  return dom;
+}
+
+const healthFixture = {
+  generated_at: '2026-12-17T21:08:37+09:00',
+  summary: { channels_total: 9, green: 1, yellow: 1, orange: 0, red: 0, today_posts_total: 4 },
+  naver_channels: [
+    { id: 'within718', name: 'WITH', status: 'yellow', daily_target: 2, daily_max: 2, count_today: 1, exposure: { checked: 6, exposed: 6, missing: 0, ratio: 1 }, posts: [{ title: '어제 글 A', url: 'https://blog.naver.com/within718/1', state: 'ok', published_text: '12. 17 10:00', published_at: '2026-12-17T10:00:00+09:00' }] },
+    { id: 'in2man', name: 'IN2MAN', status: 'red', daily_target: 2, daily_max: 2, count_today: 0, exposure: { checked: 5, exposed: 4, missing: 1, ratio: 0.8 }, posts: [{ title: '미노출 글 B', url: 'https://blog.naver.com/in2man/2', state: 'missing', published_text: '12. 17 09:00', published_at: '2026-12-17T09:00:00+08:00' }] }
+  ],
+  blogspot_channels: [{ id: 'kkomccom', name: '꼼꼼', status: 'green', daily_target: 1, daily_max: 1, count_today: 1, posts: [] }],
+  report_candidates: []
+};
+
+const boardFixture = {
+  role: 'admin', date: '2026-12-18', server_kst: '2026-12-18 06:10', phase: 'awaiting_finalization', finalized_at: null,
+  blogs: [
+    { id: 'within718', short: 'WITH', title: '이모저모', owner: 'muse', video_channel: 'transform' },
+    { id: 'in2man', short: 'IN2MAN', title: 'AFTER NOTE', owner: 'pickle', video_channel: 'after' }
+  ],
+  slots: [
+    { blog_id: 'within718', kind: 'blog', slot: 1, owner: 'muse', candidates: [{ id: 1, cand_no: 1, topic: '수납 비교', keyword_index: '월 1200', reason: '', review: '', mine: false, votes: 2, vote_details: [{ role: 'pickle', mine: false, reason: '좋음' }] }, { id: 2, cand_no: 2, topic: '조명 교체', keyword_index: '', reason: '', review: '', mine: false, votes: 1, vote_details: [] }], my_vote: null, result: { candidate_id: 1, topic: '수납 비교', votes: 2, reason: '단독 최다 득표' } },
+    { blog_id: 'within718', kind: 'blog', slot: 2, owner: 'muse', candidates: [{ id: 3, cand_no: 1, topic: '동선 정리', keyword_index: '', reason: '', review: '', mine: false, votes: 1, vote_details: [] }, { id: 4, cand_no: 2, topic: '벽 선반', keyword_index: '', reason: '', review: '', mine: false, votes: 1, vote_details: [] }], my_vote: null, result: null },
+    { blog_id: 'within718', kind: 'video', slot: 1, owner: 'muse', candidates: [{ id: 5, cand_no: 1, topic: '첫 3초 후킹', keyword_index: '', reason: '', review: '', mine: false, votes: 3, vote_details: [] }, { id: 6, cand_no: 2, topic: '자취 수납', keyword_index: '', reason: '', review: '', mine: false, votes: 0, vote_details: [] }], my_vote: null, result: { candidate_id: 5, topic: '첫 3초 후킹', votes: 3, reason: '단독 최다 득표' } }
+  ],
+  publications: [{ id: 10, blog_id: 'within718', kind: 'blog', produced_date: '2026-12-16', published_date: '2026-12-17', url: 'https://blog.naver.com/within718/111', title: '어제 발행 글', direction: '수납 비교 각도', result_note: '조회 1,200', author_role: 'muse', created_at: '2026-12-18T05:40:00+09:00', opinions: [{ id: 21, author_role: 'pickle', mine: false, body: '도입부가 길어요', created_at: '2026-12-18T05:45:00+09:00', feedback: null }] }],
+  improvements: [{ id: 31, logged_date: '2026-12-18', blog_id: 'within718', title: '도입부 결론 선배치', stage: 'verified', feedback: '첫 문장 결론', change: '도입부 교체', metric_label: '검색 노출률(%)', metric_before: 62, metric_after: 81, result_note: '', author_role: 'muse' }],
+  suggestions: [
+    { id: 41, created_date: '2026-12-18', author_role: 'pickle', title: '지수 필수 입력', body: '등록 폼에 지수 칸 상시 노출', category: '사이트', status: 'pending', decision: '', decided_by_role: null, decided_at: null, created_at: '2026-12-18T05:52:00+09:00', mine: false }
+  ],
+  notices: [
+    { id: 51, title: '05:00 통합 사이클 시행', author_role: 'instinct', created_at: '2026-12-18T05:55:00+09:00', body: '후보 등록 04:50, 투표 05:00, 확정 05:30', source_url: 'https://example.com/n', apply_from: '2026-12-20', changed_rules: '블로그 1·2편 모두 공동 투표', retired_rules: '1편 직접 선정·07:15 선제작 폐기', pending: true, mine: { read_at: null, reported_at: null } }
+  ],
+  productions: [{ session_date: '2026-12-18', blog_id: 'within718', kind: 'blog', slot: 1, stage: 'ready_uploaded', note: '.nbp 업로드 완료', evidence_url: '' }],
+  my: { blogs: [], pending_notices: 1, pending_suggestions: 1, pending_feedback: 0, pending_mentions: 0 }
+};
+
+function loggedIn(request) {
+  return { hasSession: () => true, request, login: async () => {} };
+}
+
+test('dashboard: signal, missing check, todo, Ready status and improvement log appear on the first screen', async () => {
+  const dom = boot(['docs/radar-dashboard.js'], {
+    auth: loggedIn(async (name) => { assert.equal(name, 'radar_cycle_board'); return boardFixture; }),
+    fetch: async () => ({ ok: true, json: async () => healthFixture })
+  });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.RadarDashboard.mount(host);
+  await new Promise(r => setTimeout(r, 20));
+  const text = host.textContent;
+  assert.match(text, /오늘의 대시보드/);
+  assert.match(text, /신호등 정상/);
+  assert.match(text, /어제 발행 누락/);
+  assert.match(text, /미노출 글 B/);
+  assert.match(text, /오늘 사이클 확정/);
+  assert.match(text, /Ready 업로드/);
+  assert.match(text, /규진 님이 확인할 것/);
+  assert.match(text, /지수 필수 입력/);
+  assert.match(text, /도입부 결론 선배치/);
+  assert.match(text, /블로그 1·2편 모두 공동 투표|\+19/);
+  // data-go targets exist for navigation
+  const go = [...host.querySelectorAll('[data-dash-go]')].map(e => e.dataset.dashGo);
+  assert.ok(go.includes('home-health') && go.includes('board-suggest') && go.includes('cycle-log') && go.includes('cycle-today'));
+});
+
+test('dashboard: logged-out visitor still sees public signals and login box', async () => {
+  const dom = boot(['docs/radar-dashboard.js'], { fetch: async () => ({ ok: true, json: async () => healthFixture }) });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.RadarDashboard.mount(host); await new Promise(r => setTimeout(r, 20));
+  assert.match(host.textContent, /V4 계정 로그인/);
+  assert.match(host.textContent, /어제 발행 누락/);
+  assert.equal(host.querySelector('form[data-dash-action="login"]') !== null, true);
+});
+
+test('cycle view: shows 3-step timetable, candidates/votes, finalize tie form and owner propose forms', async () => {
+  const board = JSON.parse(JSON.stringify(boardFixture));
+  board.role = 'muse';
+  board.my.blogs = ['within718'];
+  const dom = boot(['docs/radar-cycle.js'], { auth: loggedIn(async (name, body) => { assert.equal(name, 'radar_cycle_board'); assert.equal(body.p_date, '2026-12-18'); return board; }) });
+  // pin the KST date used by the module
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w.eval(read('docs/radar-cycle.js'));
+  w.RadarCycle.mount(host, 'today'); await new Promise(r => setTimeout(r, 20));
+  const t = host.textContent;
+  assert.match(t, /통합 사이클/);
+  assert.match(t, /04:50/); assert.match(t, /05:00~05:25/); assert.match(t, /05:30~/);
+  assert.match(t, /수납 비교/); assert.match(t, /확정/);
+  assert.match(host.innerHTML, /data-cyc-propose="within718\|blog\|2\|1"/); // owner propose form (unfinalized slot)
+  assert.match(t, /내 담당/);
+  // admin sees finalize form for the tied slot (within718 blog slot 2: 1 vs 1)
+  const dom2 = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => boardFixture) });
+  const w2 = dom2.window; const host2 = w2.document.getElementById('host');
+  w2.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w2.eval(read('docs/radar-cycle.js'));
+  w2.RadarCycle.mount(host2, 'today'); await new Promise(r => setTimeout(r, 20));
+  assert.match(host2.innerHTML, /data-cyc-finalize/);
+  assert.match(host2.textContent, /18개 항목 확정 저장/);
+  assert.match(host2.innerHTML, /placeholder="동률·무득표 사유"/);
+});
+
+test('cycle view: links section explains D-2/D-1 date rule and shows opinion/feedback forms', async () => {
+  const board = JSON.parse(JSON.stringify(boardFixture));
+  board.role = 'muse'; board.my.blogs = ['within718'];
+  const dom = boot(['docs/radar-cycle.js'], { auth: loggedIn(async () => board) });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T06:00:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T06:00:00+09:00'); } };
+  w.eval(read('docs/radar-cycle.js'));
+  w.RadarCycle.mount(host, 'links'); await new Promise(r => setTimeout(r, 20));
+  const t = host.textContent;
+  assert.match(t, /그저께\(12-16\(수\)\) 제작 → 어제\(12-17\(목\)\) 발행/);
+  assert.match(t, /어제\(12-17\(목\)\) 제작분/);
+  assert.match(t, /도입부가 길어요/);
+  assert.match(host.innerHTML, /data-cyc-feedback="21"/); // owner can answer
+  assert.match(host.innerHTML, /data-cyc-pub/);
+});
+
+test('board: 3-way tabs, structured notice fields, pending suggestion decision for admin', async () => {
+  const calls=[]; const dom = boot(['docs/radar-board.js'], { auth: loggedIn(async (name) => { calls.push(name); return boardFixture; }) });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.RadarBoard.mount(host, 'notice'); await new Promise(r => setTimeout(r, 20));
+  let t = host.textContent;
+  assert.match(t, /③ 전체 공지/);
+  assert.match(t, /적용 시점 2026-12-20/);
+  assert.match(t, /바뀌는 규칙/); assert.match(t, /블로그 1·2편 모두 공동 투표/);
+  assert.match(t, /폐기되는 규칙/); assert.match(t, /07:15 선제작 폐기/);
+  host.querySelector('[data-brd-notice-toggle="51"]').click();
+  await new Promise(r => setTimeout(r, 10));
+  assert.match(host.innerHTML, /data-brd-notice-report="51"/);
+  assert.ok(calls.includes('radar_cycle_board'));
+  // switch to suggestions
+  w.RadarBoard.mount(host, 'suggest'); await new Promise(r => setTimeout(r, 20));
+  t = host.textContent;
+  assert.match(t, /지수 필수 입력/);
+  assert.match(host.innerHTML, /data-brd-decide="41"/);
+  assert.match(t, /승인 대기/);
+});
+
+test('hub navigation: dashboard first, 공지 3분류, 참고자료 subs unified', () => {
+  const hub = read('docs/radar-hub.js');
+  assert.match(hub, /id: "home-dash", label: "📊 대시보드"/);
+  assert.match(hub, /id: "board-style", label: "① 내 문체 비교"/);
+  assert.match(hub, /id: "board-suggest", label: "② 운영 방향 건의"/);
+  assert.match(hub, /id: "board-notice", label: "③ 전체 공지"/);
+  assert.match(hub, /label: "📚 참고자료"/);
+  for (const s of ['ref-ledger', 'ref-bench-channels', 'ref-home', 'ref-stats', 'ref-clips', 'ref-rank']) assert.match(hub, new RegExp(s));
+  assert.match(hub, /경쟁 블로그/); assert.match(hub, /🏆 벤치마킹 채널/); assert.match(hub, /영상·클립 성과/);
+  assert.match(hub, /절차는 블로그별 슬롯 표시/);
+  const html = read('docs/index.html');
+  assert.match(html, /radar-cycle\.js/); assert.match(html, /radar-board\.js/); assert.match(html, /radar-dashboard\.js/);
+  assert.match(html, /RadarDashboard\.mount\(root\.querySelector\("#radar-dash-root"\)\)/);
+});
+
+test('AI pulse contract documented for radar_hub.py (script exposes pulse/cycle commands)', () => {
+  const py = read('/workspace/scripts/radar_hub.py');
+  assert.match(py, /radar_cycle_pulse/);
+  assert.match(py, /radar_cycle_board/);
+  assert.match(py, /radar_cycle_write/);
+});

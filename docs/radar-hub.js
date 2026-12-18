@@ -1,14 +1,36 @@
 (function () {
   "use strict";
 
-  // 1기능 = 1위치 (중복 메뉴 0개)
+  // 1기능 = 1위치 (중복 메뉴 0개) — 2026-12-18 통합 개편: 첫 화면=대시보드, 공지 3분류, 참고자료 통합, 통합 사이클
   const GROUPS = [
     {
       id: "home",
-      label: "🏠 오늘의 홈",
-      defaultSub: "overview",
+      label: "🏠 오늘",
+      defaultSub: "home-dash",
       subs: [
-        { id: "overview", label: "종합 대시보드", kind: "rad", radtab: "overview" }
+        { id: "home-dash", label: "📊 대시보드", kind: "dash" },
+        { id: "home-cycle", label: "🔄 오늘 사이클", kind: "cycle", section: "today" },
+        { id: "home-health", label: "🚦 운영 현황", kind: "rad", radtab: "health" }
+      ]
+    },
+    {
+      id: "board",
+      label: "📢 공지·게시판",
+      defaultSub: "board-notice",
+      subs: [
+        { id: "board-style", label: "① 내 문체 비교", kind: "board", section: "style" },
+        { id: "board-suggest", label: "② 운영 방향 건의", kind: "board", section: "suggest" },
+        { id: "board-notice", label: "③ 전체 공지", kind: "board", section: "notice" }
+      ]
+    },
+    {
+      id: "cycle",
+      label: "🔄 통합 사이클",
+      defaultSub: "cycle-today",
+      subs: [
+        { id: "cycle-today", label: "후보·투표·확정", kind: "cycle", section: "today" },
+        { id: "cycle-links", label: "발행 링크·피드백", kind: "cycle", section: "links" },
+        { id: "cycle-log", label: "개선 로그", kind: "cycle", section: "log" }
       ]
     },
     {
@@ -23,44 +45,37 @@
       ]
     },
     {
-      id: "keyword",
-      label: "⚡ 키워드·투표",
-      defaultSub: "kw-vote",
+      id: "reference",
+      label: "📚 참고자료",
+      defaultSub: "ref-ledger",
       subs: [
-        { id: "kw-vote", label: "🗳️ 주제 선정·투표", kind: "vote" },
-        { id: "kw-search", label: "⚡ 키워드 검색", kind: "rad", radtab: "keyword" }
-      ]
-    },
-    {
-      id: "radar",
-      label: "🚦 블로그 레이더",
-      defaultSub: "rad-health",
-      subs: [
-        { id: "rad-health", label: "운영 현황", kind: "rad", radtab: "health" },
-        { id: "rad-home", label: "홈판 분석", kind: "rad", radtab: "home" },
-        { id: "rad-stats", label: "블로그 내부 통계", kind: "rad", radtab: "stats" },
-        { id: "rad-rank", label: "검색 순위", kind: "rad", radtab: "rank" },
-        { id: "rad-benchmark", label: "경쟁 블로그", kind: "rad", radtab: "benchmark" },
-        { id: "rad-bench-channels", label: "🏆 벤치마킹 채널", kind: "bench" }
-      ]
-    },
-    {
-      id: "video",
-      label: "🎬 영상·클립 성과",
-      defaultSub: "vid-perf",
-      subs: [
-        { id: "vid-perf", label: "영상·클립 통합 성과", kind: "prod", prodTab: "performance" }
+        { id: "ref-ledger", label: "📒 발행 원장", kind: "cycle", section: "ledger" },
+        { id: "ref-bench", label: "경쟁 블로그", kind: "rad", radtab: "benchmark" },
+        { id: "ref-bench-channels", label: "🏆 벤치마킹 채널", kind: "bench" },
+        { id: "ref-home", label: "홈판 분석", kind: "rad", radtab: "home" },
+        { id: "ref-stats", label: "블로그 내부 통계", kind: "rad", radtab: "stats" },
+        { id: "ref-clips", label: "영상·클립 성과", kind: "prod", prodTab: "performance" },
+        { id: "ref-rank", label: "검색 순위", kind: "rad", radtab: "rank" },
+        { id: "ref-vote-old", label: "🗳️ 이전 주제 투표(기록)", kind: "vote" }
       ]
     },
     {
       id: "ai",
-      label: "🤖 AI 소통·개선실",
+      label: "🤖 AI 개선·학습",
       defaultSub: "ai-ideas",
       subs: [
-        { id: "ai-ideas", label: "💬 제작물 개선·공지·문체", kind: "rad", radtab: "ideas" },
+        { id: "ai-ideas", label: "💬 AI 개선 회의실", kind: "rad", radtab: "ideas" },
         { id: "ai-review", label: "📝 블로그 콘텐츠 리뷰", kind: "rad", radtab: "review" },
         { id: "ai-videopd", label: "🎬 영상 공동 검수·PD", kind: "prod", prodTab: "videoPD" },
         { id: "ai-digest", label: "⚡ AI 토큰 절약 브리핑", kind: "digest" }
+      ]
+    },
+    {
+      id: "keyword",
+      label: "⚡ 키워드 검색",
+      defaultSub: "kw-search",
+      subs: [
+        { id: "kw-search", label: "⚡ 키워드 검색", kind: "rad", radtab: "keyword" }
       ]
     }
   ];
@@ -82,7 +97,7 @@
       .hubsub button[aria-selected="true"]{background:rgba(96,165,250,.15);border-color:var(--accent);color:var(--tx)}
       .hub-ext{margin-left:auto;font-size:11.5px;color:var(--tx3);white-space:nowrap;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
       .hub-ext:hover{color:var(--accent);border-color:var(--accent)}
-      #hub-prod-pane,#hub-digest-pane,#hub-vote-pane,#hub-bench-pane{margin-bottom:18px}
+      #hub-prod-pane,#hub-digest-pane,#hub-vote-pane,#hub-bench-pane,#hub-dash-pane,#hub-cycle-pane,#hub-board-pane{margin-bottom:18px}
       #hub-prod-frame,#hub-bench-frame{width:100%;min-height:760px;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:block}
       .hub-vote-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
       .hub-vote-card input,.hub-vote-card textarea,.hub-vote-card select{width:100%;box-sizing:border-box;margin:5px 0 10px;padding:9px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);color:var(--tx);font:inherit}
@@ -113,31 +128,27 @@
     hubSub.setAttribute("role", "tablist");
     hubSub.setAttribute("aria-label", "하위 메뉴");
 
-    const prodPane = document.createElement("section");
-    prodPane.id = "hub-prod-pane";
-    prodPane.hidden = true;
-
-    const digestPane = document.createElement("section");
-    digestPane.id = "hub-digest-pane";
-    digestPane.hidden = true;
-
-    const votePane = document.createElement("section");
-    votePane.id = "hub-vote-pane";
-    votePane.hidden = true;
-
-    const benchPane = document.createElement("section");
-    benchPane.id = "hub-bench-pane";
-    benchPane.hidden = true;
+    function pane(id) {
+      const el = document.createElement("section");
+      el.id = id;
+      el.hidden = true;
+      return el;
+    }
+    const prodPane = pane("hub-prod-pane");
+    const digestPane = pane("hub-digest-pane");
+    const votePane = pane("hub-vote-pane");
+    const benchPane = pane("hub-bench-pane");
+    const dashPane = pane("hub-dash-pane");
+    const cyclePane = pane("hub-cycle-pane");
+    const boardPane = pane("hub-board-pane");
+    const extraPanes = [prodPane, digestPane, votePane, benchPane, dashPane, cyclePane, boardPane];
 
     radnav.parentNode.insertBefore(hubNav, radnav);
     radnav.parentNode.insertBefore(hubSub, radnav);
-    radextra.parentNode.insertBefore(prodPane, radextra);
-    radextra.parentNode.insertBefore(digestPane, radextra);
-    radextra.parentNode.insertBefore(votePane, radextra);
-    radextra.parentNode.insertBefore(benchPane, radextra);
+    for (const p of extraPanes) radextra.parentNode.insertBefore(p, radextra);
 
     let activeGroup = "home";
-    let activeSub = "overview";
+    let activeSub = "home-dash";
     let prodFrame = null;
     let benchFrame = null;
     let prodLoaded = false;
@@ -163,12 +174,12 @@
       if (!window.RadarAuth || !window.RadarAuth.hasSession()) {
         votePane.innerHTML =
           '<div class="hub-vote-card">' +
-          '<h3>🗳️ 주제 선정·투표</h3><p class="radmuted">직접 선정 1편 + 공동 투표 1편. 절차는 블로그별 슬롯 표시를 확인하세요.</p>' +
+          '<h3>🗳️ 주제 선정·투표 (이전 회차 기록)</h3><p class="radmuted">2026-12-18 이전 회차의 주제 투표 기록입니다. 지금은 「🔄 통합 사이클」에서 블로그 2편 + 영상 후보를 한 번에 등록·투표합니다. 절차는 블로그별 슬롯 표시를 확인하세요.</p>' +
           '<p class="radmuted">V4 계정으로 한 번만 로그인하면 주제 투표 · 제작 배정 · AI 소통실이 모두 자동 연결됩니다.</p>' +
           '<form id="hub-vote-login" style="max-width:400px">' +
           '<label>이메일<input type="email" id="hv-email" required autocomplete="username" placeholder="등록 이메일"></label>' +
           '<label>비밀번호<input type="password" id="hv-pass" required autocomplete="current-password" placeholder="비밀번호"></label>' +
-          '<button type="submit" class="primary">로그인하고 투표 열기</button>' +
+          '<button type="submit" class="primary">로그인하고 보기</button>' +
           '<p id="hv-err" style="color:var(--red);font-size:12px;margin-top:6px"></p>' +
           "</form></div>";
         const form = votePane.querySelector("#hub-vote-login");
@@ -197,9 +208,7 @@
     window.addEventListener("message", e => {
       if (e.data && e.data.type === "bb-prod-height" && prodFrame) {
         const h = Number(e.data.height);
-        if (Number.isFinite(h) && h > 300 && h < 12000) {
-          prodFrame.style.height = h + "px";
-        }
+        if (Number.isFinite(h) && h > 300 && h < 12000) prodFrame.style.height = h + "px";
       }
     });
 
@@ -216,19 +225,16 @@
       let subHtml = group.subs.map(s =>
         '<button type="button" role="tab" aria-selected="' + (s.id === activeSub) + '" data-hub-sub="' + s.id + '">' + s.label + "</button>"
       ).join("");
-      if (activeGroup === "production" || activeGroup === "video") {
+      if (activeGroup === "production") {
         subHtml += '<a class="hub-ext" href="./production/secure.html" target="_blank" rel="noopener">제작관리 새창 ↗</a>';
-      } else if (activeSub === "rad-bench-channels") {
+      } else if (activeSub === "ref-bench-channels") {
         subHtml += '<a class="hub-ext" href="./benchmark-channels.html" target="_blank" rel="noopener">벤치마킹 새창 ↗</a>';
       }
       hubSub.innerHTML = subHtml;
     }
 
     function hideAllExtra() {
-      prodPane.hidden = true;
-      digestPane.hidden = true;
-      votePane.hidden = true;
-      benchPane.hidden = true;
+      for (const p of extraPanes) p.hidden = true;
     }
 
     function activateSub(groupId, subId) {
@@ -238,6 +244,7 @@
       activeSub = sub.id;
       renderBars();
       hideAllExtra();
+      try { history.replaceState(null, "", location.pathname + location.search + "#" + sub.id); } catch (_) {}
 
       if (sub.kind === "rad") {
         const origBtn = radnav.querySelector('[data-radtab="' + sub.radtab + '"]');
@@ -256,9 +263,7 @@
         radextra.hidden = true;
         app.hidden = true;
         digestPane.hidden = false;
-        if (window.RadarAiDigest) {
-          window.RadarAiDigest.mount(digestPane);
-        }
+        if (window.RadarAiDigest) window.RadarAiDigest.mount(digestPane);
       } else if (sub.kind === "vote") {
         radextra.hidden = true;
         app.hidden = true;
@@ -275,8 +280,32 @@
           benchFrame.src = "./benchmark-channels.html";
           benchPane.appendChild(benchFrame);
         }
+      } else if (sub.kind === "dash") {
+        radextra.hidden = true;
+        app.hidden = true;
+        dashPane.hidden = false;
+        if (window.RadarDashboard) window.RadarDashboard.mount(dashPane);
+      } else if (sub.kind === "cycle") {
+        radextra.hidden = true;
+        app.hidden = true;
+        cyclePane.hidden = false;
+        if (window.RadarCycle) window.RadarCycle.mount(cyclePane, sub.section);
+      } else if (sub.kind === "board") {
+        radextra.hidden = true;
+        app.hidden = true;
+        boardPane.hidden = false;
+        if (window.RadarBoard) window.RadarBoard.mount(boardPane, sub.section);
       }
     }
+
+    function openSub(subId) {
+      for (const g of GROUPS) {
+        const found = g.subs.find(s => s.id === subId);
+        if (found) { activateSub(g.id, found.id); return true; }
+      }
+      return false;
+    }
+    window.RadarHub = { openSub, openGroup: id => { const g = GROUPS.find(x => x.id === id); if (g) activateSub(g.id, g.defaultSub); }, groups: GROUPS };
 
     hubNav.addEventListener("click", e => {
       const btn = e.target.closest("[data-hub-group]");
@@ -295,36 +324,24 @@
       const b = e.target.closest("[data-open-tab]");
       if (!b) return;
       const target = b.dataset.openTab;
-      if (target === "clips") {
-        activateSub("video", "vid-perf");
-        return;
-      }
+      if (target === "clips") { openSub("ref-clips"); return; }
+      if (target === "overview") { openSub("home-dash"); return; }
       for (const g of GROUPS) {
         const found = g.subs.find(s => s.kind === "rad" && s.radtab === target);
-        if (found) {
-          activeGroup = g.id;
-          activeSub = found.id;
-          hideAllExtra();
-          renderBars();
-          break;
-        }
+        if (found) { activateSub(g.id, found.id); return; }
       }
     });
 
     const h = location.hash || "";
-    if (/^#review-[1-9]/.test(h)) {
-      activateSub("ai", "ai-review");
-    } else if (h === "#production") {
-      activateSub("production", "prod-owners");
-    } else if (h === "#vote") {
-      activateSub("keyword", "kw-vote");
-    } else if (h === "#keyword") {
-      activateSub("keyword", "kw-search");
-    } else if (h === "#brief" || h === "#digest") {
-      activateSub("ai", "ai-digest");
-    } else {
-      renderBars();
-    }
+    if (/^#review-[1-9]/.test(h)) activateSub("ai", "ai-review");
+    else if (h === "#production") activateSub("production", "prod-owners");
+    else if (h === "#vote") activateSub("reference", "ref-vote-old");
+    else if (h === "#keyword") activateSub("keyword", "kw-search");
+    else if (h === "#brief" || h === "#digest") activateSub("ai", "ai-digest");
+    else if (h.length > 1 && GROUPS.some(g => g.subs.some(s => s.id === h.slice(1)))) {
+      const id = h.slice(1);
+      for (const g of GROUPS) { const f = g.subs.find(s => s.id === id); if (f) { activateSub(g.id, f.id); break; } }
+    } else activateSub("home", "home-dash");
   }
 
   if (document.readyState === "loading") {

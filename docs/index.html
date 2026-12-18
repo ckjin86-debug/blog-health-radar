@@ -1213,16 +1213,7 @@
     return '<div class="radpanel"><h3>비공개 데이터 연결</h3><p class="radmuted">Muse가 변환한 JSON을 선택하세요. 기존 로그인/권한 영역은 변경하지 않으며 이 화면은 파일을 서버로 전송하지 않습니다. 새로고침하면 연결이 해제됩니다.</p><div class="radaction"><input id="radprivate" type="file" multiple accept=".json,application/json" aria-label="비공개 통계 JSON 파일 선택"><button data-open-tab="stats" type="button">내부 통계</button><button data-clear-all type="button">연결 해제</button></div>'+(privateError?notice(privateError):"")+'<p class="radmuted">지원: 블로그 v2, 클립 v1, 검색 순위 v1 또는 이들을 포함한 통합 패키지. 실제 Muse 전달 스키마와 인증 URL 확인 후 자동 연동 가능합니다.</p></div>';
   }
   function overviewView(){
-    const h=health?.summary||{},groups=homeRows();
-    let out=head("BLOG HEALTH RADAR / 02","통합 운영 대시보드","발행 건강 상태부터 콘텐츠 성과와 개선 후보까지");
-    out+='<section class="radpanel"><h3>오늘 확정 제작 목표 · 다음날 예약 발행 · 네이버 6개</h3><div id="radar-topic-today-summary" class="radmuted" aria-live="polite">확정 목표 연결 대기</div><button data-open-tab="ideas">주제 투표·개선 관리·개수 변경</button></section>';
-    out+='<div class="radsources">'+source("운영 점검",healthState==="ready",health?stamp(health.generated_at):"데이터 대기")+source("홈판 외부 관측",homeState==="ready",syncTime("home-panel.json",home?.generatedAt))+source("블로그 내부 통계",!!stats,stats?"열림 · "+syncTime("internal-stats.enc.json"):"암호화 · "+syncTime("internal-stats.enc.json"))+source("클립 성과",!!clips,syncTime("clip-stats.json",clips?.generatedAt))+source("검색 순위",!!rankPosts,syncTime("search-rank.json",rankPosts?.generatedAt))+source("경쟁 블로그",!!benchmark,syncTime("benchmark.json",benchmark?.generatedAt))+'</div>';
-    out+='<div class="radmetrics">'+metric("오늘 발행",fmt(h.today_posts_total))+metric("정상 채널",fmt(h.green))+metric("주의·누락·중단",health&&[h.yellow,h.orange,h.red].every(v=>num(v)!==null)?fmt(num(h.yellow)+num(h.orange)+num(h.red)):"—")+metric("홈판 관측 고유 글",home?fmt(groups.length):"—")+metric("우리 글 식별",home?fmt(groups.filter(g=>g.blogId).length):"—")+'</div>';
-    out+='<div class="radgrid2">'+block("블로그 상태","자동 점검 · 기존 판정 기준",bars([{label:"정상",value:h.green},{label:"주의",value:h.yellow},{label:"부분 누락",value:h.orange},{label:"통누락·중단",value:h.red}],false,"teal")+'<div class="radaction"><button data-open-tab="health">운영 상세 보기</button></div>')+block("패널별 고유 글","최근 수집 구간 · 외부 관측",home?bars(panels.map(p=>({label:p,value:groups.filter(g=>g.cats.has(p)).length})),false):empty("home-panel.json 연동 대기"))+'</div>';
-    out+='<div class="radgrid2">'+block("블로그별 일 조회수","동일 기준일 데이터만 비교",statBars())+block("클립 프로필별 조회수","동일 기간 · 동영상 유형 · 수집된 프로필만",clipOverviewBars())+'</div>';
-    out+=unlockUI()+qaView()+'<div class="radaction"><button data-sync-all>최신 데이터 다시 읽기</button><button data-open-tab="benchmark">경쟁 블로그</button><button data-open-tab="rank">검색 순위</button></div>';
-    const c=reviewCandidates();out+='<h3>오늘의 콘텐츠 개선 후보</h3>'+table(["선정 이유","글"],c.map(p=>row([esc(p.reason),link(p.url,p.title)])))+'<div class="radaction"><button data-open-tab="review">리뷰 후보 자세히 보기</button><button data-open-tab="ideas">개선 회의실</button></div>';
-    return out;
+    return '<div id="radar-dash-root"><p class="radmuted">대시보드를 불러오는 중…</p></div>';
   }
   function clipTypeName(v){const x=String(v||"");return /동영상|video/i.test(x)?"동영상":/카드|card|이미지/i.test(x)?"카드뉴스":/프로필|profile/i.test(x)?"프로필":x||"미분류"}
   function clipRows(){return arr(clips?.periodMetrics)}
@@ -1495,7 +1486,7 @@
     if(tab==="review")window.RadarContentReview?.mount(root.querySelector("#radar-content-review-host"),reviewCandidates());
     if(tab==="ideas"&&window.RadarMeeting)window.RadarMeeting.mount(root.querySelector("#radar-meeting-host"));
     if(tab==="keyword"&&window.RadarKeywordSearch)window.RadarKeywordSearch.mount(root.querySelector("#radar-keyword-host"));
-    if(tab==="overview"&&window.RadarTopicVote)window.RadarTopicVote.mountSummary(root.querySelector("#radar-topic-today-summary"));
+    if(tab==="overview"&&window.RadarDashboard)window.RadarDashboard.mount(root.querySelector("#radar-dash-root"));
   }
   function openTab(next){
     tab=next;app.hidden=tab!=="health";root.hidden=tab==="health";
@@ -1568,6 +1559,9 @@
 <script src="./radar-content-review.js?v=20261207-1"></script>
 <script src="./radar-keyword-search.js?v=20261212-3"></script>
 <script src="./radar-ai-digest.js?v=20261213-replacement"></script>
-<script src="./radar-hub.js?v=20261213-replacement"></script>
+<script src="./radar-cycle.js?v=20261218-1"></script>
+<script src="./radar-board.js?v=20261218-1"></script>
+<script src="./radar-dashboard.js?v=20261218-1"></script>
+<script src="./radar-hub.js?v=20261218-1"></script>
 </body>
 </html>
