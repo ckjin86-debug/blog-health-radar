@@ -2,7 +2,7 @@
    Public data.json (신호등·노출·미노출) + V4 로그인 시 radar_cycle_board (사이클·제작·건의·개선로그). */
 (function(){
 "use strict";
-const ROLE={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',admin:'운영자'};
+const ROLE={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',momo:'모모',admin:'운영자'};
 const STATUS={green:{i:'🟢',l:'정상'},yellow:{i:'🟡',l:'주의'},orange:{i:'🟠',l:'부분 누락'},red:{i:'🔴',l:'통누락·중단'},unknown:{i:'⚪',l:'확인 불가'}};
 const STAGE={topic_fixed:'주제 확정',producing:'제작 중',ready_uploaded:'Ready 업로드',published:'게시 확인',held:'보류'};
 const PHASE={scheduled:'시작 전',registration:'후보 등록 중 (~04:50)',registration_closed:'등록 마감 · 투표 대기 (05:00~)',voting:'공동 투표 중 (05:00~05:25)',voting_closed:'투표 마감 · 확정 대기 (05:30~)',awaiting_finalization:'확정 대기 (05:30~)',finalized:'확정 완료'};

@@ -2,7 +2,7 @@
    Uses window.RadarAuth (V4 session) and the radar_cycle_* RPCs. */
 (function(){
 "use strict";
-const OWNER_LABEL={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',riri:'리리',admin:'운영자'};
+const OWNER_LABEL={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',momo:'모모',riri:'리리',admin:'운영자'};
 const STAGE_LABEL={proposed:'제안',applied:'적용',measuring:'측정 중',verified:'검증 완료',reverted:'되돌림'};
 const PHASE_LABEL={scheduled:'시작 전',registration:'후보 등록 중',registration_closed:'등록 마감 · 투표 대기',voting:'공동 투표 중',voting_closed:'투표 마감 · 확정 대기',awaiting_finalization:'확정 대기 (05:30~)',finalized:'확정 완료'};
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

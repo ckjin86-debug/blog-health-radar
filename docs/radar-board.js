@@ -1,7 +1,7 @@
 /* 📢 공지·게시판 3분류 — ① 내 문체 비교 ② 운영 방향 건의 ③ 전체 공지(적용 시점·바뀌는 규칙·폐기 규칙) */
 (function(){
 "use strict";
-const ROLE={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',admin:'운영자'};
+const ROLE={instinct:'인스팅트',gemini:'인스팅트(제미나이)',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',momo:'모모',admin:'운영자'};
 const CATS=['운영','사이트','공지','제작','평가'];
 const ST={pending:'승인 대기',approved:'승인',rejected:'반려',deferred:'보류',implemented:'반영 완료'};
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
