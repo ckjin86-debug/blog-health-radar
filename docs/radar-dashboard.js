@@ -26,6 +26,7 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;};
 const todayKST=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const tomorrowKST=()=>{const d=new Date(Date.now()+9*3600000+86400000);return d.toISOString().slice(0,10);};
+const addDaysKST=(day,n)=>{const t=Date.parse(String(day||'')+'T00:00:00Z');return Number.isFinite(t)?new Date(t+n*86400000).toISOString().slice(0,10):String(day||'');};
 const resKey=d=>'radar-naver-reservations-v1:'+d;
 const getResSet=d=>{try{const a=JSON.parse(localStorage.getItem(resKey(d))||'[]');return new Set(Array.isArray(a)?a:[]);}catch(_){return new Set();}};
 const saveResSlot=(d,id,num,checked)=>{const set=getResSet(d),k=JSON.stringify([id,Number(num)]);if(checked)set.add(k);else set.delete(k);try{localStorage.setItem(resKey(d),JSON.stringify(Array.from(set)));}catch(_){}};
@@ -50,7 +51,7 @@ const states=new WeakMap();const activeEls=new Set();
 function stateFor(el){
  let s=states.get(el);
  if(!s){
-  s={el,health:null,board:null,error:'',boardError:'',legacy:null,videoPd:null,tasks:null,legacyState:'idle',legacyError:'',busy:false,serial:0,healthState:'idle',discuss:null,schedDay:'today'};
+  s={el,health:null,board:null,error:'',boardError:'',legacy:null,videoPd:null,tasks:null,legacyState:'idle',legacyError:'',busy:false,serial:0,healthState:'idle',discuss:null,schedDay:'tomorrow'};
   states.set(el,s);activeEls.add(el);
   el.addEventListener('submit',e=>onLogin(e,s));
   el.addEventListener('change',e=>{const cb=e.target.closest('input[data-dash-res]');if(!cb||!cb.closest('.dash'))return;const [d,id,num]=cb.dataset.dashRes.split('|');saveResSlot(d,id,num,cb.checked);render(s);});
@@ -125,6 +126,8 @@ function style(){if(document.getElementById('radar-dash-style'))return;const s=d
 .dash-todo{display:flex;gap:8px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12.5px}
 .dash-todo b{font-size:12.5px;overflow-wrap:anywhere}
 .dash-todo .tag{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--yellow-bg);color:var(--yellow);white-space:nowrap}
+.dash-todo .tag.info{background:rgba(96,165,250,.14);color:var(--accent)}
+.dash-todo .tag.bad{background:var(--red-bg);color:var(--red)}
 .dash-todo button{margin-left:auto;flex:0 0 auto}
 .dash-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
 .dash-log{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px;font-size:12px}
@@ -151,6 +154,8 @@ details.dash-fold[open]>summary::before{content:'▾'}
 .dash-etime{display:inline-block;font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.42);border-radius:6px;padding:1px 5px;white-space:nowrap;line-height:1.35}
 .dash-etime.done{color:var(--green);border-color:rgba(52,211,153,.5);background:var(--green-bg)}
 .dash-etime.miss{color:var(--orange);border-color:rgba(251,146,60,.4);background:var(--orange-bg)}
+.dash-etime.next{color:#c7d2fe;border-color:rgba(129,140,248,.55);background:rgba(99,102,241,.18)}
+.dash-etime.today{color:var(--accent);border-color:rgba(96,165,250,.42);background:rgba(96,165,250,.12)}
 .dash-ts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .dash-ts{display:flex;align-items:center;gap:5px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 7px;font-size:11.5px;white-space:nowrap;overflow:hidden;cursor:pointer}
 .dash-ts input[type="checkbox"]{margin:0;accent-color:var(--green);width:14px;height:14px;flex:0 0 auto;cursor:pointer}
@@ -350,11 +355,26 @@ function modelCounts(m){
  return {full,total,blogC,blogTotal,videoC,videoTotal};
 }
 
+/* 오늘(D) 제작된 블로그 .nbp는 내일(D+1) 예약 발행, 영상은 오늘(D) 게시.
+   발행 예정일 기준으로 내일 예약 대기 / 오늘 게시 확인 / 기한 지남(미게시)을 나눈다. */
+function readyInfo(b){
+ const today=todayKST();
+ const nextPub=window.RadarPublishing&&window.RadarPublishing.planFor?window.RadarPublishing.planFor(addDaysKST(today,1)):null;
+ const tm=slotTimeMap(nextPub);
+ return ((b&&b.productions)||[]).filter(p=>p.stage==='ready_uploaded').map(p=>{
+  const base=p.session_date||(b&&b.date)||today;
+  const pubDate=p.kind==='video'?base:addDaysKST(base,1);
+  const sl=(p.kind==='blog'&&tm[p.blog_id])?tm[p.blog_id][p.slot]:null;
+  return {p,pubDate,when:sl?sl.time:'',reserve:pubDate>today,dueToday:pubDate===today,overdue:pubDate<today};
+ });
+}
+
 function kpis(h,b,m){
  const hs=h?.summary||{};
  const miss=(h?.naver_channels||[]).reduce((n,c)=>n+((c.posts||[]).filter(p=>p.state==='missing').length),0);
  const pend=(b?.suggestions||[]).filter(x=>x.status==='pending').length;
- const ready=(b?.productions||[]).filter(p=>p.stage==='ready_uploaded').length;
+ const rd=b?readyInfo(b):[];
+ const ready=rd.length,readyReserve=rd.filter(x=>x.reserve).length,readyToday=rd.filter(x=>!x.reserve&&!x.overdue).length,readyOver=rd.filter(x=>x.overdue).length;
  const total=hs.channels_total||9;
  const ok=(hs.green||0);
  let cards='';
@@ -364,13 +384,20 @@ function kpis(h,b,m){
  else if(b)cards+='<button class="dash-kpi info" data-dash-go="cycle-today"><span>오늘 주제 확정</span><strong>…</strong><small>오늘 주제 불러오는 중</small></button>';
  else cards+='<button class="dash-kpi info" data-dash-go="cycle-today"><span>오늘 주제 확정</span><strong>로그인</strong><small>V4 계정으로 확인</small></button>';
  cards+='<button class="dash-kpi '+(pend?'warn':'good')+'" data-dash-go="board-suggest"><span>승인 대기 건의</span><strong>'+(b?pend+'<small> 건</small>':'—')+'</strong><small>'+(b?(pend?'규진 님이 검토':'대기 없음'):'로그인 후 표시')+'</small></button>';
- cards+='<button class="dash-kpi '+(ready?'info':'')+'" data-dash-go="cycle-today"><span>Ready 업로드·미게시</span><strong>'+(b?ready+'<small> 건</small>':'—')+'</strong><small>'+(b?(ready?'게시 확인 필요':'없음'):'로그인 후 표시')+'</small></button>';
+ let readySub='로그인 후 표시',readyCls='';
+ if(b){
+  if(!ready)readySub='없음';
+  else{const bits=[];if(readyReserve)bits.push('내일 예약 대기 '+readyReserve+'건');if(readyToday)bits.push('오늘 게시 확인 '+readyToday+'건');if(readyOver)bits.push('⚠ 게시 미확인 '+readyOver+'건');readySub=bits.join(' · ');readyCls=readyOver?'bad':'info';}
+ }
+ cards+='<button class="dash-kpi '+readyCls+'" data-dash-go="cycle-today"><span>Ready 업로드</span><strong>'+(b?ready+'<small> 건</small>':'—')+'</strong><small>'+readySub+'</small></button>';
  return '<div class="dash-kpis">'+cards+'</div>';
 }
 
 function topicsSection(m,b,s){
- const pub=window.RadarPublishing&&window.RadarPublishing.planFor?window.RadarPublishing.planFor(todayKST()):null;
- const tm=slotTimeMap(pub),act=todayActual(s.health),nowM=nowMinutesKST();
+ const today=todayKST(),nextDay=addDaysKST(today,1);
+ /* 오늘(D) 확정·제작한 블로그 주제는 내일(D+1) 예약 발행 → 시간 배지는 내일 시간표 기준 */
+ const pub=window.RadarPublishing&&window.RadarPublishing.planFor?window.RadarPublishing.planFor(nextDay):null;
+ const tm=slotTimeMap(pub);
  let head='<h3><span class="dash-h3-l">📝 오늘 선정된 블로그 · 영상 주제'+(m?'<span class="dash-phase'+(m.phase==='finalized'?' done':'')+'">'+esc(m.phaseLabel||'')+'</span>':'')+'</span><button type="button" class="dash-btn ghost" data-dash-go="cycle-today">후보·투표·확정 →</button></h3>';
  if(!m){
   if(!window.RadarAuth?.hasSession())return '<div class="dash-sec dash-main">'+head+'<p class="dash-msg">V4 계정으로 로그인하면 채널별 오늘 주제(1편·2편·영상)와 제작 상태가 여기에 크게 표시됩니다. 아래 신호등·어제 발행 누락은 로그인 없이도 보입니다.</p></div>';
@@ -381,19 +408,22 @@ function topicsSection(m,b,s){
  const cards=m.blogs.map(bl=>{
   const rows=bl.items.map((it,i)=>{
    let et='';
-   if(i<2&&tm[bl.id]&&tm[bl.id][i+1]){const sl=tm[bl.id][i+1],st=slotStatus(sl,act,nowM);et='<span class="dash-etime '+st.key+'" title="'+esc((sl.platform||'네이버')+' '+sl.time+' 예정'+(st.key==='done'&&st.at?' · '+st.at+' 발행':'')+' · '+(st.key==='done'?'발행 완료':st.key==='miss'?'예정 시각 지남 · 미발행':'예정'))+'">'+esc(sl.time)+'</span>';}
+   if(i<2){if(tm[bl.id]&&tm[bl.id][i+1]){const sl=tm[bl.id][i+1];et='<span class="dash-etime next" title="'+esc('내일('+nextDay+') '+sl.time+' 예약 발행 예정 · '+(sl.platform||'네이버')+' '+sl.number+'편')+'">'+esc('내일 '+sl.time)+'</span>';}}
+   else{et='<span class="dash-etime today" title="'+esc('영상은 오늘('+today+') 발행')+'">오늘</span>';}
    return '<div class="dash-item"><span class="dash-item-l"><span>'+esc(DAY_ITEMS[i].label)+'</span>'+et+'</span><div class="dash-item-b"><div class="dash-topic'+(it.muted?' muted':'')+(it.pre?' pre':'')+'">'+esc(it.topic)+'</div>'+(it.sub?'<div class="dash-item-sub">'+esc(it.sub)+'</div>':'')+'</div><span class="dash-badge '+esc(it.badge.cls)+'">'+esc(it.badge.label)+'</span></div>';}).join('');
   return '<div class="dash-blog'+(bl.mine?' mine':'')+'"><div class="dash-blog-h"><b>'+esc(bl.short)+'</b><small>'+esc(bl.title)+'</small>'+(bl.mine?'<span class="dash-mine">내 담당</span>':'')+'<span class="dash-owner">담당 '+esc(ROLE[bl.owner]||bl.owner||'')+'</span></div>'+rows+'</div>';
  }).join('');
  let warn='';
  if(m.source==='legacy'&&!s.legacy)warn='<p class="dash-msg err">통합 사이클 이전 주제 데이터를 불러오지 못했습니다'+(s.legacyError?' ('+esc(s.legacyError)+')':'')+'. 「후보·투표·확정」 또는 이전 주제 투표 기록에서 확인하세요.</p>';
- return '<div class="dash-sec dash-main">'+head+'<p class="cap">'+esc(m.date)+' KST · 주제 확정 <b>'+c.full+' / '+c.total+'</b> (블로그 '+c.blogC+'/'+c.blogTotal+' · 영상 '+c.videoC+'/'+c.videoTotal+') · '+esc(m.note||'')+'</p>'+warn+'<div class="dash-blogs">'+cards+'</div></div>';
+ const rule='<p class="cap dash-dayrule">📌 <b>오늘(D '+esc(md(today))+') 확정·제작된 블로그 1·2편은 내일(D+1 '+esc(md(nextDay))+') 예약 발행</b> 기준 · 영상은 오늘(D '+esc(md(today))+') 발행</p>';
+ return '<div class="dash-sec dash-main">'+head+rule+'<p class="cap">'+esc(m.date)+' KST · 주제 확정 <b>'+c.full+' / '+c.total+'</b> (블로그 '+c.blogC+'/'+c.blogTotal+' · 영상 '+c.videoC+'/'+c.videoTotal+') · '+esc(m.note||'')+'</p>'+warn+'<div class="dash-blogs">'+cards+'</div></div>';
 }
 
 function scheduleSection(h,s){
- const isTom=s.schedDay==='tomorrow',targetDate=isTom?tomorrowKST():todayKST();
+ const isTom=s.schedDay!=='today';
+ const today=todayKST(),tom=tomorrowKST(),targetDate=isTom?tom:today;
  const pub=window.RadarPublishing&&window.RadarPublishing.planFor?window.RadarPublishing.planFor(targetDate):null;
- const tabs='<span class="dash-sched-tabs"><button type="button" class="dash-btn'+(isTom?'':' on')+'" data-dash-sched-day="today">오늘 ('+esc(md(todayKST()))+')</button><button type="button" class="dash-btn'+(isTom?' on':'')+'" data-dash-sched-day="tomorrow">내일 예약 ('+esc(md(tomorrowKST()))+')</button></span>';
+ const tabs='<span class="dash-sched-tabs"><button type="button" class="dash-btn'+(isTom?'':' on')+'" data-dash-sched-day="today">오늘 발행 ('+esc(md(today))+' · 어제 제작분)</button><button type="button" class="dash-btn'+(isTom?' on':'')+'" data-dash-sched-day="tomorrow">내일 예약 ('+esc(md(tom))+' · 오늘 확정분)</button></span>';
  const head='<h3><span class="dash-h3-l">⏰ 네이버 발행 시간표'+tabs;
  if(!pub)return '<div class="dash-sec dash-sched">'+head+'</span><button type="button" class="dash-btn ghost" data-dash-go="home-health">시간표 자세히 →</button></h3><p class="dash-msg">발행 시간표를 불러오지 못했습니다.</p></div>';
  const nSlots=((pub.naver&&pub.naver.slots)||[]).slice().sort((a,b)=>a.minute-b.minute||a.number-b.number);
@@ -411,8 +441,11 @@ function scheduleSection(h,s){
   const title='네이버 · '+nm+' '+sl.number+'편 · '+sl.time+(isRes?' · 예약 체크됨':'')+(st.key==='done'?(' · 발행 완료'+(st.at?' ('+st.at+')':'')):'');
   const cls='dash-ts '+st.key+(isRes?' res-ok':'');
   return '<label class="'+cls+'" title="'+esc(title)+'"><input type="checkbox" data-dash-res="'+esc(targetDate+'|'+sl.id+'|'+sl.number)+'"'+(isRes?' checked':'')+'><time>'+esc(sl.time)+'</time><b>'+esc(nm)+'</b><span class="dash-ts-n">'+sl.number+'편</span><em class="dash-ts-st">'+esc(stText)+'</em></label>';}).join('');
+ const rule=isTom
+  ? esc(targetDate)+' KST · 오늘('+esc(md(today))+') 확정·제작한 블로그 1·2편 .nbp를 내일 예약 걸 시간표 · 네이버 6곳 '+nSlots.length+'편 (블로그스팟 제외 · 10분 단위 · 블로그 간 1시간 이상 간격) · 예약 걸고 체크해 두세요'
+  : esc(targetDate)+' KST · 어제('+esc(md(addDaysKST(today,-1)))+') 제작·확정분이 오늘 발행되는 시간표 · 네이버 6곳 '+nSlots.length+'편 (블로그스팟 제외 · 10분 단위 · 블로그 간 1시간 이상 간격) · 발행 여부는 자동 반영';
  return '<div class="dash-sec dash-sched">'+head+' '+chip+'</span><button type="button" class="dash-btn ghost" data-dash-go="home-health">시간표 자세히 →</button></h3>'+
-  '<p class="cap">'+esc(targetDate)+' KST · 네이버 6곳 '+nSlots.length+'편 (블로그스팟 제외 · 10분 단위 · 블로그 간 1시간 이상 간격) · 예약 걸고 체크해 두세요</p>'+
+  '<p class="cap">'+rule+'</p>'+
   '<div class="dash-ts-grid">'+grid+'</div></div>';
 }
 function discussSection(s){
@@ -439,10 +472,17 @@ function discussSection(s){
 function todoSection(h,b){
  const items=[];
  if(b){
-  const prods=b.productions||[];
-  for(const p of prods.filter(x=>x.stage==='ready_uploaded')){
-   const bl=(b.blogs||[]).find(x=>x.id===p.blog_id)||{short:p.blog_id};
-   items.push({tag:'미게시',title:'Ready 업로드 완료 · 아직 게시 확인 전',detail:bl.short+' '+(p.kind==='video'?'영상':p.slot+'편')+(p.note?' · '+p.note:'')+(p.evidence_url?' · '+p.evidence_url:''),go:'cycle-today'});
+  for(const r of readyInfo(b)){
+   const p=r.p,bl=(b.blogs||[]).find(x=>x.id===p.blog_id)||{short:p.blog_id};
+   const label=bl.short+' '+(p.kind==='video'?'영상':p.slot+'편');
+   const extra=(p.note?' · '+p.note:'')+(p.evidence_url?' · '+p.evidence_url:'');
+   if(r.reserve){
+    items.push({tag:'내일 예약 대기',tagCls:'info',title:'Ready 업로드 완료 · 내일('+md(r.pubDate)+')'+(r.when?' '+r.when:'')+' 예약 발행 대기',detail:label+' · 오늘 제작분(D+1 예약)'+extra,go:'cycle-today'});
+   }else if(r.overdue){
+    items.push({tag:'미게시',title:'Ready 업로드 완료 · 게시 미확인 ('+md(r.pubDate)+' 발행 예정이던 글)',detail:label+extra,go:'cycle-today'});
+   }else{
+    items.push({tag:'오늘 게시 확인',title:'Ready 업로드 완료 · 오늘('+md(r.pubDate)+') 게시 확인 필요',detail:label+extra,go:'cycle-today'});
+   }
   }
   const pend=(b.suggestions||[]).filter(x=>x.status==='pending');
   for(const s of pend.slice(0,5))items.push({tag:'건의 승인',title:s.title,detail:(ROLE[s.author_role]||s.author_role)+' · '+s.category,go:'board-suggest'});
@@ -454,10 +494,10 @@ function todoSection(h,b){
  }
  if(h){for(const c of (h.report_candidates||[]).slice(0,3))items.push({tag:'제보 후보',title:c.title,detail:c.channel_name+' · '+Number(c.age_hours||0).toFixed(0)+'시간 경과',go:'home-health'});}
  let body='';
- if(items.length)body='<div class="dash-list">'+items.map(i=>'<div class="dash-todo"><span class="tag">'+esc(i.tag)+'</span><div><b>'+esc(i.title)+'</b><div style="color:var(--tx2);font-size:11.5px">'+esc(i.detail||'')+'</div></div><button type="button" class="dash-btn ghost" data-dash-go="'+esc(i.go)+'">열기 →</button></div>').join('')+'</div>';
+ if(items.length)body='<div class="dash-list">'+items.map(i=>'<div class="dash-todo"><span class="tag'+(i.tagCls?' '+esc(i.tagCls):'')+'">'+esc(i.tag)+'</span><div><b>'+esc(i.title)+'</b><div style="color:var(--tx2);font-size:11.5px">'+esc(i.detail||'')+'</div></div><button type="button" class="dash-btn ghost" data-dash-go="'+esc(i.go)+'">열기 →</button></div>').join('')+'</div>';
  else if(b)body='<p class="dash-ok">지금 규진 님이 확인할 항목이 없습니다 ✅</p>';
  const chip=b?'<span class="dash-chip'+(items.length?' warn':' ok')+'">'+items.length+'건</span>':'<span class="dash-chip">로그인 후</span>';
- return '<div class="dash-sec"><h3><span class="dash-h3-l">✅ 규진 님이 확인할 것 '+chip+'</span></h3>'+(b?'':'<p class="dash-msg">로그인하면 미게시·승인 대기 건의·공지 확인 항목까지 한 번에 보입니다.</p>')+body+'</div>';
+ return '<div class="dash-sec"><h3><span class="dash-h3-l">✅ 규진 님이 확인할 것 '+chip+'</span></h3>'+(b?'':'<p class="dash-msg">로그인하면 내일 예약 대기·오늘 게시 확인·승인 대기 건의·공지 확인 항목까지 한 번에 보입니다.</p>')+body+'</div>';
 }
 
 function signalSection(h){

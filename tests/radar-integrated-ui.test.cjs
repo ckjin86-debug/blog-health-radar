@@ -89,6 +89,7 @@ test('dashboard: signal, missing check, todo, Ready status and improvement log a
     fetch: async () => ({ ok: true, json: async () => healthFixture })
   });
   const w = dom.window; const host = w.document.getElementById('host');
+  w.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-18T21:40:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-18T21:40:00+09:00'); } };
   w.RadarPublishing = { planFor: () => scheduleFixture };
   w.RadarDashboard.mount(host);
   await new Promise(r => setTimeout(r, 30));
@@ -112,20 +113,74 @@ test('dashboard: signal, missing check, todo, Ready status and improvement log a
   // data-go targets exist for navigation
   const go = [...host.querySelectorAll('[data-dash-go]')].map(e => e.dataset.dashGo);
   assert.ok(go.includes('home-health') && go.includes('board-suggest') && go.includes('cycle-log') && go.includes('cycle-today'));
-  // 발행 시간표: 채널 카드 1편·2편 옆 시간 배지 + 시간순 타임라인
-  assert.match(text, /오늘 발행 시간표/);
-  assert.match(text, /07:50/); assert.match(text, /14:30/); // WITH 1편·2편 시간 배지
-  assert.match(text, /08:50/); assert.match(text, /15:40/); // IN2MAN 시간 배지
-  assert.equal(host.querySelectorAll('.dash-etime').length, 4);
-  assert.equal(host.querySelectorAll('.dash-ts').length, 5);
+  // 발행 시간표: 오늘(D) 확정·제작한 블로그 1·2편은 내일(D+1) 예약 발행 기준
+  assert.match(text, /오늘\(D 12\/18\) 확정·제작된 블로그 1·2편은 내일\(D\+1 12\/19\) 예약 발행/);
+  assert.match(text, /네이버 발행 시간표/);
+  assert.match(text, /오늘 발행 \(12\/18 · 어제 제작분\)/);
+  assert.match(text, /내일 예약 \(12\/19 · 오늘 확정분\)/);
+  // 기본 선택 탭은 내일 예약(D+1)
+  assert.equal(host.querySelector('.dash-sched-tabs .dash-btn.on').dataset.dashSchedDay, 'tomorrow');
+  // 주제 카드 시간 배지: 블로그는 내일 시간, 영상은 오늘
+  assert.match(text, /내일 07:50/); assert.match(text, /내일 14:30/); // WITH 1편·2편 = 내일 예약 시간
+  assert.match(text, /내일 08:50/); assert.match(text, /내일 15:40/); // IN2MAN 시간 배지
+  assert.equal(host.querySelectorAll('.dash-etime.next').length, 4);
+  assert.equal(host.querySelectorAll('.dash-etime.today').length, 2); // 영상 2개
+  // 시간순 타임라인(네이버 슬롯 4개 + 기본 탭 내일)
+  assert.equal(host.querySelectorAll('.dash-ts').length, 4);
   assert.match(text, /꼼꼼/);
+  // 오늘 제작한 Ready .nbp(블로그)는 내일 예약 대기로 구분, 미게시로 표시하지 않음
+  assert.match(text, /내일 예약 대기/);
+  assert.match(text, /내일\(12\/19\) 07:50 예약 발행 대기/);
+  assert.doesNotMatch(text, /미게시/);
   // 최근 AI 토론 · 의견 요약: 비-공지 글 + 참여 AI + 댓글 수
   assert.match(text, /최근 AI 토론 · 의견 요약/);
   assert.match(text, /검색 노출 점검 2026-12-18/);
-  assert.match(text, /Muse/); assert.match(text, /Keyring/); assert.match(text, /Que/); // 작성자 + 댓글 참여 AI
+  assert.match(text, /뮤즈/); assert.match(text, /키링/); assert.match(text, /큐/); // 작성자 + 댓글 참여 AI
   const disc = host.querySelector('.dash-disc');
   assert.ok(disc && disc.dataset.dashPost === '182' && disc.dataset.dashGo === 'ai-ideas');
   assert.equal(host.querySelectorAll('.dash-disc').length, 1); // 공지(180)는 제외
+});
+
+test('dashboard: Ready blog upload produced today is 내일 예약 대기, yesterday\'s due-today is 오늘 게시 확인, overdue is 미게시; tab defaults to 내일 예약', async () => {
+  const board = JSON.parse(JSON.stringify(boardFixture));
+  board.date = '2026-12-19'; board.phase = 'finalized';
+  board.productions = [
+    { session_date: '2026-12-19', blog_id: 'within718', kind: 'blog', slot: 1, stage: 'ready_uploaded', note: '오늘 제작 .nbp', evidence_url: '' },
+    { session_date: '2026-12-18', blog_id: 'within718', kind: 'blog', slot: 2, stage: 'ready_uploaded', note: '어제 제작 .nbp', evidence_url: '' },
+    { session_date: '2026-12-17', blog_id: 'in2man', kind: 'blog', slot: 1, stage: 'ready_uploaded', note: '기한 지남 .nbp', evidence_url: '' },
+    { session_date: '2026-12-19', blog_id: 'in2man', kind: 'video', slot: 1, stage: 'ready_uploaded', note: '오늘 올릴 영상', evidence_url: '' }
+  ];
+  const dom = boot(['docs/radar-dashboard.js'], {
+    auth: loggedIn(async (name) => {
+      if (name === 'radar_cycle_board') return board;
+      if (name === 'radar_meeting_list') return { role: 'pickle', posts: [] };
+      if (name === 'radar_meeting_thread') return [];
+      throw new Error('unexpected ' + name);
+    }),
+    fetch: async () => ({ ok: true, json: async () => healthFixture })
+  });
+  const w = dom.window; const host = w.document.getElementById('host');
+  w.Date = class extends Date { constructor(...a) { if (a.length === 0) super('2026-12-19T07:30:00+09:00'); else super(...a); } static now() { return Date.parse('2026-12-19T07:30:00+09:00'); } };
+  w.RadarPublishing = { planFor: (date) => Object.assign({}, scheduleFixture, { date }) };
+  w.RadarDashboard.mount(host); await new Promise(r => setTimeout(r, 30));
+  const text = host.textContent;
+  const todos = [...host.querySelectorAll('.dash-todo')].map(e => e.textContent);
+  const tagOf = t => (todos.find(x => x.includes(t)) || '');
+  assert.match(text, /내일 예약 대기/);
+  assert.match(tagOf('오늘 제작 .nbp'), /내일 예약 대기.*Ready 업로드 완료 · 내일\(12\/20\) 07:50 예약 발행 대기/);
+  assert.match(tagOf('어제 제작 .nbp'), /오늘 게시 확인.*오늘\(12\/19\) 게시 확인 필요/);
+  assert.match(tagOf('기한 지남 .nbp'), /미게시.*게시 미확인 \(12\/18 발행 예정이던 글\)/);
+  assert.match(tagOf('오늘 올릴 영상'), /오늘 게시 확인.*영상/);
+  // 첫 화면 기본 탭은 내일 예약(D+1, 12/20 · 오늘 확정분)
+  const onBtn = () => host.querySelector('.dash-sched-tabs .dash-btn.on');
+  assert.equal(onBtn().dataset.dashSchedDay, 'tomorrow');
+  assert.match(onBtn().textContent, /내일 예약 \(12\/20 · 오늘 확정분\)/);
+  assert.match(text, /오늘\(12\/19\) 확정·제작한 블로그 1·2편 .nbp를 내일 예약 걸 시간표/);
+  // 오늘 발행 탭으로 전환하면 어제 제작분 오늘 발행 시간표를 보여준다
+  host.querySelector('[data-dash-sched-day="today"]').click();
+  assert.equal(onBtn().dataset.dashSchedDay, 'today');
+  assert.match(onBtn().textContent, /오늘 발행 \(12\/19 · 어제 제작분\)/);
+  assert.match(host.textContent, /어제\(12\/18\) 제작·확정분이 오늘 발행되는 시간표/);
 });
 
 test('dashboard: new cycle before finalization shows top-voted candidate and voting badge (05:30 확정)', async () => {
