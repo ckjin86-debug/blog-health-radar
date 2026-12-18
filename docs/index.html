@@ -9,7 +9,7 @@
   :root{
     --bg:#0b0f14; --bg2:#111823; --card:#151d29; --card2:#1b2534;
     --line:#243044; --line2:#2e3d55;
-    --tx:#e8eef7; --tx2:#9fb0c7; --tx3:#6d7f96;
+    --tx:#e8eef7; --tx2:#a6b6cb; --tx3:#8397ae;
     --green:#34d399; --green-bg:rgba(52,211,153,.12);
     --yellow:#fbbf24; --yellow-bg:rgba(251,191,36,.13);
     --orange:#fb923c; --orange-bg:rgba(251,146,60,.14);
@@ -28,6 +28,14 @@
   }
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 60px}
+  @media(max-width:600px){
+    .wrap{padding:12px 12px 56px}
+    header{gap:6px;margin-bottom:10px}
+    .title{gap:9px}.title h1{font-size:18px}.title p{font-size:11.5px}.lamp{font-size:22px}
+    .stamp{gap:6px}.chip{padding:5px 9px;font-size:11.5px}
+    .sec h2{font-size:14px}
+    .radpane h2{font-size:18px}
+  }
 
   /* header */
   header{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
@@ -720,9 +728,26 @@
     var day=date||new Date(Date.now()+9*3600000).toISOString().slice(0,10);
     return day>="2026-12-10" && platform==="naver" && (id==="within718"||id==="leejian-");
   }
+  /* data.json 로딩 전에도 대시보드가 오늘 시간표를 계산할 수 있도록 config/blogs.json과 같은 기본 채널 정의 사용 */
+  var DEFAULT_PUBLISHING_CHANNELS = {
+    naver: [
+      {id:"day_of_mylife",name:"DAY",daily_target:2,daily_max:2},
+      {id:"in2man",name:"IN2MAN",daily_target:2,daily_max:2},
+      {id:"bbinvest_",name:"BB",daily_target:2,daily_max:2},
+      {id:"ckjin86",name:"CK",daily_target:2,daily_max:2},
+      {id:"within718",name:"WITH",daily_target:2,daily_max:2},
+      {id:"leejian-",name:"LKJ",daily_target:2,daily_max:2}
+    ],
+    blogspot: [
+      {id:"www.kkomccom.com",name:"꼼꼼",daily_target:1},
+      {id:"life.kkomccom.com",name:"꼼꼼 라이프",daily_target:1},
+      {id:"en.kkomccom.com",name:"K-Market Brief",daily_target:1}
+    ]
+  };
   function publishingChannels(platform, settings, date){
     var isBlogspot = platform === "blogspot";
-    return (data[platform + "_channels"] || []).map(function(ch){
+    var list = data ? (data[platform + "_channels"] || []) : (DEFAULT_PUBLISHING_CHANNELS[platform] || []);
+    return list.map(function(ch){
       if(fixedPublishingQuota(platform,ch.id,date)){
         return Object.assign({},ch,{platform:"네이버",rest:false,daily_target:2,daily_max:2,quota_label:"하루 2편",publishingStatus:"active",quotaFixed:true});
       }
@@ -875,6 +900,19 @@
     if(blogspotPlan.error)errors.push("블로그스팟: "+blogspotPlan.error);
     return {naver:naverPlan,blogspot:blogspotPlan,error:errors.join(" / ")};
   }
+  /* 오늘 대시보드(radar-dashboard.js)가 같은 발행 시간표 알고리즘을 쓰도록 공개 */
+  window.RadarPublishing = {
+    planFor: function(date){
+      var d = date || new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+      var plan = tomorrowPlan(d, publishingSettings);
+      function pack(p){
+        return {error:p.error||"", baseCount:p.baseCount||0,
+          entries:(p.entries||[]).map(function(e){return {id:e.id,name:e.name,platform:e.platform,status:e.status,target:e.target,max:e.max};}),
+          slots:(p.slots||[]).map(function(x){return {id:x.id,name:x.name,platform:x.platform,status:x.status,minute:x.minute,time:publishingTime(x.minute),number:x.number,optional:!!x.optional};})};
+      }
+      return {date:d, naver:pack(plan.naver), blogspot:pack(plan.blogspot), error:plan.error||""};
+    }
+  };
   function publishingText(plan,date){
     return date+" (KST) "+(plan.entries[0]?.platform||"")+" 발행 권장 시간표\n"+plan.slots.map(function(x){return publishingTime(x.minute)+" "+x.name+" ("+x.platform+") "+x.number+"편"+(x.status==="trial"?" [시범]":"")+(x.optional?" [선택]":"")}).join("\n")+"\n발행 중단: "+plan.entries.filter(function(x){return !x.max}).map(function(x){return x.name}).join(", ")+"\n실제 예약 여부와 별개인 권장 계획입니다.";
   }
@@ -1555,13 +1593,13 @@
 <script src="./radar-topic-vote.js?v=20261213-replacement"></script>
 <script src="./radar-learning.js?v=20261202-3"></script>
 <script src="./radar-style-examples.js?v=20261208-feedback-4"></script>
-<script src="./radar-meeting.js?v=20261213-3"></script>
+<script src="./radar-meeting.js?v=20261218-3"></script>
 <script src="./radar-content-review.js?v=20261207-1"></script>
 <script src="./radar-keyword-search.js?v=20261212-3"></script>
 <script src="./radar-ai-digest.js?v=20261213-replacement"></script>
-<script src="./radar-cycle.js?v=20261218-1"></script>
+<script src="./radar-cycle.js?v=20261218-3"></script>
 <script src="./radar-board.js?v=20261218-1"></script>
-<script src="./radar-dashboard.js?v=20261218-2"></script>
-<script src="./radar-hub.js?v=20261218-1"></script>
+<script src="./radar-dashboard.js?v=20261218-3"></script>
+<script src="./radar-hub.js?v=20261218-2"></script>
 </body>
 </html>

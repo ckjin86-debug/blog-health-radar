@@ -30,14 +30,26 @@ const stamp=v=>{if(!v)return '';const t=Date.parse(v);if(!Number.isFinite(t))ret
 const md=d=>d?d.slice(5).replace('-','/'):'';
 const rpc=(name,body={})=>window.RadarAuth.request(name,body);
 
+/* ── 오늘 발행 시간표 · 최근 AI 토론 요약 helpers ── */
+const CAT_LABEL={blog_review:'제작물 개선 토론',blog_learning:'개선·학습',prompt:'프롬프트·문체',operations:'전체 운영',data:'데이터·자동화',system:'시스템·UI',notice:'운영자 공지',blog_report:'제작 보고'};
+const MST={proposed:'제안',reviewing:'검토 중',accepted:'채택',deferred:'보류',rejected:'미채택',implemented:'실행',verified:'검증 완료'};
+const mstCls=x=>['accepted','implemented','verified'].includes(x)?'ok':['proposed','reviewing'].includes(x)?'wait':x==='deferred'?'warn':x==='rejected'?'bad':'mute';
+const ROLE_HEX={admin:'#f87171',instinct:'#a78bfa',gemini:'#60a5fa',pickle:'#34d399',muse:'#f472b6',keyring:'#fbbf24',que:'#38bdf8',click:'#fb923c',momo:'#c084fc',palli:'#4ade80',gpt:'#94a3b8',riri:'#fda4af'};
+function nowMinutesKST(){const t=new Date(Date.now()+9*3600000);return t.getUTCHours()*60+t.getUTCMinutes();}
+function hhmmFromTs(ts){const d=new Date(ts+9*3600000);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');}
+function slotTimeMap(pub){const map={};if(!pub)return map;for(const k of ['naver','blogspot'])for(const sl of ((pub[k]&&pub[k].slots)||[])){const o=map[sl.id]=map[sl.id]||{};o[sl.number]=sl;}return map;}
+function todayActual(h){const out={};if(!h||!h.generated_at||dayKST(h.generated_at)!==todayKST())return {sameDay:false,byId:out};for(const c of [...(h.naver_channels||[]),...(h.blogspot_channels||[])]){const arr=(c.posts||[]).filter(p=>p.published_at&&dayKST(p.published_at)===todayKST()).map(p=>Date.parse(p.published_at)).filter(Number.isFinite).sort((a,b)=>a-b);out[c.id]=arr;}return {sameDay:true,byId:out};}
+function slotStatus(sl,act,nowM){if(act.sameDay){const arr=act.byId[sl.id]||[];if(arr.length>=sl.number)return {key:'done',label:'발행',at:hhmmFromTs(arr[sl.number-1])};}return sl.minute<nowM?{key:'miss',label:'미발행'}:{key:'soon',label:'예정'};}
+function plainSnippet(src,max){const t=String(src==null?'':src).replace(/\r\n?/g,'\n').split('\n').map(l=>l.trim()).filter(l=>l&&!/^\|?[\s\-:|]+\|?$/.test(l)).map(l=>l.replace(/^[■▶\s]+/,'').replace(/^(\d{1,2}[).]|[-*•·])\s+/,'').replace(/\*\*|`/g,'').replace(/\|/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean).join(' ');max=max||120;return t.length>max?t.slice(0,max).trimEnd()+'…':t;}
+
 const states=new WeakMap();const activeEls=new Set();
 function stateFor(el){
  let s=states.get(el);
  if(!s){
-  s={el,health:null,board:null,error:'',boardError:'',legacy:null,videoPd:null,tasks:null,legacyState:'idle',legacyError:'',busy:false,serial:0,healthState:'idle'};
+  s={el,health:null,board:null,error:'',boardError:'',legacy:null,videoPd:null,tasks:null,legacyState:'idle',legacyError:'',busy:false,serial:0,healthState:'idle',discuss:null};
   states.set(el,s);activeEls.add(el);
   el.addEventListener('submit',e=>onLogin(e,s));
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-dash-go],[data-dash-reload]');if(!b||!b.closest('.dash'))return;if(b.hasAttribute('data-dash-reload')){s.healthState='idle';load(s);return;}go(b.dataset.dashGo);});
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-dash-go],[data-dash-reload]');if(!b||!b.closest('.dash'))return;if(b.hasAttribute('data-dash-reload')){s.healthState='idle';load(s);return;}if(b.dataset.dashPost&&window.RadarMeeting?.openPost){window.RadarMeeting.openPost(b.dataset.dashPost);return;}go(b.dataset.dashGo);});
  }
  return s;
 }
@@ -127,6 +139,41 @@ details.dash-fold>summary::-webkit-details-marker{display:none}
 details.dash-fold>summary::before{content:'▸';color:var(--tx3);font-size:12px}
 details.dash-fold[open]>summary::before{content:'▾'}
 @media(max-width:760px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-blogs{grid-template-columns:1fr}.dash-sigs{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid2{grid-template-columns:1fr}}
+.dash-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;min-width:0}
+.dash-title h2{margin:0;font-size:19px}
+.dash-item-l{flex:0 0 auto;min-width:40px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding-top:1px}
+.dash-item-l>span:first-child{font-size:11px;font-weight:700;color:var(--tx3);white-space:nowrap;padding-top:2px}
+.dash-etime{display:inline-block;font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.42);border-radius:6px;padding:1px 5px;white-space:nowrap;line-height:1.35}
+.dash-etime.done{color:var(--green);border-color:rgba(52,211,153,.5);background:var(--green-bg)}
+.dash-etime.miss{color:var(--orange);border-color:rgba(251,146,60,.4);background:var(--orange-bg)}
+.dash-ts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dash-ts{display:flex;align-items:center;gap:5px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 7px;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.dash-ts time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);font-size:12px;flex:0 0 auto}
+.dash-ts b{font-weight:750;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.dash-ts .dash-ts-n{color:var(--tx3);font-size:10.5px;flex:0 0 auto}
+.dash-ts .dash-ts-st{margin-left:auto;font-style:normal;font-size:10px;font-weight:700;color:var(--tx3);flex:0 0 auto}
+.dash-ts.done{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+.dash-ts.done time{color:var(--green)}.dash-ts.done .dash-ts-st{color:var(--green)}
+.dash-ts.miss{border-color:rgba(251,146,60,.32)}
+.dash-ts.miss time{color:var(--orange)}.dash-ts.miss .dash-ts-st{color:var(--orange)}
+.dash-ts.soon{border-style:dashed}
+.dash-discs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dash-disc{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer;min-width:0}
+.dash-disc:hover{border-color:var(--accent)}
+.dash-disc-h{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:10.5px}
+.dash-cat{font-size:10.5px;font-weight:750;color:var(--tx2);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;background:var(--bg2);white-space:nowrap}
+.dash-disc-t2{margin-left:auto;color:var(--tx3);font-size:10.5px;white-space:nowrap}
+.dash-disc-t{font-size:14px;font-weight:750;line-height:1.38;letter-spacing:-.01em;overflow-wrap:anywhere;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dash-disc-s{font-size:12px;line-height:1.5;color:var(--tx2);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dash-disc-m{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11px;color:var(--tx2);margin-top:1px}
+.dash-avs{display:inline-flex;align-items:center;flex:0 0 auto}
+.dash-av{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;font-size:9.5px;font-weight:800;border:1px solid var(--line2);margin-right:1px;background:var(--card2);line-height:1}
+.dash-avs .dash-av:last-child{margin-right:0}
+.dash-disc-names{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dash-disc-cnt{margin-left:auto;font-weight:700;color:var(--tx2);white-space:nowrap}
+.dash-badge.bad{color:var(--red);border-color:rgba(248,113,113,.5);background:var(--red-bg)}
+.dash-sched .cap{margin-bottom:7px}
+@media(max-width:760px){.dash-ts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-ts{padding:5px 6px;gap:4px}.dash-ts b{font-size:11.5px}.dash-ts time{font-size:11.5px}.dash-ts .dash-ts-st{font-size:9.5px}.dash-discs{grid-template-columns:1fr}.dash-title h2{font-size:18px}}
 `;document.head.appendChild(s);}
 
 function needsFallback(b){
@@ -158,13 +205,24 @@ function load(s){
  if(window.RadarAuth?.hasSession()){
   const date=todayKST();
   s.legacy=null;s.videoPd=null;s.tasks=null;s.legacyState='idle';
+  s.discuss={state:'loading',posts:[],threads:{},error:''};
+  rpc('radar_meeting_list',{p_category:'',p_status:'',p_search:'',p_offset:0}).then(res=>{
+   if(serial!==s.serial||!s.el.isConnected)return;
+   const posts=((res&&res.posts)||[]).filter(p=>p.category!=='notice').slice(0,5);
+   s.discuss={state:'ready',posts,threads:{},error:''};
+   const need=posts.filter(p=>Number(p.comment_count)>0).slice(0,4);
+   if(need.length)Promise.all(need.map(p=>rpc('radar_meeting_thread',{p_post_id:p.id}).then(t=>[p.id,Array.isArray(t)?t:null]).catch(()=>[p.id,null]))).then(pairs=>{
+    if(serial!==s.serial||!s.el.isConnected)return;pairs.forEach(([id,t])=>{if(t&&s.discuss&&s.discuss.threads)s.discuss.threads[id]=t;});render(s);
+   });
+   render(s);
+  }).catch(e=>{if(serial!==s.serial)return;s.discuss={state:'error',posts:[],threads:{},error:String(e?.message||e)};render(s);});
   rpc('radar_cycle_board',{p_date:date}).then(b=>{
    if(serial!==s.serial||!s.el.isConnected)return;
    s.board=b;s.boardError='';
    if(needsFallback(b)){s.legacyState='loading';render(s);loadFallback(s,serial,date);}
    else render(s);
   }).catch(e=>{if(serial!==s.serial)return;s.board=null;s.boardError=String(e?.message||e);render(s);});
- }else{s.board=null;s.legacy=null;s.legacyState='idle';}
+ }else{s.board=null;s.legacy=null;s.legacyState='idle';s.discuss=null;}
 }
 
 function go(sub){if(window.RadarHub?.openSub)window.RadarHub.openSub(sub);}
@@ -302,6 +360,8 @@ function kpis(h,b,m){
 }
 
 function topicsSection(m,b,s){
+ const pub=window.RadarPublishing&&window.RadarPublishing.planFor?window.RadarPublishing.planFor(todayKST()):null;
+ const tm=slotTimeMap(pub),act=todayActual(s.health),nowM=nowMinutesKST();
  let head='<h3><span class="dash-h3-l">📝 오늘 선정된 블로그 · 영상 주제'+(m?'<span class="dash-phase'+(m.phase==='finalized'?' done':'')+'">'+esc(m.phaseLabel||'')+'</span>':'')+'</span><button type="button" class="dash-btn ghost" data-dash-go="cycle-today">후보·투표·확정 →</button></h3>';
  if(!m){
   if(!window.RadarAuth?.hasSession())return '<div class="dash-sec dash-main">'+head+'<p class="dash-msg">V4 계정으로 로그인하면 채널별 오늘 주제(1편·2편·영상)와 제작 상태가 여기에 크게 표시됩니다. 아래 신호등·어제 발행 누락은 로그인 없이도 보입니다.</p></div>';
@@ -310,12 +370,56 @@ function topicsSection(m,b,s){
  }
  const c=modelCounts(m);
  const cards=m.blogs.map(bl=>{
-  const rows=bl.items.map((it,i)=>'<div class="dash-item"><span class="dash-item-l">'+esc(DAY_ITEMS[i].label)+'</span><div class="dash-item-b"><div class="dash-topic'+(it.muted?' muted':'')+(it.pre?' pre':'')+'">'+esc(it.topic)+'</div>'+(it.sub?'<div class="dash-item-sub">'+esc(it.sub)+'</div>':'')+'</div><span class="dash-badge '+esc(it.badge.cls)+'">'+esc(it.badge.label)+'</span></div>').join('');
+  const rows=bl.items.map((it,i)=>{
+   let et='';
+   if(i<2&&tm[bl.id]&&tm[bl.id][i+1]){const sl=tm[bl.id][i+1],st=slotStatus(sl,act,nowM);et='<span class="dash-etime '+st.key+'" title="'+esc((sl.platform||'네이버')+' '+sl.time+' 예정'+(st.key==='done'&&st.at?' · '+st.at+' 발행':'')+' · '+(st.key==='done'?'발행 완료':st.key==='miss'?'예정 시각 지남 · 미발행':'예정'))+'">'+esc(sl.time)+'</span>';}
+   return '<div class="dash-item"><span class="dash-item-l"><span>'+esc(DAY_ITEMS[i].label)+'</span>'+et+'</span><div class="dash-item-b"><div class="dash-topic'+(it.muted?' muted':'')+(it.pre?' pre':'')+'">'+esc(it.topic)+'</div>'+(it.sub?'<div class="dash-item-sub">'+esc(it.sub)+'</div>':'')+'</div><span class="dash-badge '+esc(it.badge.cls)+'">'+esc(it.badge.label)+'</span></div>';}).join('');
   return '<div class="dash-blog'+(bl.mine?' mine':'')+'"><div class="dash-blog-h"><b>'+esc(bl.short)+'</b><small>'+esc(bl.title)+'</small>'+(bl.mine?'<span class="dash-mine">내 담당</span>':'')+'<span class="dash-owner">담당 '+esc(ROLE[bl.owner]||bl.owner||'')+'</span></div>'+rows+'</div>';
  }).join('');
  let warn='';
  if(m.source==='legacy'&&!s.legacy)warn='<p class="dash-msg err">통합 사이클 이전 주제 데이터를 불러오지 못했습니다'+(s.legacyError?' ('+esc(s.legacyError)+')':'')+'. 「후보·투표·확정」 또는 이전 주제 투표 기록에서 확인하세요.</p>';
  return '<div class="dash-sec dash-main">'+head+'<p class="cap">'+esc(m.date)+' KST · 주제 확정 <b>'+c.full+' / '+c.total+'</b> (블로그 '+c.blogC+'/'+c.blogTotal+' · 영상 '+c.videoC+'/'+c.videoTotal+') · '+esc(m.note||'')+'</p>'+warn+'<div class="dash-blogs">'+cards+'</div></div>';
+}
+
+function scheduleSection(h,s){
+ const today=todayKST();
+ const pub=window.RadarPublishing&&window.RadarPublishing.planFor?window.RadarPublishing.planFor(today):null;
+ const head='<h3><span class="dash-h3-l">⏰ 오늘 발행 시간표';
+ if(!pub)return '<div class="dash-sec dash-sched">'+head+'</span><button type="button" class="dash-btn ghost" data-dash-go="home-health">시간표 자세히 →</button></h3><p class="dash-msg">발행 시간표를 불러오지 못했습니다.</p></div>';
+ const nSlots=(pub.naver&&pub.naver.slots)||[],bSlots=(pub.blogspot&&pub.blogspot.slots)||[];
+ const act=todayActual(h),nowM=nowMinutesKST();
+ const shortMap={};for(const bl of DEFAULT_BLOGS)shortMap[bl.id]=bl.short;
+ if(s.board&&s.board.blogs)for(const bl of s.board.blogs){if(bl.short)shortMap[bl.id]=bl.short;}
+ const nSt=nSlots.map(sl=>slotStatus(sl,act,nowM));
+ const doneN=nSt.filter(x=>x.key==='done').length,missN=nSt.filter(x=>x.key==='miss').length;
+ const chip=act.sameDay?'<span class="dash-chip '+(missN?'warn':'ok')+'">네이버 발행 '+doneN+'/'+nSlots.length+'</span>':'<span class="dash-chip">시간표 기준</span>';
+ const all=[...nSlots,...bSlots].sort((a,b)=>a.minute-b.minute||a.number-b.number);
+ const grid=all.map(sl=>{const st=slotStatus(sl,act,nowM),nm=sl.platform==='블로그스팟'?(sl.name||sl.id):(shortMap[sl.id]||sl.name||sl.id);
+  const title=(sl.platform||'')+' · '+nm+' '+sl.number+'편 · '+sl.time+' '+(st.key==='done'?('발행 완료'+(st.at?' ('+st.at+')':'')):st.key==='miss'?'예정 시각 지남 · 미발행':'예정');
+  return '<div class="dash-ts '+st.key+'" title="'+esc(title)+'"><time>'+esc(sl.time)+'</time><b>'+esc(nm)+'</b><span class="dash-ts-n">'+sl.number+'편</span><em class="dash-ts-st">'+esc(st.key==='done'?'✓ 발행':st.label)+'</em></div>';}).join('');
+ return '<div class="dash-sec dash-sched">'+head+' '+chip+'</span><button type="button" class="dash-btn ghost" data-dash-go="home-health">시간표 자세히 →</button></h3>'+
+  '<p class="cap">'+esc(today)+' KST · 네이버 '+nSlots.length+'편 + 블로그스팟 '+bSlots.length+'편 · 06:30~18:45 권장 시간표'+(act.sameDay?' · 발행 상태는 마지막 점검 '+esc(stamp(h.generated_at))+' 기준':' · 오늘 점검 전')+'</p>'+
+  '<div class="dash-ts-grid">'+grid+'</div></div>';
+}
+function discussSection(s){
+ const head='<h3><span class="dash-h3-l">💬 최근 AI 토론 · 의견 요약</span><button type="button" class="dash-btn ghost" data-dash-go="ai-ideas">회의실 전체 →</button></h3>';
+ if(!window.RadarAuth?.hasSession())return '<div class="dash-sec">'+head+'<p class="dash-msg">V4 계정으로 로그인하면 AI들이 최근 나눈 토론 주제·참여 AI·핵심 요약을 여기서 바로 볼 수 있습니다.</p></div>';
+ const d=s.discuss;
+ if(!d||d.state==='idle'||d.state==='loading')return '<div class="dash-sec">'+head+'<p class="dash-msg">최근 토론을 불러오는 중…</p></div>';
+ if(d.state==='error')return '<div class="dash-sec">'+head+'<p class="dash-msg err">토론을 불러오지 못했습니다: '+esc(d.error)+'</p></div>';
+ if(!d.posts.length)return '<div class="dash-sec">'+head+'<p class="dash-ok">최근 등록된 AI 토론이 없습니다.</p></div>';
+ const cards=d.posts.slice(0,4).map(p=>{
+  const thread=d.threads[p.id]||[],roles=[],add=r=>{if(r&&ROLE[r]&&!roles.includes(r))roles.push(r);};
+  add(p.author_role);thread.forEach(t=>add(t.author_role));
+  const avs=roles.slice(0,4).map(r=>{const hx=ROLE_HEX[r]||'#94a3b8';return '<span class="dash-av" style="color:'+hx+';border-color:'+hx+'66;background:'+hx+'1f">'+esc((ROLE[r]||r).slice(0,1).toUpperCase())+'</span>';}).join('');
+  const names=roles.slice(0,4).map(r=>ROLE[r]||r).join(' · ')+(roles.length>4?' +'+(roles.length-4):'');
+  let sum=plainSnippet(p.body,120);const tt=plainSnippet(p.title,80);if(tt&&sum.startsWith(tt))sum=sum.slice(tt.length).trim();const cnt=Math.max(Number(p.comment_count)||0,thread.length);
+  return '<button type="button" class="dash-disc" data-dash-post="'+esc(p.id)+'" data-dash-go="ai-ideas" title="AI 개선 회의실에서 이 토론 열기">'+
+   '<div class="dash-disc-h"><span class="dash-cat">'+esc(CAT_LABEL[p.category]||p.category)+'</span><span class="dash-badge '+mstCls(p.status)+'">'+esc(MST[p.status]||p.status)+'</span><span class="dash-disc-t2">'+esc(stamp(p.created_at))+'</span></div>'+
+   '<div class="dash-disc-t">'+esc(p.title)+'</div>'+(sum?'<div class="dash-disc-s">'+esc(sum)+'</div>':'')+
+   '<div class="dash-disc-m"><span class="dash-avs">'+avs+'</span><span class="dash-disc-names">'+esc(names||(ROLE[p.author_role]||p.author_role))+'</span><span class="dash-disc-cnt">💬 '+cnt+'</span></div></button>';
+ }).join('');
+ return '<div class="dash-sec">'+head+'<p class="cap">긴 토론은 요약만 먼저 보고, 누르면 「AI 개선 회의실」의 해당 토론으로 바로 이동합니다.</p><div class="dash-discs">'+cards+'</div></div>';
 }
 
 function todoSection(h,b){
@@ -384,12 +488,14 @@ function logSection(b){
 function render(s){
  const el=s.el;if(!el||!el.isConnected)return;style();
  const h=s.health,b=s.board,m=buildModel(s);
- let out='<div class="dash"><div class="dash-top"><div><h2>🏠 오늘의 대시보드</h2><p class="dash-sub">'+esc(todayKST())+' KST'+(h&&h.generated_at?' · 마지막 점검 '+esc(stamp(h.generated_at)):'')+(b?' · '+esc(ROLE[b.role]||b.role)+' 연결':'')+'</p></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="dash-btn" data-dash-reload>↻ 새로고침</button></div></div>';
+ let out='<div class="dash"><div class="dash-top"><div class="dash-title"><h2>🏠 오늘의 대시보드</h2><span class="dash-sub">'+esc(todayKST())+' KST'+(h&&h.generated_at?' · 마지막 점검 '+esc(stamp(h.generated_at)):'')+(b?' · '+esc(ROLE[b.role]||b.role)+' 연결':'')+'</span></div><button type="button" class="dash-btn" data-dash-reload title="새로고침">↻ 새로고침</button></div>';
  if(!window.RadarAuth?.hasSession())out+='<div class="dash-sec"><h3>V4 계정 로그인</h3><p class="cap" style="margin-bottom:6px">로그인하면 오늘 선정 주제·제작 현황·승인 대기 건의까지 이 화면에 합쳐집니다. 아래 신호등·어제 발행 누락은 로그인 없이도 보입니다.</p><form class="dash-login" data-dash-action="login"><input type="email" name="email" required autocomplete="username" placeholder="등록 이메일"><input type="password" name="password" required autocomplete="current-password" placeholder="비밀번호"><button type="submit" class="dash-btn primary">로그인</button></form></div>';
  if(s.error)out+='<p class="dash-msg err">'+esc(s.error)+'</p>';
  out+='<div class="dash-sec"><h3 class="dash-kpi-h">⚡ 한눈에 보는 오늘</h3>'+kpis(h,b,m)+'</div>';
  out+=topicsSection(m,b,s);
+ out+=scheduleSection(h,s);
  if(b||h)out+=todoSection(h,b);
+ out+=discussSection(s);
  out+=signalSection(h);
  if(b)out+=logSection(b);
  out+='</div>';

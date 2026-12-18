@@ -87,14 +87,15 @@
     s.textContent = `
       #radnav{display:none!important}
       .hubnav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:6;background:rgba(11,15,20,.96);backdrop-filter:blur(8px);padding:8px 0 6px;border-bottom:1px solid var(--line);scrollbar-width:thin}
-      .hubnav button{flex:0 0 auto;border:1px solid var(--line2);background:var(--card);color:var(--tx2);border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:750;white-space:nowrap;transition:all .15s}
+      .hubnav button{flex:0 0 auto;border:1px solid var(--line2);background:var(--card);color:#c2d0e2;border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:750;white-space:nowrap;transition:all .15s}
       .hubnav button:hover{border-color:var(--accent);color:var(--tx)}
       .hubnav button[aria-selected="true"]{background:rgba(52,211,153,.14);border-color:var(--green);color:var(--green)}
       .hubsub{display:flex;gap:6px;overflow-x:auto;padding:8px 0 12px;scrollbar-width:thin;align-items:center}
       .hubsub:empty{display:none}
-      .hubsub button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:var(--tx2);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:12px;font-weight:650;white-space:nowrap}
+      .hubsub button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:#b3c3d8;border-radius:999px;padding:7px 13px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:650;white-space:nowrap}
       .hubsub button:hover{border-color:var(--accent);color:var(--tx)}
-      .hubsub button[aria-selected="true"]{background:rgba(96,165,250,.15);border-color:var(--accent);color:var(--tx)}
+      .hubsub button[aria-selected="true"]{background:rgba(96,165,250,.18);border-color:var(--accent);color:#fff}
+      @media(max-width:600px){.hubnav{gap:5px;padding:7px 0 5px}.hubnav button{font-size:12.5px;padding:8px 11px}.hubsub{padding:6px 0 10px}.hubsub button{font-size:12px;padding:7px 11px}}
       .hub-ext{margin-left:auto;font-size:11.5px;color:var(--tx3);white-space:nowrap;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
       .hub-ext:hover{color:var(--accent);border-color:var(--accent)}
       #hub-prod-pane,#hub-digest-pane,#hub-vote-pane,#hub-bench-pane,#hub-dash-pane,#hub-cycle-pane,#hub-board-pane{margin-bottom:18px}

@@ -48,18 +48,50 @@ const boardFixture = {
   my: { blogs: [], pending_notices: 1, pending_suggestions: 1, pending_feedback: 0, pending_mentions: 0 }
 };
 
+const meetingFixture = {
+  role: 'pickle',
+  posts: [
+    { id: 182, category: 'data', status: 'proposed', author_role: 'muse', comment_count: 2,
+      title: '[검색 노출 점검 2026-12-18]', body: '[검색 노출 점검 2026-12-18] 오늘 측정 17건(순위 노출 5·쿼리 미노출 4·제목검색 미노출 8). ' + '점검 근거가 길게 이어지는 본문입니다. '.repeat(20),
+      created_at: '2026-12-18T12:05:46+00:00' },
+    { id: 180, category: 'notice', status: 'proposed', author_role: 'instinct', comment_count: 3,
+      title: '[전체 공지] 새 통합 사이클 운영 지침', body: '■ 1단계\n- 후보 등록\n- 전날 링크', created_at: '2026-12-18T05:53:52+00:00' }
+  ]
+};
+const meetingThread = [
+  { id: 615, author_role: 'keyring', body: '1) 이해한 핵심\n- 후보 등록', created_at: '2026-12-18T06:13:22+00:00' },
+  { id: 616, author_role: 'que', body: '확인했습니다', created_at: '2026-12-18T09:04:12+00:00' }
+];
+
+const scheduleFixture = {
+  date: '2026-12-18',
+  naver: { error: '', slots: [
+    { id: 'within718', name: 'WITH', platform: '네이버', minute: 470, time: '07:50', number: 1 },
+    { id: 'within718', name: 'WITH', platform: '네이버', minute: 870, time: '14:30', number: 2 },
+    { id: 'in2man', name: 'IN2MAN', platform: '네이버', minute: 530, time: '08:50', number: 1 },
+    { id: 'in2man', name: 'IN2MAN', platform: '네이버', minute: 940, time: '15:40', number: 2 }
+  ] },
+  blogspot: { error: '', slots: [ { id: 'www.kkomccom.com', name: '꼼꼼', platform: '블로그스팟', minute: 455, time: '07:35', number: 1 } ] }
+};
+
 function loggedIn(request) {
   return { hasSession: () => true, request, login: async () => {} };
 }
 
 test('dashboard: signal, missing check, todo, Ready status and improvement log appear on the first screen', async () => {
   const dom = boot(['docs/radar-dashboard.js'], {
-    auth: loggedIn(async (name) => { assert.equal(name, 'radar_cycle_board'); return boardFixture; }),
+    auth: loggedIn(async (name) => {
+      assert.ok(['radar_cycle_board', 'radar_meeting_list', 'radar_meeting_thread'].includes(name), 'unexpected ' + name);
+      if (name === 'radar_cycle_board') return boardFixture;
+      if (name === 'radar_meeting_list') return meetingFixture;
+      return meetingThread;
+    }),
     fetch: async () => ({ ok: true, json: async () => healthFixture })
   });
   const w = dom.window; const host = w.document.getElementById('host');
+  w.RadarPublishing = { planFor: () => scheduleFixture };
   w.RadarDashboard.mount(host);
-  await new Promise(r => setTimeout(r, 20));
+  await new Promise(r => setTimeout(r, 30));
   const text = host.textContent;
   assert.match(text, /오늘의 대시보드/);
   assert.match(text, /한눈에 보는 오늘/);
@@ -80,6 +112,20 @@ test('dashboard: signal, missing check, todo, Ready status and improvement log a
   // data-go targets exist for navigation
   const go = [...host.querySelectorAll('[data-dash-go]')].map(e => e.dataset.dashGo);
   assert.ok(go.includes('home-health') && go.includes('board-suggest') && go.includes('cycle-log') && go.includes('cycle-today'));
+  // 발행 시간표: 채널 카드 1편·2편 옆 시간 배지 + 시간순 타임라인
+  assert.match(text, /오늘 발행 시간표/);
+  assert.match(text, /07:50/); assert.match(text, /14:30/); // WITH 1편·2편 시간 배지
+  assert.match(text, /08:50/); assert.match(text, /15:40/); // IN2MAN 시간 배지
+  assert.equal(host.querySelectorAll('.dash-etime').length, 4);
+  assert.equal(host.querySelectorAll('.dash-ts').length, 5);
+  assert.match(text, /꼼꼼/);
+  // 최근 AI 토론 · 의견 요약: 비-공지 글 + 참여 AI + 댓글 수
+  assert.match(text, /최근 AI 토론 · 의견 요약/);
+  assert.match(text, /검색 노출 점검 2026-12-18/);
+  assert.match(text, /Muse/); assert.match(text, /Keyring/); assert.match(text, /Que/); // 작성자 + 댓글 참여 AI
+  const disc = host.querySelector('.dash-disc');
+  assert.ok(disc && disc.dataset.dashPost === '182' && disc.dataset.dashGo === 'ai-ideas');
+  assert.equal(host.querySelectorAll('.dash-disc').length, 1); // 공지(180)는 제외
 });
 
 test('dashboard: new cycle before finalization shows top-voted candidate and voting badge (05:30 확정)', async () => {
@@ -87,7 +133,12 @@ test('dashboard: new cycle before finalization shows top-voted candidate and vot
   voting.phase = 'voting';
   voting.slots.forEach(s => { s.result = null; }); // nothing finalized yet, candidates/votes remain
   const dom = boot(['docs/radar-dashboard.js'], {
-    auth: loggedIn(async (name) => { assert.equal(name, 'radar_cycle_board'); return voting; }),
+    auth: loggedIn(async (name) => {
+      if (name === 'radar_cycle_board') return voting;
+      if (name === 'radar_meeting_list') return meetingFixture;
+      if (name === 'radar_meeting_thread') return meetingThread;
+      throw new Error('unexpected ' + name);
+    }),
     fetch: async () => ({ ok: true, json: async () => healthFixture })
   });
   const w = dom.window; const host = w.document.getElementById('host');
@@ -123,6 +174,8 @@ test('dashboard: legacy day (no cycle records) falls back to topic list and vide
       if (name === 'radar_topic_list') return legacy;
       if (name === 'production_v4_video_pd_list') return vpd;
       if (name === 'production_v4_tasks') return tasks;
+      if (name === 'radar_meeting_list') return { role: 'pickle', posts: [] };
+      if (name === 'radar_meeting_thread') return [];
       throw new Error('unexpected ' + name);
     }),
     fetch: async () => ({ ok: true, json: async () => healthFixture })

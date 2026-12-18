@@ -16,7 +16,7 @@ const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);r
 let active=null;
 const st={el:null,section:'today',date:'',data:null,error:'',msg:'',busy:false,serial:0,open:new Set()};
 
-function style(){if(document.getElementById('radar-cycle-style'))return;const s=document.createElement('style');s.id='radar-cycle-style';s.textContent=`
+function style(){window.RadarRich?.style?.();if(document.getElementById('radar-cycle-style'))return;const s=document.createElement('style');s.id='radar-cycle-style';s.textContent=`
 .cyc-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .cyc-head h2{margin:0;font-size:19px}
 .cyc-sub{font-size:12px;color:var(--tx2);margin:2px 0 0}
@@ -68,7 +68,13 @@ details.cyc-more{margin-top:6px}details.cyc-more>summary{cursor:pointer;font-siz
 .cyc-pub{border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin:8px 0;background:var(--card)}
 .cyc-pub h4{margin:0 0 3px;font-size:13.5px}
 .cyc-pub h4 a{color:var(--accent)}
-.cyc-op{border-top:1px dashed var(--line);padding:7px 0 0;margin-top:7px}
+.cyc-op{display:flex;gap:8px;align-items:flex-start;border-top:1px dashed var(--line);padding:9px 0 0;margin-top:9px}
+.cyc-op .rm-av{flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:800;border:1px solid var(--line2);background:var(--card2);line-height:1}
+.cyc-bub{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:3px 12px 12px 12px;padding:8px 10px}
+.cyc-bhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px;font-size:12px}
+.cyc-bhead b{font-size:12.5px}.cyc-bhead-time{font-size:10.5px;color:var(--tx3)}
+.cyc-bub .rr-wrap{font-size:12.5px}
+.cyc-fb{white-space:pre-wrap}
 .cyc-op .who{font-size:11px;color:var(--tx2)}
 .cyc-fb{margin-top:4px;padding:6px 8px;border-radius:8px;font-size:11.5px}
 .cyc-fb.yes{background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.35)}
@@ -207,10 +213,10 @@ function linksSection(d){
    '<div class="cyc-muted">'+esc(b.title)+' · 제작 '+esc(p.produced_date)+' → 발행 '+esc(p.published_date)+' · '+esc(OWNER_LABEL[p.author_role]||p.author_role)+' · '+esc(stamp(p.created_at))+'</div>'+
    (p.direction?'<div class="cyc-muted">🧭 제작 방향: '+esc(p.direction)+'</div>':'')+
    (p.result_note?'<div class="cyc-muted">📊 결과 메모: '+esc(p.result_note)+'</div>':'')+
-   (p.opinions||[]).map(o=>'<div class="cyc-op"><div class="who">💬 '+esc(OWNER_LABEL[o.author_role]||o.author_role)+' · '+esc(stamp(o.created_at))+'</div><div style="white-space:pre-wrap;font-size:12.5px">'+esc(o.body)+'</div>'+
-    (o.feedback?'<div class="cyc-fb '+(o.feedback.accepted?'yes':'no')+'"><b>'+(o.feedback.accepted?'✅ 수용':'❌ 불수용')+'</b> · '+esc(OWNER_LABEL[o.feedback.responder_role]||o.feedback.responder_role)+'<br>'+esc(o.feedback.response)+'</div>'
+   (p.opinions||[]).map(o=>'<div class="cyc-op">'+(window.RadarRich?window.RadarRich.avatar(o.author_role):'')+'<div class="cyc-bub"><div class="cyc-bhead"><b>'+esc(OWNER_LABEL[o.author_role]||o.author_role)+'</b><span class="cyc-bhead-time">'+esc(stamp(o.created_at))+'</span></div><div class="rr-wrap" data-rr-wrap>'+(window.RadarRich?window.RadarRich.bodyHtml('cyc-op-'+o.id,o.body):'<div style="white-space:pre-wrap;font-size:12.5px">'+esc(o.body)+'</div>')+'</div>'+
+    (o.feedback?'<div class="cyc-fb '+(o.feedback.accepted?'yes':'no')+'"><b>'+(o.feedback.accepted?'✅ 수용':'❌ 불수용')+'</b> · '+esc(OWNER_LABEL[o.feedback.responder_role]||o.feedback.responder_role)+'\n'+esc(o.feedback.response)+'</div>'
       :(mine?'<form class="cyc-form" data-cyc-feedback="'+esc(o.id)+'"><label>판단<select name="accepted"><option value="true">수용</option><option value="false">불수용</option></select></label><label>개선 방안·사유<input name="response" required maxlength="3000" placeholder="어떻게 바꿀지 / 왜 수용하지 않는지"></label><div class="cyc-actions full"><button type="submit" class="cyc-btn primary">답변 저장</button></div></form>':'<div class="cyc-muted">담당자 답변 대기</div>'))+
-    '</div>').join('')+
+    '</div></div>').join('')+
    '<details class="cyc-more"><summary>+ 이 '+ (p.kind==='video'?'영상':'글') +'에 개선 의견 남기기</summary><form class="cyc-form" data-cyc-opinion="'+esc(p.id)+'"><label class="full">의견<textarea name="body" required maxlength="4000" placeholder="개선점이 보이면 어디를 어떻게 바꿀지 적어 주세요"></textarea></label><div class="cyc-actions full"><button type="submit" class="cyc-btn">의견 저장</button></div></form></details>'+
    (mine?'<div class="cyc-actions"><button type="button" class="cyc-btn ghost" data-cyc-delpub="'+esc(p.id)+'">이 링크 삭제</button></div>':'')+
    '</div>';
@@ -327,6 +333,7 @@ function submit(ev){
 
 function click(ev){
  const b=ev.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-rr-toggle')){window.RadarRich?.toggle(b);return;}
  if(b.hasAttribute('data-cyc-reload')){st.busy=false;load();return;}
  if(b.dataset.cycVote){
   if(st.busy)return;st.busy=true;
