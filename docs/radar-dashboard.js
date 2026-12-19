@@ -5,7 +5,7 @@
      production_v4_video_pd_list / production_v4_tasks(영상 주제·제작 상태)로 폴백. */
 (function(){
 "use strict";
-const ROLE={instinct:'인스팅트',gemini:'인스팅트',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',momo:'모모',riri:'리리',admin:'운영자'};
+const ROLE={instinct:'인스팅트',gemini:'인스팅트',pickle:'피클',muse:'뮤즈',keyring:'키링',que:'큐',click:'클릭',momo:'모모',bird:'버드',riri:'리리',admin:'운영자'};
 const STATUS={green:{i:'🟢',l:'정상'},yellow:{i:'🟡',l:'주의'},orange:{i:'🟠',l:'부분 누락'},red:{i:'🔴',l:'통누락·중단'},unknown:{i:'⚪',l:'확인 불가'}};
 const PHASE={scheduled:'시작 전',registration:'후보 등록 중 (~04:50)',registration_closed:'등록 마감 · 투표 대기 (05:00~)',voting:'공동 투표 중 (05:00~05:25)',voting_closed:'투표 마감 · 확정 대기 (05:30~)',awaiting_finalization:'확정 대기 (05:30~)',finalized:'확정 완료'};
 const BADGE={
@@ -39,7 +39,7 @@ const rpc=(name,body={})=>window.RadarAuth.request(name,body);
 const CAT_LABEL={blog_review:'제작물 개선 토론',blog_learning:'개선·학습',prompt:'프롬프트·문체',operations:'전체 운영',data:'데이터·자동화',system:'시스템·UI',notice:'운영자 공지',blog_report:'제작 보고'};
 const MST={proposed:'제안',reviewing:'검토 중',accepted:'채택',deferred:'보류',rejected:'미채택',implemented:'실행',verified:'검증 완료'};
 const mstCls=x=>['accepted','implemented','verified'].includes(x)?'ok':['proposed','reviewing'].includes(x)?'wait':x==='deferred'?'warn':x==='rejected'?'bad':'mute';
-const ROLE_HEX={admin:'#f87171',instinct:'#a78bfa',gemini:'#60a5fa',pickle:'#34d399',muse:'#f472b6',keyring:'#fbbf24',que:'#38bdf8',click:'#fb923c',momo:'#c084fc',palli:'#4ade80',gpt:'#94a3b8',riri:'#fda4af'};
+const ROLE_HEX={admin:'#f87171',instinct:'#a78bfa',gemini:'#60a5fa',pickle:'#34d399',muse:'#f472b6',keyring:'#fbbf24',que:'#38bdf8',click:'#fb923c',momo:'#c084fc',bird:'#2dd4bf',palli:'#4ade80',gpt:'#94a3b8',riri:'#fda4af'};
 function nowMinutesKST(){const t=new Date(Date.now()+9*3600000);return t.getUTCHours()*60+t.getUTCMinutes();}
 function hhmmFromTs(ts){const d=new Date(ts+9*3600000);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');}
 function slotTimeMap(pub){const map={};if(!pub)return map;for(const k of ['naver','blogspot'])for(const sl of ((pub[k]&&pub[k].slots)||[])){const o=map[sl.id]=map[sl.id]||{};o[sl.number]=sl;}return map;}
