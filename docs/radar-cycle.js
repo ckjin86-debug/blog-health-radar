@@ -295,7 +295,7 @@ function logSection(d){
 }
 
 function ledgerSection(d){
- const LEDGER='https://docs.google.com/spreadsheets/d/1lL6wOGCQJozhKGn0AGQxa3MHtSZ4g9CZ0Y0CE5FfZbwM/edit';
+ const LEDGER='https://docs.google.com/spreadsheets/d/1lL6wOGCQJozhKGn0AGQxa3MHtSZ4g9CZ0YCE5FfZbwM/edit';
  let h='<div class="cyc-card"><b>📒 발행 원장 ('+esc(d.date)+')</b> <a href="'+LEDGER+'" target="_blank" rel="noopener noreferrer" class="cyc-tag" style="color:var(--accent)">드라이브 원장 열기 ↗</a><p class="cyc-muted">이 사이클에서 확정된 주제와 등록된 발행 링크입니다. 원장·예약 화면과 대조할 때 사용합니다.</p></div>';
  h+='<div class="cyc-card"><div class="cyc-bh"><b>확정 주제</b><span class="cyc-muted">'+((d.slots||[]).filter(s=>s.result).length)+' / 18</span></div>';
  for(const b of (d.blogs||[])){
