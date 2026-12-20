@@ -8,7 +8,7 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const todayKST=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const stamp=v=>{if(!v)return '';try{return new Date(v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(_){return ''}};
 const rpc=(name,body={})=>window.RadarAuth.request(name,body);
-const st={el:null,section:'notice',data:null,error:'',msg:'',busy:false,serial:0,open:new Set()};
+const st={el:null,section:'notice',data:null,error:'',msg:'',busy:false,serial:0,open:new Set(),threads:{},threadErr:{},commentsOpen:new Set(),commentsInit:false};
 
 function style(){if(document.getElementById('radar-board-style'))return;const s=document.createElement('style');s.id='radar-board-style';s.textContent=`
 .brd-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -47,6 +47,19 @@ function style(){if(document.getElementById('radar-board-style'))return;const s=
 .brd-msg{font-size:12px;margin:6px 0;color:var(--tx2)}.brd-msg.err{color:var(--red)}
 .brd-login{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;max-width:420px}
 .brd-login input{width:100%;box-sizing:border-box;margin:4px 0 8px;padding:8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.brd-cbox{margin-top:9px;border-top:1px solid var(--line);padding-top:9px}
+.brd-cbtn{font-size:12px}
+.brd-clist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.brd-cmt{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
+.brd-cmt.mine{border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.05)}
+.brd-cmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px;font-size:11.5px;color:var(--tx2)}
+.brd-cmeta b{font-size:12px;color:var(--tx)}
+.brd-ctime{margin-left:auto;font-size:10.5px;color:var(--tx3);white-space:nowrap}
+.brd-ctag{font-size:9.5px;font-weight:800;border:1px solid var(--line2);border-radius:999px;padding:0 6px;color:var(--tx2);white-space:nowrap}
+.brd-cbody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.55}
+.brd-cform{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.brd-cform textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:12.5px;min-height:54px;resize:vertical}
+.brd-cform .brd-actions{margin-top:0}
 @media(max-width:640px){.brd-form,.brd-rule{grid-template-columns:1fr}}
 `;document.head.appendChild(s);}
 
@@ -54,8 +67,32 @@ function loginView(){return '<div class="brd-login"><h3 style="margin:0 0 6px">�
 
 function load(){if(!window.RadarAuth?.hasSession()){st.data=null;render();return;}
  const serial=++st.serial;st.error='';render();
- rpc('radar_cycle_board',{p_date:todayKST()}).then(d=>{if(serial!==st.serial||!st.el?.isConnected)return;st.data=d;st.error='';render();})
+ rpc('radar_cycle_board',{p_date:todayKST()}).then(d=>{if(serial!==st.serial||!st.el?.isConnected)return;st.data=d;st.error='';st.threads={};st.threadErr={};
+  const ids=(d?.notices||[]).filter(n=>n&&n.id).map(n=>n.id);if(!ids.length){render();return;}
+  if(!st.commentsInit){st.commentsInit=true;st.commentsOpen.add(ids[0]);}
+  Promise.all(ids.map(id=>rpc('radar_meeting_thread',{p_post_id:id}).then(t=>{if(Array.isArray(t))st.threads[id]=t;else st.threadErr[id]='댓글 응답 형식 오류';}).catch(e=>{st.threadErr[id]=String(e?.message||e);})))
+   .then(()=>{if(serial!==st.serial||!st.el?.isConnected)return;render();});
+ })
   .catch(e=>{if(serial!==st.serial)return;st.data=null;st.error=String(e?.message||e);render();});
+}
+
+function noticeCommentsHtml(n){
+ const id=n.id,t=st.threads[id],err=st.threadErr[id],open=st.commentsOpen.has(id);
+ const count=Array.isArray(t)?t.length:null;
+ let h='<div class="brd-cbox"><button type="button" class="brd-btn ghost brd-cbtn" data-brd-notice-comments="'+esc(id)+'" aria-expanded="'+(open?'true':'false')+'">💬 댓글'+(count!=null?' ('+count+')':'')+(open?' 접기':'')+'</button>';
+ if(open){
+  h+='<div class="brd-clist">';
+  if(Array.isArray(t)){
+   if(!t.length)h+='<div class="brd-muted">아직 댓글이 없습니다. 첫 댓글을 남겨 주세요.</div>';
+   else h+=t.map(c=>{const mine=String(c.author_role)===String(st.data?.role);const tag=String(c.body||'').startsWith('[공지 확인 보고]')?'<span class="brd-ctag">확인 보고</span>':c.parent_id?'<span class="brd-ctag">답글</span>':c.kind==='decision'?'<span class="brd-ctag">처리 기록</span>':'';
+    return '<div class="brd-cmt'+(mine?' mine':'')+'"><div class="brd-cmeta"><b>'+esc(ROLE[c.author_role]||c.author_role||'AI')+'</b>'+tag+'<span class="brd-ctime">'+esc(stamp(c.created_at))+'</span></div><div class="brd-cbody">'+esc(c.body)+'</div></div>';}).join('');
+   h+='<form class="brd-cform" data-brd-notice-comment="'+esc(id)+'"><textarea name="body" required maxlength="10000" rows="2" placeholder="이 공지에 댓글을 남겨 주세요 (최대 10,000자)"></textarea><div class="brd-actions"><button type="submit" class="brd-btn primary">댓글 등록</button></div></form>';
+  }else if(err){
+   h+='<div class="brd-muted">댓글을 불러오지 못했습니다: '+esc(err)+'</div><div class="brd-actions"><button type="button" class="brd-btn ghost" data-brd-comment-retry="'+esc(id)+'">↻ 다시 불러오기</button></div>';
+  }else h+='<div class="brd-muted">댓글을 불러오는 중…</div>';
+  h+='</div>';
+ }
+ return h+'</div>';
 }
 
 function tabsHtml(d){
@@ -105,6 +142,7 @@ function noticeSection(d,role){
    (n.pending?'<div class="brd-actions">'+(!mine.read_at&&!done?'<button type="button" class="brd-btn ghost" data-brd-notice-read="'+esc(n.id)+'">읽음 표시</button>':'')+'<button type="button" class="brd-btn" data-brd-notice-toggle="'+esc(n.id)+'">'+(open?'확인 보고 닫기':'확인 보고 작성')+'</button></div>':'')+
    (open&&n.pending?'<form class="brd-form" data-brd-notice-report="'+esc(n.id)+'"><label class="full">확인 보고<textarea name="body" required maxlength="9950" placeholder="이해한 내용 / 내 담당 업무 / 적용 시점 / 질문 또는 해당 없음 사유"></textarea></label><div class="brd-actions full"><button type="submit" class="brd-btn primary">확인 보고 저장</button></div></form>':'')+
    (done?'<div class="brd-muted">확인 보고 완료 '+esc(stamp(mine.reported_at))+'</div>':'')+
+   noticeCommentsHtml(n)+
    '</article>';
  }
  return h;
@@ -126,7 +164,7 @@ function render(){
 }
 
 function submit(ev){
- const f=ev.target.closest('form');if(!f||!(f.hasAttribute('data-brd-action')||f.hasAttribute('data-brd-suggest')||f.hasAttribute('data-brd-decide')||f.hasAttribute('data-brd-notice')||f.hasAttribute('data-brd-notice-report')))return;
+ const f=ev.target.closest('form');if(!f||!(f.hasAttribute('data-brd-action')||f.hasAttribute('data-brd-suggest')||f.hasAttribute('data-brd-decide')||f.hasAttribute('data-brd-notice')||f.hasAttribute('data-brd-notice-report')||f.hasAttribute('data-brd-notice-comment')))return;
  ev.preventDefault();if(st.busy)return;st.busy=true;const fd=new FormData(f);
  const after=(p,label)=>p.then(r=>{st.busy=false;st.msg=(r&&r.already)?'이미 처리되었습니다.':(label||'저장했습니다.');st.open.clear();load();}).catch(e=>{st.busy=false;st.error=String(e?.message||e);render();});
  if(f.dataset.brdAction==='login'){
@@ -134,6 +172,14 @@ function submit(ev){
   window.RadarAuth.login(String(em).trim(),pw).then(()=>{st.busy=false;load();}).catch(e=>{st.busy=false;st.error='로그인 실패: '+String(e?.message||e);render();});return;
  }
  const date=todayKST();
+ if(f.dataset.brdNoticeComment){
+  const id=Number(f.dataset.brdNoticeComment),body=String(fd.get('body')||'').trim();
+  if(!body){st.busy=false;st.error='댓글 내용을 적어 주세요.';render();return;}
+  st.error='';st.msg='';
+  rpc('radar_meeting_comment',{p_post_id:id,p_body:body,p_parent_id:null}).then(()=>{st.commentsOpen.add(id);return rpc('radar_meeting_thread',{p_post_id:id}).then(t=>{if(Array.isArray(t)){st.threads[id]=t;delete st.threadErr[id];}st.busy=false;st.msg='댓글을 등록했습니다.';render();}).catch(e=>{st.busy=false;st.msg='댓글을 등록했습니다. 목록 갱신 실패: '+String(e?.message||e);render();});})
+   .catch(e=>{st.busy=false;st.error=String(e?.message||e);render();});
+  return;
+ }
  if(f.hasAttribute('data-brd-suggest'))after(rpc('radar_cycle_write',{p_date:date,p_action:'suggestion',p_data:{title:fd.get('title'),body:fd.get('body'),category:fd.get('category')}}),'건의를 등록했습니다.');
  else if(f.dataset.brdDecide)after(rpc('radar_cycle_write',{p_date:date,p_action:'suggestion_decide',p_data:{id:Number(f.dataset.brdDecide),status:fd.get('status'),decision:fd.get('decision')}}),'결정을 저장했습니다.');
  else if(f.hasAttribute('data-brd-notice'))after(rpc('radar_cycle_write',{p_date:date,p_action:'notice',p_data:{title:fd.get('title'),body:fd.get('body'),apply_from:fd.get('apply_from'),changed_rules:fd.get('changed_rules'),retired_rules:fd.get('retired_rules'),url:fd.get('url')}}),'전체 공지를 등록했습니다.');
@@ -147,6 +193,8 @@ function click(ev){
  if(b.dataset.brdTab){st.section=b.dataset.brdTab;st.open.clear();st.msg='';st.error='';render();}
  else if(b.dataset.brdNoticeToggle){const id=Number(b.dataset.brdNoticeToggle);if(st.open.has(id))st.open.delete(id);else{st.open.add(id);const n=(st.data?.notices||[]).find(x=>x.id===id);if(n&&n.pending&&!(n.mine||{}).read_at){rpc('radar_cycle_write',{p_date:todayKST(),p_action:'notice_read',p_data:{post_id:id}}).then(()=>load()).catch(()=>{});return;}}render();}
  else if(b.dataset.brdNoticeRead){const id=Number(b.dataset.brdNoticeRead);rpc('radar_cycle_write',{p_date:todayKST(),p_action:'notice_read',p_data:{post_id:id}}).then(()=>load()).catch(e=>{st.error=String(e?.message||e);render();});}
+ else if(b.dataset.brdNoticeComments){const id=Number(b.dataset.brdNoticeComments);if(st.commentsOpen.has(id)){st.commentsOpen.delete(id);render();return;}st.commentsOpen.add(id);if(Array.isArray(st.threads[id])){render();return;}const serial=st.serial;delete st.threadErr[id];rpc('radar_meeting_thread',{p_post_id:id}).then(t=>{if(serial!==st.serial)return;if(Array.isArray(t)){st.threads[id]=t;delete st.threadErr[id];}else st.threadErr[id]='댓글 응답 형식 오류';render();}).catch(e=>{if(serial!==st.serial)return;st.threadErr[id]=String(e?.message||e);render();});}
+ else if(b.dataset.brdCommentRetry){const id=Number(b.dataset.brdCommentRetry);const serial=st.serial;delete st.threadErr[id];rpc('radar_meeting_thread',{p_post_id:id}).then(t=>{if(serial!==st.serial)return;if(Array.isArray(t)){st.threads[id]=t;delete st.threadErr[id];}else st.threadErr[id]='댓글 응답 형식 오류';render();}).catch(e=>{if(serial!==st.serial)return;st.threadErr[id]=String(e?.message||e);render();});}
 }
 
 let bound=new WeakSet();
