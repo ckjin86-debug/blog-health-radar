@@ -1,6 +1,6 @@
 {
  "schemaVersion": "data_manifest.v1",
- "generatedAt": "2026-12-24T20:38:45.795948+09:00",
+ "generatedAt": "2026-12-25T20:39:03.520157+09:00",
  "files": {
   "docs/internal-stats.enc.json": {
    "encrypted": true,
@@ -16,23 +16,23 @@
   "docs/home-panel.json": {
    "encrypted": false,
    "source": "home-panel",
-   "updatedAt": "2026-12-24T20:38:45.530085+09:00",
-   "count": 340,
-   "generatedAt": "2026-12-24T19:59:00+09:00"
+   "updatedAt": "2026-12-25T20:39:03.219334+09:00",
+   "count": 351,
+   "generatedAt": "2026-12-25T19:54:00+09:00"
   },
   "docs/search-rank.json": {
    "encrypted": false,
    "source": "rank",
-   "updatedAt": "2026-12-24T20:38:45.790845+09:00",
-   "count": 1218,
-   "generatedAt": "2026-12-24T13:54:10+09:00"
+   "updatedAt": "2026-12-25T20:39:03.512616+09:00",
+   "count": 1287,
+   "generatedAt": "2026-12-25T13:53:37+09:00"
   },
   "docs/benchmark.json": {
    "encrypted": false,
    "source": "benchmark",
-   "updatedAt": "2026-12-24T20:38:45.795110+09:00",
+   "updatedAt": "2026-12-25T20:39:03.519342+09:00",
    "count": 12,
-   "generatedAt": "2026-12-24T10:37:58.228126+09:00"
+   "generatedAt": "2026-12-25T10:38:09.586752+09:00"
   }
  },
  "qa": {
