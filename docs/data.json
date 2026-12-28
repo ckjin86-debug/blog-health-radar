@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-27T21:08:01+09:00",
- "generated_at_utc": "2026-12-27T12:08:01+00:00",
+ "generated_at": "2026-12-28T21:13:43+09:00",
+ "generated_at_utc": "2026-12-28T12:13:43+00:00",
  "timezone": "Asia/Seoul",
  "runner": {
   "where": "local",
@@ -12,16 +12,16 @@
  },
  "naver_search": {
   "enabled": true,
-  "requested": 48,
-  "exposed": 40,
-  "missing": 8,
+  "requested": 60,
+  "exposed": 50,
+  "missing": 10,
   "unknown": 0,
   "blocked": false,
   "mobile_enabled": true,
   "pc": {
-   "requested": 48,
-   "ok": 40,
-   "missing": 8,
+   "requested": 60,
+   "ok": 50,
+   "missing": 10,
    "unknown": 0
   },
   "mobile": {
@@ -41,17 +41,17 @@
  },
  "summary": {
   "channels_total": 9,
-  "green": 5,
-  "yellow": 3,
+  "green": 0,
+  "yellow": 5,
   "orange": 0,
-  "red": 1,
+  "red": 4,
   "unknown": 0,
-  "problem_channels": 1,
-  "today_posts_naver": 12,
+  "problem_channels": 4,
+  "today_posts_naver": 0,
   "today_posts_blogspot": 0,
-  "today_posts_total": 12,
-  "yesterday_posts_total": 16,
-  "report_candidates": 6,
+  "today_posts_total": 0,
+  "yesterday_posts_total": 12,
+  "report_candidates": 8,
   "reported_waiting": 0
  },
  "naver_channels": [
@@ -73,15 +73,18 @@
      "log_no": "224531625887",
      "published_at": "2026-12-27T16:40:00+09:00",
      "published_text": "2026-12-27 16:40",
-     "age_hours": 4.4,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 28.5,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "원마운트 스노우파크 60,000원, 「카카오톡」 켜면 33,000원"
     },
     {
      "title": "비짓재팬웹 동반가족 10명, 세관 전자신고 단말은 한 명씩",
@@ -89,15 +92,18 @@
      "log_no": "224531622836",
      "published_at": "2026-12-27T10:30:00+09:00",
      "published_text": "2026-12-27 10:30",
-     "age_hours": 10.6,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 34.7,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "비짓재팬웹 동반가족 10명"
     },
     {
      "title": "해리포터 금지된 숲 39,000원, 「오픈 티켓」이라 날짜를 안 고릅니다",
@@ -105,7 +111,7 @@
      "log_no": "224530637846",
      "published_at": "2026-12-26T17:40:00+09:00",
      "published_text": "2026-12-26 17:40",
-     "age_hours": 27.4,
+     "age_hours": 51.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -124,7 +130,7 @@
      "log_no": "224530635774",
      "published_at": "2026-12-26T11:40:00+09:00",
      "published_text": "2026-12-26 11:40",
-     "age_hours": 33.4,
+     "age_hours": 57.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -135,7 +141,7 @@
      "reported_waiting": false,
      "mobile_checked": false,
      "matched_surface": "pc",
-     "matched_query": "나리타 익스프레스 3,140엔, 「우에노」면"
+     "matched_query": "나리타 익스프레스 3,140엔, 「우에노」면 스카이라이너 2,580엔"
     },
     {
      "title": "모나용평 4시간권 79,000원, 「2시」에 타면 7시 반에 끝납니다",
@@ -143,7 +149,7 @@
      "log_no": "224530666114",
      "published_at": "2026-12-26T00:30:00+09:00",
      "published_text": "2026-12-26 00:30",
-     "age_hours": 44.6,
+     "age_hours": 68.7,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -162,7 +168,7 @@
      "log_no": "224529545211",
      "published_at": "2026-12-25T11:40:00+09:00",
      "published_text": "2026-12-25 11:40",
-     "age_hours": 57.4,
+     "age_hours": 81.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -181,7 +187,7 @@
      "log_no": "224529548036",
      "published_at": "2026-12-24T17:40:00+09:00",
      "published_text": "2026-12-24 17:40",
-     "age_hours": 75.4,
+     "age_hours": 99.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -200,7 +206,7 @@
      "log_no": "224527883053",
      "published_at": "2026-12-24T15:30:00+09:00",
      "published_text": "2026-12-24 15:30",
-     "age_hours": 77.6,
+     "age_hours": 101.7,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -219,7 +225,7 @@
      "log_no": "224527880170",
      "published_at": "2026-12-24T08:30:00+09:00",
      "published_text": "2026-12-24 08:30",
-     "age_hours": 84.6,
+     "age_hours": 108.7,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -238,7 +244,7 @@
      "log_no": "224526610576",
      "published_at": "2026-12-23T15:40:00+09:00",
      "published_text": "2026-12-23 15:40",
-     "age_hours": 101.4,
+     "age_hours": 125.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -252,16 +258,16 @@
      "matched_query": "오사카 주유패스 3,500엔, 오사카성만 보면 1,480엔 손해"
     }
    ],
-   "count_today": 2,
-   "count_yesterday": 3,
+   "count_today": 0,
+   "count_yesterday": 2,
    "exposure": {
-    "checked": 8,
-    "exposed": 8,
+    "checked": 10,
+    "exposed": 10,
     "missing": 0,
     "ratio": 1.0,
     "surfaces": {
      "pc+mobile": 0,
-     "pc_only": 8,
+     "pc_only": 10,
      "mobile_only": 0,
      "missing": 0,
      "unknown": 0
@@ -271,9 +277,9 @@
    },
    "reported_waiting": 0,
    "last_published_at": "2026-12-27T16:40:00+09:00",
-   "days_since_last": 0.2,
-   "status": "green",
-   "status_reason": "최근 8건 모두 검색 노출",
+   "days_since_last": 1.2,
+   "status": "yellow",
+   "status_reason": "오늘 발행 0편 (권장 하루 2편)",
    "error": null
   },
   {
@@ -294,15 +300,18 @@
      "log_no": "224531635987",
      "published_at": "2026-12-27T17:40:00+09:00",
      "published_text": "2026-12-27 17:40",
-     "age_hours": 3.4,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 27.5,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "톰포드 그레이 베티버, 흙내음보다 자몽이 먼저"
     },
     {
      "title": "뱅쇼, 끓여도 알코올이 다 날아가진 않는다",
@@ -310,15 +319,18 @@
      "log_no": "224531634559",
      "published_at": "2026-12-27T11:30:00+09:00",
      "published_text": "2026-12-27 11:30",
-     "age_hours": 9.6,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 33.7,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "뱅쇼, 끓여도 알코올이 다 날아가진 않는다"
     },
     {
      "title": "보이러 전기요, 10만 원대 겨울 침구로 괜찮을까",
@@ -326,7 +338,7 @@
      "log_no": "224530644456",
      "published_at": "2026-12-26T15:40:00+09:00",
      "published_text": "2026-12-26 15:40",
-     "age_hours": 29.4,
+     "age_hours": 53.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -345,7 +357,7 @@
      "log_no": "224530642173",
      "published_at": "2026-12-26T09:30:00+09:00",
      "published_text": "2026-12-26 09:30",
-     "age_hours": 35.6,
+     "age_hours": 59.7,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -364,7 +376,7 @@
      "log_no": "224529562688",
      "published_at": "2026-12-25T15:40:00+09:00",
      "published_text": "2026-12-25 15:40",
-     "age_hours": 53.4,
+     "age_hours": 77.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -375,7 +387,7 @@
      "reported_waiting": false,
      "mobile_checked": false,
      "matched_surface": "pc",
-     "matched_query": "클락스 데저트 부츠, 15만 원대 겨울 부츠로 괜찮을까"
+     "matched_query": "클락스 데저트 부츠, 15만"
     },
     {
      "title": "시티즌 아나디지 템프, 30만 원대 온도계 복각 시계로 값어치 있을까",
@@ -383,7 +395,7 @@
      "log_no": "224529560120",
      "published_at": "2026-12-25T09:20:00+09:00",
      "published_text": "2026-12-25 09:20",
-     "age_hours": 59.7,
+     "age_hours": 83.8,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -402,7 +414,7 @@
      "log_no": "224527905170",
      "published_at": "2026-12-24T13:20:00+09:00",
      "published_text": "2026-12-24 13:20",
-     "age_hours": 79.7,
+     "age_hours": 103.8,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -421,7 +433,7 @@
      "log_no": "224527902225",
      "published_at": "2026-12-24T06:30:00+09:00",
      "published_text": "2026-12-24 06:30",
-     "age_hours": 86.6,
+     "age_hours": 110.7,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -440,7 +452,7 @@
      "log_no": "224526592249",
      "published_at": "2026-12-23T16:40:00+09:00",
      "published_text": "2026-12-23 16:40",
-     "age_hours": 100.4,
+     "age_hours": 124.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -459,7 +471,7 @@
      "log_no": "224526579628",
      "published_at": "2026-12-23T10:30:00+09:00",
      "published_text": "2026-12-23 10:30",
-     "age_hours": 106.6,
+     "age_hours": 130.7,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -473,16 +485,16 @@
      "matched_query": "노스페이스 1996 눕시, 31만 원대 겨울 패딩으로 값어치 있을까"
     }
    ],
-   "count_today": 2,
+   "count_today": 0,
    "count_yesterday": 2,
    "exposure": {
-    "checked": 8,
-    "exposed": 8,
+    "checked": 10,
+    "exposed": 10,
     "missing": 0,
     "ratio": 1.0,
     "surfaces": {
      "pc+mobile": 0,
-     "pc_only": 8,
+     "pc_only": 10,
      "mobile_only": 0,
      "missing": 0,
      "unknown": 0
@@ -492,9 +504,9 @@
    },
    "reported_waiting": 0,
    "last_published_at": "2026-12-27T17:40:00+09:00",
-   "days_since_last": 0.1,
-   "status": "green",
-   "status_reason": "최근 8건 모두 검색 노출",
+   "days_since_last": 1.1,
+   "status": "yellow",
+   "status_reason": "오늘 발행 0편 (권장 하루 2편)",
    "error": null
   },
   {
@@ -515,15 +527,18 @@
      "log_no": "224531619214",
      "published_at": "2026-12-27T15:40:00+09:00",
      "published_text": "2026-12-27 15:40",
-     "age_hours": 5.4,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 29.5,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "GS건설 주가, 1조4025억은 49개월 공사"
     },
     {
      "title": "민생지킴크레딧 100만원, 신청보다 대상 먼저",
@@ -531,15 +546,18 @@
      "log_no": "224531617670",
      "published_at": "2026-12-27T09:10:00+09:00",
      "published_text": "2026-12-27 09:10",
-     "age_hours": 11.9,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 36.0,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "민생지킴크레딧 100만원, 신청보다 대상 먼저"
     },
     {
      "title": "삼성물산 주가, 2조3154억은 변경계약 총액",
@@ -547,7 +565,7 @@
      "log_no": "224530630807",
      "published_at": "2026-12-26T14:40:00+09:00",
      "published_text": "2026-12-26 14:40",
-     "age_hours": 30.4,
+     "age_hours": 54.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -566,7 +584,7 @@
      "log_no": "224530629792",
      "published_at": "2026-12-26T08:10:00+09:00",
      "published_text": "2026-12-26 08:10",
-     "age_hours": 36.9,
+     "age_hours": 61.0,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -585,7 +603,7 @@
      "log_no": "224529498241",
      "published_at": "2026-12-25T16:40:00+09:00",
      "published_text": "2026-12-25 16:40",
-     "age_hours": 52.4,
+     "age_hours": 76.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -604,7 +622,7 @@
      "log_no": "224529494777",
      "published_at": "2026-12-25T10:40:00+09:00",
      "published_text": "2026-12-25 10:40",
-     "age_hours": 58.4,
+     "age_hours": 82.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -623,7 +641,7 @@
      "log_no": "224527898083",
      "published_at": "2026-12-24T18:40:00+09:00",
      "published_text": "2026-12-24 18:40",
-     "age_hours": 74.4,
+     "age_hours": 98.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -642,7 +660,7 @@
      "log_no": "224527896226",
      "published_at": "2026-12-24T12:00:00+09:00",
      "published_text": "2026-12-24 12:00",
-     "age_hours": 81.1,
+     "age_hours": 105.2,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -661,7 +679,7 @@
      "log_no": "224528119772",
      "published_at": "2026-12-23T16:34:01+09:00",
      "published_text": "2026-12-23 16:34",
-     "age_hours": 100.5,
+     "age_hours": 124.6,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -680,7 +698,7 @@
      "log_no": "224526598081",
      "published_at": "2026-12-23T13:40:00+09:00",
      "published_text": "2026-12-23 13:40",
-     "age_hours": 103.4,
+     "age_hours": 127.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -694,16 +712,16 @@
      "matched_query": "키움증권 미국주식, 원화 주문 뒤 돈이 달라진 날"
     }
    ],
-   "count_today": 2,
+   "count_today": 0,
    "count_yesterday": 2,
    "exposure": {
-    "checked": 8,
-    "exposed": 8,
+    "checked": 10,
+    "exposed": 10,
     "missing": 0,
     "ratio": 1.0,
     "surfaces": {
      "pc+mobile": 0,
-     "pc_only": 8,
+     "pc_only": 10,
      "mobile_only": 0,
      "missing": 0,
      "unknown": 0
@@ -713,9 +731,9 @@
    },
    "reported_waiting": 0,
    "last_published_at": "2026-12-27T15:40:00+09:00",
-   "days_since_last": 0.2,
-   "status": "green",
-   "status_reason": "최근 8건 모두 검색 노출",
+   "days_since_last": 1.2,
+   "status": "yellow",
+   "status_reason": "오늘 발행 0편 (권장 하루 2편)",
    "error": null
   },
   {
@@ -736,15 +754,18 @@
      "log_no": "224531628730",
      "published_at": "2026-12-27T18:40:00+09:00",
      "published_text": "2026-12-27 18:40",
-     "age_hours": 2.4,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 26.5,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "로지텍 MX Anywhere 3S M750, 유리 책상 기준"
     },
     {
      "title": "맥북 에어 M5·네오, 모니터 두 대면 갈린다",
@@ -752,15 +773,18 @@
      "log_no": "224531627608",
      "published_at": "2026-12-27T12:40:00+09:00",
      "published_text": "2026-12-27 12:40",
-     "age_hours": 8.4,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 32.5,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "맥북 에어 M5 네오, 모니터 두 대면 갈린다"
     },
     {
      "title": "닌텐도 스위치2 프로콘, TV 대신 패드에 이어폰",
@@ -768,7 +792,7 @@
      "log_no": "224530640285",
      "published_at": "2026-12-26T18:40:00+09:00",
      "published_text": "2026-12-26 18:40",
-     "age_hours": 26.4,
+     "age_hours": 50.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -787,7 +811,7 @@
      "log_no": "224530638849",
      "published_at": "2026-12-26T12:40:00+09:00",
      "published_text": "2026-12-26 12:40",
-     "age_hours": 32.4,
+     "age_hours": 56.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -806,7 +830,7 @@
      "log_no": "224529555581",
      "published_at": "2026-12-25T18:40:00+09:00",
      "published_text": "2026-12-25 18:40",
-     "age_hours": 50.4,
+     "age_hours": 74.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -825,7 +849,7 @@
      "log_no": "224529551092",
      "published_at": "2026-12-25T12:40:00+09:00",
      "published_text": "2026-12-25 12:40",
-     "age_hours": 56.4,
+     "age_hours": 80.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -844,7 +868,7 @@
      "log_no": "224527888253",
      "published_at": "2026-12-24T16:40:00+09:00",
      "published_text": "2026-12-24 16:40",
-     "age_hours": 76.4,
+     "age_hours": 100.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -863,7 +887,7 @@
      "log_no": "224527885862",
      "published_at": "2026-12-24T09:30:00+09:00",
      "published_text": "2026-12-24 09:30",
-     "age_hours": 83.6,
+     "age_hours": 107.7,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -882,7 +906,7 @@
      "log_no": "224526615541",
      "published_at": "2026-12-23T18:40:00+09:00",
      "published_text": "2026-12-23 18:40",
-     "age_hours": 98.4,
+     "age_hours": 122.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -901,7 +925,7 @@
      "log_no": "224526613344",
      "published_at": "2026-12-23T12:40:00+09:00",
      "published_text": "2026-12-23 12:40",
-     "age_hours": 104.4,
+     "age_hours": 128.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -915,16 +939,16 @@
      "matched_query": "갤럭시 S26 S26+, 스마트태그2 화살표는 플러스"
     }
    ],
-   "count_today": 2,
+   "count_today": 0,
    "count_yesterday": 2,
    "exposure": {
-    "checked": 8,
-    "exposed": 8,
+    "checked": 10,
+    "exposed": 10,
     "missing": 0,
     "ratio": 1.0,
     "surfaces": {
      "pc+mobile": 0,
-     "pc_only": 8,
+     "pc_only": 10,
      "mobile_only": 0,
      "missing": 0,
      "unknown": 0
@@ -934,9 +958,9 @@
    },
    "reported_waiting": 0,
    "last_published_at": "2026-12-27T18:40:00+09:00",
-   "days_since_last": 0.1,
-   "status": "green",
-   "status_reason": "최근 8건 모두 검색 노출",
+   "days_since_last": 1.1,
+   "status": "yellow",
+   "status_reason": "오늘 발행 0편 (권장 하루 2편)",
    "error": null
   },
   {
@@ -957,15 +981,18 @@
      "log_no": "224531610661",
      "published_at": "2026-12-27T13:40:00+09:00",
      "published_text": "2026-12-27 13:40",
-     "age_hours": 7.4,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 31.5,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "신일발난로, 책상 밑보다 발 위치가 먼저였습니다"
     },
     {
      "title": "현관 중문, 닫고 자면 거실이 덜 추울까요",
@@ -973,15 +1000,18 @@
      "log_no": "224531608585",
      "published_at": "2026-12-27T06:50:00+09:00",
      "published_text": "2026-12-27 06:50",
-     "age_hours": 14.2,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
+     "age_hours": 38.3,
+     "state": "ok",
+     "exposed": true,
+     "exposure_surface": "pc_only",
+     "pc_state": "ok",
      "mobile_state": "unknown",
      "reported_at": null,
      "reported_text": null,
-     "reported_waiting": false
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": "pc",
+     "matched_query": "현관 중문, 닫고 자면 거실이 덜 추울까요"
     },
     {
      "title": "이노크아든 전기매트, 사기 전에 먼저 볼 것",
@@ -989,7 +1019,7 @@
      "log_no": "224530628299",
      "published_at": "2026-12-26T13:40:00+09:00",
      "published_text": "2026-12-26 13:40",
-     "age_hours": 31.4,
+     "age_hours": 55.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -1008,7 +1038,7 @@
      "log_no": "224530626444",
      "published_at": "2026-12-26T07:10:00+09:00",
      "published_text": "2026-12-26 07:10",
-     "age_hours": 37.9,
+     "age_hours": 62.0,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -1027,7 +1057,7 @@
      "log_no": "224529502235",
      "published_at": "2026-12-25T14:40:00+09:00",
      "published_text": "2026-12-25 14:40",
-     "age_hours": 54.4,
+     "age_hours": 78.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -1046,7 +1076,7 @@
      "log_no": "224529500475",
      "published_at": "2026-12-25T08:00:00+09:00",
      "published_text": "2026-12-25 08:00",
-     "age_hours": 61.1,
+     "age_hours": 85.2,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -1065,7 +1095,7 @@
      "log_no": "224527893775",
      "published_at": "2026-12-24T17:40:00+09:00",
      "published_text": "2026-12-24 17:40",
-     "age_hours": 75.4,
+     "age_hours": 99.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -1084,7 +1114,7 @@
      "log_no": "224527892002",
      "published_at": "2026-12-24T10:50:00+09:00",
      "published_text": "2026-12-24 10:50",
-     "age_hours": 82.2,
+     "age_hours": 106.3,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -1103,7 +1133,7 @@
      "log_no": "224526602324",
      "published_at": "2026-12-23T17:40:00+09:00",
      "published_text": "2026-12-23 17:40",
-     "age_hours": 99.4,
+     "age_hours": 123.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -1122,7 +1152,7 @@
      "log_no": "224526600147",
      "published_at": "2026-12-23T11:40:00+09:00",
      "published_text": "2026-12-23 11:40",
-     "age_hours": 105.4,
+     "age_hours": 129.5,
      "state": "ok",
      "exposed": true,
      "exposure_surface": "pc_only",
@@ -1136,16 +1166,16 @@
      "matched_query": "티비 거치대 높이 때문에 소파에서 목이 아픈 집"
     }
    ],
-   "count_today": 2,
+   "count_today": 0,
    "count_yesterday": 2,
    "exposure": {
-    "checked": 8,
-    "exposed": 8,
+    "checked": 10,
+    "exposed": 10,
     "missing": 0,
     "ratio": 1.0,
     "surfaces": {
      "pc+mobile": 0,
-     "pc_only": 8,
+     "pc_only": 10,
      "mobile_only": 0,
      "missing": 0,
      "unknown": 0
@@ -1155,9 +1185,9 @@
    },
    "reported_waiting": 0,
    "last_published_at": "2026-12-27T13:40:00+09:00",
-   "days_since_last": 0.3,
-   "status": "green",
-   "status_reason": "최근 8건 모두 검색 노출",
+   "days_since_last": 1.3,
+   "status": "yellow",
+   "status_reason": "오늘 발행 0편 (권장 하루 2편)",
    "error": null
   },
   {
@@ -1178,39 +1208,7 @@
      "log_no": "224531612409",
      "published_at": "2026-12-27T19:20:00+09:00",
      "published_text": "2026-12-27 19:20",
-     "age_hours": 1.7,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
-     "mobile_state": "unknown",
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false
-    },
-    {
-     "title": "「돈 좀 빌려줘」 쉽게 말하는 사람, 멀리해야 할 특징 5가지",
-     "url": "https://blog.naver.com/leejian-/224531705628",
-     "log_no": "224531705628",
-     "published_at": "2026-12-27T14:40:00+09:00",
-     "published_text": "2026-12-27 14:40",
-     "age_hours": 6.4,
-     "state": "pending",
-     "exposed": null,
-     "exposure_surface": "unknown",
-     "pc_state": "unknown",
-     "mobile_state": "unknown",
-     "reported_at": null,
-     "reported_text": null,
-     "reported_waiting": false
-    },
-    {
-     "title": "경청 잘하는 사람은 말보다 먼저 보이는 특징 4가지",
-     "url": "https://blog.naver.com/leejian-/224530633493",
-     "log_no": "224530633493",
-     "published_at": "2026-12-26T16:40:00+09:00",
-     "published_text": "2026-12-26 16:40",
-     "age_hours": 28.4,
+     "age_hours": 25.8,
      "state": "missing",
      "exposed": false,
      "exposure_surface": "missing",
@@ -1224,12 +1222,50 @@
      "matched_query": null
     },
     {
+     "title": "「돈 좀 빌려줘」 쉽게 말하는 사람, 멀리해야 할 특징 5가지",
+     "url": "https://blog.naver.com/leejian-/224531705628",
+     "log_no": "224531705628",
+     "published_at": "2026-12-27T14:40:00+09:00",
+     "published_text": "2026-12-27 14:40",
+     "age_hours": 30.5,
+     "state": "missing",
+     "exposed": false,
+     "exposure_surface": "missing",
+     "pc_state": "missing",
+     "mobile_state": "unknown",
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": null,
+     "matched_query": null
+    },
+    {
+     "title": "경청 잘하는 사람은 말보다 먼저 보이는 특징 4가지",
+     "url": "https://blog.naver.com/leejian-/224530633493",
+     "log_no": "224530633493",
+     "published_at": "2026-12-26T16:40:00+09:00",
+     "published_text": "2026-12-26 16:40",
+     "age_hours": 52.5,
+     "state": "missing",
+     "exposed": false,
+     "exposure_surface": "missing",
+     "pc_state": "missing",
+     "mobile_state": "unknown",
+     "reported_at": null,
+     "reported_text": null,
+     "reported_waiting": false,
+     "mobile_checked": false,
+     "matched_surface": null,
+     "matched_query": null
+    },
+    {
      "title": "연말정산 안경값 50만원, 간소화에 없으면 영수증 챙기세요",
      "url": "https://blog.naver.com/leejian-/224530632379",
      "log_no": "224530632379",
      "published_at": "2026-12-26T10:30:00+09:00",
      "published_text": "2026-12-26 10:30",
-     "age_hours": 34.6,
+     "age_hours": 58.7,
      "state": "missing",
      "exposed": false,
      "exposure_surface": "missing",
@@ -1248,7 +1284,7 @@
      "log_no": "224529490990",
      "published_at": "2026-12-25T13:40:00+09:00",
      "published_text": "2026-12-25 13:40",
-     "age_hours": 55.4,
+     "age_hours": 79.5,
      "state": "missing",
      "exposed": false,
      "exposure_surface": "missing",
@@ -1267,7 +1303,7 @@
      "log_no": "224529488685",
      "published_at": "2026-12-25T06:50:00+09:00",
      "published_text": "2026-12-25 06:50",
-     "age_hours": 62.2,
+     "age_hours": 86.3,
      "state": "missing",
      "exposed": false,
      "exposure_surface": "missing",
@@ -1286,7 +1322,7 @@
      "log_no": "224527876781",
      "published_at": "2026-12-24T14:20:00+09:00",
      "published_text": "2026-12-24 14:20",
-     "age_hours": 78.7,
+     "age_hours": 102.8,
      "state": "missing",
      "exposed": false,
      "exposure_surface": "missing",
@@ -1305,7 +1341,7 @@
      "log_no": "224527874689",
      "published_at": "2026-12-24T07:30:00+09:00",
      "published_text": "2026-12-24 07:30",
-     "age_hours": 85.6,
+     "age_hours": 109.7,
      "state": "missing",
      "exposed": false,
      "exposure_surface": "missing",
@@ -1324,7 +1360,7 @@
      "log_no": "224526619598",
      "published_at": "2026-12-23T14:40:00+09:00",
      "published_text": "2026-12-23 14:40",
-     "age_hours": 102.4,
+     "age_hours": 126.5,
      "state": "missing",
      "exposed": false,
      "exposure_surface": "missing",
@@ -1343,7 +1379,7 @@
      "log_no": "224526617749",
      "published_at": "2026-12-23T08:20:00+09:00",
      "published_text": "2026-12-23 08:20",
-     "age_hours": 108.7,
+     "age_hours": 132.8,
      "state": "missing",
      "exposed": false,
      "exposure_surface": "missing",
@@ -1357,18 +1393,18 @@
      "matched_query": null
     }
    ],
-   "count_today": 2,
+   "count_today": 0,
    "count_yesterday": 2,
    "exposure": {
-    "checked": 8,
+    "checked": 10,
     "exposed": 0,
-    "missing": 8,
+    "missing": 10,
     "ratio": 0.0,
     "surfaces": {
      "pc+mobile": 0,
      "pc_only": 0,
      "mobile_only": 0,
-     "missing": 8,
+     "missing": 10,
      "unknown": 0
     },
     "mobile_attempted": 1,
@@ -1376,9 +1412,9 @@
    },
    "reported_waiting": 0,
    "last_published_at": "2026-12-27T19:20:00+09:00",
-   "days_since_last": 0.1,
+   "days_since_last": 1.1,
    "status": "red",
-   "status_reason": "최근 8건 전부 검색 미노출(통누락) (PC 기준·모바일 확인 불가)",
+   "status_reason": "최근 10건 전부 검색 미노출(통누락) (PC 기준·모바일 확인 불가)",
    "error": null
   }
  ],
@@ -1398,78 +1434,78 @@
      "url": "https://www.kkomccom.com/2026/12/3-year-korea-savings-bond-tax-eligibility.html",
      "published_at": "2026-12-26T13:47:57+09:00",
      "published_text": "2026-12-26 13:47",
-     "age_hours": 31.3
+     "age_hours": 55.4
     },
     {
      "title": "KODEX 미국S&P500 vs SPY, 400만 원 수익에 세금은 얼마일까?",
      "url": "https://www.kkomccom.com/2026/12/kodex-us-sp500-vs-spy-tax-on-krw-4m-gain.html",
      "published_at": "2026-12-25T18:56:58+09:00",
      "published_text": "2026-12-25 18:56",
-     "age_hours": 50.1
+     "age_hours": 74.2
     },
     {
      "title": "자사주 매입 공시, 계획과 실제는 왜 다를까?",
      "url": "https://www.kkomccom.com/2026/12/korean-buyback-plan-vs-actual.html",
      "published_at": "2026-12-24T21:19:17+09:00",
      "published_text": "2026-12-24 21:19",
-     "age_hours": 71.8
+     "age_hours": 95.8
     },
     {
      "title": "미래에셋 계좌 100만원, CMA로 옮길까? 2주 차이 계산",
      "url": "https://www.kkomccom.com/2026/12/mirae-asset-brokerage-cash-vs-cma-two-weeks.html",
      "published_at": "2026-12-23T11:34:39+09:00",
      "published_text": "2026-12-23 11:34",
-     "age_hours": 105.5
+     "age_hours": 129.6
     },
     {
      "title": "SPY 10% 올라도 손실? 환율로 계산하는 원화 수익률",
      "url": "https://www.kkomccom.com/2026/12/spy-krw-return-exchange-rate.html",
      "published_at": "2026-12-22T23:25:14+09:00",
      "published_text": "2026-12-22 23:25",
-     "age_hours": 117.7
+     "age_hours": 141.7
     },
     {
      "title": "KODEX 200, 지수는 그대로인데 체결가는 왜 비쌀까? iNAV와 호가창 읽는 법",
      "url": "https://www.kkomccom.com/2026/12/kodex-200-inav-order-book.html",
      "published_at": "2026-12-22T13:15:59+09:00",
      "published_text": "2026-12-22 13:15",
-     "age_hours": 127.8
+     "age_hours": 151.9
     },
     {
      "title": "미국채 ETF도 흔들린다: 듀레이션으로 1,000만 원 변동폭 읽기",
      "url": "https://www.kkomccom.com/2026/12/us-treasury-etf-duration-risk.html",
      "published_at": "2026-12-20T10:32:39+09:00",
      "published_text": "2026-12-20 10:32",
-     "age_hours": 178.5
+     "age_hours": 202.6
     },
     {
      "title": "ETF 두 개면 분산투자일까? 보유종목 겹침 계산법",
      "url": "https://www.kkomccom.com/2026/12/blog-post.html",
      "published_at": "2026-12-19T22:08:43+09:00",
      "published_text": "2026-12-19 22:08",
-     "age_hours": 190.9
+     "age_hours": 215.0
     },
     {
      "title": "한국 주식 팔 때 손실이어도 세금? 2026년 코스피·코스닥 거래세 0.20%",
      "url": "https://www.kkomccom.com/2026/12/korea-stock-sale-securities-transaction-tax-2026.html",
      "published_at": "2026-12-18T23:53:46+09:00",
      "published_text": "2026-12-18 23:53",
-     "age_hours": 213.2
+     "age_hours": 237.3
     },
     {
      "title": "해외주식 손실 250만원, 세금이 0원 되는 계산법",
      "url": "https://www.kkomccom.com/2026/12/overseas-stock-capital-gains-loss-offset.html",
      "published_at": "2026-12-16T23:02:05+09:00",
      "published_text": "2026-12-16 23:02",
-     "age_hours": 262.0
+     "age_hours": 286.1
     }
    ],
    "count_today": 0,
-   "count_yesterday": 1,
+   "count_yesterday": 0,
    "last_published_at": "2026-12-26T13:47:57+09:00",
-   "days_since_last": 1.3,
-   "status": "yellow",
-   "status_reason": "오늘 발행 아직 없음",
+   "days_since_last": 2.3,
+   "status": "red",
+   "status_reason": "마지막 발행이 2.3일 전 — 발행 중단",
    "error": null
   },
   {
@@ -1487,78 +1523,78 @@
      "url": "https://life.kkomccom.com/2026/12/blog-post_26.html",
      "published_at": "2026-12-26T13:48:06+09:00",
      "published_text": "2026-12-26 13:48",
-     "age_hours": 31.3
+     "age_hours": 55.4
     },
     {
      "title": "갤럭시 탭 A11+ vs S10 FE, 필기용이라면 무엇이 다를까?",
      "url": "https://life.kkomccom.com/2026/12/galaxy-tab-a11-plus-vs-s10-fe-note-taking.html",
      "published_at": "2026-12-25T18:57:07+09:00",
      "published_text": "2026-12-25 18:57",
-     "age_hours": 50.1
+     "age_hours": 74.2
     },
     {
      "title": "옛 microSD, 스위치2에 꽂으면 게임이 될까? 새 카드 사기 전 확인할 3가지",
      "url": "https://life.kkomccom.com/2026/12/switch-2-microsd-express-old-card.html",
      "published_at": "2026-12-24T21:19:29+09:00",
      "published_text": "2026-12-24 21:19",
-     "age_hours": 71.8
+     "age_hours": 95.8
     },
     {
      "title": "주방세제 1종이면 과일도 씻을까? 라벨 확인법",
      "url": "https://life.kkomccom.com/2026/12/dish-soap-fruit-vegetable-label.html",
      "published_at": "2026-12-23T11:35:02+09:00",
      "published_text": "2026-12-23 11:35",
-     "age_hours": 105.5
+     "age_hours": 129.6
     },
     {
      "title": "가열식 가습기 전기료, 겨울 6개월에 얼마나 들까?",
      "url": "https://life.kkomccom.com/2026/12/blog-post_22.html",
      "published_at": "2026-12-22T23:25:41+09:00",
      "published_text": "2026-12-22 23:25",
-     "age_hours": 117.7
+     "age_hours": 141.7
     },
     {
      "title": "캡슐세제 몇 개 넣어야 할까? 빨래 무게·찬물 세탁·1회 비용 기준",
      "url": "https://life.kkomccom.com/2026/12/capsule-detergent-how-many-laundry-load-cold-water-cost.html",
      "published_at": "2026-12-22T13:16:15+09:00",
      "published_text": "2026-12-22 13:16",
-     "age_hours": 127.8
+     "age_hours": 151.9
     },
     {
      "title": "보조배터리 1만 vs 2만mAh, 하루 외출과 여행용 고르는 기준",
      "url": "https://life.kkomccom.com/2026/12/power-bank-10000-vs-20000-travel-guide.html",
      "published_at": "2026-12-20T10:33:06+09:00",
      "published_text": "2026-12-20 10:33",
-     "age_hours": 178.5
+     "age_hours": 202.6
     },
     {
      "title": "헤드보드가 결로를 막아줄까? 겨울 침대를 차가운 벽에 붙이기 전 확인할 것",
      "url": "https://life.kkomccom.com/2026/12/bed-headboard-condensation-winter-wall.html",
      "published_at": "2026-12-19T22:08:58+09:00",
      "published_text": "2026-12-19 22:08",
-     "age_hours": 190.9
+     "age_hours": 215.0
     },
     {
      "title": "겨울 보일러 켜기 전 5분 점검: 배기통·환기구·일산화탄소 경보기",
      "url": "https://life.kkomccom.com/2026/12/blog-post_18.html",
      "published_at": "2026-12-18T23:54:06+09:00",
      "published_text": "2026-12-18 23:54",
-     "age_hours": 213.2
+     "age_hours": 237.3
     },
     {
      "title": "조지루시 가습기 급수 간격, 밤새 써도 될까? 안전하게 확인하는 법",
      "url": "https://life.kkomccom.com/2026/12/zojirushi-humidifier-refill-interval-safety.html",
      "published_at": "2026-12-16T23:02:15+09:00",
      "published_text": "2026-12-16 23:02",
-     "age_hours": 262.0
+     "age_hours": 286.1
     }
    ],
    "count_today": 0,
-   "count_yesterday": 1,
+   "count_yesterday": 0,
    "last_published_at": "2026-12-26T13:48:06+09:00",
-   "days_since_last": 1.3,
-   "status": "yellow",
-   "status_reason": "오늘 발행 아직 없음",
+   "days_since_last": 2.3,
+   "status": "red",
+   "status_reason": "마지막 발행이 2.3일 전 — 발행 중단",
    "error": null
   },
   {
@@ -1576,78 +1612,78 @@
      "url": "https://en.kkomccom.com/2026/12/korea-savings-bonds-liquidity-transfer.html",
      "published_at": "2026-12-26T13:48:15+09:00",
      "published_text": "2026-12-26 13:48",
-     "age_hours": 31.3
+     "age_hours": 55.4
     },
     {
      "title": "What Is Korea’s ETF Tax Base Price? A Guide for Tax Residents",
      "url": "https://en.kkomccom.com/2026/12/koreas-etf-tax-base-price-guide.html",
      "published_at": "2026-12-25T18:57:37+09:00",
      "published_text": "2026-12-25 18:57",
-     "age_hours": 50.1
+     "age_hours": 74.2
     },
     {
      "title": "Korean Stock VI: Is Trading Halted, and What Happens to Your Order?",
      "url": "https://en.kkomccom.com/2026/12/korean-stock-vi-trading-order.html",
      "published_at": "2026-12-24T21:19:38+09:00",
      "published_text": "2026-12-24 21:19",
-     "age_hours": 71.8
+     "age_hours": 95.8
     },
     {
      "title": "Korean Brokerage Cash vs CMA: What ₩1 Million Earns in Two Weeks",
      "url": "https://en.kkomccom.com/2026/12/korean-brokerage-cash-vs-cma-two-weeks.html",
      "published_at": "2026-12-23T11:35:11+09:00",
      "published_text": "2026-12-23 11:35",
-     "age_hours": 105.5
+     "age_hours": 129.6
     },
     {
      "title": "Why a Stronger Won Can Shrink US ETF Returns",
      "url": "https://en.kkomccom.com/2026/12/stronger-won-us-etf-returns.html",
      "published_at": "2026-12-22T23:25:30+09:00",
      "published_text": "2026-12-22 23:25",
-     "age_hours": 117.7
+     "age_hours": 141.7
     },
     {
      "title": "Your ETF Fill Can Diverge From the Index: Read the Quote, Not Just the Chart",
      "url": "https://en.kkomccom.com/2026/12/etf-fill-diverge-from-index-read-quote-not-chart.html",
      "published_at": "2026-12-22T13:16:25+09:00",
      "published_text": "2026-12-22 13:16",
-     "age_hours": 127.8
+     "age_hours": 151.9
     },
     {
      "title": "South Korea Deposit Protection: What ₩100 Million Covers",
      "url": "https://en.kkomccom.com/2026/12/south-korea-deposit-protection-100-million-won.html",
      "published_at": "2026-12-20T10:33:27+09:00",
      "published_text": "2026-12-20 10:33",
-     "age_hours": 178.5
+     "age_hours": 202.6
     },
     {
      "title": "Korea’s Savings Banks Get More Room to Lend—but Face Tighter Risk Tests",
      "url": "https://en.kkomccom.com/2026/12/blog-post.html",
      "published_at": "2026-12-19T22:09:08+09:00",
      "published_text": "2026-12-19 22:09",
-     "age_hours": 190.9
+     "age_hours": 215.0
     },
     {
      "title": "Korea’s 2026 Stock-Sale Tax: Why a Losing Trade Still Costs 0.20%",
      "url": "https://en.kkomccom.com/2026/12/korea-stock-sale-securities-transaction-tax-2026.html",
      "published_at": "2026-12-18T23:53:57+09:00",
      "published_text": "2026-12-18 23:53",
-     "age_hours": 213.2
+     "age_hours": 237.3
     },
     {
      "title": "Korean Overseas Stock Tax: Realized Gains, Losses and the KRW 2.5 Million Deduction",
      "url": "https://en.kkomccom.com/2026/12/korean-overseas-stock-tax-realized-gains-losses-2500000-deduction.html",
      "published_at": "2026-12-16T23:02:25+09:00",
      "published_text": "2026-12-16 23:02",
-     "age_hours": 262.0
+     "age_hours": 286.1
     }
    ],
    "count_today": 0,
-   "count_yesterday": 1,
+   "count_yesterday": 0,
    "last_published_at": "2026-12-26T13:48:15+09:00",
-   "days_since_last": 1.3,
-   "status": "yellow",
-   "status_reason": "오늘 발행 아직 없음",
+   "days_since_last": 2.3,
+   "status": "red",
+   "status_reason": "마지막 발행이 2.3일 전 — 발행 중단",
    "error": null
   }
  ],
@@ -1660,8 +1696,8 @@
    "url": "https://blog.naver.com/leejian-/224526617749",
    "published_at": "2026-12-23T08:20:00+09:00",
    "published_text": "2026-12-23 08:20",
-   "age_hours": 108.7,
-   "age_days": 4.5
+   "age_hours": 132.8,
+   "age_days": 5.5
   },
   {
    "channel_id": "leejian-",
@@ -1671,8 +1707,8 @@
    "url": "https://blog.naver.com/leejian-/224526619598",
    "published_at": "2026-12-23T14:40:00+09:00",
    "published_text": "2026-12-23 14:40",
-   "age_hours": 102.4,
-   "age_days": 4.3
+   "age_hours": 126.5,
+   "age_days": 5.3
   },
   {
    "channel_id": "leejian-",
@@ -1682,8 +1718,8 @@
    "url": "https://blog.naver.com/leejian-/224527874689",
    "published_at": "2026-12-24T07:30:00+09:00",
    "published_text": "2026-12-24 07:30",
-   "age_hours": 85.6,
-   "age_days": 3.6
+   "age_hours": 109.7,
+   "age_days": 4.6
   },
   {
    "channel_id": "leejian-",
@@ -1693,8 +1729,8 @@
    "url": "https://blog.naver.com/leejian-/224527876781",
    "published_at": "2026-12-24T14:20:00+09:00",
    "published_text": "2026-12-24 14:20",
-   "age_hours": 78.7,
-   "age_days": 3.3
+   "age_hours": 102.8,
+   "age_days": 4.3
   },
   {
    "channel_id": "leejian-",
@@ -1704,8 +1740,8 @@
    "url": "https://blog.naver.com/leejian-/224529488685",
    "published_at": "2026-12-25T06:50:00+09:00",
    "published_text": "2026-12-25 06:50",
-   "age_hours": 62.2,
-   "age_days": 2.6
+   "age_hours": 86.3,
+   "age_days": 3.6
   },
   {
    "channel_id": "leejian-",
@@ -1715,8 +1751,30 @@
    "url": "https://blog.naver.com/leejian-/224529490990",
    "published_at": "2026-12-25T13:40:00+09:00",
    "published_text": "2026-12-25 13:40",
-   "age_hours": 55.4,
-   "age_days": 2.3
+   "age_hours": 79.5,
+   "age_days": 3.3
+  },
+  {
+   "channel_id": "leejian-",
+   "channel_name": "LKJ",
+   "blog_url": "https://blog.naver.com/leejian-",
+   "title": "연말정산 안경값 50만원, 간소화에 없으면 영수증 챙기세요",
+   "url": "https://blog.naver.com/leejian-/224530632379",
+   "published_at": "2026-12-26T10:30:00+09:00",
+   "published_text": "2026-12-26 10:30",
+   "age_hours": 58.7,
+   "age_days": 2.4
+  },
+  {
+   "channel_id": "leejian-",
+   "channel_name": "LKJ",
+   "blog_url": "https://blog.naver.com/leejian-",
+   "title": "경청 잘하는 사람은 말보다 먼저 보이는 특징 4가지",
+   "url": "https://blog.naver.com/leejian-/224530633493",
+   "published_at": "2026-12-26T16:40:00+09:00",
+   "published_text": "2026-12-26 16:40",
+   "age_hours": 52.5,
+   "age_days": 2.2
   }
  ],
  "reported_recent": [],
