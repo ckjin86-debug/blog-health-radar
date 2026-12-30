@@ -379,7 +379,7 @@ function kpis(h,b,m){
  const ok=(hs.green||0);
  let cards='';
  cards+='<button class="dash-kpi '+(miss===0?'good':(miss?'bad':'info'))+'" data-dash-go="home-health"><span>신호등 정상</span><strong>'+ok+' / '+total+'</strong><small>'+(miss===0?'검색 미노출 0건':'⚠ 미노출 '+miss+'건')+'</small></button>';
- cards+='<button class="dash-kpi '+(miss===0?'good':'bad')+'" data-dash-go="home-health"><span>어제 발행 누락</span><strong>'+miss+'<small> 건</small></strong><small>'+(miss===0?'누락 없음 ✅':'미노출 글 확인 필요')+'</small></button>';
+ cards+='<button class="dash-kpi '+(miss===0?'good':'bad')+'" data-dash-go="home-health"><span>검색 미노출</span><strong>'+miss+'<small> 건</small></strong><small>'+(miss===0?'점검 글 미노출 없음 ✅':'최근 점검 글 기준')+'</small></button>';
  if(b&&m){const c=modelCounts(m);cards+='<button class="dash-kpi '+(c.full===c.total?'good':(c.full?'info':'warn'))+'" data-dash-go="cycle-today"><span>오늘 주제 확정</span><strong>'+c.full+' / '+c.total+'</strong><small>블로그 '+c.blogC+'/'+c.blogTotal+' · 영상 '+c.videoC+'/'+c.videoTotal+'</small></button>';}
  else if(b)cards+='<button class="dash-kpi info" data-dash-go="cycle-today"><span>오늘 주제 확정</span><strong>…</strong><small>오늘 주제 불러오는 중</small></button>';
  else cards+='<button class="dash-kpi info" data-dash-go="cycle-today"><span>오늘 주제 확정</span><strong>로그인</strong><small>V4 계정으로 확인</small></button>';
@@ -400,7 +400,7 @@ function topicsSection(m,b,s){
  const tm=slotTimeMap(pub);
  let head='<h3><span class="dash-h3-l">📝 오늘 선정된 블로그 · 영상 주제'+(m?'<span class="dash-phase'+(m.phase==='finalized'?' done':'')+'">'+esc(m.phaseLabel||'')+'</span>':'')+'</span><button type="button" class="dash-btn ghost" data-dash-go="cycle-today">후보·투표·확정 →</button></h3>';
  if(!m){
-  if(!window.RadarAuth?.hasSession())return '<div class="dash-sec dash-main">'+head+'<p class="dash-msg">V4 계정으로 로그인하면 채널별 오늘 주제(1편·2편·영상)와 제작 상태가 여기에 크게 표시됩니다. 아래 신호등·어제 발행 누락은 로그인 없이도 보입니다.</p></div>';
+  if(!window.RadarAuth?.hasSession())return '<div class="dash-sec dash-main">'+head+'<p class="dash-msg">V4 계정으로 로그인하면 채널별 오늘 주제(1편·2편·영상)와 제작 상태가 여기에 크게 표시됩니다. 아래 신호등·검색 미노출은 로그인 없이도 보입니다.</p></div>';
   if(s.boardError)return '<div class="dash-sec dash-main">'+head+'<p class="dash-msg err">오늘 주제를 불러오지 못했습니다: '+esc(s.boardError)+'</p></div>';
   return '<div class="dash-sec dash-main">'+head+'<p class="dash-msg">오늘 주제 데이터를 불러오는 중…</p></div>';
  }
@@ -501,7 +501,7 @@ function todoSection(h,b){
 }
 
 function signalSection(h){
- if(!h)return '<div class="dash-sec"><h3>🚦 신호등 &amp; 어제 발행 누락</h3><p class="dash-msg">운영 데이터를 불러오는 중…</p></div>';
+ if(!h)return '<div class="dash-sec"><h3>🚦 신호등 &amp; 검색 미노출</h3><p class="dash-msg">운영 데이터를 불러오는 중…</p></div>';
  const naver=h.naver_channels||[];
  const chans=[...naver,...(h.blogspot_channels||[])];
  const chips=chans.map(c=>{
@@ -517,11 +517,11 @@ function signalSection(h){
  for(const c of naver)for(const p of (c.posts||[])){if(p.state==='missing')missing.push({ch:c.name,title:p.title,url:p.url,pub:p.published_text});}
  for(const c of naver)checked+=(c.exposure?.checked||0);
  const g=h.generated_at?'마지막 점검 '+esc(stamp(h.generated_at))+' KST':'';
- let missHtml='<div class="dash-miss"><p class="dash-miss-h">⏱ 어제('+esc(md(gd))+' 점검) 발행분 누락 '+(missing.length?'<span class="dash-chip warn">누락 '+missing.length+'건</span>':'<span class="dash-chip ok">누락 없음</span>')+'</p><p class="cap" style="margin:0">네이버 검색 노출 점검 '+checked+'건 기준 · 발행 24시간 미만은 색인 대기(⏳)로 제외</p>';
+ let missHtml='<div class="dash-miss"><p class="dash-miss-h">⏱ 최근 점검 글 검색 미노출 ('+esc(md(gd))+' 점검) '+(missing.length?'<span class="dash-chip warn">미노출 '+missing.length+'건</span>':'<span class="dash-chip ok">미노출 없음</span>')+'</p><p class="cap" style="margin:0">네이버 검색 노출 점검 '+checked+'건 기준 · 발행 24시간 미만은 색인 대기(⏳)로 제외</p>';
  if(missing.length)missHtml+='<ul class="dash-list" style="margin-top:6px">'+missing.slice(0,8).map(m=>'<li>❌ <b>['+esc(m.ch)+']</b> <a href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">'+esc(m.title)+'</a> <span style="color:var(--tx3)">· '+esc(m.pub||'')+'</span></li>').join('')+'</ul>';
- else missHtml+='<p class="dash-ok">어제 발행한 글 중 검색에서 빠진 글이 없습니다 ✅</p>';
+ else missHtml+='<p class="dash-ok">최근 점검한 글 중 검색 미노출로 판정된 글이 없습니다 ✅</p>';
  missHtml+='</div>';
- return '<div class="dash-sec"><h3><span class="dash-h3-l">🚦 신호등 &amp; 어제 발행 누락</span><button type="button" class="dash-btn ghost" data-dash-go="home-health">운영 현황 자세히 →</button></h3><p class="cap">'+g+' · 21:00 점검 결과가 다음 날 05:00 대시보드에 반영</p><div class="dash-sigs">'+chips+'</div>'+missHtml+'</div>';
+ return '<div class="dash-sec"><h3><span class="dash-h3-l">🚦 신호등 &amp; 검색 미노출</span><button type="button" class="dash-btn ghost" data-dash-go="home-health">운영 현황 자세히 →</button></h3><p class="cap">'+g+' · 21:00 점검 결과가 다음 날 05:00 대시보드에 반영</p><div class="dash-sigs">'+chips+'</div>'+missHtml+'</div>';
 }
 
 function logSection(b){
@@ -543,7 +543,7 @@ function render(s){
  const el=s.el;if(!el||!el.isConnected)return;style();
  const h=s.health,b=s.board,m=buildModel(s);
  let out='<div class="dash"><div class="dash-top"><div class="dash-title"><h2>🏠 오늘의 대시보드</h2><span class="dash-sub">'+esc(todayKST())+' KST'+(h&&h.generated_at?' · 마지막 점검 '+esc(stamp(h.generated_at)):'')+(b?' · '+esc(ROLE[b.role]||b.role)+' 연결':'')+'</span></div><button type="button" class="dash-btn" data-dash-reload title="새로고침">↻ 새로고침</button></div>';
- if(!window.RadarAuth?.hasSession())out+='<div class="dash-sec"><h3>V4 계정 로그인</h3><p class="cap" style="margin-bottom:6px">로그인하면 오늘 선정 주제·제작 현황·승인 대기 건의까지 이 화면에 합쳐집니다. 아래 신호등·어제 발행 누락은 로그인 없이도 보입니다.</p><form class="dash-login" data-dash-action="login"><input type="email" name="email" required autocomplete="username" placeholder="등록 이메일"><input type="password" name="password" required autocomplete="current-password" placeholder="비밀번호"><button type="submit" class="dash-btn primary">로그인</button></form></div>';
+ if(!window.RadarAuth?.hasSession())out+='<div class="dash-sec"><h3>V4 계정 로그인</h3><p class="cap" style="margin-bottom:6px">로그인하면 오늘 선정 주제·제작 현황·승인 대기 건의까지 이 화면에 합쳐집니다. 아래 신호등·검색 미노출은 로그인 없이도 보입니다.</p><form class="dash-login" data-dash-action="login"><input type="email" name="email" required autocomplete="username" placeholder="등록 이메일"><input type="password" name="password" required autocomplete="current-password" placeholder="비밀번호"><button type="submit" class="dash-btn primary">로그인</button></form></div>';
  if(s.error)out+='<p class="dash-msg err">'+esc(s.error)+'</p>';
  out+='<div class="dash-sec"><h3 class="dash-kpi-h">⚡ 한눈에 보는 오늘</h3>'+kpis(h,b,m)+'</div>';
  out+=topicsSection(m,b,s);

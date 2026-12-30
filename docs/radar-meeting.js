@@ -50,11 +50,11 @@ window.RadarRich={rich:richText,plain:plainText,snippet,bodyHtml,toggle:toggleRi
 let host=null,session=null,role='',rows=[],offset=0,filters={category:'',status:'',search:''},busy=false,threads=new Map(),msg='',loaded=false,pendingMount=null,attention=null,attentionError='',noticeOpen=new Set(),noticeTab='pending',proxyQueue=null,proxyError='',pendingFocus=null;
 const alive=()=>host?.isConnected;
 const q=id=>host?.querySelector('#'+id);
-function readSession(){try{return JSON.parse(sessionStorage.getItem(STORE)||localStorage.getItem(STORE)||'null')}catch(_){return null}}
-function store(s,notify=true){session=s;try{if(s){const j=JSON.stringify(s);sessionStorage.setItem(STORE,j);localStorage.setItem(STORE,j)}else{sessionStorage.removeItem(STORE);localStorage.removeItem(STORE)}}catch(_){}if(notify)window.dispatchEvent(new Event('radar-auth-change'))}
+function readSession(){return window.BBAuthSession.read()}
+function store(s,notify=true){session=s;window.BBAuthSession.write(s);if(notify)window.dispatchEvent(new Event('radar-auth-change'))}
 function normalize(s){return {access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+Number(s.expires_in||3600)}}
-async function api(path,body,auth=true){if(auth){session=readSession();if(!session?.access_token)throw Error('로그인이 필요합니다.');if(Number(session.expires_at)<Date.now()/1000+45){if(!session.refresh_token)throw Error('세션이 만료되었습니다. 다시 로그인하세요.');store(normalize(await api('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token},false)),false)}}
- const res=await fetch(SB+path,{method:'POST',cache:'no-store',headers:{apikey:KEY,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+session.access_token}:{})},body:JSON.stringify(body||{})});const t=await res.text();let x;try{x=JSON.parse(t)}catch(_){x=t}
+async function api(path,body,auth=true){const current=auth?await window.BBAuthSession.getValid(async token=>normalize(await api('/auth/v1/token?grant_type=refresh_token',{refresh_token:token},false))):null;if(auth)session=current;
+ const res=await fetch(SB+path,{method:'POST',cache:'no-store',headers:{apikey:KEY,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+current.access_token}:{})},body:JSON.stringify(body||{})});const t=await res.text();let x;try{x=JSON.parse(t)}catch(_){x=t}
  if(!res.ok){const e=Error(x?.message||x?.error_description||x?.msg||'HTTP '+res.status);e.code=x?.code;e.status=res.status;throw e}return x}
 const rpc=(n,b)=>api('/rest/v1/rpc/radar_meeting_'+n,b);
 function setMessage(s){msg=s;const el=q('rm-msg');if(el)el.textContent=s}
