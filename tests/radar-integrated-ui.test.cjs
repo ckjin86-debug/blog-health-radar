@@ -97,7 +97,9 @@ test('dashboard: signal, missing check, todo, Ready status and improvement log a
   assert.match(text, /오늘의 대시보드/);
   assert.match(text, /한눈에 보는 오늘/);
   assert.match(text, /신호등 정상/);
-  assert.match(text, /어제 발행 누락/);
+  assert.match(text, /검색 미노출/);
+  assert.doesNotMatch(text, /어제 발행 누락/);
+  assert.match(text, /최근 점검 글 검색 미노출/);
   assert.match(text, /미노출 글 B/);
   assert.match(text, /오늘 주제 확정/);
   assert.match(text, /오늘 선정된 블로그 · 영상 주제/);
@@ -256,7 +258,7 @@ test('dashboard: logged-out visitor still sees public signals and login box', as
   const w = dom.window; const host = w.document.getElementById('host');
   w.RadarDashboard.mount(host); await new Promise(r => setTimeout(r, 20));
   assert.match(host.textContent, /V4 계정 로그인/);
-  assert.match(host.textContent, /어제 발행 누락/);
+  assert.match(host.textContent, /검색 미노출/);
   assert.match(host.textContent, /오늘 선정된 블로그 · 영상 주제/);
   assert.doesNotMatch(host.textContent, /확인할 항목이 없습니다/); // unknown until login
   assert.equal(host.querySelector('form[data-dash-action="login"]') !== null, true);
